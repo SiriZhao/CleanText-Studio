@@ -1,6 +1,11 @@
 /.venv/
 /build/
-/dist/
+/dist/*
+!/dist/release/
+!/dist/release/v1.5.2/
+!/dist/release/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Portable.zip
+!/dist/release/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Setup.exe
+!/dist/release/v1.5.2/SHA256SUMS.txt
 /.pytest_cache/
 /.coverage
 /.ruff_cache/
@@ -14,7 +19,23 @@ __pycache__/
 *.old
 *.exe
 *.zip
+!dist/release/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Portable.zip
+!dist/release/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Setup.exe
 htmlcov/
+
+# Local cleanup archive: preserve historical build evidence without committing
+# generated logs, extracted packages, or old binaries.
+/archive/old-build-logs/
+/archive/old-release/
+/archive/old-verification/
+/archive/old-experiments/
+/archive/dist-old/
+/archive/logs/
+
+# Local verification output
+/verification/
+/checks/
+/coverage/
 assets/screenshots/_temporary/
 .idea/
 .vscode/

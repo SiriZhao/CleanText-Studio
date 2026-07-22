@@ -1,0 +1,2 @@
+5d1728ae382775d76708444df28d9d43e7c70e393ab145405d81ec1b8739a818  CleanText-Studio-v1.5.2-Windows-x64-Portable.zip
+20b5fa50bb3d96a8896220e72f94fcc945d2a492cc1acfc5bc70fb01707e540e  CleanText-Studio-v1.5.2-Windows-x64-Setup.exe

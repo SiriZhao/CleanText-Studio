@@ -52,10 +52,10 @@ structure required for a professional Word document.
 
 ## Screenshot recommendation
 
-Lead with `assets/screenshots/01-main-light.png`, then show formula handling
-with `06-formula-rendering.png`, cleanup settings with `03-settings.png`, and
-DOCX export confirmation with `05-word-export.png`. Use only the current,
-privacy-safe assets committed in this repository.
+Lead with `assets/screenshots/v1.5.2/01-main-light.png`, then show the
+before/after workflow with `03-before-after-light.png`, cleanup settings with
+`07-settings.png`, and DOCX export confirmation with `06-word-export.png`.
+Use only the current, privacy-safe assets committed in this repository.
 
 ## Call to action
 

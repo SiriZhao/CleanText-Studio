@@ -25,12 +25,12 @@ the source open for review and improvement.
 
 ## Gallery order
 
-1. `assets/screenshots/01-main-light.png` — main workflow.
+1. `assets/screenshots/v1.5.2/01-main-light.png` — main workflow.
 2. `assets/demo.gif` — 20-second input-to-export workflow.
-3. `assets/screenshots/06-formula-rendering.png` — formula preservation.
-4. `assets/screenshots/03-settings.png` — cleanup controls.
-5. `assets/screenshots/05-word-export.png` — DOCX export confirmation.
-6. `assets/screenshots/04-about.png` — local-first identity and licensing.
+3. `assets/screenshots/v1.5.2/03-before-after-light.png` — formula preservation.
+4. `assets/screenshots/v1.5.2/07-settings.png` — cleanup controls.
+5. `assets/screenshots/v1.5.2/06-word-export.png` — DOCX export confirmation.
+6. `assets/screenshots/v1.5.2/08-about.png` — local-first identity and licensing.
 
 ## First comment
 

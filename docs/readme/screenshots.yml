@@ -1,10 +1,10 @@
-directory: assets/screenshots/v1.5.1
+directory: assets/screenshots/v1.5.2
 hero:
-  en: hero-main-en.png
+  en: 01-main-light.png
   zh_cn: hero-main-zh-cn.png
 required:
-  - cleaning-before-after.png
-  - table-preview.png
-  - math-preview.png
-  - ai-settings.png
-  - rounded-ui-details.png
+  - 03-before-after-light.png
+  - 05-table-export.png
+  - 06-word-export.png
+  - 07-settings.png
+  - 08-about.png
