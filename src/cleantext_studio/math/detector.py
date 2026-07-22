@@ -39,7 +39,11 @@ class MathDetector:
                 content = match.group(1).strip()
                 # Explicit, balanced LaTeX delimiters are intentional even for a
                 # single variable such as \(O\) or \(\lambda\).
-                if content and (pattern is _PAREN or self._math_score(content) >= 0.55):
+                if content and (
+                    pattern is _PAREN
+                    or self._math_score(content) >= 0.55
+                    or _COMMAND.search(content) is not None
+                ):
                     regions.append(
                         MathRegion(
                             match.start(),

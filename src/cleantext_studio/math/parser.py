@@ -36,8 +36,11 @@ GREEK = {
     "varepsilon": "\u03f5",
     "eta": "\u03b7",
     "lambda": "\u03bb",
+    "Lambda": "\u039b",
     "mu": "\u03bc",
     "pi": "\u03c0",
+    "phi": "\u03c6",
+    "varphi": "\u03d5",
     "sigma": "\u03c3",
     "Sigma": "\u03a3",
     "xi": "\u03be",
@@ -46,6 +49,7 @@ GREEK = {
     "theta": "\u03b8",
     "tau": "\u03c4",
     "nabla": "\u2207",
+    "partial": "\u2202",
     "hbar": "\u210f",
     "infty": "\u221e",
 }
@@ -76,7 +80,7 @@ RELATIONS = {
     "approx": "\u2248",
     "propto": "\u221d",
 }
-FUNCTIONS = {"ln", "log", "exp", "sin", "cos", "tan", "lim", "max", "min"}
+FUNCTIONS = {"ln", "log", "exp", "sin", "cos", "tan", "lim", "max", "min", "zeta"}
 FUNCTIONS.update({"softmax"})
 STYLES = {
     "mathbf": "bold",
@@ -86,7 +90,17 @@ STYLES = {
     "mathit": "italic",
     "mathbb": "double-struck",
 }
-ACCENTS = {"hat": "hat", "bar": "bar", "vec": "vec", "dot": "dot", "tilde": "tilde"}
+# Preserve accents in the shared formula AST instead of stripping them before
+# export.  That avoids the partial-formula output caused by flat replacements.
+ACCENTS = {
+    "hat": "hat",
+    "bar": "bar",
+    "overline": "bar",
+    "vec": "vec",
+    "dot": "dot",
+    "tilde": "tilde",
+    "underline": "underline",
+}
 DELIMITER_COMMANDS = {
     ".": "",
     "lbrace": "{",

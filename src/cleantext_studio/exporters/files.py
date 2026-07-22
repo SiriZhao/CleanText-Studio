@@ -7,6 +7,7 @@ from pathlib import Path
 
 from docx import Document
 from docx.document import Document as DocumentType
+from docx.enum.section import WD_ORIENT
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
@@ -14,7 +15,8 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
 from cleantext_studio.cleaners.tables import TableWidthPlanner
-from cleantext_studio.document_ast import DocumentAst
+from cleantext_studio.document.ast import DocumentNode, DocumentTree, NodeType
+from cleantext_studio.document.parser import DocumentParser
 from cleantext_studio.math import OMMLConverter
 from cleantext_studio.models import (
     DocumentTemplate,
@@ -90,25 +92,44 @@ class DocxRenderer:
         self.formulas_as_text = 0
 
     def render(self, blocks: list[TextBlock]) -> DocumentType:
+        return self.render_tree(DocumentParser().parse_blocks(blocks))
+
+    def render_tree(self, tree: DocumentTree) -> DocumentType:
+        """Render the saved document tree without reparsing Markdown or formulas."""
         doc = Document()
         section = doc.sections[0]
+        if any(
+            node.node_type == NodeType.TABLE
+            and getattr(node.metadata.get("table"), "column_count", 0) >= 7
+            for node in tree.children
+        ):
+            section.orientation = WD_ORIENT.LANDSCAPE
+            section.page_width, section.page_height = section.page_height, section.page_width
         margin = Cm(self.template.margin_cm)
         section.top_margin = section.bottom_margin = section.left_margin = section.right_margin = (
             margin
         )
-        for node in DocumentAst.from_blocks(blocks).nodes:
-            block = node.block
-            if not block.text:
-                continue
-            if block.type == TextBlockType.TABLE and block.table:
-                self._table(doc, block)
-                continue
-            if block.math is not None:
-                self._math_paragraph(doc, block)
-                continue
-            self._paragraph(doc, block)
+        for node in tree.children:
+            self._tree_node(doc, node)
         self._header_footer(doc)
         return doc
+
+    def _tree_node(self, doc: DocumentType, node: DocumentNode) -> None:
+        if node.node_type == NodeType.LIST:
+            for child in node.children:
+                self._tree_node(doc, child)
+            return
+        block = node.metadata.get("legacy_block")
+        if isinstance(block, TextBlock):
+            if block.type == TextBlockType.TABLE and block.table:
+                self._table(doc, block)
+            elif block.math is not None:
+                self._math_paragraph(doc, block)
+            else:
+                self._paragraph(doc, block)
+            return
+        for child in node.children:
+            self._tree_node(doc, child)
 
     def _paragraph(self, doc: DocumentType, block: TextBlock) -> None:
         heading_styles = {
@@ -240,31 +261,27 @@ class DocxRenderer:
 
     def _cell(self, cell: object, data: TableCellData, bold: bool) -> None:
         cell.text = ""  # type: ignore[attr-defined]
-        lines = data.text.split("\n") or [""]
-        for line_index, line in enumerate(lines):
-            paragraph = cell.paragraphs[0] if line_index == 0 else cell.add_paragraph()  # type: ignore[attr-defined]
-            runs = data.runs if len(lines) == 1 else self._cell_line_runs(line)
-            self._cell_runs(paragraph, runs, bold)
+        cell_properties = cell._tc.get_or_add_tcPr()  # type: ignore[attr-defined]
+        margins = OxmlElement("w:tcMar")
+        for edge in ("top", "left", "bottom", "right"):
+            margin = OxmlElement(f"w:{edge}")
+            margin.set(qn("w:w"), "72")
+            margin.set(qn("w:type"), "dxa")
+            margins.append(margin)
+        cell_properties.append(margins)
+        paragraph = cell.paragraphs[0]  # type: ignore[attr-defined]
+        runs = data.runs or [InlineRun(InlineRunType.TEXT, data.text)]
+        for item in runs:
+            if item.type == InlineRunType.INLINE_MATH and item.math is not None:
+                self._cell_runs(paragraph, [item], bold)
+                continue
+            parts = item.text.split("\n")
+            for index, part in enumerate(parts):
+                if part:
+                    self._cell_runs(paragraph, [InlineRun(item.type, part, item.math)], bold)
+                if index < len(parts) - 1:
+                    paragraph = cell.add_paragraph()  # type: ignore[attr-defined]
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER  # type: ignore[attr-defined]
-
-    @staticmethod
-    def _cell_line_runs(text: str) -> list[InlineRun]:
-        from cleantext_studio.math.protector import MathProtector
-
-        protected_text, protected = MathProtector().protect_inline(text)
-        restored = MathProtector.restore_inline(protected_text, protected)
-        runs: list[InlineRun] = []
-        cursor = 0
-        for item in protected:
-            index = restored.find(item.data.source_text, cursor)
-            if index > cursor:
-                runs.append(InlineRun(InlineRunType.TEXT, restored[cursor:index]))
-            if index >= 0:
-                runs.append(InlineRun(InlineRunType.INLINE_MATH, item.data.source_text, item.data))
-                cursor = index + len(item.data.source_text)
-        if cursor < len(restored):
-            runs.append(InlineRun(InlineRunType.TEXT, restored[cursor:]))
-        return runs or [InlineRun(InlineRunType.TEXT, text)]
 
     def _cell_runs(self, paragraph: object, runs: list[InlineRun], bold: bool) -> None:
         for item in runs:
@@ -317,6 +334,15 @@ def export_docx_blocks(
     math_export_mode: MathExportMode = MathExportMode.WORD_OMML,
 ) -> None:
     _atomic_save(DocxRenderer(template, math_export_mode).render(blocks), path)
+
+
+def export_docx_tree(
+    tree: DocumentTree,
+    path: Path,
+    template: DocumentTemplate | None = None,
+    math_export_mode: MathExportMode = MathExportMode.WORD_OMML,
+) -> None:
+    _atomic_save(DocxRenderer(template, math_export_mode).render_tree(tree), path)
 
 
 def export_docx(text: str, path: Path, template: DocumentTemplate | None = None) -> None:

@@ -1,5 +1,8 @@
 #ifndef AppVersion
-#define AppVersion "1.5.2"
+#define AppVersion "1.6.0"
+#endif
+#ifndef ReleaseDir
+#define ReleaseDir "dist\release"
 #endif
 [Setup]
 AppId={{A8A01C8C-7B35-4F18-9C14-72CAEE75A811}
@@ -8,7 +11,7 @@ AppVersion={#AppVersion}
 AppPublisher=SiriZhao
 DefaultDirName={localappdata}\Programs\CleanText Studio
 DefaultGroupName=CleanText Studio
-OutputDir=dist\release
+OutputDir={#ReleaseDir}
 OutputBaseFilename=CleanText-Studio-v{#AppVersion}-Windows-x64-Setup
 PrivilegesRequired=lowest
 SetupIconFile=assets\icon.ico

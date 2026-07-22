@@ -6,6 +6,7 @@
 !/dist/release/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Portable.zip
 !/dist/release/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Setup.exe
 !/dist/release/v1.5.2/SHA256SUMS.txt
+/dist/release/v1.6.0/
 /.pytest_cache/
 /.coverage
 /.ruff_cache/

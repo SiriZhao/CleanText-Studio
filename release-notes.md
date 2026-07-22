@@ -1,20 +1,19 @@
-# CleanText Studio v1.5.2
+# CleanText Studio v1.6.0
 
-CleanText Studio v1.5.2 is a mathematics stability release. It recognises
-bounded bare LaTeX embedded in prose, lists, and table cells, then converts the
-whole formula through one safe AST into editable Word OMML.
+CleanText Studio v1.6.0 introduces the Smart Document Structure Recovery
+Engine. It turns the protected structures discovered during local cleanup into
+one document tree used by preview and DOCX export.
 
 ## Highlights
 
-- Adds native support for fractions, indexed roots, scripts, delimiters, math
-  styles, accents, functions, n-ary operators, Greek symbols, and common
-  matrix environments used by the complex formula index.
-- Removes the partial-rendering path that could leave `\mathbf`, `\mathcal`,
-  `\text`, `\hat`, or other supported commands as visible DOCX source.
-- Separates Markdown ordered-list markers from Word's native numbering to
-  prevent duplicate labels such as `1. 1.`.
-- Uses the same AST for preview and DOCX rendering; the release verification
-  document contains 15 native OMML runs and zero source fallback runs.
+- Adds a unified AST for headings, paragraphs, lists, quotations, code, tables,
+  inline mathematics, display mathematics, links, and safe raw fallbacks.
+- Recovers adjacent list items into a single structural list, preventing a
+  source marker and Word automatic numbering from being emitted together.
+- Shares protected formula/table data between the document preview and editable
+  Word OMML export rather than parsing the source separately for each view.
+- Extends the supported formula subset with `\partial`, `\overline`, and
+  `\underline`; malformed expressions remain visible and are reported.
 
 ## Compatibility and privacy
 
@@ -30,13 +29,13 @@ whole formula through one safe AST into editable Word OMML.
 Verify a download with PowerShell:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v1.5.2-Windows-x64-Portable.zip -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Portable.zip -Algorithm SHA256
 ```
 
 ## Known limits
 
 - The supported LaTeX subset is deliberately safe. Unknown custom macros are
-  preserved as a whole-formula fallback and are reported; v1.5.2's supported
-  complex index has zero fallback formulae.
+  retained as a whole-formula fallback and reported for review; they are not
+  silently converted into partial Word equations.
 - This release provides Windows packages only. macOS, Linux, and Android
   packages are not currently published.

@@ -11,22 +11,22 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.5.2"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **現在のリリース: v1.5.2 · Windows x64 · デフォルトでローカルファースト**
+> **現在のリリース: v1.6.0 · Windows x64 · デフォルトでローカルファースト**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Setup.exe"><strong>インストーラーをダウンロード</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Portable.zip"><strong>ポータブル ZIP をダウンロード</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/SHA256SUMS.txt">SHA256 チェックサム</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe"><strong>インストーラーをダウンロード</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip"><strong>ポータブル ZIP をダウンロード</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt">SHA256 チェックサム</a>
 </p>
 
-![CleanText Studio 英語インターフェース](assets/screenshots/v1.5.2/01-main-light.png)
+![CleanText Studio 英語インターフェース](assets/screenshots/v1.6.0/01-main-light.png)
 
 CleanText Studio は、有用な構造をノイズとして扱うことなく、乱雑にコピーされたテキストを読みやすく編集可能な文書に変換します。冗長な Markdown と装飾を削除し、見出し、リスト、表、一般的な数学表記を復元し、テキスト ビュー、構造化プレビュー、DOCX または TXT エクスポートを提供します。基本的なクリーンアップはデバイス上で実行されます。オプションの AI 最適化では、自分で構成した API プロバイダーのみを使用します。
 
@@ -39,15 +39,15 @@ CleanText Studio は、有用な構造をノイズとして扱うことなく、
 
 ## Windows をダウンロード
 
-CleanText Studio v1.5.2 が **Windows x64** 用にリリースされました。通常のユーザーごとのインストールの場合はインストーラーを選択するか、抽出したフォルダーから実行する場合はポータブル ZIP を選択します。どちらのパッケージも、Python を個別にインストールする必要はありません。
+CleanText Studio v1.6.0 が **Windows x64** 用にリリースされました。通常のユーザーごとのインストールの場合はインストーラーを選択するか、抽出したフォルダーから実行する場合はポータブル ZIP を選択します。どちらのパッケージも、Python を個別にインストールする必要はありません。
 
 |パッケージ |使用目的 |ダウンロード |
 | --- | --- | --- |
-|セットアップ |インストール、スタート メニューのエントリ、およびアンインストールのサポート | [CleanText-Studio-v1.5.2-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Setup.exe) |
-|ポータブル | ZIP を解凍した後に実行します。インストールなし | [CleanText-Studio-v1.5.2-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Portable.zip) |
-|検証 |ダウンロードしたパッケージを確認します | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/SHA256SUMS.txt) |
+|セットアップ |インストール、スタート メニューのエントリ、およびアンインストールのサポート | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe) |
+|ポータブル | ZIP を解凍した後に実行します。インストールなし | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip) |
+|検証 |ダウンロードしたパッケージを確認します | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt) |
 
-リリース ページは、利用可能なファイルに関する信頼できる情報源です: [CleanText Studio v1.5.2](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.5.2)。
+リリース ページは、利用可能なファイルに関する信頼できる情報源です: [CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0)。
 
 ## CleanText Studio が行うこと
 
@@ -95,7 +95,7 @@ CleanText Studio v1.5.2 が **Windows x64** 用にリリースされました。
 
 Markdown テーブルは構造化されたテーブル ブロックに解析されます。プレビュー モードではテーブルがテーブルとして表示され、DOCX エクスポートでは、ヘッダー行、読み取り可能なセルの内容、境界線、および固定均等分割ではなく内容から選択された幅を備えたネイティブの Word テーブルが作成されます。 Markdown 区切り行、残留強調マーカー、意味のない空の列、および偶発的なソフト改行は、アクティブなクリーンアップ設定で許可されている場合、エクスポート前にクリーンアップされます。
 
-![構造化テーブルのプレビュー](assets/screenshots/v1.5.2/05-table-export.png)
+![構造化テーブルのプレビュー](assets/screenshots/v1.6.0/05-table-export.png)
 
 ### 数式と編集可能な Word 方程式
 
@@ -103,7 +103,7 @@ Markdown テーブルは構造化されたテーブル ブロックに解析さ�
 
 複雑なカスタム マクロはサイレントに破棄されません。式がサポートされている変換範囲外にある場合、アプリケーションは読み取り可能なフォールバックを保持し、エクスポート品質情報でそれを報告します。
 
-![数式を意識したプレビュー](assets/screenshots/v1.5.2/06-word-export.png)
+![数式を意識したプレビュー](assets/screenshots/v1.6.0/06-word-export.png)
 
 ### テキストモードとプレビューモード
 
@@ -135,7 +135,7 @@ Read the draft first.
 The table and E = mc² formula remain structured in Preview and DOCX export.
 `
 
-![ソースとクリーンな結果](assets/screenshots/v1.5.2/03-before-after-light.png)
+![ソースとクリーンな結果](assets/screenshots/v1.6.0/03-before-after-light.png)
 
 ## エクスポート形式
 
@@ -157,7 +157,7 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 明るいテーマと暗いテーマは、同じパネル、コントロール、フォーカス、および丸い表面システムを共有します。アプリケーションは、可能な場合は合法的なシステム フォント フォールバックを使用します。 Apple PingFang ファイルはバンドルされません**。
 
-![ダークテーマと丸い表面](assets/screenshots/v1.5.2/07-settings.png)
+![ダークテーマと丸い表面](assets/screenshots/v1.6.0/07-settings.png)
 
 ## オプションの AI 最適化 (BYOK)
 
@@ -165,7 +165,7 @@ AI の最適化はオプションです。基本的なクリーンアップ、�
 
 DeepSeek およびインストールされたアプリケーション構成によって公開されるその他のプロバイダーは、AI 設定ダイアログから選択できます。プロバイダーとモデルの識別子は、翻訳された表示ラベルとは別のままです。機密データを送信する前に、プロバイダー独自のデータ規約を確認してください。
 
-![AI 構成](assets/screenshots/v1.5.2/07-settings.png)
+![AI 構成](assets/screenshots/v1.6.0/07-settings.png)
 
 ## クイックスタート
 
@@ -247,7 +247,7 @@ $env:PYTHONPATH = "src"
 ## アーティファクトと SHA256 検証をリリースする
 
 各リリースでは、セットアップ実行可能ファイル、ポータブル ZIP、`SHA256SUMS.txt`、およびリリース ノート (利用可能な場合) が提供されます。 PowerShell で、ダウンロードされたアーティファクトと公開されたチェックサムを比較します。```powershell
-Get-FileHash .\CleanText-Studio-v1.5.2-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```## 国際化と翻訳への貢献
 

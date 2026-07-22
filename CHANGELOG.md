@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.6.0 - 2026-07-22
+
+### Added
+
+- Introduce a unified Document AST with source metadata, safe fallback nodes,
+  structured tables, mathematical runs, lists, quotations, code blocks, and
+  headings.
+- Add the Smart Document Structure Recovery Engine, source adapters, a
+  structural validator, and an AST-driven preview/DOCX parity path.
+- Add a complex multilingual document fixture, DOCX legacy-output fixture,
+  benchmark scripts, and structural, table, formula, and parity reports.
+
+### Improved
+
+- Preserve formula and table nodes through cleaning, preview, and export
+  rather than re-detecting them independently in each output path.
+- Coalesce adjacent list items in the document model so Word native numbering
+  has a single authoritative marker.
+- Extend native formula support to `\\partial`, `\\overline`, and
+  `\\underline`, including native Office Math underline output.
+
+### Compatibility
+
+- The v1.4.2 ordinary-cleaning freeze remains unchanged.  Unsupported or
+  malformed formulae are retained with warnings instead of being discarded.
+
 ## 1.5.3 - 2026-07-22
 
 ### Added

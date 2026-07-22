@@ -6,17 +6,13 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-SCREENSHOTS = ROOT / "assets" / "screenshots" / "v1.5.2"
+SCREENSHOTS = ROOT / "assets" / "screenshots" / "v1.6.0"
 MIN_BYTES = 20_000
 MIN_WIDTH = 700
 EXPECTED = {
-    "hero-main-en.png", "hero-main-zh-cn.png", "hero-main-dark-en.png",
-    "main-zh-tw.png", "main-ja.png", "main-ko.png", "main-es.png",
-    "main-fr.png", "main-de.png", "main-pt-br.png", "main-ru.png",
-    "main-ar-rtl.png", "main-hi.png", "cleaning-before-after.png",
-    "table-preview.png", "math-preview.png", "help-en.png", "help-zh-cn.png",
-    "about-en.png", "about-zh-cn.png", "ai-settings.png", "export-summary.png",
-    "rounded-ui-details.png",
+    "01-main-light.png", "02-main-dark.png", "03-before-after-light.png",
+    "04-before-after-dark.png", "05-table-export.png", "06-word-export.png",
+    "07-settings.png", "08-about.png",
 }
 
 
@@ -50,7 +46,7 @@ def main() -> int:
             errors.append(f"{name}: insufficient dimensions ({width}x{height})")
     if errors:
         raise SystemExit("Screenshot quality check failed:\n- " + "\n- ".join(errors))
-    print(f"Screenshot quality OK: {len(EXPECTED)} v1.5.2 PNG files")
+    print(f"Screenshot quality OK: {len(EXPECTED)} v1.6.0 PNG files")
     return 0
 
 

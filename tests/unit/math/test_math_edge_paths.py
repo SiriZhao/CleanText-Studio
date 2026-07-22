@@ -36,7 +36,9 @@ def test_detector_line_and_environment_paths() -> None:
 
 def test_protector_restores_all_output_modes() -> None:
     protected, values = MathProtector().protect_inline(r"A \(x_1\) B")
-    assert "CTSMATHINLINE0TOKEN" in protected
+    assert len(values) == 1
+    assert values[0].token in protected
+    assert values[0].token.startswith("CTSMATH") and values[0].token.endswith("TOKEN")
     assert MathProtector().restore_inline(protected, values) == r"A \(x_1\) B"
     latex = MathProtector(output_mode=MathOutputMode.LATEX)
     _, values = latex.protect_inline(r"$x^2$")

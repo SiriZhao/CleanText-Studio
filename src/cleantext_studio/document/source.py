@@ -1,0 +1,30 @@
+"""Source adapters that preserve origin metadata before normalization."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+from .adapters import DocxSourceAdapter, MarkdownSourceAdapter, PlainTextSourceAdapter
+
+
+@dataclass(slots=True, frozen=True)
+class SourceDocument:
+    text: str
+    source_format: str
+    name: str = ""
+
+
+class SourceAdapter:
+    def read(self, path: Path) -> SourceDocument:
+        suffix = path.suffix.lower()
+        if suffix == ".docx":
+            docx_adapter = DocxSourceAdapter()
+            return SourceDocument(docx_adapter.read(path), docx_adapter.source_format, path.name)
+        if suffix in {".md", ".markdown"}:
+            markdown_adapter = MarkdownSourceAdapter()
+            return SourceDocument(
+                markdown_adapter.read(path), markdown_adapter.source_format, path.name
+            )
+        plain_adapter = PlainTextSourceAdapter()
+        return SourceDocument(plain_adapter.read(path), plain_adapter.source_format, path.name)

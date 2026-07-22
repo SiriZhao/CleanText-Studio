@@ -41,10 +41,10 @@
 </p>
 
 <div align="center">
-  <img src="assets/screenshots/v1.5.2/01-main-light.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
+  <img src="assets/screenshots/v1.6.0/01-main-light.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Current source tag:** v1.5.2 · **Published desktop platform:** Windows x64 · **Basic cleanup:** local-first
+> **Current source tag:** v1.6.0 · **Published desktop platform:** Windows x64 · **Basic cleanup:** local-first
 
 CleanText Studio helps turn copied pages, notes, and AI-assisted drafts into editable documents without flattening their useful structure. It cleans presentation residue, recovers headings, lists, tables, and supported mathematical expressions, then exports polished DOCX or UTF-8 TXT files.
 
@@ -75,15 +75,26 @@ Remove presentation-only Markdown while retaining the content that a document ne
 
 Choose whether short source wraps should become compact prose, remain separated at meaningful boundaries, or retain every paragraph break for editorial review.
 
-### Document structure recovery
+## Document Structure Recovery Engine
 
-The cleaning pipeline keeps a document-block model so the same structure can be reviewed and exported.
+v1.6.0 turns the protected output of cleaning into one typed `DocumentTree`.
+Text mode, document preview, structure reporting, and DOCX export consume that
+same tree, so tables and formulas are not independently re-detected by each
+output path.
 
 - Headings and hierarchy
 - Ordered and unordered lists
 - Quotes and code blocks
 - Markdown tables and cleaned cells
 - Paragraphs, links, and source-aware inline runs
+- Stable node IDs, source ranges, validation warnings, and explicit fallback metadata
+
+The complex regression fixture contains 33 headings, 20 Markdown tables, 160
+data rows, 1,221 table cells including headers, and 39 formula nodes. The
+v1.6.0 parity gate verifies the same 20 tables, 180 table rows, 1,221 cells and
+39 editable OMML equations in the generated DOCX, with zero supported LaTeX
+residue. Unsupported or malformed custom expressions remain reviewable and are
+reported; CleanText Studio does not claim complete LaTeX coverage.
 
 ### Headings and lists
 
@@ -153,24 +164,24 @@ When AI refinement is used, the selected provider receives only the material req
 ## Screenshots
 
 <div align="center">
-  <img src="assets/screenshots/v1.5.2/02-main-dark.png" alt="CleanText Studio dark theme" width="48%">
-  <img src="assets/screenshots/v1.5.2/07-settings.png" alt="CleanText Studio cleaning settings" width="48%">
+  <img src="assets/screenshots/v1.6.0/02-main-dark.png" alt="CleanText Studio dark theme" width="48%">
+  <img src="assets/screenshots/v1.6.0/07-settings.png" alt="CleanText Studio cleaning settings" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v1.5.2/05-table-export.png" alt="Structured table preview in CleanText Studio" width="48%">
-  <img src="assets/screenshots/v1.5.2/06-word-export.png" alt="Word export workflow in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v1.6.0/05-table-export.png" alt="Structured table preview in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v1.6.0/06-word-export.png" alt="Word export workflow in CleanText Studio" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v1.5.2/08-about.png" alt="About CleanText Studio dialog" width="48%">
+  <img src="assets/screenshots/v1.6.0/08-about.png" alt="About CleanText Studio dialog" width="48%">
 </div>
 
 All screenshots are captured from the real Qt application with public sample content. They contain no API key, private path, browser window, or generated mockup.
 
 ## Download for Windows
 
-CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.5.2) as the source of truth for published installers, portable ZIP files, release notes, and SHA256 checksums.
+CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) as the source of truth for published installers, portable ZIP files, release notes, and SHA256 checksums.
 
 | Package | Best for | Notes |
 | --- | --- | --- |
@@ -178,7 +189,7 @@ CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](http
 | **Portable ZIP** | A self-contained folder | Extract first, then run the executable; no separate Python install. |
 | **SHA256SUMS.txt** | Download verification | Compare your downloaded package before installation. |
 
-> The v1.5.2 source tag is available. The release page states which package assets are currently published; this README intentionally does not fabricate direct download links for draft or incomplete releases.
+> The v1.6.0 source tag is available. The release page states which package assets are currently published; this README intentionally does not fabricate direct download links for draft or incomplete releases.
 
 ### Installer
 
@@ -191,7 +202,7 @@ Choose the portable ZIP when you want a self-contained folder. Extract it to a w
 ### Verify a download
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v1.5.2-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -251,10 +262,10 @@ The table and supported formula remain structured in Preview and DOCX export.
 
 Markdown tables become structured table blocks. Preview mode displays a table, and DOCX export writes a native Word table with a header row and content-aware widths.
 
-For formulas, CleanText Studio protects supported math while surrounding prose is cleaned. v1.5.2 specifically improves bare LaTeX expressions embedded in prose, lists, and table cells. Its verification index exported 15 native OMath elements with no supported LaTeX command residue in `word/document.xml`.
+For formulas, CleanText Studio protects supported math while surrounding prose is cleaned. v1.6.0 specifically improves bare LaTeX expressions embedded in prose, lists, and table cells. Its verification index exported 15 native OMath elements with no supported LaTeX command residue in `word/document.xml`.
 
 <div align="center">
-  <img src="assets/screenshots/v1.5.2/03-before-after-light.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
+  <img src="assets/screenshots/v1.6.0/03-before-after-light.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
 </div>
 
 ### Table workflow

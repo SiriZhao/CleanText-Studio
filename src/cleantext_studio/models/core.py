@@ -213,6 +213,8 @@ class CleanResult:
     changes: list[str]
     residuals: list[ResidualWarning] = field(default_factory=list)
     change_records: list[CleaningChange] = field(default_factory=list)
+    document_tree: object | None = None
+    structure_report: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass(slots=True, frozen=True)

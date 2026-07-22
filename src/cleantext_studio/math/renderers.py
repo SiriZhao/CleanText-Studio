@@ -46,7 +46,7 @@ class UnicodeFormulaRenderer:
         if isinstance(node, MathStyled):
             return self.render(node.content)
         if isinstance(node, MathAccent):
-            marks = {"hat": "ˆ", "bar": "¯", "vec": "⃗", "dot": "˙", "tilde": "˜"}
+            marks = {"hat": "ˆ", "bar": "¯", "vec": "⃗", "dot": "˙", "tilde": "˜", "underline": "_"}
             return f"{marks[node.kind]}({self.render(node.content)})"
         if isinstance(node, MathDelimiter):
             return f"{node.begin}{self.render(node.content)}{node.end}"
@@ -102,8 +102,9 @@ class PreviewFormulaRenderer:
             }
             return f'<span style="{styles[node.style]}">{self._node(node.content)}</span>'
         if isinstance(node, MathAccent):
-            marks = {"hat": "ˆ", "bar": "¯", "vec": "⃗", "dot": "˙", "tilde": "˜"}
-            return f'<span style="text-decoration:overline">{html.escape(marks[node.kind])}{self._node(node.content)}</span>'
+            marks = {"hat": "ˆ", "bar": "¯", "vec": "⃗", "dot": "˙", "tilde": "˜", "underline": ""}
+            decoration = "underline" if node.kind == "underline" else "overline"
+            return f'<span style="text-decoration:{decoration}">{html.escape(marks[node.kind])}{self._node(node.content)}</span>'
         if isinstance(node, MathDelimiter):
             return html.escape(node.begin) + self._node(node.content) + html.escape(node.end)
         if isinstance(node, Superscript):
@@ -257,6 +258,17 @@ class WordOMMLRenderer:
         self._append(parent, node.content)
 
     def _accent(self, parent: Any, node: MathAccent) -> None:
+        if node.kind == "underline":
+            bar = OxmlElement("m:bar")
+            props = OxmlElement("m:barPr")
+            position = OxmlElement("m:pos")
+            position.set(qn("m:val"), "bot")
+            props.append(position)
+            content = OxmlElement("m:e")
+            self._append(content, node.content)
+            bar.extend((props, content))
+            parent.append(bar)
+            return
         accent = OxmlElement("m:acc")
         props = OxmlElement("m:accPr")
         char = OxmlElement("m:chr")

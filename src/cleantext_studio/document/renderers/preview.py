@@ -1,0 +1,55 @@
+"""Safe local rich-text preview built from the same document AST as export."""
+
+from __future__ import annotations
+
+import html
+
+from cleantext_studio.math import PreviewFormulaRenderer
+
+from ..ast import DocumentNode, DocumentTree, NodeType
+
+
+class PreviewRenderer:
+    def render(self, tree: DocumentTree) -> str:
+        return "".join(self._node(node) for node in tree.children)
+
+    def _node(self, node: DocumentNode) -> str:
+        if node.node_type == NodeType.TEXT_RUN:
+            return html.escape(node.normalized_text)
+        if node.node_type == NodeType.INLINE_MATH:
+            math = node.metadata.get("math")
+            ast = getattr(math, "metadata", {}).get("ast") if math is not None else None
+            return PreviewFormulaRenderer().render(ast) if ast is not None else html.escape(node.normalized_text)
+        if node.node_type == NodeType.MATH_BLOCK:
+            math = node.metadata.get("math")
+            ast = getattr(math, "metadata", {}).get("ast") if math is not None else None
+            body = PreviewFormulaRenderer().render(ast) if ast is not None else html.escape(node.normalized_text)
+            return f'<div style="text-align:center;margin:10px 0">{body}</div>'
+        body = "".join(self._node(child) for child in node.children)
+        if node.node_type == NodeType.HEADING:
+            level = min(max(getattr(node, "level", 1), 1), 6)
+            return f"<h{level}>{body}</h{level}>"
+        if node.node_type == NodeType.PARAGRAPH:
+            return f"<p>{body}</p>"
+        if node.node_type == NodeType.QUOTE:
+            return f"<blockquote>{body}</blockquote>"
+        if node.node_type == NodeType.CODE_BLOCK:
+            return f"<pre>{html.escape(node.normalized_text)}</pre>"
+        if node.node_type == NodeType.LIST:
+            tag = "ol" if getattr(node, "ordered", False) else "ul"
+            return f"<{tag}>{body}</{tag}>"
+        if node.node_type == NodeType.LIST_ITEM:
+            return f"<li>{body}</li>"
+        if node.node_type == NodeType.TABLE:
+            return f'<table data-node-id="{html.escape(node.node_id)}">{body}</table>'
+        if node.node_type == NodeType.TABLE_ROW:
+            return f"<tr>{body}</tr>"
+        if node.node_type == NodeType.TABLE_CELL:
+            tag = "th" if bool(node.metadata.get("header")) else "td"
+            return f"<{tag}>{body}</{tag}>"
+        if node.node_type == NodeType.HORIZONTAL_RULE:
+            return "<hr>"
+        if node.node_type == NodeType.LINK:
+            target = html.escape(str(getattr(node, "target", "")), quote=True)
+            return f'<a href="{target}">{body}</a>'
+        return body

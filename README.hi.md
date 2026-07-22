@@ -11,22 +11,22 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.5.2"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **वर्तमान रिलीज़: v1.5.2 · Windows x64 · डिफ़ॉल्ट रूप से स्थानीय-प्रथम**
+> **वर्तमान रिलीज़: v1.6.0 · Windows x64 · डिफ़ॉल्ट रूप से स्थानीय-प्रथम**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Setup.exe"><strong>इंस्टॉलर डाउनलोड करें</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Portable.zip"><strong>पोर्टेबल ज़िप डाउनलोड करें</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/SHA256SUMS.txt">SHA256 चेकसम</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe"><strong>इंस्टॉलर डाउनलोड करें</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip"><strong>पोर्टेबल ज़िप डाउनलोड करें</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt">SHA256 चेकसम</a>
 </p>
 
-![CleanText Studio अंग्रेजी इंटरफ़ेस](assets/screenshots/v1.5.2/01-main-light.png)
+![CleanText Studio अंग्रेजी इंटरफ़ेस](assets/screenshots/v1.6.0/01-main-light.png)
 
 CleanText Studio उपयोगी संरचना को शोर समझे बिना गंदे कॉपी किए गए पाठ को पढ़ने योग्य, संपादन योग्य दस्तावेज़ में बदल देता है। यह अनावश्यक Markdown और सजावट को हटा देता है, शीर्षकों, सूचियों, तालिकाओं और सामान्य गणितीय नोटेशन को पुनर्प्राप्त करता है, फिर आपको एक टेक्स्ट दृश्य, एक संरचित पूर्वावलोकन और DOCX या TXT निर्यात देता है। डिवाइस पर बुनियादी सफाई की जाती है; वैकल्पिक AI अनुकूलन केवल API प्रदाता का उपयोग करता है जिसे आप स्वयं कॉन्फ़िगर करते हैं।
 
@@ -39,15 +39,15 @@ CleanText Studio उपयोगी संरचना को शोर सम�
 
 ## Windows के लिए डाउनलोड करें
 
-CleanText Studio v1.5.2 **Windows x64** के लिए जारी किया गया है। सामान्य प्रति-उपयोगकर्ता इंस्टॉलेशन के लिए इंस्टॉलर चुनें, या जब आप किसी निकाले गए फ़ोल्डर से चलाना पसंद करते हैं तो पोर्टेबल ज़िप चुनें। किसी भी पैकेज को अलग Python इंस्टालेशन की आवश्यकता नहीं है।
+CleanText Studio v1.6.0 **Windows x64** के लिए जारी किया गया है। सामान्य प्रति-उपयोगकर्ता इंस्टॉलेशन के लिए इंस्टॉलर चुनें, या जब आप किसी निकाले गए फ़ोल्डर से चलाना पसंद करते हैं तो पोर्टेबल ज़िप चुनें। किसी भी पैकेज को अलग Python इंस्टालेशन की आवश्यकता नहीं है।
 
 | पैकेज | इच्छित उपयोग | डाउनलोड करें |
 | --- | --- | --- |
-| सेटअप | इंस्टॉल करें, स्टार्ट-मेनू प्रविष्टि, और अनइंस्टॉल समर्थन | [CleanText-Studio-v1.5.2-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Setup.exe) |
-| पोर्टेबल | ज़िप निकालने के बाद चलाएँ; कोई इंस्टालेशन नहीं | [CleanText-Studio-v1.5.2-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Portable.zip) |
-| सत्यापन | डाउनलोड किए गए पैकेज की जाँच करें | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/SHA256SUMS.txt) |
+| सेटअप | इंस्टॉल करें, स्टार्ट-मेनू प्रविष्टि, और अनइंस्टॉल समर्थन | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe) |
+| पोर्टेबल | ज़िप निकालने के बाद चलाएँ; कोई इंस्टालेशन नहीं | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip) |
+| सत्यापन | डाउनलोड किए गए पैकेज की जाँच करें | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt) |
 
-रिलीज़ पृष्ठ उपलब्ध फ़ाइलों के लिए सत्य का स्रोत है: [CleanText Studio v1.5.2](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.5.2)।
+रिलीज़ पृष्ठ उपलब्ध फ़ाइलों के लिए सत्य का स्रोत है: [CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0)।
 
 ## CleanText Studio क्या करता है
 
@@ -95,7 +95,7 @@ CleanText Studio v1.5.2 **Windows x64** के लिए जारी किय�
 
 Markdown तालिकाओं को संरचित तालिका ब्लॉकों में पार्स किया गया है। पूर्वावलोकन मोड तालिका को एक तालिका के रूप में प्रदर्शित करता है, और DOCX निर्यात एक निश्चित समान विभाजन के बजाय हेडर पंक्ति, पठनीय सेल सामग्री, सीमाओं और सामग्री से चुनी गई चौड़ाई के साथ एक मूल Word तालिका बनाता है। Markdown विभाजक पंक्तियाँ, अवशिष्ट जोर मार्कर, अर्थहीन खाली कॉलम और आकस्मिक सॉफ्ट लाइन ब्रेक को निर्यात से पहले साफ किया जाता है जब सक्रिय सफाई सेटिंग्स इसकी अनुमति देती हैं।
 
-![संरचित तालिका पूर्वावलोकन](assets/screenshots/v1.5.2/05-table-export.png)
+![संरचित तालिका पूर्वावलोकन](assets/screenshots/v1.6.0/05-table-export.png)
 
 ### गणित के सूत्र और संपादन योग्य Word समीकरण
 
@@ -103,7 +103,7 @@ Markdown तालिकाओं को संरचित तालिका �
 
 जटिल कस्टम मैक्रोज़ को चुपचाप खारिज नहीं किया जाता है। जब कोई सूत्र समर्थित रूपांतरण सीमा से बाहर होता है, तो एप्लिकेशन एक पठनीय फ़ॉलबैक रखता है और इसे निर्यात गुणवत्ता जानकारी में रिपोर्ट करता है।
 
-![सूत्र-अवगत पूर्वावलोकन](assets/screenshots/v1.5.2/06-word-export.png)
+![सूत्र-अवगत पूर्वावलोकन](assets/screenshots/v1.6.0/06-word-export.png)
 
 ### टेक्स्ट मोड और पूर्वावलोकन मोड
 
@@ -135,7 +135,7 @@ Read the draft first.
 The table and E = mc² formula remain structured in Preview and DOCX export.
 `
 
-![स्रोत और साफ़ परिणाम](assets/screenshots/v1.5.2/03-before-after-light.png)
+![स्रोत और साफ़ परिणाम](assets/screenshots/v1.6.0/03-before-after-light.png)
 
 ## निर्यात प्रारूप
 
@@ -157,7 +157,7 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 प्रकाश और गहरे रंग की थीम समान पैनल, नियंत्रण, फ़ोकस और गोलाकार सतह प्रणाली साझा करती हैं। एप्लिकेशन जहां उपलब्ध हो वहां कानूनी सिस्टम-फ़ॉन्ट फ़ॉलबैक का उपयोग करता है; यह Apple PingFang फ़ाइलों को बंडल **नहीं** करता है।
 
-![डार्क थीम और गोलाकार सतहें](assets/screenshots/v1.5.2/07-settings.png)
+![डार्क थीम और गोलाकार सतहें](assets/screenshots/v1.6.0/07-settings.png)
 
 ## वैकल्पिक AI अनुकूलन (BYOK)
 
@@ -165,7 +165,7 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 DeepSeek और इंस्टॉल किए गए एप्लिकेशन कॉन्फ़िगरेशन द्वारा उजागर किए गए अन्य प्रदाताओं को AI सेटिंग्स संवाद के माध्यम से चुना जा सकता है। प्रदाता और मॉडल पहचानकर्ता अनुवादित प्रदर्शन लेबल से अलग रहते हैं। संवेदनशील सामग्री भेजने से पहले प्रदाता की अपनी डेटा शर्तों की समीक्षा करें।
 
-![एआई कॉन्फ़िगरेशन](assets/screenshots/v1.5.2/07-settings.png)
+![एआई कॉन्फ़िगरेशन](assets/screenshots/v1.6.0/07-settings.png)
 
 ## त्वरित शुरुआत
 
@@ -247,7 +247,7 @@ $env:PYTHONPATH = "src"
 ## कलाकृतियाँ जारी करें और SHA256 सत्यापन
 
 प्रत्येक रिलीज़ सेटअप निष्पादन योग्य, पोर्टेबल ज़िप, `SHA256SUMS.txt` और उपलब्ध होने पर रिलीज़ नोट्स प्रदान करता है। PowerShell में, डाउनलोड किए गए आर्टिफैक्ट की तुलना प्रकाशित चेकसम से करें:```powershell
-Get-FileHash .\CleanText-Studio-v1.5.2-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```## अंतर्राष्ट्रीयकरण और अनुवाद योगदान
 

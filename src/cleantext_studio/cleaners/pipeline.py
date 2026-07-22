@@ -575,4 +575,17 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
         f"合并换行 {merged} 处",
         f"识别标题 {heading_count} 个",
     ]
-    return CleanResult(result_text, blocks, stats, changes, residuals, change_records)
+    result = CleanResult(result_text, blocks, stats, changes, residuals, change_records)
+    # Late import avoids a cleaner/document-model cycle while making the same
+    # protected table and formula objects available to preview and DOCX paths.
+    from cleantext_studio.document.parser import DocumentParser
+    from cleantext_studio.document.recovery import StructureRecoveryEngine
+    from cleantext_studio.document.validator import StructuralValidator
+
+    tree = StructureRecoveryEngine().recover(DocumentParser().parse_result(result))
+    validation = StructuralValidator().validate(tree)
+    result.document_tree = tree
+    result.structure_report = StructureRecoveryEngine.report(tree)
+    result.structure_report["validation_warnings"] = len(validation.warnings)
+    result.structure_report["degraded_nodes"] = validation.degraded_nodes
+    return result

@@ -4,6 +4,7 @@ from .files import (
     evaluate_export_quality,
     export_docx,
     export_docx_blocks,
+    export_docx_tree,
     export_txt,
 )
 
@@ -13,5 +14,6 @@ __all__ = [
     "evaluate_export_quality",
     "export_docx",
     "export_docx_blocks",
+    "export_docx_tree",
     "export_txt",
 ]

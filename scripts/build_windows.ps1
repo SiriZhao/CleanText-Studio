@@ -35,7 +35,7 @@ if ($Process.HasExited) { throw 'Packaged application exited during smoke test.'
 Stop-Process -Id $Process.Id
 Wait-Process -Id $Process.Id -ErrorAction SilentlyContinue
 "Packaged application started and remained responsive for 5 seconds." | Set-Content 'dist\logs\smoke-test.log'
-$Release = 'dist\release'
+$Release = "dist\release\v$Version"
 if (Test-Path $Release) { Remove-Item $Release -Recurse -Force }
 New-Item $Release -ItemType Directory -Force | Out-Null
 $Stage = "dist\portable"
@@ -44,7 +44,7 @@ New-Item $Stage -ItemType Directory -Force | Out-Null
 Copy-Item 'dist\CleanText Studio' "$Stage\CleanText Studio" -Recurse
 Copy-Item LICENSE, README.md "$Stage"
 Copy-Item docs\USER_GUIDE.md "$Stage"
-$Zip = "dist\release\CleanText-Studio-v$Version-Windows-x64-Portable.zip"
+$Zip = "$Release\CleanText-Studio-v$Version-Windows-x64-Portable.zip"
 Remove-Item $Zip -Force -ErrorAction SilentlyContinue
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 for ($Attempt = 1; $Attempt -le 3; $Attempt++) {
@@ -65,9 +65,9 @@ if (-not $Iscc) {
   if (Test-Path $LocalIscc) { $Iscc = $LocalIscc }
 }
 if ($Iscc) {
-  $InnoProcess = Start-Process $Iscc -ArgumentList @("/DAppVersion=$Version", 'installer.iss') -Wait -PassThru -NoNewWindow -RedirectStandardOutput 'dist\logs\inno-setup.log' -RedirectStandardError 'dist\logs\inno-setup-error.log'
+  $InnoProcess = Start-Process $Iscc -ArgumentList @("/DAppVersion=$Version", "/DReleaseDir=$Release", 'installer.iss') -Wait -PassThru -NoNewWindow -RedirectStandardOutput 'dist\logs\inno-setup.log' -RedirectStandardError 'dist\logs\inno-setup-error.log'
   if ($InnoProcess.ExitCode -ne 0) { throw 'Inno Setup build failed; see dist/logs/inno-setup-error.log.' }
 }
-Get-ChildItem dist\release -File | Where-Object Name -ne 'SHA256SUMS.txt' | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content dist\release\SHA256SUMS.txt
-Get-Content dist\release\SHA256SUMS.txt | Set-Content 'dist\logs\checksum.log'
-Copy-Item release-notes.md dist\release\release-notes.md -Force
+Get-ChildItem $Release -File | Where-Object Name -notin @('SHA256SUMS.txt', 'release-notes.md') | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content "$Release\SHA256SUMS.txt"
+Get-Content "$Release\SHA256SUMS.txt" | Set-Content 'dist\logs\checksum.log'
+Copy-Item release-notes.md "$Release\release-notes.md" -Force

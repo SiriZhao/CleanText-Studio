@@ -1,4 +1,4 @@
-"""Quality gate for the committed v1.5.2 multilingual project homepages."""
+"""Quality gate for the committed v1.6.0 multilingual project homepages."""
 
 from __future__ import annotations
 
@@ -11,19 +11,19 @@ README_FILES = (
     "README.ko.md", "README.es.md", "README.fr.md", "README.de.md",
     "README.pt-BR.md", "README.ru.md", "README.ar.md", "README.hi.md",
 )
-VERSION = "v1.5.2"
-RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.5.2"
+VERSION = "v1.6.0"
+RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"
 REQUIRED_IMAGES = {
     "01-main-light.png", "02-main-dark.png", "03-before-after-light.png",
     "05-table-export.png", "06-word-export.png", "07-settings.png",
     "08-about.png",
 }
 FORBIDDEN = (
-    "README_EN.md", "screenshots/v1.4", "screenshots/v1.5.0", "TODO",
+    "README_EN.md", "screenshots/v1.4", "screenshots/v1.5.0", "screenshots/v1.5.2", "TODO",
     "ai-detector-bypass", "undetectable-ai", "plagiarism-bypass",
     "C:\\Users\\", "/Users/", "api" + "_key=",
 )
-IMAGE_RE = re.compile(r"assets/screenshots/(?:v1\.5\.2/)?[^\s\"')>]+\.png")
+IMAGE_RE = re.compile(r"assets/screenshots/(?:v1\.6\.0/)?[^\s\"')>]+\.png")
 
 
 def main() -> int:
@@ -64,7 +64,7 @@ def main() -> int:
     if (ROOT / "README.md").exists():
         main = (ROOT / "README.md").read_text(encoding="utf-8")
         showcase = {"01-main-light.png", "02-main-dark.png", "03-before-after-light.png", "05-table-export.png", "06-word-export.png"}
-        missing_showcase = {name for name in showcase if f"assets/screenshots/v1.5.2/{name}" not in main}
+        missing_showcase = {name for name in showcase if f"assets/screenshots/v1.6.0/{name}" not in main}
         if missing_showcase:
             errors.append(f"README.md misses showcase assets: {sorted(missing_showcase)}")
     if missing:

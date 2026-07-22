@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import hashlib
+import re
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from cleantext_studio.models import MathBlockData, MathDisplayMode, MathFormat, MathOutputMode
@@ -34,8 +37,17 @@ class MathProtector:
         protected: list[ProtectedMath] = []
         output: list[str] = []
         cursor = 0
+        occupied = {item.token for item in protected}
         for index, region in enumerate(regions):
-            token = f"CTSMATHINLINE{index}TOKEN"
+            digest = hashlib.sha256(
+                f"{offset + region.start}:{region.source}".encode()
+            ).hexdigest()[:16].upper()
+            token = f"CTSMATH{offset + region.start}X{digest}TOKEN"
+            suffix = index
+            while token in text or token in occupied:
+                suffix += 1
+                token = f"CTSMATH{offset + region.start}X{digest}X{suffix}TOKEN"
+            occupied.add(token)
             normalized = (
                 self.normalizer.normalize(region.content) if self.normalize else region.content
             )
@@ -69,9 +81,9 @@ class MathProtector:
 
     @staticmethod
     def restore_inline(text: str, protected: list[ProtectedMath]) -> str:
-        for item in protected:
-            text = text.replace(item.token, item.data.source_text)
-        return text
+        return MathProtector._restore_tokens(
+            text, protected, lambda item: item.data.source_text
+        )
 
     def rendered_inline(self, data: MathBlockData) -> str:
         if self.output_mode == MathOutputMode.LATEX:
@@ -81,9 +93,24 @@ class MathProtector:
         return data.source_text
 
     def restore(self, text: str, protected: list[ProtectedMath]) -> str:
-        for item in protected:
-            text = text.replace(item.token, self.rendered_inline(item.data))
-        return text
+        return self._restore_tokens(text, protected, lambda item: self.rendered_inline(item.data))
+
+    @staticmethod
+    def _restore_tokens(
+        text: str,
+        protected: list[ProtectedMath],
+        value: Callable[[ProtectedMath], str],
+    ) -> str:
+        if not protected:
+            return text
+        mapping = {item.token: item for item in protected}
+        if len(mapping) != len(protected):
+            raise ValueError("duplicate protected formula token")
+        missing = [token for token in mapping if text.count(token) != 1]
+        if missing:
+            raise ValueError("protected formula token was altered during cleaning")
+        pattern = re.compile("|".join(re.escape(token) for token in mapping))
+        return pattern.sub(lambda match: value(mapping[match.group(0)]), text)
 
     def display_data(
         self, source: str, content: str, start: int, end: int, equation_number: str | None = None

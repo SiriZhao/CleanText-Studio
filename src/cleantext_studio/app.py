@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import sys
+from collections.abc import Sequence
 from contextlib import suppress
 from pathlib import Path
 from typing import cast
@@ -39,7 +40,9 @@ from cleantext_studio.about_dialog import AboutDialog
 from cleantext_studio.ai_dialogs import AIDiffDialog, ProviderDialog, SendConfirmationDialog
 from cleantext_studio.cleaners import clean_text
 from cleantext_studio.cleaners.tables import TableWidthPlanner
-from cleantext_studio.exporters import export_docx_blocks, export_txt
+from cleantext_studio.document.ast import DocumentTree
+from cleantext_studio.document.engine import SmartDocumentEngine
+from cleantext_studio.exporters import export_docx_blocks, export_docx_tree, export_txt
 from cleantext_studio.font_manager import FontManager
 from cleantext_studio.help_dialog import HelpDialog
 from cleantext_studio.i18n import I18nService
@@ -52,7 +55,7 @@ from cleantext_studio.llm.registry import create_provider
 from cleantext_studio.llm.retry import with_retry
 from cleantext_studio.llm.schemas import OptimizationResponse
 from cleantext_studio.llm.sensitive import redact_sensitive
-from cleantext_studio.math import FormulaParser, MathDetector, PreviewFormulaRenderer
+from cleantext_studio.math import FormulaParser, PreviewFormulaRenderer
 from cleantext_studio.math.ast import FormulaNode
 from cleantext_studio.models import (
     CleanOptions,
@@ -97,7 +100,7 @@ class CleanWorker(QThread):
     def run(self) -> None:
         try:
             if not self.isInterruptionRequested():
-                self.completed.emit(clean_text(self.text, self.options))
+                self.completed.emit(SmartDocumentEngine().process(self.text, self.options))
         except Exception as exc:
             self.failed.emit(str(exc))
 
@@ -378,6 +381,7 @@ class MainWindow(QMainWindow):
         self.result_mode = QComboBox()
         self.result_mode.addItem(self.tr("result.text"), "text")
         self.result_mode.addItem(self.tr("result.preview"), "preview")
+        self.result_mode.addItem(self.tr("result.structure"), "structure")
         mode_row.addWidget(self.result_mode)
         mode_row.addStretch()
         ov.addWidget(mode_container)
@@ -416,9 +420,12 @@ class MainWindow(QMainWindow):
         self.preview = QScrollArea()
         self.preview.setWidgetResizable(True)
         self.preview.setWidget(self.preview_container)
+        self.structure_output = QPlainTextEdit()
+        self.structure_output.setReadOnly(True)
         self.result_stack = QStackedWidget()
         self.result_stack.addWidget(self.output)
         self.result_stack.addWidget(self.preview)
+        self.result_stack.addWidget(self.structure_output)
         ov.addWidget(self.result_stack)
         self.result_notice = QLabel(self.tr("status.not_cleaned"))
         self.result_notice.setObjectName("muted")
@@ -578,6 +585,8 @@ class MainWindow(QMainWindow):
         self.session.local_result_text = result.text
         self.session.edited_result_text = result.text
         self.session.result_blocks = result.blocks
+        self.session.document_tree = result.document_tree
+        self.session.structure_report = result.structure_report
         self.session.cleaning_stats = result.stats
         self.session.residual_warnings = result.residuals
         self.session.result_modified = False
@@ -587,6 +596,7 @@ class MainWindow(QMainWindow):
         self.output.setPlainText(result.text)
         self.output.blockSignals(False)
         self._render_preview(result.blocks)
+        self.structure_output.setPlainText(self._structure_report_text(result.structure_report))
         if any(block.table for block in result.blocks):
             self.result_mode.setCurrentIndex(1)
         self.clean_button.setText(self.tr("action.clean"))
@@ -636,8 +646,9 @@ class MainWindow(QMainWindow):
                 table.verticalHeader().hide()
                 for row, values in enumerate(data.rows):
                     for column, value in enumerate(values):
-                        if MathDetector().detect_inline(value):
-                            cell = QLabel(self._formula_rich_text(value))
+                        cell_data = data.cell_rows[row][column]
+                        if any(run.math is not None for run in cell_data.runs):
+                            cell = QLabel(self._runs_rich_text(cell_data.runs, cell_data.text))
                             cell.setTextFormat(Qt.TextFormat.RichText)
                             cell.setWordWrap(True)
                             cell.setMargin(6)
@@ -662,8 +673,59 @@ class MainWindow(QMainWindow):
                     formulas = cast(list[MathBlockData], block.metadata.get("inline_math", []))
                     if formulas:
                         label.setTextFormat(Qt.TextFormat.RichText)
-                        label.setText(self._formula_rich_text(block.text))
+                        label.setText(self._runs_rich_text(block.runs, block.text))
                 self.preview_layout.insertWidget(self.preview_layout.count() - 1, label)
+
+    @staticmethod
+    def _runs_rich_text(runs: Sequence[object], fallback: str) -> str:
+        """Render the formula AST already produced by the cleaning pipeline.
+
+        Preview must not re-detect LaTeX independently of the DOCX exporter.
+        Text runs are escaped and formula runs use their attached AST; an
+        invalid expression is retained as visible text with its validator
+        warning elsewhere in the structure report.
+        """
+        if not runs:
+            return html.escape(fallback)
+        rendered: list[str] = []
+        formula_renderer = PreviewFormulaRenderer()
+        for run in runs:
+            math = getattr(run, "math", None)
+            if math is None:
+                rendered.append(html.escape(str(getattr(run, "text", ""))))
+                continue
+            ast = math.metadata.get("ast")
+            rendered.append(
+                formula_renderer.render(cast(FormulaNode, ast))
+                if ast is not None
+                else html.escape(math.normalized_text)
+            )
+        return "".join(rendered)
+
+    def _structure_report_text(self, report: dict[str, int]) -> str:
+        table_formulae = 0
+        for block in self.session.result_blocks:
+            if block.table is None:
+                continue
+            table_formulae += sum(
+                run.math is not None
+                for row in block.table.cell_rows
+                for cell in row
+                for run in cell.runs
+            )
+        return self.tr(
+            "statistics.structure_report",
+            headings=report.get("heading", 0),
+            paragraphs=report.get("paragraph", 0),
+            lists=report.get("list", 0),
+            tables=report.get("table", 0),
+            inline_math=report.get("inline_math", 0),
+            block_math=report.get("math_block", 0),
+            table_math=table_formulae,
+            links=report.get("link", 0),
+            repairs=report.get("repairs", 0),
+            degraded=report.get("degraded_nodes", 0),
+        )
 
     @staticmethod
     def _math_block_html(data: MathBlockData) -> str:
@@ -676,25 +738,6 @@ class MainWindow(QMainWindow):
         rendered = PreviewFormulaRenderer().render(cast(FormulaNode, ast))
         number = f"&nbsp;&nbsp;&nbsp;{html.escape(data.equation_number)}" if data.equation_number else ""
         return rendered + number
-
-    @staticmethod
-    def _formula_rich_text(text: str) -> str:
-        regions = MathDetector().detect_inline(text)
-        if not regions:
-            return html.escape(text)
-        parts: list[str] = []
-        cursor = 0
-        renderer = PreviewFormulaRenderer()
-        parser = FormulaParser()
-        for region in regions:
-            parts.append(html.escape(text[cursor : region.start]))
-            try:
-                parts.append(renderer.render(parser.parse(region.content)))
-            except ValueError:
-                parts.append(html.escape(region.content))
-            cursor = region.end
-        parts.append(html.escape(text[cursor:]))
-        return "".join(parts)
 
     def _failed(self, message: str) -> None:
         self.session.processing_state = "idle"
@@ -762,9 +805,11 @@ class MainWindow(QMainWindow):
         if self.session.result_modified:
             export_result = clean_text(self.output.toPlainText(), self.session.cleaning_options)
             export_blocks = export_result.blocks
+            export_tree = export_result.document_tree
             residuals = export_result.residuals
         else:
             export_blocks = self.session.result_blocks
+            export_tree = self.session.document_tree
             residuals = self.session.residual_warnings
         counts = self._word_structure_counts(export_blocks)
         if any(counts.values()) or residuals:
@@ -786,11 +831,18 @@ class MainWindow(QMainWindow):
         )
         if name:
             try:
-                export_docx_blocks(
-                    export_blocks,
-                    Path(name),
-                    math_export_mode=self.session.cleaning_options.math_export_mode,
-                )
+                if isinstance(export_tree, DocumentTree):
+                    export_docx_tree(
+                        export_tree,
+                        Path(name),
+                        math_export_mode=self.session.cleaning_options.math_export_mode,
+                    )
+                else:
+                    export_docx_blocks(
+                        export_blocks,
+                        Path(name),
+                        math_export_mode=self.session.cleaning_options.math_export_mode,
+                    )
                 self.result_notice.setText(
                     "导出成功 · 已保留标题结构、表格、列表和中文排版\n" + name
                 )
@@ -891,6 +943,10 @@ class MainWindow(QMainWindow):
         self.group_math.setText(self.tr("group.math"))
         self.group_math_output.setText(self.tr("group.math_output"))
         self.result_mode_label.setText(self.tr("result.mode"))
+        if self.session.structure_report:
+            self.structure_output.setPlainText(
+                self._structure_report_text(self.session.structure_report)
+            )
         self.remove_markdown.setText(self.tr("option.remove_markdown"))
         self.remove_emoji.setText(self.tr("option.remove_emoji"))
         self.clean_instructional.setText(self.tr("option.instructional"))
@@ -920,7 +976,14 @@ class MainWindow(QMainWindow):
         self.result_meta.setText(self.tr("status.result_meta", count=len(self.output.toPlainText())))
         self.rule_count.setText(self.tr("status.rules", count=8))
         self.statusBar().showMessage(self.tr("status.ready"))
-        self._retranslate_combo(self.result_mode, (("result.text", "text"), ("result.preview", "preview")))
+        self._retranslate_combo(
+            self.result_mode,
+            (
+                ("result.text", "text"),
+                ("result.preview", "preview"),
+                ("result.structure", "structure"),
+            ),
+        )
         self._retranslate_combo(self.preset, (("preset.light", "light"), ("preset.standard", "standard"), ("preset.deep", "deep"), ("preset.markdown", "markdown"), ("preset.linebreak", "linebreak"), ("preset.custom", "custom")))
         self._retranslate_combo(self.paragraph_mode, (("paragraph.compact", ParagraphBreakMode.COMPACT), ("paragraph.smart", ParagraphBreakMode.SMART_SECTIONS), ("paragraph.preserve", ParagraphBreakMode.PRESERVE_ALL)))
         self._retranslate_combo(self.list_mode, (("list.keep", ListMode.KEEP), ("list.remove", ListMode.REMOVE_MARKERS), ("list.natural", ListMode.NATURAL_PARAGRAPH)))

@@ -1,4 +1,4 @@
-"""Validate the formal v1.5.2 showcase assets used by every README."""
+"""Validate the formal v1.6.0 showcase assets used by every README."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-SCREENSHOTS = ROOT / "assets" / "screenshots" / "v1.5.2"
+SCREENSHOTS = ROOT / "assets" / "screenshots" / "v1.6.0"
 EXPECTED = {
     "01-main-light.png",
     "02-main-dark.png",
@@ -56,7 +56,7 @@ def main() -> int:
         errors.append("assets/demo.gif is not a GIF")
     if errors:
         raise SystemExit("Showcase asset check failed:\n- " + "\n- ".join(errors))
-    print(f"Showcase assets OK: {len(EXPECTED)} v1.5.2 PNG files and demo.gif")
+    print(f"Showcase assets OK: {len(EXPECTED)} v1.6.0 PNG files and demo.gif")
     return 0
 
 

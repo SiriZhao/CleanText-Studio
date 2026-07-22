@@ -1,4 +1,4 @@
-"""Capture the small, stable v1.5.2 showcase set from the real Qt app.
+"""Capture the small, stable v1.6.0 showcase set from the real Qt app.
 
 This deliberately avoids multilingual sample text and complex LaTeX.  Those
 cases belong in regression fixtures, not public product screenshots.  The
@@ -11,8 +11,8 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from PySide6.QtCore import QCoreApplication, QEvent, QRect
-from PySide6.QtGui import QPixmap
+from PySide6.QtCore import QCoreApplication, QEvent
+from PySide6.QtGui import QPainter, QPixmap
 from PySide6.QtWidgets import QApplication
 
 from cleantext_studio.about_dialog import AboutDialog
@@ -23,7 +23,7 @@ from cleantext_studio.models import CleanOptions
 from cleantext_studio.theme import Theme
 
 ROOT = Path(__file__).parents[1]
-OUTPUT = ROOT / "assets" / "screenshots" / "v1.5.2"
+OUTPUT = ROOT / "assets" / "screenshots" / "v1.6.0"
 WINDOW_SIZE = (1600, 960)
 
 DEMO_TEXT = """# Project research notes
@@ -38,7 +38,7 @@ DEMO_TEXT = """# Project research notes
 | Area | Export result |
 | --- | --- |
 | Tables | Native Word table |
-| Formula | Editable equation |
+| Formula | $E=mc^2$ |
 
 https://example.com/reference
 """
@@ -60,14 +60,10 @@ def save(window: MainWindow, name: str, app: QApplication) -> None:
 
 def save_settings_crop(window: MainWindow, app: QApplication) -> None:
     pump(app)
-    rect: QRect = window.settings_panel.geometry()
-    ratio = window.devicePixelRatioF()
-    crop = window.grab().copy(
-        int(rect.x() * ratio), int(rect.y() * ratio),
-        int(rect.width() * ratio), int(rect.height() * ratio),
-    )
-    if not crop.save(str(OUTPUT / "07-settings.png"), "PNG"):
-        raise RuntimeError("Could not save settings crop")
+    # Keep the real full-window context so the settings panel is not presented
+    # as an undersized crop on GitHub.
+    if not window.grab().save(str(OUTPUT / "07-settings.png"), "PNG"):
+        raise RuntimeError("Could not save settings view")
 
 
 def clean_demo(window: MainWindow, app: QApplication) -> None:
@@ -110,14 +106,23 @@ def main() -> int:
 
     # About is a real dialog invoked from the running application.
     about = AboutDialog(window.i18n, window)
+    about.resize(900, 640)
     about.show()
     pump(app)
     dialog: QPixmap = about.grab()
-    if not dialog.save(str(OUTPUT / "08-about.png"), "PNG"):
+    composed = window.grab()
+    painter = QPainter(composed)
+    painter.drawPixmap(
+        max(0, (composed.width() - dialog.width()) // 2),
+        max(0, (composed.height() - dialog.height()) // 2),
+        dialog,
+    )
+    painter.end()
+    if not composed.save(str(OUTPUT / "08-about.png"), "PNG"):
         raise RuntimeError("Could not save About dialog")
     about.hide()
     window.close()
-    print(f"Captured 8 v1.5.2 showcase images in {OUTPUT}")
+    print(f"Captured 8 v1.6.0 showcase images in {OUTPUT}")
     return 0
 
 

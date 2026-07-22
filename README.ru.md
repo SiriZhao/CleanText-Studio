@@ -11,22 +11,22 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.5.2"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **Текущая версия: v1.5.2 · Windows x64 · по умолчанию — сначала локальный**
+> **Текущая версия: v1.6.0 · Windows x64 · по умолчанию — сначала локальный**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Setup.exe"><strong>Загрузить установщик</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Portable.zip"><strong>Загрузить портативный ZIP</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/SHA256SUMS.txt">SHA256 контрольные суммы</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe"><strong>Загрузить установщик</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip"><strong>Загрузить портативный ZIP</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt">SHA256 контрольные суммы</a>
 </p>
 
-![CleanText Studio Английский интерфейс](assets/screenshots/v1.5.2/01-main-light.png)
+![CleanText Studio Английский интерфейс](assets/screenshots/v1.6.0/01-main-light.png)
 
 CleanText Studio превращает беспорядочно скопированный текст в читаемый и редактируемый документ, не рассматривая полезную структуру как шум. Он удаляет избыточные Markdown и украшения, восстанавливает заголовки, списки, таблицы и общие математические обозначения, затем предоставляет текстовое представление, структурированный предварительный просмотр и экспорт DOCX или TXT. На устройстве выполняется базовая очистка; дополнительная оптимизация AI использует только поставщика API, который вы настраиваете самостоятельно.
 
@@ -39,15 +39,15 @@ CleanText Studio превращает беспорядочно скопиров�
 
 ## Скачать для Windows
 
-CleanText Studio v1.5.2 выпущен для **Windows x64**. Выберите установщик для обычной индивидуальной установки или выберите переносной ZIP-файл, если вы предпочитаете запускать из извлеченной папки. Ни один из пакетов не требует отдельной установки Python.
+CleanText Studio v1.6.0 выпущен для **Windows x64**. Выберите установщик для обычной индивидуальной установки или выберите переносной ZIP-файл, если вы предпочитаете запускать из извлеченной папки. Ни один из пакетов не требует отдельной установки Python.
 
 | Пакет | Использование по назначению | Скачать |
 | --- | --- | --- |
-| Настройка | Поддержка установки, входа в меню «Пуск» и удаления | [CleanText-Studio-v1.5.2-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Setup.exe) |
-| Портативный | Запустить после распаковки ZIP; без установки | [CleanText-Studio-v1.5.2-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/CleanText-Studio-v1.5.2-Windows-x64-Portable.zip) |
-| Проверка | Проверьте загруженный пакет | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.5.2/SHA256SUMS.txt) |
+| Настройка | Поддержка установки, входа в меню «Пуск» и удаления | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe) |
+| Портативный | Запустить после распаковки ZIP; без установки | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip) |
+| Проверка | Проверьте загруженный пакет | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt) |
 
-Страница выпуска является источником достоверной информации о доступных файлах: [CleanText Studio v1.5.2](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.5.2).
+Страница выпуска является источником достоверной информации о доступных файлах: [CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0).
 
 ## Что делает CleanText Studio
 
@@ -95,7 +95,7 @@ CleanText Studio v1.5.2 выпущен для **Windows x64**. Выберите 
 
 Таблицы Markdown анализируются на блоки структурированных таблиц. В режиме предварительного просмотра таблица отображается как таблица, а экспорт DOCX создает собственную таблицу Word со строкой заголовка, читаемым содержимым ячейки, границами и шириной, выбранными из содержимого, а не с фиксированным равным разделением. Markdown строки-разделители, остаточные маркеры выделения, бессмысленные пустые столбцы и случайные мягкие разрывы строк удаляются перед экспортом, если это позволяют активные настройки очистки.
 
-![Предварительный просмотр структурированной таблицы](assets/screenshots/v1.5.2/05-table-export.png)
+![Предварительный просмотр структурированной таблицы](assets/screenshots/v1.6.0/05-table-export.png)
 
 ### Математические формулы и редактируемые уравнения Word
 
@@ -103,7 +103,7 @@ CleanText Studio v1.5.2 выпущен для **Windows x64**. Выберите 
 
 Сложные пользовательские макросы не отбрасываются молча. Если формула выходит за пределы поддерживаемого диапазона преобразования, приложение сохраняет читаемый резервный вариант и сообщает об этом в информации о качестве экспорта.
 
-![Предварительный просмотр с учетом формул](assets/screenshots/v1.5.2/06-word-export.png)
+![Предварительный просмотр с учетом формул](assets/screenshots/v1.6.0/06-word-export.png)
 
 ### Текстовый режим и режим предварительного просмотра
 
@@ -135,7 +135,7 @@ Read the draft first.
 The table and E = mc² formula remain structured in Preview and DOCX export.
 `
 
-![Источник и очищенный результат](assets/screenshots/v1.5.2/03-before-after-light.png)
+![Источник и очищенный результат](assets/screenshots/v1.6.0/03-before-after-light.png)
 
 ## Форматы экспорта
 
@@ -157,7 +157,7 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 Светлые и темные темы используют одну и ту же панель, элементы управления, фокус и систему закругленных поверхностей. Приложение использует допустимые резервные системные шрифты, где это возможно; он **не** объединяет файлы Apple PingFang.
 
-![Темная тема и закругленные поверхности](assets/screenshots/v1.5.2/07-settings.png)
+![Темная тема и закругленные поверхности](assets/screenshots/v1.6.0/07-settings.png)
 
 ## Дополнительная оптимизация AI (BYOK)
 
@@ -165,7 +165,7 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 DeepSeek и другие поставщики, предоставляемые конфигурацией установленного приложения, можно выбрать в диалоговом окне настроек AI. Идентификаторы поставщика и модели остаются отдельными от переведенных отображаемых меток. Прежде чем отправлять конфиденциальные материалы, ознакомьтесь с собственными условиями использования данных поставщика.
 
-![Конфигурация AI](assets/screenshots/v1.5.2/07-settings.png)
+![Конфигурация AI](assets/screenshots/v1.6.0/07-settings.png)
 
 ## Быстрый старт
 
@@ -247,7 +247,7 @@ $env:PYTHONPATH = "src"
 ## Выпуск артефактов и проверка SHA256
 
 Каждый выпуск включает исполняемый файл установки, Portable ZIP, `SHA256SUMS.txt` и примечания к выпуску, если они доступны. В PowerShell сравните загруженный артефакт с опубликованной контрольной суммой:```powershell
-Get-FileHash .\CleanText-Studio-v1.5.2-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```## Вклад в интернационализацию и перевод
 
