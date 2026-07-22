@@ -8,6 +8,7 @@ from .delimiters import strip_formula_delimiters
 from .detector import MathDetector
 from .normalizer import MathNormalizer
 from .parser import FormulaParseError, FormulaParser
+from .validator import FormulaValidator
 
 
 @dataclass(slots=True)
@@ -24,6 +25,7 @@ class MathProtector:
     ) -> None:
         self.detector = MathDetector()
         self.normalizer = MathNormalizer()
+        self.validator = FormulaValidator()
         self.normalize = normalize
         self.output_mode = output_mode
 
@@ -38,8 +40,9 @@ class MathProtector:
                 self.normalizer.normalize(region.content) if self.normalize else region.content
             )
             delimited = strip_formula_delimiters(region.source)
+            validation = self.validator.validate(region.source)
             try:
-                ast = FormulaParser().parse(delimited.expression_source)
+                ast = FormulaParser().parse(delimited.expression_source) if validation.valid else None
             except FormulaParseError:
                 ast = None
             data = MathBlockData(
@@ -51,7 +54,8 @@ class MathProtector:
                 offset + region.start,
                 offset + region.end,
                 region.confidence,
-                metadata={"ast": ast},
+                warnings=list(validation.errors),
+                metadata={"ast": ast, "validation": validation},
                 raw_source=region.source,
                 expression_source=delimited.expression_source,
                 delimiter_type=delimited.delimiter_type,
@@ -87,8 +91,9 @@ class MathProtector:
         normalized = self.normalizer.normalize(content) if self.normalize else content.strip()
         delimited = strip_formula_delimiters(source)
         expression = content.strip()
+        validation = self.validator.validate(source)
         try:
-            ast = FormulaParser().parse(expression)
+            ast = FormulaParser().parse(expression) if validation.valid else None
         except FormulaParseError:
             ast = None
         return MathBlockData(
@@ -100,9 +105,21 @@ class MathProtector:
             start,
             end,
             1.0,
-            metadata={"ast": ast},
+            warnings=list(validation.errors),
+            metadata={"ast": ast, "validation": validation},
             raw_source=source,
             expression_source=expression,
             delimiter_type=delimited.delimiter_type,
             normalized_latex=normalized,
         )
+
+
+class FormulaShield(MathProtector):
+    """Explicit v1.5.3 name for the existing pre-cleaning math shield.
+
+    Keeping ``MathProtector`` as the implementation preserves integrations while
+    documenting that display and inline formulae are tokenized before ordinary
+    presentation cleanup runs.
+    """
+
+    pass

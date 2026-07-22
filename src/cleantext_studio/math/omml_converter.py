@@ -7,6 +7,7 @@ from .ast import FormulaNode
 from .delimiters import strip_formula_delimiters
 from .parser import FormulaParseError, FormulaParser
 from .renderers import UnicodeFormulaRenderer, WordOMMLRenderer
+from .validator import FormulaValidator
 
 
 @dataclass(slots=True)
@@ -44,12 +45,21 @@ class OMMLConverter:
         self.renderer = WordOMMLRenderer()
         self.integrity = FormulaIntegrityChecker()
         self.fallback = UnicodeFormulaRenderer()
+        self.validator = FormulaValidator()
 
     def convert(self, expression: str, display: bool = False) -> OMMLConversionResult:
         delimited = strip_formula_delimiters(expression)
         source = delimited.expression_source
         if len(source) > 20000:
             return OMMLConversionResult(None, False, source, "公式超过安全长度限制")
+        validation = self.validator.validate(expression)
+        if not validation.valid:
+            return OMMLConversionResult(
+                None,
+                False,
+                f"{FormulaValidator.failure_marker} {source}",
+                "; ".join(validation.errors),
+            )
         try:
             ast = self.parser.parse(source)
             element = self.renderer.render(ast, display or delimited.display)

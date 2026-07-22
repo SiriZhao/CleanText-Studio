@@ -4,8 +4,18 @@ import re
 import emoji
 from bs4 import BeautifulSoup
 
-from cleantext_studio.math.protector import MathProtector
-from cleantext_studio.models import LinkMode, ListMode, TableData, TextBlock, TextBlockType
+from cleantext_studio.math.protector import MathProtector, ProtectedMath
+from cleantext_studio.models import (
+    InlineRun,
+    InlineRunType,
+    LinkMode,
+    ListMode,
+    TableCellData,
+    TableCellType,
+    TableData,
+    TextBlock,
+    TextBlockType,
+)
 
 from .markdown_cleaner import MarkdownCleaner
 
@@ -31,6 +41,10 @@ class TableCellCleaningPipeline:
         self.math = MathProtector()
 
     def clean(self, value: str) -> str:
+        return self.clean_cell(value).text
+
+    def clean_cell(self, value: str) -> TableCellData:
+        raw_source = value
         value = html.unescape(value)
         line_break = "CTSTABLEEXPLICITBREAKTOKEN"
         value = re.sub(r"<br\s*/?>", line_break, value, flags=re.IGNORECASE)
@@ -46,7 +60,40 @@ class TableCellCleaningPipeline:
         cleaned = re.sub(r"[ \t]+", " ", cleaned)
         cleaned = re.sub(r"\s*\n\s*", " ", cleaned).strip()
         cleaned = cleaned.replace(line_break, "\n")
-        return self.math.restore(cleaned, formulas)
+        cleaned = self.math.restore(cleaned, formulas)
+        return TableCellData(
+            raw_source,
+            cleaned,
+            self._cell_type(cleaned, formulas),
+            self._runs(cleaned, formulas),
+        )
+
+    @staticmethod
+    def _cell_type(value: str, formulas: list[ProtectedMath]) -> TableCellType:
+        if "\n" in value:
+            return TableCellType.MULTILINE
+        if formulas:
+            return TableCellType.INLINE_MATH
+        if re.search(r"https?://", value):
+            return TableCellType.LINK
+        return TableCellType.TEXT
+
+    @staticmethod
+    def _runs(value: str, formulas: list[ProtectedMath]) -> list[InlineRun]:
+        runs: list[InlineRun] = []
+        cursor = 0
+        for protected in formulas:
+            source = protected.data.source_text
+            index = value.find(source, cursor)
+            if index < 0:
+                continue
+            if index > cursor:
+                runs.append(InlineRun(InlineRunType.TEXT, value[cursor:index]))
+            runs.append(InlineRun(InlineRunType.INLINE_MATH, source, protected.data))
+            cursor = index + len(source)
+        if cursor < len(value):
+            runs.append(InlineRun(InlineRunType.TEXT, value[cursor:]))
+        return runs or [InlineRun(InlineRunType.TEXT, value)]
 
 
 class TablePostProcessor:
@@ -63,8 +110,12 @@ class TablePostProcessor:
         for column in reversed(removable):
             del data.headers[column]
             del data.alignments[column]
-            for row in data.rows:
-                del row[column]
+            if column < len(data.header_cells):
+                del data.header_cells[column]
+            for row_values in data.rows:
+                del row_values[column]
+            for structured_row in data.cell_rows:
+                del structured_row[column]
         return len(removable)
 
 
@@ -92,7 +143,8 @@ def parse_table(lines: list[str]) -> TableData | None:
     if len(lines) < 2:
         return None
     cleaner = TableCellCleaningPipeline()
-    header = [cleaner.clean(cell) for cell in split_row(lines[0])]
+    header_cells = [cleaner.clean_cell(cell) for cell in split_row(lines[0])]
+    header = [cell.text for cell in header_cells]
     separator = split_row(lines[1])
     if (
         len(header) < 2
@@ -111,14 +163,24 @@ def parse_table(lines: list[str]) -> TableData | None:
         for cell in separator
     ]
     rows: list[list[str]] = []
+    cell_rows: list[list[TableCellData]] = []
     malformed_rows: list[int] = []
     for row_number, line in enumerate(lines[2:], 3):
-        cells = [cleaner.clean(cell) for cell in split_row(line)]
+        cells = [cleaner.clean_cell(cell) for cell in split_row(line)]
         if len(cells) != len(header):
             malformed_rows.append(row_number)
-        cells = (cells + [""] * len(header))[: len(header)]
-        rows.append(cells)
-    data = TableData(header, rows, alignments, "\n".join(lines), malformed_rows)
+        cells = (cells + [TableCellData("", "")] * len(header))[: len(header)]
+        cell_rows.append(cells)
+        rows.append([cell.text for cell in cells])
+    data = TableData(
+        header,
+        rows,
+        alignments,
+        "\n".join(lines),
+        malformed_rows,
+        header_cells=header_cells,
+        cell_rows=cell_rows,
+    )
     removed = TablePostProcessor().process(data)
     if removed:
         data.malformed_rows.append(-removed)

@@ -14,12 +14,14 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
 from cleantext_studio.cleaners.tables import TableWidthPlanner
+from cleantext_studio.document_ast import DocumentAst
 from cleantext_studio.math import OMMLConverter
 from cleantext_studio.models import (
     DocumentTemplate,
     InlineRun,
     InlineRunType,
     MathExportMode,
+    TableCellData,
     TextBlock,
     TextBlockType,
 )
@@ -94,7 +96,8 @@ class DocxRenderer:
         section.top_margin = section.bottom_margin = section.left_margin = section.right_margin = (
             margin
         )
-        for block in blocks:
+        for node in DocumentAst.from_blocks(blocks).nodes:
+            block = node.block
             if not block.text:
                 continue
             if block.type == TextBlockType.TABLE and block.table:
@@ -218,12 +221,12 @@ class DocxRenderer:
         table.style = "Table Grid"
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
         table.autofit = True
-        for column, value in enumerate(data.headers):
-            self._cell(table.rows[0].cells[column], value, True)
-        for row_data in data.rows:
+        for column, _value in enumerate(data.headers):
+            self._cell(table.rows[0].cells[column], data.cell_at(0, column, header=True), True)
+        for row_index, row_data in enumerate(data.rows):
             cells = table.add_row().cells
-            for column, value in enumerate(row_data):
-                self._cell(cells[column], value, False)
+            for column, _value in enumerate(row_data):
+                self._cell(cells[column], data.cell_at(row_index, column), False)
         section = doc.sections[0]
         page_width = section.page_width or Cm(21)
         left_margin = section.left_margin or Cm(self.template.margin_cm)
@@ -235,36 +238,52 @@ class DocxRenderer:
                 row.cells[column].width = width
         table.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
 
-    def _cell(self, cell: object, text: str, bold: bool) -> None:
+    def _cell(self, cell: object, data: TableCellData, bold: bool) -> None:
         cell.text = ""  # type: ignore[attr-defined]
-        paragraph = cell.paragraphs[0]  # type: ignore[attr-defined]
-        from cleantext_studio.math import MathDetector
-
-        formulas = MathDetector().detect_inline(text)
-        if formulas:
-            cursor = 0
-            for formula in formulas:
-                if formula.start > cursor:
-                    run = paragraph.add_run(text[cursor : formula.start])
-                    _font(run, self.template.body_font, self.template.body_size, bold)
-                result = self.math_converter.convert(formula.content)
-                if self.math_export_mode != MathExportMode.WORD_OMML:
-                    result.converted = False
-                if result.converted and result.element is not None:
-                    paragraph._p.append(result.element)
-                    self.formulas_as_omml += 1
-                else:
-                    run = paragraph.add_run(result.fallback_text)
-                    _font(run, "Cambria Math", self.template.body_size, bold)
-                    self.formulas_as_text += 1
-                cursor = formula.end
-            if cursor < len(text):
-                run = paragraph.add_run(text[cursor:])
-                _font(run, self.template.body_font, self.template.body_size, bold)
-        else:
-            run = paragraph.add_run(text)
-            _font(run, self.template.body_font, self.template.body_size, bold)
+        lines = data.text.split("\n") or [""]
+        for line_index, line in enumerate(lines):
+            paragraph = cell.paragraphs[0] if line_index == 0 else cell.add_paragraph()  # type: ignore[attr-defined]
+            runs = data.runs if len(lines) == 1 else self._cell_line_runs(line)
+            self._cell_runs(paragraph, runs, bold)
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER  # type: ignore[attr-defined]
+
+    @staticmethod
+    def _cell_line_runs(text: str) -> list[InlineRun]:
+        from cleantext_studio.math.protector import MathProtector
+
+        protected_text, protected = MathProtector().protect_inline(text)
+        restored = MathProtector.restore_inline(protected_text, protected)
+        runs: list[InlineRun] = []
+        cursor = 0
+        for item in protected:
+            index = restored.find(item.data.source_text, cursor)
+            if index > cursor:
+                runs.append(InlineRun(InlineRunType.TEXT, restored[cursor:index]))
+            if index >= 0:
+                runs.append(InlineRun(InlineRunType.INLINE_MATH, item.data.source_text, item.data))
+                cursor = index + len(item.data.source_text)
+        if cursor < len(restored):
+            runs.append(InlineRun(InlineRunType.TEXT, restored[cursor:]))
+        return runs or [InlineRun(InlineRunType.TEXT, text)]
+
+    def _cell_runs(self, paragraph: object, runs: list[InlineRun], bold: bool) -> None:
+        for item in runs:
+            if item.type != InlineRunType.INLINE_MATH or item.math is None:
+                run = paragraph.add_run(item.text)  # type: ignore[attr-defined]
+                _font(run, self.template.body_font, self.template.body_size, bold)
+                continue
+            result = self.math_converter.convert(item.math.expression_source or item.math.normalized_text)
+            if self.math_export_mode != MathExportMode.WORD_OMML:
+                result.converted = False
+            if result.converted and result.element is not None:
+                paragraph._p.append(result.element)  # type: ignore[attr-defined]
+                self.formulas_as_omml += 1
+                item.math.conversion_status = "native_omml"
+            else:
+                run = paragraph.add_run(result.fallback_text)  # type: ignore[attr-defined]
+                _font(run, "Cambria Math", self.template.body_size, bold)
+                self.formulas_as_text += 1
+                item.math.conversion_status = "fallback"
 
     def _header_footer(self, doc: DocumentType) -> None:
         section = doc.sections[0]

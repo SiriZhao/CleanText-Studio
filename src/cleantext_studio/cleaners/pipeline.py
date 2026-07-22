@@ -10,7 +10,7 @@ import ftfy
 from bs4 import BeautifulSoup
 
 from cleantext_studio.math import MathDetector, MathNormalizer, detect_math_warnings
-from cleantext_studio.math.protector import MathProtector, ProtectedMath
+from cleantext_studio.math.protector import FormulaShield, ProtectedMath
 from cleantext_studio.models import (
     CleaningChange,
     CleanOptions,
@@ -56,7 +56,15 @@ def _normalize(text: str) -> str:
 def _html_to_text(text: str) -> str:
     if not re.search(r"</?(?:p|br|strong|em|span|div)\b", text, re.I):
         return text
-    return BeautifulSoup(text, "html.parser").get_text("\n")
+    # A literal ``<br>`` inside a Markdown table is a cell line break, not a
+    # document line break.  Shield it before BeautifulSoup sees surrounding
+    # HTML so the table tokenizer remains responsible for that cell boundary.
+    marker = "CTSTABLEHTMLBREAKTOKEN"
+    lines = [
+        re.sub(r"<br\s*/?>", marker, line, flags=re.IGNORECASE) if "|" in line else line
+        for line in text.splitlines(keepends=True)
+    ]
+    return BeautifulSoup("".join(lines), "html.parser").get_text("\n").replace(marker, "<br>")
 
 
 def _heading_type(markdown_level: int | None, line: str) -> TextBlockType:
@@ -153,7 +161,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     options = options or CleanOptions()
     original = text
     text = _html_to_text(_normalize(text))
-    math_protector = MathProtector(options.normalize_math_spacing, options.math_output_mode)
+    math_protector = FormulaShield(options.normalize_math_spacing, options.math_output_mode)
     math_detector = MathDetector()
     markdown_cleaner = MarkdownCleaner()
     blocks: list[TextBlock] = []
@@ -265,6 +273,24 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                         source_end=data.source_end,
                         math=data,
                         warnings=list(data.warnings),
+                    )
+                )
+                position += 1
+                continue
+            # Markdown tables have precedence over un-delimited display math.
+            # A formula inside a row may contain Unicode symbols or an equality;
+            # classifying the whole row as a math block would split its columns.
+            if TABLE.match(line):
+                blocks.append(
+                    TextBlock(
+                        TextBlockType.TABLE,
+                        raw,
+                        line,
+                        position,
+                        protected=True,
+                        block_id=f"b{position}",
+                        source_start=position,
+                        source_end=position,
                     )
                 )
                 position += 1
@@ -463,11 +489,19 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     )
     table_count = sum(block.table is not None for block in blocks)
     table_formula_count = sum(
-        len(math_detector.detect_inline(cell))
+        sum(
+            run.type == InlineRunType.INLINE_MATH
+            for cell in [*block.table.header_cells, *(cell for row in block.table.cell_rows for cell in row)]
+            for run in cell.runs
+        )
+        if block.table.header_cells or block.table.cell_rows
+        else sum(
+            len(math_detector.detect_inline(cell))
+            for row in [block.table.headers, *block.table.rows]
+            for cell in row
+        )
         for block in blocks
         if block.table is not None
-        for row in [block.table.headers, *block.table.rows]
-        for cell in row
     )
     list_count = sum("list_item" in block.type.value for block in blocks)
     change_records = direct_changes + [
@@ -525,6 +559,12 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
             for block in blocks
         ),
         formula_warnings=len(math_warnings),
+        code_blocks_detected=sum(block.type == TextBlockType.CODE for block in blocks),
+        complex_math_blocks_detected=sum(
+            block.math is not None
+            and ("\\begin{" in block.math.expression_source or "\\\\" in block.math.expression_source)
+            for block in blocks
+        ),
     )
     changes = [
         f"删除 Markdown 标记 {markdown_count} 个",

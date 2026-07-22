@@ -62,6 +62,9 @@ OPERATORS = {
     "quad": " ",
     "qquad": "  ",
     ",": " ",
+    ":": " ",
+    ";": " ",
+    "!": "",
 }
 RELATIONS = {
     "le": "\u2264",
@@ -284,8 +287,12 @@ class FormulaParser:
         return self.source[start : index - 1]
 
     def _environment(self, name: str, body: str) -> FormulaNode:
-        if name in {"equation", "equation*", "align", "align*", "aligned", "gather", "gather*"}:
-            return self.parse(body.replace("&", ""))
+        if name in {"equation", "equation*"}:
+            return self.parse(body.replace("&", "").replace(r"\\", " "))
+        if name in {"align", "align*", "aligned", "gather", "gather*"}:
+            # Keep each display row structural: emitting a matrix is safer than
+            # treating TeX row separators as literal backslashes.
+            return Matrix(self._rows(body), "")
         if name in {"matrix", "pmatrix", "bmatrix"}:
             delimiter = {"matrix": "", "pmatrix": "()", "bmatrix": "[]"}[name]
             return Matrix(self._rows(body), delimiter)

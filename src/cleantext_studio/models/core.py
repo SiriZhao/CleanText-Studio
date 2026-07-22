@@ -48,6 +48,15 @@ class InlineRunType(StrEnum):
     ITALIC = "italic"
 
 
+class TableCellType(StrEnum):
+    """Semantic cell kinds retained alongside the legacy string table API."""
+
+    TEXT = "text"
+    INLINE_MATH = "inline_math"
+    LINK = "link"
+    MULTILINE = "multiline"
+
+
 @dataclass(slots=True, frozen=True)
 class InlineRun:
     type: InlineRunType
@@ -76,6 +85,21 @@ class MathBlockData:
 
 
 @dataclass(slots=True)
+class TableCellData:
+    """A structured Markdown-table cell.
+
+    ``TableData.headers`` and ``TableData.rows`` remain canonical compatibility
+    fields for existing callers.  This node preserves inline math and explicit
+    line breaks for renderers that need more than a flattened string.
+    """
+
+    raw_source: str
+    text: str
+    cell_type: TableCellType = TableCellType.TEXT
+    runs: list[InlineRun] = field(default_factory=list)
+
+
+@dataclass(slots=True)
 class TableData:
     headers: list[str]
     rows: list[list[str]]
@@ -83,6 +107,8 @@ class TableData:
     source: str
     malformed_rows: list[int] = field(default_factory=list)
     caption: str | None = None
+    header_cells: list[TableCellData] = field(default_factory=list)
+    cell_rows: list[list[TableCellData]] = field(default_factory=list)
 
     @property
     def column_count(self) -> int:
@@ -91,6 +117,15 @@ class TableData:
     @property
     def source_markdown(self) -> str:
         return self.source
+
+    def cell_at(self, row: int, column: int, *, header: bool = False) -> TableCellData:
+        """Return structured data when available, otherwise a safe text node."""
+        if header and column < len(self.header_cells):
+            return self.header_cells[column]
+        if not header and row < len(self.cell_rows) and column < len(self.cell_rows[row]):
+            return self.cell_rows[row][column]
+        value = self.headers[column] if header else self.rows[row][column]
+        return TableCellData(value, value)
 
 
 @dataclass(slots=True)
@@ -154,6 +189,8 @@ class CleanStats:
     formulas_exported_as_omml: int = 0
     formulas_exported_as_text: int = 0
     formula_conversion_failures: int = 0
+    code_blocks_detected: int = 0
+    complex_math_blocks_detected: int = 0
 
 
 @dataclass(slots=True, frozen=True)

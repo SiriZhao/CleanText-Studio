@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.5.3 - 2026-07-22
+
+### Added
+
+- Add a compatibility `DocumentAst` view that separates paragraphs, headings,
+  tables, display math, code, lists, and quotes for structured rendering.
+- Add `FormulaShield` and `FormulaValidator` so formula candidates are
+  protected before ordinary cleanup and malformed expressions are retained with
+  an explicit parse-failure marker.
+- Preserve structured table-cell runs, explicit cell line breaks, and inline
+  mathematical expressions through DOCX rendering.
+- Add a formula/table benchmark, 104 formula-context regression cases, DOCX
+  XML auditing, and repeatable verification scripts.
+
+### Fixed
+
+- Prevent Unicode symbols inside a Markdown-table row from incorrectly turning
+  the whole row into a standalone math block.
+- Preserve multi-line `aligned`, `align`, and `gather` display environments as
+  native structural OMML rather than literal TeX row separators.
+- Write table formulas as native editable Office Math instead of flattening
+  supported LaTeX into ordinary Word text.
+
+### Compatibility
+
+- Ordinary text cleaning, links, lists, and the v1.4.2 cleaning freeze remain
+  unchanged; this release only expands structured math and table handling.
+
 ## 1.5.2 - 2026-07-17
 
 ### Fixed

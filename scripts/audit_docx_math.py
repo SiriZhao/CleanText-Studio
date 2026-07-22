@@ -38,7 +38,7 @@ def audit(path: Path) -> dict[str, object]:
     }
 
 
-def main() -> int:
+if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Audit native Office Math XML in a DOCX file.")
     parser.add_argument("document", type=Path)
     parser.add_argument("--output", type=Path)
@@ -49,8 +49,4 @@ def main() -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
-    return 0 if report["passed"] else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(0 if report["passed"] else 1)
