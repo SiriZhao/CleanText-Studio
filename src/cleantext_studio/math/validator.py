@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from .delimiters import strip_formula_delimiters
@@ -16,9 +17,11 @@ class FormulaValidation:
 
 
 class FormulaValidator:
-    """Validate boundaries and parseability without silently discarding math."""
+    """Validate boundaries and parseability without discarding math content."""
 
-    failure_marker = "[公式解析失败]"
+    # Kept as an empty compatibility constant for older callers. A visible
+    # failure marker must never be inserted into preview, TXT or DOCX output.
+    failure_marker = ""
 
     def validate(self, source: str) -> FormulaValidation:
         delimited = strip_formula_delimiters(source)
@@ -28,10 +31,9 @@ class FormulaValidator:
             errors.append("empty formula")
         if not self._balanced(expression, "{", "}"):
             errors.append("unclosed braces")
-        if not self._balanced(expression, "[", "]"):
-            errors.append("unclosed brackets")
-        environments = self._environment_errors(expression)
-        errors.extend(environments)
+        # Square brackets also delimit mathematical intervals. Optional command
+        # arguments such as ``\\sqrt[3]{x}`` are validated by the parser.
+        errors.extend(self._environment_errors(expression))
         if not errors:
             try:
                 FormulaParser().parse(expression)
@@ -60,8 +62,6 @@ class FormulaValidator:
 
     @staticmethod
     def _environment_errors(value: str) -> list[str]:
-        import re
-
         starts = re.findall(r"\\begin\{([^}]+)\}", value)
         ends = re.findall(r"\\end\{([^}]+)\}", value)
         if starts != ends:

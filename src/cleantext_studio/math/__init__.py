@@ -4,8 +4,10 @@ from .normalizer import MathNormalizer
 from .omml_converter import OMMLConversionResult, OMMLConverter
 from .parser import FormulaParseError, FormulaParser
 from .protector import FormulaShield, MathProtector, ProtectedMath
+from .render_service import MathRenderService
 from .renderers import PreviewFormulaRenderer, UnicodeFormulaRenderer, WordOMMLRenderer
 from .residual import detect_math_warnings
+from .span_scanner import MathParseStatus, MathSourceNode, MathSpanScanner
 from .validator import FormulaValidation, FormulaValidator
 
 __all__ = [
@@ -22,8 +24,12 @@ __all__ = [
     "PreviewFormulaRenderer",
     "UnicodeFormulaRenderer",
     "WordOMMLRenderer",
+    "MathParseStatus",
+    "MathSourceNode",
+    "MathSpanScanner",
     "FormulaShield",
     "MathProtector",
+    "MathRenderService",
     "ProtectedMath",
     "FormulaValidation",
     "FormulaValidator",

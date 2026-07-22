@@ -5,6 +5,8 @@ from dataclasses import dataclass
 
 from cleantext_studio.models import MathDisplayMode, MathFormat
 
+from .span_scanner import MathParseStatus, MathSpanScanner
+
 _INLINE = re.compile(r"(?<!\\)\$(?!\s*\d+(?:[.,]\d+)?(?:\s|$))(.+?)(?<!\\)\$")
 _PAREN = re.compile(r"\\\((.+?)\\\)")
 _COMMAND = re.compile(r"\\(?:[A-Za-z]+|[,;:!])")
@@ -27,34 +29,30 @@ class MathRegion:
     confidence: float
     equation_number: str | None = None
     warning: str | None = None
+    node_id: str | None = None
 
 
 class MathDetector:
     """Detect bounded math without treating currency, paths, code or versions as formulae."""
 
-    def detect_inline(self, text: str) -> list[MathRegion]:
-        regions: list[MathRegion] = []
-        for pattern in (_INLINE, _PAREN):
-            for match in pattern.finditer(text):
-                content = match.group(1).strip()
-                # Explicit, balanced LaTeX delimiters are intentional even for a
-                # single variable such as \(O\) or \(\lambda\).
-                if content and (
-                    pattern is _PAREN
-                    or self._math_score(content) >= 0.55
-                    or _COMMAND.search(content) is not None
-                ):
-                    regions.append(
-                        MathRegion(
-                            match.start(),
-                            match.end(),
-                            match.group(),
-                            content,
-                            MathFormat.LATEX,
-                            MathDisplayMode.INLINE,
-                            0.98,
-                        )
-                    )
+    def detect_inline(self, text: str, offset: int = 0) -> list[MathRegion]:
+        regions = [
+            MathRegion(
+                item.source_start - offset,
+                item.source_end - offset,
+                text[item.source_start - offset : item.source_end - offset],
+                item.source_latex,
+                MathFormat.LATEX,
+                MathDisplayMode.INLINE,
+                1.0,
+                item.equation_number,
+                "; ".join(item.warnings) or None,
+                item.node_id,
+            )
+            for item in MathSpanScanner().scan(text, offset=offset)
+            if item.inline_or_block == "inline"
+            and item.parse_status != MathParseStatus.INVALID_SOURCE
+        ]
         regions = self._deduplicate(regions)
         regions.extend(self._detect_bare_inline(text, regions))
         return self._deduplicate(regions)

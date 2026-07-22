@@ -90,6 +90,7 @@ class DocxRenderer:
         self.math_export_mode = math_export_mode
         self.formulas_as_omml = 0
         self.formulas_as_text = 0
+        self.math_node_ids: list[str] = []
 
     def render(self, blocks: list[TextBlock]) -> DocumentType:
         return self.render_tree(DocumentParser().parse_blocks(blocks))
@@ -197,6 +198,7 @@ class DocxRenderer:
 
     def _math_paragraph(self, doc: DocumentType, block: TextBlock) -> None:
         assert block.math is not None
+        self._record_math_node(block.math)
         paragraph = doc.add_paragraph()
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
         paragraph.paragraph_format.keep_together = True
@@ -222,6 +224,7 @@ class DocxRenderer:
                 continue
             formula = item.math
             assert formula is not None
+            self._record_math_node(formula)
             result = self.math_converter.convert(formula.expression_source or formula.normalized_text)
             if self.math_export_mode != MathExportMode.WORD_OMML:
                 result.converted = False
@@ -290,6 +293,7 @@ class DocxRenderer:
                 _font(run, self.template.body_font, self.template.body_size, bold)
                 continue
             result = self.math_converter.convert(item.math.expression_source or item.math.normalized_text)
+            self._record_math_node(item.math)
             if self.math_export_mode != MathExportMode.WORD_OMML:
                 result.converted = False
             if result.converted and result.element is not None:
@@ -301,6 +305,12 @@ class DocxRenderer:
                 _font(run, "Cambria Math", self.template.body_size, bold)
                 self.formulas_as_text += 1
                 item.math.conversion_status = "fallback"
+
+    def _record_math_node(self, formula: object) -> None:
+        metadata = getattr(formula, "metadata", {})
+        node_id = metadata.get("math_node_id") if isinstance(metadata, dict) else None
+        if isinstance(node_id, str) and node_id:
+            self.math_node_ids.append(node_id)
 
     def _header_footer(self, doc: DocumentType) -> None:
         section = doc.sections[0]

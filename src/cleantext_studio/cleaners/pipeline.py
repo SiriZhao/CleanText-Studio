@@ -9,7 +9,12 @@ import emoji
 import ftfy
 from bs4 import BeautifulSoup
 
-from cleantext_studio.math import MathDetector, MathNormalizer, detect_math_warnings
+from cleantext_studio.math import (
+    MathDetector,
+    MathNormalizer,
+    MathSpanScanner,
+    detect_math_warnings,
+)
 from cleantext_studio.math.protector import FormulaShield, ProtectedMath
 from cleantext_studio.models import (
     CleaningChange,
@@ -161,6 +166,10 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     options = options or CleanOptions()
     original = text
     text = _html_to_text(_normalize(text))
+    # Scan explicit formula spans before Markdown, emoji, punctuation, table,
+    # list or whitespace processing. These stable source objects are bound to
+    # the resulting AST after structural parsing.
+    source_math_nodes = MathSpanScanner().scan(text) if options.detect_math else []
     math_protector = FormulaShield(options.normalize_math_spacing, options.math_output_mode)
     math_detector = MathDetector()
     markdown_cleaner = MarkdownCleaner()
@@ -169,6 +178,11 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     markdown_count = emoji_count = separator_count = heading_count = links_processed = 0
     in_code = False
     raw_lines = text.split("\n")
+    line_offsets: list[int] = []
+    cursor_offset = 0
+    for raw_line in raw_lines:
+        line_offsets.append(cursor_offset)
+        cursor_offset += len(raw_line) + 1
     position = 0
     while position < len(raw_lines):
         raw = raw_lines[position]
@@ -358,7 +372,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
             continue
         inline_math: list[ProtectedMath] = []
         if options.detect_math and options.protect_math:
-            line, inline_math = math_protector.protect_inline(line, position)
+            line, inline_math = math_protector.protect_inline(line, line_offsets[position])
         markdown_level: int | None = None
         parsed_markdown = None
         if options.remove_markdown:
@@ -582,10 +596,16 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     from cleantext_studio.document.recovery import StructureRecoveryEngine
     from cleantext_studio.document.validator import StructuralValidator
 
-    tree = StructureRecoveryEngine().recover(DocumentParser().parse_result(result))
+    parser = DocumentParser()
+    tree = StructureRecoveryEngine().recover(parser.parse_result(result))
+    source_count, output_count = parser.bind_math_sources(tree, source_math_nodes)
     validation = StructuralValidator().validate(tree)
     result.document_tree = tree
     result.structure_report = StructureRecoveryEngine.report(tree)
     result.structure_report["validation_warnings"] = len(validation.warnings)
     result.structure_report["degraded_nodes"] = validation.degraded_nodes
+    result.structure_report["source_math_nodes"] = source_count
+    result.structure_report["output_math_nodes"] = output_count
+    result.structure_report["dropped_math_nodes"] = max(0, source_count - output_count)
+    result.structure_report["duplicated_math_nodes"] = max(0, output_count - source_count)
     return result

@@ -5,6 +5,7 @@ import emoji
 from bs4 import BeautifulSoup
 
 from cleantext_studio.math.protector import MathProtector, ProtectedMath
+from cleantext_studio.math.span_scanner import MathSpanScanner
 from cleantext_studio.models import (
     InlineRun,
     InlineRunType,
@@ -28,9 +29,24 @@ def split_row(line: str) -> list[str]:
         value = value[1:]
     if value.endswith("|"):
         value = value[:-1]
-    placeholder = "CTSESCAPEDPIPETOKEN"
-    value = value.replace(r"\|", placeholder)
-    return [cell.strip().replace(placeholder, "|") for cell in value.split("|")]
+    math_ranges = [(item.source_start, item.source_end) for item in MathSpanScanner().scan(value)]
+    cells: list[str] = []
+    current: list[str] = []
+    index = 0
+    while index < len(value):
+        if value.startswith(r"\|", index):
+            current.append("|")
+            index += 2
+            continue
+        inside_math = any(start <= index < end for start, end in math_ranges)
+        if value[index] == "|" and not inside_math:
+            cells.append("".join(current).strip())
+            current = []
+        else:
+            current.append(value[index])
+        index += 1
+    cells.append("".join(current).strip())
+    return cells
 
 
 class TableCellCleaningPipeline:

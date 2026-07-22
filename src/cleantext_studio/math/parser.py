@@ -30,6 +30,7 @@ GREEK = {
     "alpha": "\u03b1",
     "beta": "\u03b2",
     "gamma": "\u03b3",
+    "Gamma": "\u0393",
     "delta": "\u03b4",
     "Delta": "\u0394",
     "epsilon": "\u03b5",
@@ -38,6 +39,9 @@ GREEK = {
     "lambda": "\u03bb",
     "Lambda": "\u039b",
     "mu": "\u03bc",
+    "nu": "\u03bd",
+    "kappa": "\u03ba",
+    "Pi": "\u03a0",
     "pi": "\u03c0",
     "phi": "\u03c6",
     "varphi": "\u03d5",
@@ -65,6 +69,10 @@ OPERATORS = {
     "top": "\u22a4",
     "quad": " ",
     "qquad": "  ",
+    "cdots": "\u22ef",
+    "ldots": "\u2026",
+    "langle": "\u27e8",
+    "rangle": "\u27e9",
     ",": " ",
     ":": " ",
     ";": " ",
@@ -79,6 +87,10 @@ RELATIONS = {
     "neq": "\u2260",
     "approx": "\u2248",
     "propto": "\u221d",
+    "in": "\u2208",
+    "to": "\u2192",
+    "Rightarrow": "\u21d2",
+    "equiv": "\u2261",
 }
 FUNCTIONS = {"ln", "log", "exp", "sin", "cos", "tan", "lim", "max", "min", "zeta"}
 FUNCTIONS.update({"softmax"})
@@ -249,9 +261,20 @@ class FormulaParser:
             return Relation(RELATIONS[name])
         if name in FUNCTIONS:
             return Function(name)
-        if name in {"sum", "int", "prod", "lim"}:
-            symbol = {"sum": "\u2211", "int": "\u222b", "prod": "\u220f", "lim": "lim"}[name]
+        if name in {"sum", "int", "iint", "prod", "lim"}:
+            symbol = {
+                "sum": "\u2211",
+                "int": "\u222b",
+                "iint": "\u222c",
+                "prod": "\u220f",
+                "lim": "lim",
+            }[name]
             return Nary(symbol, Sequence([]))
+        if name == "tag":
+            # Equation numbers are also extracted into MathBlockData metadata;
+            # keeping the command parseable prevents a valid formula from
+            # falling back when it reaches the parser directly.
+            return Text(f"({self._raw_group()})")
         if name == "left":
             begin = self._delimiter()
             content = self._sequence(stop_command="right")

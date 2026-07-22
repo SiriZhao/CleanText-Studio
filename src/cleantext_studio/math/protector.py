@@ -33,7 +33,7 @@ class MathProtector:
         self.output_mode = output_mode
 
     def protect_inline(self, text: str, offset: int = 0) -> tuple[str, list[ProtectedMath]]:
-        regions = self.detector.detect_inline(text)
+        regions = self.detector.detect_inline(text, offset=offset)
         protected: list[ProtectedMath] = []
         output: list[str] = []
         cursor = 0
@@ -67,7 +67,12 @@ class MathProtector:
                 offset + region.end,
                 region.confidence,
                 warnings=list(validation.errors),
-                metadata={"ast": ast, "validation": validation},
+                metadata={
+                    "ast": ast,
+                    "validation": validation,
+                    "math_node_id": region.node_id,
+                    "parse_status": "native_ast" if ast is not None else "safe_fallback",
+                },
                 raw_source=region.source,
                 expression_source=delimited.expression_source,
                 delimiter_type=delimited.delimiter_type,
@@ -115,10 +120,15 @@ class MathProtector:
     def display_data(
         self, source: str, content: str, start: int, end: int, equation_number: str | None = None
     ) -> MathBlockData:
-        normalized = self.normalizer.normalize(content) if self.normalize else content.strip()
+        tag = re.search(r"\\tag\{([^{}]+)\}", content)
+        if tag and equation_number is None:
+            equation_number = f"({tag.group(1)})"
+        expression = re.sub(r"\\tag\{[^{}]+\}", "", content).strip()
+        normalized = self.normalizer.normalize(expression) if self.normalize else expression
         delimited = strip_formula_delimiters(source)
-        expression = content.strip()
-        validation = self.validator.validate(source)
+        # Validation must target the equation expression, not the display
+        # delimiters or the separately represented equation number.
+        validation = self.validator.validate(expression)
         try:
             ast = FormulaParser().parse(expression) if validation.valid else None
         except FormulaParseError:
@@ -133,7 +143,11 @@ class MathProtector:
             end,
             1.0,
             warnings=list(validation.errors),
-            metadata={"ast": ast, "validation": validation},
+            metadata={
+                "ast": ast,
+                "validation": validation,
+                "parse_status": "native_ast" if ast is not None else "safe_fallback",
+            },
             raw_source=source,
             expression_source=expression,
             delimiter_type=delimited.delimiter_type,

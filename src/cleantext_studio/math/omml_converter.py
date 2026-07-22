@@ -6,7 +6,8 @@ from typing import Any
 from .ast import FormulaNode
 from .delimiters import strip_formula_delimiters
 from .parser import FormulaParseError, FormulaParser
-from .renderers import UnicodeFormulaRenderer, WordOMMLRenderer
+from .render_service import MathRenderService
+from .renderers import UnicodeFormulaRenderer
 from .validator import FormulaValidator
 
 
@@ -42,7 +43,7 @@ class OMMLConverter:
 
     def __init__(self) -> None:
         self.parser = FormulaParser()
-        self.renderer = WordOMMLRenderer()
+        self.renderer = MathRenderService()
         self.integrity = FormulaIntegrityChecker()
         self.fallback = UnicodeFormulaRenderer()
         self.validator = FormulaValidator()
@@ -57,12 +58,12 @@ class OMMLConverter:
             return OMMLConversionResult(
                 None,
                 False,
-                f"{FormulaValidator.failure_marker} {source}",
+                source,
                 "; ".join(validation.errors),
             )
         try:
             ast = self.parser.parse(source)
-            element = self.renderer.render(ast, display or delimited.display)
+            element = self.renderer.render_omml(ast, display=display or delimited.display)
             if not self.integrity.validate(ast, element):
                 return OMMLConversionResult(None, False, self.fallback.render(ast), "公式完整性校验失败", ast)
             return OMMLConversionResult(element, True, self.fallback.render(ast), ast=ast)

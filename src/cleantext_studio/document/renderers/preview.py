@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import html
 
-from cleantext_studio.math import PreviewFormulaRenderer
+from cleantext_studio.math import MathRenderService
 
 from ..ast import DocumentNode, DocumentTree, NodeType
 
 
 class PreviewRenderer:
+    def __init__(self) -> None:
+        self.math_renderer = MathRenderService()
+
     def render(self, tree: DocumentTree) -> str:
         return "".join(self._node(node) for node in tree.children)
 
@@ -19,12 +22,26 @@ class PreviewRenderer:
         if node.node_type == NodeType.INLINE_MATH:
             math = node.metadata.get("math")
             ast = getattr(math, "metadata", {}).get("ast") if math is not None else None
-            return PreviewFormulaRenderer().render(ast) if ast is not None else html.escape(node.normalized_text)
+            body = (
+                self.math_renderer.render_preview_html(ast)
+                if ast is not None
+                else html.escape(node.normalized_text)
+            )
+            node_id = html.escape(node.node_id, quote=True)
+            return f'<span data-math-node-id="{node_id}">{body}</span>'
         if node.node_type == NodeType.MATH_BLOCK:
             math = node.metadata.get("math")
             ast = getattr(math, "metadata", {}).get("ast") if math is not None else None
-            body = PreviewFormulaRenderer().render(ast) if ast is not None else html.escape(node.normalized_text)
-            return f'<div style="text-align:center;margin:10px 0">{body}</div>'
+            body = (
+                self.math_renderer.render_preview_html(ast)
+                if ast is not None
+                else html.escape(node.normalized_text)
+            )
+            node_id = html.escape(node.node_id, quote=True)
+            return (
+                f'<div data-math-node-id="{node_id}" '
+                f'style="text-align:center;margin:10px 0">{body}</div>'
+            )
         body = "".join(self._node(child) for child in node.children)
         if node.node_type == NodeType.HEADING:
             level = min(max(getattr(node, "level", 1), 1), 6)
