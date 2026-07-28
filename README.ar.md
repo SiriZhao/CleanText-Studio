@@ -14,6 +14,8 @@
 
 <p align="center">
   <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+
+**[أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
@@ -23,12 +25,12 @@
 > **الإصدار الحالي: v1.6.0 · Windows x64 · محلي أولاً افتراضيًا**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe"><strong>تحميل المثبت</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip"><strong>تنزيل ملف ZIP</strong></a> المحمول ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt">SHA256 المجموع الاختباري</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>تحميل المثبت</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>تنزيل ملف ZIP</strong></a> المحمول ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0">SHA256 المجموع الاختباري</a>
 </p>
 
-![CleanText Studio الواجهة الإنجليزية](assets/screenshots/v1.6.0/01-main-light.png)
+![CleanText Studio الواجهة الإنجليزية](assets/screenshots/v1.6.0/locale-main-ar.png)
 
 CleanText Studio يحول النص المنسوخ الفوضوي إلى مستند قابل للقراءة والتحرير دون التعامل مع البنية المفيدة على أنها ضوضاء. فهو يزيل Markdown والزخارف الزائدة عن الحاجة، ويستعيد العناوين والقوائم والجداول والرموز الرياضية الشائعة، ثم يمنحك عرضًا نصيًا ومعاينة منظمة وتصدير DOCX أو TXT. يتم إجراء التنظيف الأساسي على الجهاز؛ يستخدم تحسين الذكاء الاصطناعي الاختياري فقط موفر API الذي تقوم بتكوينه بنفسك.
 
@@ -45,9 +47,9 @@ CleanText Studio يحول النص المنسوخ الفوضوي إلى مستن
 
 | الحزمة | الاستخدام المقصود | تحميل |
 | --- | --- | --- |
-| الإعداد | التثبيت وإدخال قائمة ابدأ وإلغاء الدعم | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe) |
-| محمول | قم بالتشغيل بعد استخراج الملف المضغوط. لا يوجد تثبيت | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip) |
-| التحقق | تحقق من الحزمة التي تم تنزيلها | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt) |
+| الإعداد | التثبيت وإدخال قائمة ابدأ وإلغاء الدعم | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+| محمول | قم بالتشغيل بعد استخراج الملف المضغوط. لا يوجد تثبيت | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+| التحقق | تحقق من الحزمة التي تم تنزيلها | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
 
 صفحة الإصدار هي مصدر الحقيقة للملفات المتاحة: [CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0).
 
@@ -97,7 +99,7 @@ CleanText Studio يحول النص المنسوخ الفوضوي إلى مستن
 
 يتم تحليل جداول Markdown إلى كتل جدول منظمة. يعرض وضع المعاينة الجدول كجدول، ويقوم تصدير DOCX بإنشاء جدول Word أصلي مع صف رأس ومحتوى خلية قابل للقراءة وحدود وعروض مختارة من المحتوى بدلاً من تقسيم متساوي ثابت. Markdown يتم تنظيف الصفوف الفاصلة وعلامات التركيز المتبقية والأعمدة الفارغة التي لا معنى لها وفواصل الأسطر الناعمة غير المقصودة قبل التصدير عندما تسمح إعدادات التنظيف النشطة بذلك.
 
-![معاينة الجدول المنظم](assets/screenshots/v1.6.0/05-table-export.png)
+![معاينة الجدول المنظم](assets/screenshots/v1.6.0/04-table-preview-en.png)
 
 ### صيغ الرياضيات ومعادلات Word القابلة للتحرير
 
@@ -105,7 +107,8 @@ CleanText Studio يحول النص المنسوخ الفوضوي إلى مستن
 
 لا يتم تجاهل وحدات الماكرو المخصصة المعقدة بصمت. عندما تكون الصيغة خارج نطاق التحويل المدعوم، يحتفظ التطبيق بنسخة احتياطية قابلة للقراءة ويبلغ عنها في معلومات جودة التصدير.
 
-![معاينة مع مراعاة الصيغة](assets/screenshots/v1.6.0/06-word-export.png)
+![معاينة مع مراعاة الصيغة](assets/screenshots/v1.6.0/05-formula-preview-en.png)
+![معادلات قابلة للتحرير في Microsoft Word](assets/screenshots/v1.6.0/06-word-export-en.png)
 
 ### وضع النص ووضع المعاينة
 
@@ -113,7 +116,9 @@ CleanText Studio يحول النص المنسوخ الفوضوي إلى مستن
 
 ##قبل وبعديوضح المثال المدمج التالي نوع البقايا التي تم تصميم التطبيق لتنظيفها مع الحفاظ على المحتوى المفيد.
 
-**مصدر**```markdown
+**مصدر**
+
+```markdown
 ### **Project notes** ✨
 ---
 Read the **draft** first.
@@ -126,7 +131,11 @@ Read the **draft** first.
 | Formula | \( E = mc^2 \) |
 
 https://example.com/reference
-```**مفهوم النتيجة**```text
+```
+
+**مفهوم النتيجة**
+
+```text
 Project notes
 
 Read the draft first.
@@ -135,9 +144,9 @@ Read the draft first.
 • Remove decorative labels
 
 The table and E = mc² formula remain structured in Preview and DOCX export.
-`
+```
 
-![المصدر والنتيجة المنظفة](assets/screenshots/v1.6.0/03-before-after-light.png)
+![المصدر والنتيجة المنظفة](assets/screenshots/v1.6.0/03-before-after-en.png)
 
 ## تنسيقات التصدير
 
@@ -159,7 +168,8 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 تشترك السمات الفاتحة والداكنة في نفس اللوحة والتحكم والتركيز ونظام السطح المستدير. يستخدم التطبيق النسخ الاحتياطية لخط النظام القانوني حيثما كان ذلك متاحًا؛ فهو لا يجمع ملفات Apple PingFang.
 
-![مظهر داكن وأسطح مستديرة](assets/screenshots/v1.6.0/07-settings.png)
+![مظهر داكن وأسطح مستديرة](assets/screenshots/v1.6.0/02-main-dark-en.png)
+![إعدادات التنظيف في CleanText Studio](assets/screenshots/v1.6.0/07-settings-en.png)
 
 ## تحسين اختياري للذكاء الاصطناعي (BYOK)
 
@@ -167,7 +177,7 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 يمكن تحديد DeepSeek والموفرين الآخرين الذين تم الكشف عنهم بواسطة تكوين التطبيق المثبت من خلال مربع حوار إعدادات الذكاء الاصطناعي. تظل معرفات الموفر والطراز منفصلة عن تسميات العرض المترجمة. قم بمراجعة شروط البيانات الخاصة بموفر الخدمة قبل إرسال المواد الحساسة.
 
-![تكوين الذكاء الاصطناعي](assets/screenshots/v1.6.0/07-settings.png)
+![تكوين الذكاء الاصطناعي](assets/screenshots/v1.6.0/08-ai-config-en.png)
 
 ## بداية سريعة
 
@@ -213,7 +223,9 @@ Windows بإمكان SmartScreen إظهار تحذير حول السمعة لل�
 
 ## المكدس الفني وهندسة المشروع
 
-CleanText Studio هو تطبيق سطح مكتب Python يستخدم PySide6 للواجهة، وpython-docx لكتابة DOCX، وPyInstaller للتغليف المحمول، وInno Setup لمثبت Windows، وpytest/Ruff/mypy لفحص الجودة. يوجد نموذج التنظيف وكتلة المستند أسفل طبقة العرض التقديمي، مما يسمح للنص والمعاينة والتصدير باستهلاك نفس البنية الطبيعية.```text
+CleanText Studio هو تطبيق سطح مكتب Python يستخدم PySide6 للواجهة، وpython-docx لكتابة DOCX، وPyInstaller للتغليف المحمول، وInno Setup لمثبت Windows، وpytest/Ruff/mypy لفحص الجودة. يوجد نموذج التنظيف وكتلة المستند أسفل طبقة العرض التقديمي، مما يسمح للنص والمعاينة والتصدير باستهلاك نفس البنية الطبيعية.
+
+```text
 src/cleantext_studio/
 ├── app.py                 # desktop window and presentation wiring
 ├── cleaners/              # stable text-cleaning pipeline
@@ -225,16 +237,24 @@ src/cleantext_studio/
 assets/                    # icon, screenshots, and packaged resources
 scripts/                   # validation, screenshot, and Windows-build helpers
 tests/                     # unit, GUI, integration, and regression checks
-```## تشغيل من المصدر
+```
 
-تتطابق الأوامر التالية مع تخطيط تطوير المستودع على PowerShell.```powershell
+## تشغيل من المصدر
+
+تتطابق الأوامر التالية مع تخطيط تطوير المستودع على PowerShell.
+
+```powershell
 git clone https://github.com/SiriZhao/CleanText-Studio.git
 cd CleanText-Studio
 py -3.12 -m venv .venv
 .\.venv\Scripts\pip install -e ".[dev]"
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\python -m cleantext_studio.main
-```## الاختبار والبناء```powershell
+```
+
+## الاختبار والبناء
+
+```powershell
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\ruff check .
 .\.venv\Scripts\mypy src/cleantext_studio
@@ -244,14 +264,20 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python scripts/check_screenshot_quality.py
 .\.venv\Scripts\python scripts/verify_cleaning_freeze.py
 .\scripts\build_windows.ps1
-```يقوم الإصدار Windows بكتابة العناصر الحالية والمجاميع الاختبارية وملاحظات الإصدار إلى `dist/`. لم يتم الالتزام بمخرجات البناء بالمستودع عمدًا.
+```
+
+يقوم الإصدار Windows بكتابة العناصر الحالية والمجاميع الاختبارية وملاحظات الإصدار إلى `dist/`. لم يتم الالتزام بمخرجات البناء بالمستودع عمدًا.
 
 ## تحرير العناصر والتحقق من SHA256
 
-يوفر كل إصدار ملف الإعداد القابل للتنفيذ، وملف ZIP المحمول، `SHA256SUMS.txt`، وملاحظات الإصدار عند توفرها. في PowerShell، قارن بين العناصر التي تم تنزيلها والمجموع الاختباري المنشور:```powershell
+يوفر كل إصدار ملف الإعداد القابل للتنفيذ، وملف ZIP المحمول، `SHA256SUMS.txt`، وملاحظات الإصدار عند توفرها. في PowerShell، قارن بين العناصر التي تم تنزيلها والمجموع الاختباري المنشور:
+
+```powershell
 Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
-```##مساهمات التدويل والترجمة
+```
+
+##مساهمات التدويل والترجمة
 
 الكتالوجات المحلية الرسمية هي `zh_CN`، `zh_TW`، `en_US`، `ja_JP`، `ko_KR`، `es_ES`، `fr_FR`، `de_DE`، `pt_BR`، `ru_RU`، `ar`، و `hi_IN`. راجع [docs/TRANSLATION_GLOSSARY.md](docs/TRANSLATION_GLOSSARY.md) و[docs/README_TRANSLATION_STATUS.md](docs/README_TRANSLATION_STATUS.md) قبل اقتراح تغييرات في المصطلحات. نرحب بمراجعة الترجمة المجتمعية؛ لا يدعي هذا المستودع أن كل ترجمة للوثائق قد تلقت مراجعة من المتحدث الأصلي.
 
@@ -329,7 +355,7 @@ Get-Content .\SHA256SUMS.txt
 
 ## الترخيص
 
-CleanText Studio متاح بموجب [MIT License](الترخيص).
+CleanText Studio متاح بموجب [MIT License](LICENSE).
 
 </div>
 

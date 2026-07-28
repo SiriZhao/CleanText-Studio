@@ -16,10 +16,30 @@
 
 - Preserve formula and table nodes through cleaning, preview, and export
   rather than re-detecting them independently in each output path.
+- Scan complex inline and block formulas before Markdown, line-break, list,
+  table-cell, and decorative-symbol cleanup so mathematical variables keep
+  their original paragraph or cell position.
+- Render the same validated DocumentTree in Preview and DOCX output, including
+  table-cell formulas and source-to-output node identifiers.
+- Rebuild all twelve localized project homepages and regenerate the v1.6.0
+  Qt/Word showcase from current source.
 - Coalesce adjacent list items in the document model so Word native numbering
   has a single authoritative marker.
 - Extend native formula support to `\\partial`, `\\overline`, and
   `\\underline`, including native Office Math underline output.
+- Strengthen formula/table parity, README, screenshot, translation, packaging,
+  and release quality gates.
+
+### Fixed
+
+- Prevent supported inline formula variables from disappearing when prose is
+  normalized.
+- Preserve table row, column, cell, and formula ownership through Preview and
+  native Word-table export.
+- Remove formula-failure markers and supported raw LaTeX residue from the
+  verified complex-document export path.
+- Keep the localized untitled-document label synchronized when the interface
+  language changes, while preserving the `CleanText Studio` brand name.
 
 ### Compatibility
 

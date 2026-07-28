@@ -20,10 +20,11 @@ TARGETS = {
     "ru": "README.ru.md", "ar": "README.ar.md", "hi": "README.hi.md",
 }
 HERO_BY_LOCALE = {
-    "zh-CN": "hero-main-zh-cn.png", "zh-TW": "main-zh-tw.png",
-    "ja": "main-ja.png", "ko": "main-ko.png", "es": "main-es.png",
-    "fr": "main-fr.png", "de": "main-de.png", "pt": "main-pt-br.png",
-    "ru": "main-ru.png", "ar": "main-ar-rtl.png", "hi": "main-hi.png",
+    "zh-CN": "locale-main-zh-CN.png", "zh-TW": "locale-main-zh-TW.png",
+    "ja": "locale-main-ja.png", "ko": "locale-main-ko.png", "es": "locale-main-es.png",
+    "fr": "locale-main-fr.png", "de": "locale-main-de.png",
+    "pt": "locale-main-pt-BR.png", "ru": "locale-main-ru.png",
+    "ar": "locale-main-ar.png", "hi": "locale-main-hi.png",
 }
 TECHNICAL_TERMS = (
     "CleanText Studio", "Windows", "Word", "TXT", "Markdown", "DOCX",
@@ -106,7 +107,7 @@ def translate_document(target: str, text: str) -> str:
         flags=re.DOTALL,
     )
     result = result.replace(
-        "assets/screenshots/v1.6.0/hero-main-en.png",
+        "assets/screenshots/v1.6.0/locale-main-en.png",
         f"assets/screenshots/v1.6.0/{HERO_BY_LOCALE[target]}",
         1,
     )

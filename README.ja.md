@@ -12,6 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+
+**[最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
@@ -21,12 +23,12 @@
 > **現在のリリース: v1.6.0 · Windows x64 · デフォルトでローカルファースト**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe"><strong>インストーラーをダウンロード</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip"><strong>ポータブル ZIP をダウンロード</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt">SHA256 チェックサム</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>インストーラーをダウンロード</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>ポータブル ZIP をダウンロード</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0">SHA256 チェックサム</a>
 </p>
 
-![CleanText Studio 英語インターフェース](assets/screenshots/v1.6.0/01-main-light.png)
+![CleanText Studio 英語インターフェース](assets/screenshots/v1.6.0/locale-main-ja.png)
 
 CleanText Studio は、有用な構造をノイズとして扱うことなく、乱雑にコピーされたテキストを読みやすく編集可能な文書に変換します。冗長な Markdown と装飾を削除し、見出し、リスト、表、一般的な数学表記を復元し、テキスト ビュー、構造化プレビュー、DOCX または TXT エクスポートを提供します。基本的なクリーンアップはデバイス上で実行されます。オプションの AI 最適化では、自分で構成した API プロバイダーのみを使用します。
 
@@ -43,9 +45,9 @@ CleanText Studio v1.6.0 が **Windows x64** 用にリリースされました。
 
 |パッケージ |使用目的 |ダウンロード |
 | --- | --- | --- |
-|セットアップ |インストール、スタート メニューのエントリ、およびアンインストールのサポート | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe) |
-|ポータブル | ZIP を解凍した後に実行します。インストールなし | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip) |
-|検証 |ダウンロードしたパッケージを確認します | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt) |
+|セットアップ |インストール、スタート メニューのエントリ、およびアンインストールのサポート | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+|ポータブル | ZIP を解凍した後に実行します。インストールなし | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+|検証 |ダウンロードしたパッケージを確認します | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
 
 リリース ページは、利用可能なファイルに関する信頼できる情報源です: [CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0)。
 
@@ -95,7 +97,7 @@ CleanText Studio v1.6.0 が **Windows x64** 用にリリースされました。
 
 Markdown テーブルは構造化されたテーブル ブロックに解析されます。プレビュー モードではテーブルがテーブルとして表示され、DOCX エクスポートでは、ヘッダー行、読み取り可能なセルの内容、境界線、および固定均等分割ではなく内容から選択された幅を備えたネイティブの Word テーブルが作成されます。 Markdown 区切り行、残留強調マーカー、意味のない空の列、および偶発的なソフト改行は、アクティブなクリーンアップ設定で許可されている場合、エクスポート前にクリーンアップされます。
 
-![構造化テーブルのプレビュー](assets/screenshots/v1.6.0/05-table-export.png)
+![構造化テーブルのプレビュー](assets/screenshots/v1.6.0/04-table-preview-en.png)
 
 ### 数式と編集可能な Word 方程式
 
@@ -103,7 +105,8 @@ Markdown テーブルは構造化されたテーブル ブロックに解析さ�
 
 複雑なカスタム マクロはサイレントに破棄されません。式がサポートされている変換範囲外にある場合、アプリケーションは読み取り可能なフォールバックを保持し、エクスポート品質情報でそれを報告します。
 
-![数式を意識したプレビュー](assets/screenshots/v1.6.0/06-word-export.png)
+![数式を意識したプレビュー](assets/screenshots/v1.6.0/05-formula-preview-en.png)
+![Microsoft Word の編集可能な数式](assets/screenshots/v1.6.0/06-word-export-en.png)
 
 ### テキストモードとプレビューモード
 
@@ -111,7 +114,9 @@ Markdown テーブルは構造化されたテーブル ブロックに解析さ�
 
 ## 前後次の簡潔な例は、有用なコンテンツを保持しながらアプリケーションが除去するように設計された残留物の種類を示しています。
 
-**ソース**```markdown
+**ソース**
+
+```markdown
 ### **Project notes** ✨
 ---
 Read the **draft** first.
@@ -124,7 +129,11 @@ Read the **draft** first.
 | Formula | \( E = mc^2 \) |
 
 https://example.com/reference
-```**結果コンセプト**```text
+```
+
+**結果コンセプト**
+
+```text
 Project notes
 
 Read the draft first.
@@ -133,9 +142,9 @@ Read the draft first.
 • Remove decorative labels
 
 The table and E = mc² formula remain structured in Preview and DOCX export.
-`
+```
 
-![ソースとクリーンな結果](assets/screenshots/v1.6.0/03-before-after-light.png)
+![ソースとクリーンな結果](assets/screenshots/v1.6.0/03-before-after-en.png)
 
 ## エクスポート形式
 
@@ -157,7 +166,8 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 明るいテーマと暗いテーマは、同じパネル、コントロール、フォーカス、および丸い表面システムを共有します。アプリケーションは、可能な場合は合法的なシステム フォント フォールバックを使用します。 Apple PingFang ファイルはバンドルされません**。
 
-![ダークテーマと丸い表面](assets/screenshots/v1.6.0/07-settings.png)
+![ダークテーマと丸い表面](assets/screenshots/v1.6.0/02-main-dark-en.png)
+![CleanText Studio のクリーニング設定](assets/screenshots/v1.6.0/07-settings-en.png)
 
 ## オプションの AI 最適化 (BYOK)
 
@@ -165,7 +175,7 @@ AI の最適化はオプションです。基本的なクリーンアップ、�
 
 DeepSeek およびインストールされたアプリケーション構成によって公開されるその他のプロバイダーは、AI 設定ダイアログから選択できます。プロバイダーとモデルの識別子は、翻訳された表示ラベルとは別のままです。機密データを送信する前に、プロバイダー独自のデータ規約を確認してください。
 
-![AI 構成](assets/screenshots/v1.6.0/07-settings.png)
+![AI 構成](assets/screenshots/v1.6.0/08-ai-config-en.png)
 
 ## クイックスタート
 
@@ -211,7 +221,9 @@ Windows SmartScreen は、新しい署名のないビルドまたは評判の低
 
 ## 技術スタックとプロジェクトのアーキテクチャ
 
-CleanText Studio は、インターフェイスに PySide6、DOCX の書き込みに python-docx、ポータブル パッケージングに PyInstaller、Windows インストーラーに Inno Setup、品質チェックに pytest/Ruff/mypy を使用する Python デスクトップ アプリケーションです。クリーンアップ モデルとドキュメント ブロック モデルはプレゼンテーション レイヤーの下に位置し、テキスト、プレビュー、エクスポートが同じ正規化された構造を使用できるようにします。```text
+CleanText Studio は、インターフェイスに PySide6、DOCX の書き込みに python-docx、ポータブル パッケージングに PyInstaller、Windows インストーラーに Inno Setup、品質チェックに pytest/Ruff/mypy を使用する Python デスクトップ アプリケーションです。クリーンアップ モデルとドキュメント ブロック モデルはプレゼンテーション レイヤーの下に位置し、テキスト、プレビュー、エクスポートが同じ正規化された構造を使用できるようにします。
+
+```text
 src/cleantext_studio/
 ├── app.py                 # desktop window and presentation wiring
 ├── cleaners/              # stable text-cleaning pipeline
@@ -223,16 +235,24 @@ src/cleantext_studio/
 assets/                    # icon, screenshots, and packaged resources
 scripts/                   # validation, screenshot, and Windows-build helpers
 tests/                     # unit, GUI, integration, and regression checks
-```## ソースから実行
+```
 
-次のコマンドは、PowerShell 上のリポジトリの開発レイアウトと一致します。```powershell
+## ソースから実行
+
+次のコマンドは、PowerShell 上のリポジトリの開発レイアウトと一致します。
+
+```powershell
 git clone https://github.com/SiriZhao/CleanText-Studio.git
 cd CleanText-Studio
 py -3.12 -m venv .venv
 .\.venv\Scripts\pip install -e ".[dev]"
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\python -m cleantext_studio.main
-```## テストとビルド```powershell
+```
+
+## テストとビルド
+
+```powershell
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\ruff check .
 .\.venv\Scripts\mypy src/cleantext_studio
@@ -242,14 +262,20 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python scripts/check_screenshot_quality.py
 .\.venv\Scripts\python scripts/verify_cleaning_freeze.py
 .\scripts\build_windows.ps1
-```Windows ビルドは、現在のアーティファクト、チェックサム、リリース ノートを `dist/` に書き込みます。ビルド出力は意図的にリポジトリにコミットされません。
+```
+
+Windows ビルドは、現在のアーティファクト、チェックサム、リリース ノートを `dist/` に書き込みます。ビルド出力は意図的にリポジトリにコミットされません。
 
 ## アーティファクトと SHA256 検証をリリースする
 
-各リリースでは、セットアップ実行可能ファイル、ポータブル ZIP、`SHA256SUMS.txt`、およびリリース ノート (利用可能な場合) が提供されます。 PowerShell で、ダウンロードされたアーティファクトと公開されたチェックサムを比較します。```powershell
+各リリースでは、セットアップ実行可能ファイル、ポータブル ZIP、`SHA256SUMS.txt`、およびリリース ノート (利用可能な場合) が提供されます。 PowerShell で、ダウンロードされたアーティファクトと公開されたチェックサムを比較します。
+
+```powershell
 Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
-```## 国際化と翻訳への貢献
+```
+
+## 国際化と翻訳への貢献
 
 公式ロケール カタログは、`zh_CN`、`zh_TW`、`en_US`、`ja_JP`、`ko_KR`、`es_ES`、`fr_FR`、`de_DE`、`pt_BR`、`ru_RU`、`ar`、および `hi_IN` です。用語の変更を提案する前に、[docs/TRANSLATION_GLOSSARY.md](docs/TRANSLATION_GLOSSARY.md) および [docs/README_TRANSLATION_STATUS.md](docs/README_TRANSLATION_STATUS.md) を参照してください。コミュニティによる翻訳レビューは歓迎です。このリポジトリは、すべてのドキュメント翻訳がネイティブ スピーカーによるレビューを受けているとは主張しません。
 
@@ -327,6 +353,6 @@ Word エクスポートが選択されている場合、構造化 Markdown テ�
 
 ## ライセンス
 
-CleanText Studio は [MIT License](ライセンス) に基づいて利用可能です。
+CleanText Studio は [MIT License](LICENSE) に基づいて利用可能です。
 
 > この README の翻訳レビューへのコミュニティ参加を歓迎します。

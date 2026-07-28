@@ -24,8 +24,21 @@ def test_custom_url_and_restore_default(qtbot) -> None:
     assert dialog.base_url.text() == "https://api.deepseek.com"
 
 
-def test_dialog_buttons_are_chinese(qtbot) -> None:
+def test_dialog_buttons_follow_language_without_losing_configuration(qtbot) -> None:
     dialog = ProviderDialog()
     qtbot.addWidget(dialog)
-    texts = [button.text() for button in dialog.findChildren(type(dialog.test_button))]
-    assert "取消" in texts and "保存配置" in texts and "测试连接" in texts
+    dialog.i18n.set_language("zh_CN")
+    dialog.base_url.setText("https://custom.example/v1")
+    dialog.model.setEditText("custom-model")
+    dialog.api_key.setText("not-a-real-key")
+    chinese = [button.text() for button in dialog.findChildren(type(dialog.test_button))]
+    assert "取消" in chinese and "保存配置" in chinese and "测试连接" in chinese
+
+    dialog.i18n.set_language("en_US")
+    english = [button.text() for button in dialog.findChildren(type(dialog.test_button))]
+    assert "Cancel" in english
+    assert "Save configuration" in english
+    assert "Test connection" in english
+    assert dialog.base_url.text() == "https://custom.example/v1"
+    assert dialog.model.currentText() == "custom-model"
+    assert dialog.api_key.text() == "not-a-real-key"
