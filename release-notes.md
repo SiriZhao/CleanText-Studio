@@ -14,6 +14,21 @@ one document tree used by preview and DOCX export.
   Word OMML export rather than parsing the source separately for each view.
 - Extends the supported formula subset with `\partial`, `\overline`, and
   `\underline`; malformed expressions remain visible and are reported.
+- Rebuilds all twelve localized README pages and the complete v1.6.0 showcase
+  from the current Qt application and a real Microsoft Word export.
+
+## Formula, table, and structure verification
+
+- The opinion-dynamics regression fixture maps 172 source math nodes to 172
+  Preview and DOCX nodes, with zero dropped, duplicated, moved, or supported
+  raw-LaTeX nodes.
+- Its three native tables retain their expected dimensions: 3×3, 6×5, and
+  6×4, including 18 formulas that stay in their source cells.
+- DOCX package validation checks relationships, Word-table dimensions, OMML
+  output, placeholders, failure markers, and supported LaTeX residue.
+
+Supported formulas can be exported as editable Word equations; unsupported or
+malformed expressions may require review.
 
 ## Compatibility and privacy
 
@@ -25,12 +40,27 @@ one document tree used by preview and DOCX export.
 
 - **Setup** installs CleanText Studio for the current Windows user.
 - **Portable** can be extracted and run without installation.
+- Neither package requires a separate Python installation.
+
+Release files:
+
+- `CleanText-Studio-v1.6.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v1.6.0-Windows-x64-Portable.zip`
+- `SHA256SUMS.txt`
 
 Verify a download with PowerShell:
 
 ```powershell
 Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Portable.zip -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
 ```
+
+## Upgrade from v1.5.2
+
+Install the new Setup package over the current per-user installation, or
+extract the Portable ZIP into a new folder. Keep a backup of important input
+documents and review generated DOCX files before publication. Existing
+cleaning settings remain compatible.
 
 ## Known limits
 
@@ -39,3 +69,9 @@ Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Portable.zip -Algorithm SHA25
   silently converted into partial Word equations.
 - This release provides Windows packages only. macOS, Linux, and Android
   packages are not currently published.
+
+## Thanks
+
+Thanks to users who supplied anonymized complex documents and reproducible
+formula/table failures. Reports that include a minimal sample and the generated
+structure audit remain especially useful.

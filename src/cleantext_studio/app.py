@@ -794,7 +794,7 @@ class MainWindow(QMainWindow):
         if not self.output.toPlainText():
             return
         name, _ = QFileDialog.getSaveFileName(
-            self, "导出 TXT", "CleanText_cleaned.txt", "TXT (*.txt)"
+            self, self.tr("dialog.export_txt_title"), "CleanText_cleaned.txt", "TXT (*.txt)"
         )
         if name:
             export_txt(self.output.toPlainText(), Path(name))
@@ -815,19 +815,36 @@ class MainWindow(QMainWindow):
         if any(counts.values()) or residuals:
             box = QMessageBox(self)
             box.setWindowTitle(self.tr("dialog.export_word_title"))
-            box.setText(
-                "已识别：\n"
-                + "\n".join(f"✓ {count} 个{name}" for name, count in counts.items() if count)
-                + (f"\n\n⚠ 仍有 {len(residuals)} 处可能残留" if residuals else "")
-                + "\n\n推荐导出 Word，可完整保留标题、列表和表格结构。"
+            summary = [
+                self.tr(
+                    "dialog.export_summary_item",
+                    count=count,
+                    item=self.tr(item_key),
+                )
+                for item_key, count in counts.items()
+                if count
+            ]
+            text = self.tr("dialog.export_summary_intro") + "\n" + "\n".join(summary)
+            if residuals:
+                text += "\n\n" + self.tr(
+                    "dialog.export_summary_residuals",
+                    count=len(residuals),
+                )
+            text += "\n\n" + self.tr("dialog.export_summary_recommendation")
+            box.setText(text)
+            continue_button = box.addButton(
+                self.tr("dialog.export_word_continue"),
+                QMessageBox.ButtonRole.AcceptRole,
             )
-            continue_button = box.addButton("继续导出 Word", QMessageBox.ButtonRole.AcceptRole)
-            box.addButton("取消", QMessageBox.ButtonRole.RejectRole)
+            box.addButton(self.tr("dialog.cancel"), QMessageBox.ButtonRole.RejectRole)
             box.exec()
             if box.clickedButton() != continue_button:
                 return
         name, _ = QFileDialog.getSaveFileName(
-            self, "导出 Word", "CleanText_cleaned.docx", "Word (*.docx)"
+            self,
+            self.tr("dialog.export_word_title"),
+            "CleanText_cleaned.docx",
+            "Word (*.docx)",
         )
         if name:
             try:
@@ -843,9 +860,7 @@ class MainWindow(QMainWindow):
                         Path(name),
                         math_export_mode=self.session.cleaning_options.math_export_mode,
                     )
-                self.result_notice.setText(
-                    "导出成功 · 已保留标题结构、表格、列表和中文排版\n" + name
-                )
+                self.result_notice.setText(self.tr("status.export_success", path=name))
                 self.open_folder_button.show()
                 with suppress(RuntimeError):
                     self.open_folder_button.clicked.disconnect()
@@ -853,16 +868,16 @@ class MainWindow(QMainWindow):
                     lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(Path(name).parent)))
                 )
             except Exception as exc:
-                QMessageBox.critical(self, "导出失败", str(exc))
+                QMessageBox.critical(self, self.tr("dialog.export_failed"), str(exc))
 
     @staticmethod
     def _word_structure_counts(blocks: list[TextBlock]) -> dict[str, int]:
         return {
-            "标题": sum(b.type.value.startswith("heading") for b in blocks),
-            "列表": sum("list_item" in b.type.value for b in blocks),
-            "表格": sum(b.table is not None for b in blocks),
-            "引用": sum(b.type.value == "quote" for b in blocks),
-            "代码块": sum(b.type.value == "code" for b in blocks),
+            "structure.headings": sum(b.type.value.startswith("heading") for b in blocks),
+            "structure.lists": sum("list_item" in b.type.value for b in blocks),
+            "structure.tables": sum(b.table is not None for b in blocks),
+            "structure.quotes": sum(b.type.value == "quote" for b in blocks),
+            "structure.code_blocks": sum(b.type.value == "code" for b in blocks),
         }
 
     def set_theme_preference(self, theme: Theme) -> None:
@@ -916,6 +931,8 @@ class MainWindow(QMainWindow):
         QApplication.instance().setFont(FontManager(locale=self.i18n.active).application_font())  # type: ignore[union-attr]
         self.setWindowTitle(self.tr("app.title"))
         self.brand_label.setText("  " + self.tr("brand.title") + "  ")
+        if self.session.current_file is None:
+            self.file_label.setText(self.tr("file.untitled"))
         self.source_heading.setText(self.tr("panel.source"))
         self.settings_heading.setText(self.tr("panel.settings"))
         self.result_heading.setText(self.tr("panel.result"))

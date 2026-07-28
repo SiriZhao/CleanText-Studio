@@ -10,17 +10,17 @@ identifiers remain literal.
 2. Why CleanText Studio and a safe before/after example.
 3. Core cleanup, local-first privacy, tables, supported equations, installation,
    quick start, cleaning modes, export formats, and optional AI refinement.
-4. Formal v1.5.2 screenshots, limitations, technical overview, development
+4. Formal v1.6.0 screenshots, limitations, technical overview, development
    setup, tests, roadmap, contributing, security, license, acknowledgements,
    and a natural invitation to support or contribute.
 
 ## Screenshot policy
 
-All pages reference the formal `assets/screenshots/v1.5.2/` set. Marketing
+All pages reference the formal `assets/screenshots/v1.6.0/` set. Marketing
 pages must not use formula-index images, historical screenshot directories, or
 images showing raw backslash commands. The five primary assets are
-`01-main-light.png`, `02-main-dark.png`, `03-before-after-light.png`,
-`05-table-export.png`, and `06-word-export.png`.
+`01-main-light-en.png`, `02-main-dark-en.png`, `03-before-after-en.png`,
+`04-table-preview-en.png`, and `06-word-export-en.png`.
 
 ## Formula wording
 

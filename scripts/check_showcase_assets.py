@@ -8,14 +8,28 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 SCREENSHOTS = ROOT / "assets" / "screenshots" / "v1.6.0"
 EXPECTED = {
-    "01-main-light.png",
-    "02-main-dark.png",
-    "03-before-after-light.png",
-    "04-before-after-dark.png",
-    "05-table-export.png",
-    "06-word-export.png",
-    "07-settings.png",
-    "08-about.png",
+    "01-main-light-en.png",
+    "02-main-dark-en.png",
+    "03-before-after-en.png",
+    "04-table-preview-en.png",
+    "05-formula-preview-en.png",
+    "06-word-export-en.png",
+    "07-settings-en.png",
+    "08-ai-config-en.png",
+    "09-help-en.png",
+    "10-about-en.png",
+    "locale-main-ar.png",
+    "locale-main-de.png",
+    "locale-main-en.png",
+    "locale-main-es.png",
+    "locale-main-fr.png",
+    "locale-main-hi.png",
+    "locale-main-ja.png",
+    "locale-main-ko.png",
+    "locale-main-pt-BR.png",
+    "locale-main-ru.png",
+    "locale-main-zh-CN.png",
+    "locale-main-zh-TW.png",
 }
 
 
@@ -43,20 +57,12 @@ def main() -> int:
             continue
         # The settings asset is an intentional tall panel crop; every other
         # capture is a full 1600×960 window.
-        if name == "07-settings.png":
-            valid_size = width >= 700 and height >= 900
-        else:
-            valid_size = width >= 900 and height >= 500
+        valid_size = width >= 900 and height >= 500
         if not valid_size:
             errors.append(f"{name}: insufficient size {width}x{height}")
-    demo = ROOT / "assets" / "demo.gif"
-    if not demo.exists() or demo.stat().st_size < 100_000:
-        errors.append("missing or too small: assets/demo.gif")
-    elif demo.read_bytes()[:6] not in {b"GIF87a", b"GIF89a"}:
-        errors.append("assets/demo.gif is not a GIF")
     if errors:
         raise SystemExit("Showcase asset check failed:\n- " + "\n- ".join(errors))
-    print(f"Showcase assets OK: {len(EXPECTED)} v1.6.0 PNG files and demo.gif")
+    print(f"Showcase assets OK: {len(EXPECTED)} v1.6.0 PNG files")
     return 0
 
 

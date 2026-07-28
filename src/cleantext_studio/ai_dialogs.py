@@ -1,3 +1,5 @@
+from typing import Any
+
 from PySide6.QtCore import QThread, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -57,7 +59,12 @@ class ProviderDialog(QDialog):
         self, parent: QWidget | None = None, existing: ProviderConfig | None = None
     ) -> None:
         super().__init__(parent)
-        self.i18n = getattr(parent, "i18n", None)
+        inherited_i18n = getattr(parent, "i18n", None)
+        self.i18n = (
+            inherited_i18n
+            if isinstance(inherited_i18n, I18nService)
+            else I18nService()
+        )
         self.setWindowTitle(self._tr("dialog.ai.title"))
         self.resize(590, 610)
         self.presets = all_presets()
@@ -68,34 +75,34 @@ class ProviderDialog(QDialog):
         root = QVBoxLayout(self)
         root.setContentsMargins(24, 20, 24, 20)
         root.setSpacing(14)
-        title = QLabel("AI 智能优化配置")
-        title.setStyleSheet("font-size:18px;font-weight:600")
-        root.addWidget(title)
+        self.heading = QLabel()
+        self.heading.setStyleSheet("font-size:18px;font-weight:600")
+        root.addWidget(self.heading)
         form = QFormLayout()
         form.setSpacing(12)
+        self.form_labels: dict[str, QLabel] = {}
         self.name = QLineEdit()
         self.provider = QComboBox()
         self.provider.addItems([p.display_name for p in self.presets])
         self.model = QComboBox()
         self.model.setEditable(True)
-        self.fetch_models = QPushButton("刷新模型")
+        self.fetch_models = QPushButton()
         model_row = QHBoxLayout()
         model_row.addWidget(self.model)
         model_row.addWidget(self.fetch_models)
         self.base_url = QLineEdit()
         self.url_status = QLabel()
-        restore = QPushButton("恢复默认")
+        self.restore_button = QPushButton()
         url_row = QHBoxLayout()
         url_row.addWidget(self.base_url)
-        url_row.addWidget(restore)
+        url_row.addWidget(self.restore_button)
         self.api_key = QLineEdit()
         self.api_key.setEchoMode(QLineEdit.EchoMode.Password)
-        show = QCheckBox("显示密钥")
+        self.show_key = QCheckBox()
         key_row = QHBoxLayout()
         key_row.addWidget(self.api_key)
-        key_row.addWidget(show)
+        key_row.addWidget(self.show_key)
         self.remember = QComboBox()
-        self.remember.addItems(["保存至 Windows 凭据管理器", "仅本次会话使用"])
         self.timeout = QSpinBox()
         self.timeout.setRange(5, 600)
         self.timeout.setValue(60)
@@ -106,64 +113,105 @@ class ProviderDialog(QDialog):
         self.temperature.setRange(0, 2)
         self.temperature.setSingleStep(0.1)
         self.temperature.setValue(0.1)
-        self.advanced = QCheckBox("显示高级设置")
+        self.advanced = QCheckBox()
         self.advanced_box = QWidget()
         advanced_form = QFormLayout(self.advanced_box)
-        advanced_form.addRow("请求超时", self.timeout)
-        advanced_form.addRow("最大输出 Token", self.tokens)
-        advanced_form.addRow("Temperature", self.temperature)
+        self.advanced_labels = {
+            "dialog.ai.timeout": QLabel(),
+            "dialog.ai.max_tokens": QLabel(),
+            "dialog.ai.temperature": QLabel(),
+        }
+        advanced_form.addRow(self.advanced_labels["dialog.ai.timeout"], self.timeout)
+        advanced_form.addRow(self.advanced_labels["dialog.ai.max_tokens"], self.tokens)
+        advanced_form.addRow(self.advanced_labels["dialog.ai.temperature"], self.temperature)
         self.advanced_box.hide()
-        form.addRow("配置名称", self.name)
-        form.addRow("提供商", self.provider)
-        form.addRow("模型", model_row)
-        form.addRow("Base URL", url_row)
+        self._add_form_row(form, "dialog.ai.config_name", self.name)
+        self._add_form_row(form, "dialog.ai.provider", self.provider)
+        self._add_form_row(form, "dialog.ai.model", model_row)
+        self._add_form_row(form, "dialog.ai.base_url", url_row)
         form.addRow("", self.url_status)
-        form.addRow("API Key", key_row)
-        form.addRow("密钥保存方式", self.remember)
+        self._add_form_row(form, "dialog.ai.api_key", key_row)
+        self._add_form_row(form, "dialog.ai.credential_storage", self.remember)
         root.addLayout(form)
         root.addWidget(self.advanced)
         root.addWidget(self.advanced_box)
         self.help = QLabel()
         self.help.setWordWrap(True)
         root.addWidget(self.help)
-        self.test_button = QPushButton("测试连接")
+        self.test_button = QPushButton()
         root.addWidget(self.test_button)
         buttons = QHBoxLayout()
         buttons.addStretch()
-        cancel = QPushButton("取消")
-        save = QPushButton("保存配置")
-        save.setObjectName("primary")
-        buttons.addWidget(cancel)
-        buttons.addWidget(save)
+        self.cancel_button = QPushButton()
+        self.save_button = QPushButton()
+        self.save_button.setObjectName("primary")
+        buttons.addWidget(self.cancel_button)
+        buttons.addWidget(self.save_button)
         root.addLayout(buttons)
         self.provider.currentIndexChanged.connect(self._provider_changed)
         self.base_url.textEdited.connect(self._mark_custom_url)
-        restore.clicked.connect(self.restore_default)
-        show.toggled.connect(
+        self.restore_button.clicked.connect(self.restore_default)
+        self.show_key.toggled.connect(
             lambda checked: self.api_key.setEchoMode(
                 QLineEdit.EchoMode.Normal if checked else QLineEdit.EchoMode.Password
             )
         )
         self.advanced.toggled.connect(self.advanced_box.setVisible)
-        cancel.clicked.connect(self.reject)
-        save.clicked.connect(self.accept)
+        self.cancel_button.clicked.connect(self.reject)
+        self.save_button.clicked.connect(self.accept)
+        if isinstance(self.i18n, I18nService):
+            self.i18n.language_changed.connect(self._retranslate)
+        self._retranslate()
         if existing:
             self._load(existing)
         else:
             self._apply_preset(self.presets[0], True)
 
-    def _tr(self, key: str) -> str:
+    def _add_form_row(
+        self, form: QFormLayout, key: str, field: QWidget | QHBoxLayout
+    ) -> None:
+        label = QLabel()
+        self.form_labels[key] = label
+        form.addRow(label, field)
+
+    def _tr(self, key: str, **values: Any) -> str:
         if isinstance(self.i18n, I18nService):
-            return self.i18n.tr(key)
+            return self.i18n.tr(key, **values)
         return key
+
+    def _retranslate(self, _locale: str = "") -> None:
+        self.setWindowTitle(self._tr("dialog.ai.title"))
+        self.heading.setText(self._tr("dialog.ai.heading"))
+        for key, label in self.form_labels.items():
+            label.setText(self._tr(key))
+        for key, label in self.advanced_labels.items():
+            label.setText(self._tr(key))
+        self.fetch_models.setText(self._tr("dialog.ai.fetch_models"))
+        self.restore_button.setText(self._tr("dialog.ai.restore_default"))
+        self.show_key.setText(self._tr("dialog.ai.show_key"))
+        self.advanced.setText(self._tr("dialog.ai.advanced"))
+        self.test_button.setText(self._tr("dialog.ai.test_connection"))
+        self.cancel_button.setText(self._tr("dialog.cancel"))
+        self.save_button.setText(self._tr("dialog.ai.save_configuration"))
+        remember = self.remember.currentIndex()
+        self.remember.clear()
+        self.remember.addItem(self._tr("dialog.ai.store_windows"), "windows")
+        self.remember.addItem(self._tr("dialog.ai.store_session"), "session")
+        self.remember.setCurrentIndex(max(remember, 0))
+        if hasattr(self, "_last_preset"):
+            self._apply_preset(self.preset(), False)
 
     def start_connection_test(self, provider: LLMProvider) -> None:
         self.test_button.setText(self._tr("dialog.ai.testing"))
         self.test_button.setEnabled(False)
         self._worker = ConnectionWorker(provider)
-        self._worker.succeeded.connect(lambda: self._connection_finished("连接成功"))
+        self._worker.succeeded.connect(
+            lambda: self._connection_finished(self._tr("dialog.ai.connection_success"))
+        )
         self._worker.failed.connect(
-            lambda message: self._connection_finished(f"连接失败：{message}")
+            lambda message: self._connection_finished(
+                self._tr("dialog.ai.connection_failure", message=message)
+            )
         )
         self._worker.start()
 
@@ -195,7 +243,9 @@ class ProviderDialog(QDialog):
         if update_url:
             self.base_url.setText(preset.default_base_url)
             self._custom_url = False
-            self.url_status.setText(f"使用 {preset.display_name} 默认接口")
+            self.url_status.setText(
+                self._tr("dialog.ai.default_endpoint", provider=preset.display_name)
+            )
         current = self.model.currentText()
         self.model.clear()
         self.model.addItems(preset.default_models)
@@ -204,10 +254,22 @@ class ProviderDialog(QDialog):
             if current and not update_url
             else (preset.default_models[0] if preset.default_models else "")
         )
-        self.api_key.setPlaceholderText("必填" if preset.api_key_required else "可选")
-        self.help.setText(f"API 风格：{preset.api_style} · {preset.help_url or '模型名可手动输入'}")
-        if not self.name.text() or self.name.text() == f"{self._last_preset.display_name} 默认配置":
-            self.name.setText(f"{preset.display_name} 默认配置")
+        self.api_key.setPlaceholderText(
+            self._tr("dialog.ai.required")
+            if preset.api_key_required
+            else self._tr("dialog.ai.optional")
+        )
+        help_target = preset.help_url or self._tr("dialog.ai.manual_model")
+        self.help.setText(
+            self._tr("dialog.ai.api_style", style=preset.api_style, help=help_target)
+        )
+        previous_default = self._tr(
+            "dialog.ai.default_config_name", provider=self._last_preset.display_name
+        )
+        if not self.name.text() or self.name.text() == previous_default:
+            self.name.setText(
+                self._tr("dialog.ai.default_config_name", provider=preset.display_name)
+            )
         self._last_preset = preset
 
     def _mark_custom_url(self) -> None:
@@ -230,9 +292,12 @@ class ProviderDialog(QDialog):
         self.base_url.setText(config.base_url)
         self._custom_url = config.base_url != self.presets[index].default_base_url
         self.url_status.setText(
-            "自定义接口地址"
+            self._tr("dialog.ai.custom_url")
             if self._custom_url
-            else f"使用 {self.presets[index].display_name} 默认接口"
+            else self._tr(
+                "dialog.ai.default_endpoint",
+                provider=self.presets[index].display_name,
+            )
         )
         self.model.setEditText(config.model)
         self.timeout.setValue(int(config.timeout))
@@ -242,9 +307,10 @@ class ProviderDialog(QDialog):
     def config(self) -> ProviderConfig:
         preset = self.preset()
         if preset.api_key_required and not self.api_key.text():
-            raise ValueError("该提供商需要 API Key")
+            raise ValueError(self._tr("dialog.ai.provider_requires_key"))
         return ProviderConfig(
-            name=self.name.text() or f"{preset.display_name} 默认配置",
+            name=self.name.text()
+            or self._tr("dialog.ai.default_config_name", provider=preset.display_name),
             provider_type=preset.provider_type,
             base_url=self.base_url.text(),
             model=self.model.currentText(),

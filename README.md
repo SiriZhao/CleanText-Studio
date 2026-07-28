@@ -41,7 +41,7 @@
 </p>
 
 <div align="center">
-  <img src="assets/screenshots/v1.6.0/01-main-light.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
+  <img src="assets/screenshots/v1.6.0/locale-main-en.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
 > **Current source tag:** v1.6.0 · **Published desktop platform:** Windows x64 · **Basic cleanup:** local-first
@@ -52,10 +52,6 @@ CleanText Studio helps turn copied pages, notes, and AI-assisted drafts into edi
 - **Keep formulas editable:** detect supported LaTeX, normalize it safely, and emit native Word OMML equations.
 - **Keep control local:** basic cleanup, preview, and export work on-device; optional AI refinement is explicitly user initiated.
 - **Keep review in the loop:** inspect Text mode or Preview mode before exporting.
-
-<div align="center">
-  <img src="assets/demo.gif" alt="CleanText Studio workflow: source, cleanup, result, and export" width="900">
-</div>
 
 ## ✨ Features
 
@@ -164,17 +160,21 @@ When AI refinement is used, the selected provider receives only the material req
 ## Screenshots
 
 <div align="center">
-  <img src="assets/screenshots/v1.6.0/02-main-dark.png" alt="CleanText Studio dark theme" width="48%">
-  <img src="assets/screenshots/v1.6.0/07-settings.png" alt="CleanText Studio cleaning settings" width="48%">
+  <img src="assets/screenshots/v1.6.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
+  <img src="assets/screenshots/v1.6.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
+  <img src="assets/screenshots/v1.6.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v1.6.0/05-table-export.png" alt="Structured table preview in CleanText Studio" width="48%">
-  <img src="assets/screenshots/v1.6.0/06-word-export.png" alt="Word export workflow in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v1.6.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v1.6.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
+  <img src="assets/screenshots/v1.6.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v1.6.0/08-about.png" alt="About CleanText Studio dialog" width="48%">
+  <img src="assets/screenshots/v1.6.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
+  <img src="assets/screenshots/v1.6.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
+  <img src="assets/screenshots/v1.6.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
 </div>
 
 All screenshots are captured from the real Qt application with public sample content. They contain no API key, private path, browser window, or generated mockup.
@@ -182,6 +182,8 @@ All screenshots are captured from the real Qt application with public sample con
 ## Download for Windows
 
 CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) as the source of truth for published installers, portable ZIP files, release notes, and SHA256 checksums.
+
+**[Latest release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
 | Package | Best for | Notes |
 | --- | --- | --- |
@@ -198,6 +200,13 @@ Choose the installer when you want normal Windows integration, a Start-menu entr
 ### Portable version
 
 Choose the portable ZIP when you want a self-contained folder. Extract it to a writable location and keep the extracted files together.
+
+
+Published release filenames:
+
+- `CleanText-Studio-v1.6.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v1.6.0-Windows-x64-Portable.zip`
+- `SHA256SUMS.txt`
 
 ### Verify a download
 
@@ -262,10 +271,10 @@ The table and supported formula remain structured in Preview and DOCX export.
 
 Markdown tables become structured table blocks. Preview mode displays a table, and DOCX export writes a native Word table with a header row and content-aware widths.
 
-For formulas, CleanText Studio protects supported math while surrounding prose is cleaned. v1.6.0 specifically improves bare LaTeX expressions embedded in prose, lists, and table cells. Its verification index exported 15 native OMath elements with no supported LaTeX command residue in `word/document.xml`.
+For formulas, CleanText Studio protects supported math while surrounding prose is cleaned. v1.6.0 specifically improves expressions embedded in prose, lists, and table cells. The opinion-dynamics regression maps 172 source math nodes to 172 Preview and DOCX nodes with no dropped, duplicated, moved, failure-marker, or supported raw-LaTeX nodes.
 
 <div align="center">
-  <img src="assets/screenshots/v1.6.0/03-before-after-light.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
+  <img src="assets/screenshots/v1.6.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
 </div>
 
 ### Table workflow

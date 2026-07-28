@@ -12,6 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+
+**[최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
@@ -21,12 +23,12 @@
 > **현재 릴리스: v1.6.0 · Windows x64 · 기본적으로 로컬 우선**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe"><strong>설치 프로그램 다운로드</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip"><strong>휴대용 ZIP 다운로드</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt">SHA256 체크섬</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>설치 프로그램 다운로드</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>휴대용 ZIP 다운로드</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0">SHA256 체크섬</a>
 </p>
 
-![CleanText Studio 영어 인터페이스](assets/screenshots/v1.6.0/01-main-light.png)
+![CleanText Studio 영어 인터페이스](assets/screenshots/v1.6.0/locale-main-ko.png)
 
 CleanText Studio은 유용한 구조를 노이즈로 처리하지 않고 지저분하게 복사된 텍스트를 읽기 가능하고 편집 가능한 문서로 바꿉니다. 중복된 Markdown 및 장식을 제거하고 제목, 목록, 표 및 일반적인 수학 표기법을 복구한 다음 텍스트 보기, 구조화된 미리 보기 및 DOCX 또는 TXT 내보내기를 제공합니다. 기본 정리는 장치에서 수행됩니다. 선택적 AI 최적화는 사용자가 직접 구성한 API 공급자만 사용합니다.
 
@@ -43,9 +45,9 @@ CleanText Studio v1.6.0은 **Windows x64**용으로 출시되었습니다. 일�
 
 | 패키지 | 용도 | 다운로드 |
 | --- | --- | --- |
-| 설정 | 설치, 시작 메뉴 항목 및 제거 지원 | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe) |
-| 휴대용 | ZIP을 추출한 후 실행하십시오. 설치 없음 | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip) |
-| 검증 | 다운로드한 패키지 확인 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt) |
+| 설정 | 설치, 시작 메뉴 항목 및 제거 지원 | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+| 휴대용 | ZIP을 추출한 후 실행하십시오. 설치 없음 | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+| 검증 | 다운로드한 패키지 확인 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
 
 릴리스 페이지는 사용 가능한 파일의 정보 소스입니다: [CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0).
 
@@ -95,7 +97,7 @@ CleanText Studio v1.6.0은 **Windows x64**용으로 출시되었습니다. 일�
 
 Markdown 테이블은 구조화된 테이블 블록으로 구문 분석됩니다. 미리보기 모드는 테이블을 테이블로 표시하고 DOCX 내보내기는 고정된 동일 분할 대신 헤더 행, 읽을 수 있는 셀 내용, 테두리 및 콘텐츠에서 선택한 너비가 있는 기본 Word 테이블을 생성합니다. Markdown 구분 행, 잔여 강조 표식, 무의미한 빈 열 및 실수로 소프트 라인 분리는 활성 정리 설정에서 허용하는 경우 내보내기 전에 정리됩니다.
 
-![구조화된 테이블 미리보기](assets/screenshots/v1.6.0/05-table-export.png)
+![구조화된 테이블 미리보기](assets/screenshots/v1.6.0/04-table-preview-en.png)
 
 ### 수학 공식 및 편집 가능한 Word 방정식
 
@@ -103,7 +105,8 @@ Markdown 테이블은 구조화된 테이블 블록으로 구문 분석됩니다
 
 복잡한 사용자 정의 매크로는 자동으로 삭제되지 않습니다. 수식이 지원되는 변환 범위를 벗어나면 애플리케이션은 읽을 수 있는 대체를 유지하고 이를 내보내기 품질 정보에 보고합니다.
 
-![수식 인식 미리보기](assets/screenshots/v1.6.0/06-word-export.png)
+![수식 인식 미리보기](assets/screenshots/v1.6.0/05-formula-preview-en.png)
+![Microsoft Word의 편집 가능한 수식](assets/screenshots/v1.6.0/06-word-export-en.png)
 
 ### 텍스트 모드 및 미리보기 모드
 
@@ -111,7 +114,9 @@ Markdown 테이블은 구조화된 테이블 블록으로 구문 분석됩니다
 
 ## 전후다음의 간략한 예는 유용한 콘텐츠를 보존하면서 청소하도록 설계된 잔류물의 종류를 보여줍니다.
 
-**원천**```markdown
+**원천**
+
+```markdown
 ### **Project notes** ✨
 ---
 Read the **draft** first.
@@ -124,7 +129,11 @@ Read the **draft** first.
 | Formula | \( E = mc^2 \) |
 
 https://example.com/reference
-```**결과 개념**```text
+```
+
+**결과 개념**
+
+```text
 Project notes
 
 Read the draft first.
@@ -133,9 +142,9 @@ Read the draft first.
 • Remove decorative labels
 
 The table and E = mc² formula remain structured in Preview and DOCX export.
-`
+```
 
-![소스 및 정리된 결과](assets/screenshots/v1.6.0/03-before-after-light.png)
+![소스 및 정리된 결과](assets/screenshots/v1.6.0/03-before-after-en.png)
 
 ## 내보내기 형식
 
@@ -157,7 +166,8 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 밝은 테마와 어두운 테마는 동일한 패널, 컨트롤, 포커스 및 둥근 표면 시스템을 공유합니다. 애플리케이션은 가능한 경우 법적 시스템 글꼴 대체를 사용합니다. Apple PingFang 파일을 번들로 묶지 **않습니다**.
 
-![어두운 테마와 둥근 표면](assets/screenshots/v1.6.0/07-settings.png)
+![어두운 테마와 둥근 표면](assets/screenshots/v1.6.0/02-main-dark-en.png)
+![CleanText Studio 정리 설정](assets/screenshots/v1.6.0/07-settings-en.png)
 
 ## 선택적 AI 최적화(BYOK)
 
@@ -165,7 +175,7 @@ AI 최적화는 선택 사항입니다. 기본 정리, 미리보기, TXT 내보�
 
 DeepSeek 및 설치된 애플리케이션 구성에 의해 노출되는 기타 공급자는 AI 설정 대화 상자를 통해 선택할 수 있습니다. 공급자 및 모델 식별자는 번역된 표시 라벨과 별도로 유지됩니다. 민감한 자료를 보내기 전에 제공업체의 자체 데이터 약관을 검토하세요.
 
-![AI 구성](assets/screenshots/v1.6.0/07-settings.png)
+![AI 구성](assets/screenshots/v1.6.0/08-ai-config-en.png)
 
 ## 빠른 시작
 
@@ -211,7 +221,9 @@ Windows SmartScreen은 서명되지 않았거나 평판이 낮은 새 빌드에 
 
 ## 기술 스택 및 프로젝트 아키텍처
 
-CleanText Studio은 인터페이스용 PySide6, 쓰기용 python-docx, 휴대용 패키징용 PyInstaller, Windows 설치 프로그램용 Inno Setup, 품질 검사용 pytest/Ruff/mypy를 사용하는 Python 데스크톱 애플리케이션입니다. 정리 및 문서 블록 모델은 프레젠테이션 레이어 아래에 위치하므로 텍스트, 미리 보기 및 내보내기가 동일한 정규화된 구조를 사용할 수 있습니다.```text
+CleanText Studio은 인터페이스용 PySide6, 쓰기용 python-docx, 휴대용 패키징용 PyInstaller, Windows 설치 프로그램용 Inno Setup, 품질 검사용 pytest/Ruff/mypy를 사용하는 Python 데스크톱 애플리케이션입니다. 정리 및 문서 블록 모델은 프레젠테이션 레이어 아래에 위치하므로 텍스트, 미리 보기 및 내보내기가 동일한 정규화된 구조를 사용할 수 있습니다.
+
+```text
 src/cleantext_studio/
 ├── app.py                 # desktop window and presentation wiring
 ├── cleaners/              # stable text-cleaning pipeline
@@ -223,16 +235,24 @@ src/cleantext_studio/
 assets/                    # icon, screenshots, and packaged resources
 scripts/                   # validation, screenshot, and Windows-build helpers
 tests/                     # unit, GUI, integration, and regression checks
-```## 소스에서 실행
+```
 
-다음 명령은 PowerShell의 저장소 개발 레이아웃과 일치합니다.```powershell
+## 소스에서 실행
+
+다음 명령은 PowerShell의 저장소 개발 레이아웃과 일치합니다.
+
+```powershell
 git clone https://github.com/SiriZhao/CleanText-Studio.git
 cd CleanText-Studio
 py -3.12 -m venv .venv
 .\.venv\Scripts\pip install -e ".[dev]"
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\python -m cleantext_studio.main
-```## 테스트 및 빌드```powershell
+```
+
+## 테스트 및 빌드
+
+```powershell
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\ruff check .
 .\.venv\Scripts\mypy src/cleantext_studio
@@ -242,14 +262,20 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python scripts/check_screenshot_quality.py
 .\.venv\Scripts\python scripts/verify_cleaning_freeze.py
 .\scripts\build_windows.ps1
-```Windows 빌드는 현재 아티팩트, 체크섬 및 릴리스 노트를 `dist/`에 기록합니다. 빌드 출력은 의도적으로 저장소에 커밋되지 않습니다.
+```
+
+Windows 빌드는 현재 아티팩트, 체크섬 및 릴리스 노트를 `dist/`에 기록합니다. 빌드 출력은 의도적으로 저장소에 커밋되지 않습니다.
 
 ## 릴리스 아티팩트 및 SHA256 확인
 
-각 릴리스는 설치 실행 파일, Portable ZIP, `SHA256SUMS.txt` 및 사용 가능한 경우 릴리스 노트를 제공합니다. PowerShell에서 다운로드한 아티팩트를 게시된 체크섬과 비교합니다.```powershell
+각 릴리스는 설치 실행 파일, Portable ZIP, `SHA256SUMS.txt` 및 사용 가능한 경우 릴리스 노트를 제공합니다. PowerShell에서 다운로드한 아티팩트를 게시된 체크섬과 비교합니다.
+
+```powershell
 Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
-```## 국제화 및 번역 기여
+```
+
+## 국제화 및 번역 기여
 
 공식 로케일 카탈로그는 `zh_CN`, `zh_TW`, `en_US`, `ja_JP`, `ko_KR`, `es_ES`, `fr_FR`, `de_DE`, `pt_BR`, `ru_RU`, `ar` 및 `hi_IN`. 용어 변경을 제안하기 전에 [docs/TRANSLATION_GLOSSARY.md](docs/TRANSLATION_GLOSSARY.md) 및 [docs/README_TRANSLATION_STATUS.md](docs/README_TRANSLATION_STATUS.md)를 참조하세요. 커뮤니티 번역 검토를 환영합니다. 이 저장소는 모든 문서 번역이 원어민의 검토를 받았다고 주장하지 않습니다.
 

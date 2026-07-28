@@ -12,6 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+
+**[Dernière version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
@@ -21,12 +23,12 @@
 > **Version actuelle : v1.6.0 · Windows x64 · local d'abord par défaut**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe"><strong>Télécharger le programme d'installation</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip"><strong>Télécharger le ZIP portable</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt">SHA256 sommes de contrôle</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>Télécharger le programme d'installation</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>Télécharger le ZIP portable</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0">SHA256 sommes de contrôle</a>
 </p>
 
-![CleanText Studio interface anglaise](assets/screenshots/v1.6.0/01-main-light.png)
+![CleanText Studio interface anglaise](assets/screenshots/v1.6.0/locale-main-fr.png)
 
 CleanText Studio transforme le texte copié en désordre en un document lisible et modifiable sans traiter la structure utile comme du bruit. Il supprime les Markdown et la décoration redondants, récupère les titres, les listes, les tableaux et la notation mathématique courante, puis vous offre une vue texte, un aperçu structuré et une exportation DOCX ou TXT. Un nettoyage de base est effectué sur l'appareil ; L'optimisation facultative de l'IA utilise uniquement un fournisseur API que vous configurez vous-même.
 
@@ -43,9 +45,9 @@ CleanText Studio v1.6.0 est publié pour **Windows x64**. Choisissez le programm
 
 | Forfait | Utilisation prévue | Télécharger |
 | --- | --- | --- |
-| Configuration | Prise en charge de l'installation, de l'entrée du menu Démarrer et de la désinstallation | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe) |
-| Portable | Exécuter après avoir extrait le ZIP ; pas d'installation | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip) |
-| Vérification | Vérifiez le package téléchargé | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt) |
+| Configuration | Prise en charge de l'installation, de l'entrée du menu Démarrer et de la désinstallation | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+| Portable | Exécuter après avoir extrait le ZIP ; pas d'installation | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+| Vérification | Vérifiez le package téléchargé | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
 
 La page de version est la source de vérité pour les fichiers disponibles : [CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0).
 
@@ -95,7 +97,7 @@ La gestion des liens peut conserver Markdown, conserver uniquement le texte à a
 
 Les tables Markdown sont analysées en blocs de tables structurés. Le mode Aperçu affiche le tableau sous forme de tableau et l'exportation DOCX crée un tableau Word natif avec une ligne d'en-tête, un contenu de cellule lisible, des bordures et des largeurs choisies dans le contenu plutôt qu'une répartition égale fixe. Les lignes de séparation Markdown, les marqueurs d'accentuation résiduels, les colonnes vides sans signification et les sauts de ligne accidentels sont nettoyés avant l'exportation lorsque les paramètres de nettoyage actifs le permettent.
 
-![Aperçu du tableau structuré](assets/screenshots/v1.6.0/05-table-export.png)
+![Aperçu du tableau structuré](assets/screenshots/v1.6.0/04-table-preview-en.png)
 
 ### Formules mathématiques et équations Word modifiables
 
@@ -103,7 +105,8 @@ Les délimiteurs communs en ligne et d'affichage LaTeX, les expressions mathéma
 
 Les macros personnalisées complexes ne sont pas ignorées en silence. Lorsqu'une formule se situe en dehors de la plage de conversion prise en charge, l'application conserve une solution de secours lisible et la signale dans les informations sur la qualité de l'exportation.
 
-![Aperçu compatible avec les formules](assets/screenshots/v1.6.0/06-word-export.png)
+![Aperçu compatible avec les formules](assets/screenshots/v1.6.0/05-formula-preview-en.png)
+![Équations modifiables dans Microsoft Word](assets/screenshots/v1.6.0/06-word-export-en.png)
 
 ### Mode texte et mode aperçu
 
@@ -111,7 +114,9 @@ Le mode texte est utile pour examiner le résultat brut normalisé. Le mode Aper
 
 ## Avant et aprèsL'exemple compact suivant montre le type de résidus que l'application est conçue pour nettoyer tout en préservant le contenu utile.
 
-**Source**```markdown
+**Source**
+
+```markdown
 ### **Project notes** ✨
 ---
 Read the **draft** first.
@@ -124,7 +129,11 @@ Read the **draft** first.
 | Formula | \( E = mc^2 \) |
 
 https://example.com/reference
-```**Concept de résultat**```text
+```
+
+**Concept de résultat**
+
+```text
 Project notes
 
 Read the draft first.
@@ -133,9 +142,9 @@ Read the draft first.
 • Remove decorative labels
 
 The table and E = mc² formula remain structured in Preview and DOCX export.
-`
+```
 
-![Source et résultat nettoyé](assets/screenshots/v1.6.0/03-before-after-light.png)
+![Source et résultat nettoyé](assets/screenshots/v1.6.0/03-before-after-en.png)
 
 ##Formats d'exportation
 
@@ -157,7 +166,8 @@ L'interface de bureau propose le chinois simplifié, le chinois traditionnel, l'
 
 Les thèmes clairs et sombres partagent le même système de panneau, de contrôle, de mise au point et de surface arrondie. L'application utilise des polices de secours légales du système lorsqu'elles sont disponibles ; il ne regroupe **pas** les fichiers Apple PingFang.
 
-![Thème sombre et surfaces arrondies](assets/screenshots/v1.6.0/07-settings.png)
+![Thème sombre et surfaces arrondies](assets/screenshots/v1.6.0/02-main-dark-en.png)
+![Réglages de nettoyage de CleanText Studio](assets/screenshots/v1.6.0/07-settings-en.png)
 
 ## Optimisation facultative de l'IA (BYOK)
 
@@ -165,7 +175,7 @@ L'optimisation de l'IA est facultative. Le nettoyage de base, l'aperçu, l'expor
 
 DeepSeek et d'autres fournisseurs exposés par la configuration de l'application installée peuvent être sélectionnés via la boîte de dialogue des paramètres AI. Les identifiants du fournisseur et du modèle restent distincts des étiquettes d'affichage traduites. Consultez les propres conditions de données du fournisseur avant d’envoyer du matériel sensible.
 
-![Configuration IA](assets/screenshots/v1.6.0/07-settings.png)
+![Configuration IA](assets/screenshots/v1.6.0/08-ai-config-en.png)
 
 ## Démarrage rapide
 
@@ -211,7 +221,9 @@ Windows SmartScreen peut afficher un avertissement de réputation pour une nouve
 
 ## Pile technique et architecture du projet
 
-CleanText Studio est une application de bureau Python utilisant PySide6 pour l'interface, python-docx pour l'écriture de DOCX, PyInstaller pour l'empaquetage portable, Inno Setup pour l'installateur Windows et pytest/Ruff/mypy pour les contrôles de qualité. Le modèle de nettoyage et de bloc de documents se situe sous la couche de présentation, permettant au texte, à l'aperçu et à l'exportation d'utiliser la même structure normalisée.```text
+CleanText Studio est une application de bureau Python utilisant PySide6 pour l'interface, python-docx pour l'écriture de DOCX, PyInstaller pour l'empaquetage portable, Inno Setup pour l'installateur Windows et pytest/Ruff/mypy pour les contrôles de qualité. Le modèle de nettoyage et de bloc de documents se situe sous la couche de présentation, permettant au texte, à l'aperçu et à l'exportation d'utiliser la même structure normalisée.
+
+```text
 src/cleantext_studio/
 ├── app.py                 # desktop window and presentation wiring
 ├── cleaners/              # stable text-cleaning pipeline
@@ -223,16 +235,24 @@ src/cleantext_studio/
 assets/                    # icon, screenshots, and packaged resources
 scripts/                   # validation, screenshot, and Windows-build helpers
 tests/                     # unit, GUI, integration, and regression checks
-```## Exécuter à partir des sources
+```
 
-Les commandes suivantes correspondent à la disposition de développement du référentiel sur PowerShell.```powershell
+## Exécuter à partir des sources
+
+Les commandes suivantes correspondent à la disposition de développement du référentiel sur PowerShell.
+
+```powershell
 git clone https://github.com/SiriZhao/CleanText-Studio.git
 cd CleanText-Studio
 py -3.12 -m venv .venv
 .\.venv\Scripts\pip install -e ".[dev]"
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\python -m cleantext_studio.main
-```## Tester et construire```powershell
+```
+
+## Tester et construire
+
+```powershell
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\ruff check .
 .\.venv\Scripts\mypy src/cleantext_studio
@@ -242,14 +262,20 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python scripts/check_screenshot_quality.py
 .\.venv\Scripts\python scripts/verify_cleaning_freeze.py
 .\scripts\build_windows.ps1
-```La version Windows écrit ses artefacts, sommes de contrôle et notes de version actuels dans `dist/`. La sortie de la build n’est intentionnellement pas validée dans le référentiel.
+```
+
+La version Windows écrit ses artefacts, sommes de contrôle et notes de version actuels dans `dist/`. La sortie de la build n’est intentionnellement pas validée dans le référentiel.
 
 ## Libération des artefacts et vérification SHA256
 
-Chaque version fournit l'exécutable d'installation, Portable ZIP, `SHA256SUMS.txt` et les notes de version lorsqu'elles sont disponibles. Dans PowerShell, comparez un artefact téléchargé avec la somme de contrôle publiée :```powershell
+Chaque version fournit l'exécutable d'installation, Portable ZIP, `SHA256SUMS.txt` et les notes de version lorsqu'elles sont disponibles. Dans PowerShell, comparez un artefact téléchargé avec la somme de contrôle publiée :
+
+```powershell
 Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
-```## Contributions à l'internationalisation et à la traduction
+```
+
+## Contributions à l'internationalisation et à la traduction
 
 Les catalogues locaux officiels sont `zh_CN`, `zh_TW`, `en_US`, `ja_JP`, `ko_KR`, `es_ES`, `fr_FR`, `de_DE`, `pt_BR`, `ru_RU`, `ar` et `hi_IN`. Voir [docs/TRANSLATION_GLOSSARY.md](docs/TRANSLATION_GLOSSARY.md) et [docs/README_TRANSLATION_STATUS.md](docs/README_TRANSLATION_STATUS.md) avant de proposer des modifications terminologiques. La révision des traductions par la communauté est la bienvenue ; ce référentiel ne prétend pas que chaque traduction de documentation a été révisée par un locuteur natif.
 
@@ -327,6 +353,6 @@ Voir [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) pour les avis de dépend
 
 ## Licence
 
-CleanText Studio est disponible sous la [MIT License](LICENCE).
+CleanText Studio est disponible sous la [MIT License](LICENSE).
 
 > Les contributions de la communauté pour relire cette traduction sont bienvenues.

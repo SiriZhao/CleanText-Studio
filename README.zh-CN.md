@@ -12,6 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+
+**[最新版本](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
@@ -21,12 +23,12 @@
 > **当前版本：v1.6.0 · Windows x64 · 默认本地优先**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe"><strong>下载安装程序</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip"><strong>下载便携式 ZIP</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt">SHA256 校验和</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>下载安装程序</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>下载便携式 ZIP</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0">SHA256 校验和</a>
 </p>
 
-![CleanText Studio 英文界面](assets/screenshots/v1.6.0/01-main-light.png)
+![CleanText Studio 英文界面](assets/screenshots/v1.6.0/locale-main-zh-CN.png)
 
 CleanText Studio 将杂乱的复制文本转换为可读、可编辑的文档，而不将有用的结构视为噪音。它删除多余的 Markdown 和装饰，恢复标题、列表、表格和常见数学符号，然后为您提供文本视图、结构化预览以及 DOCX 或 TXT 导出。对设备进行基本清理；可选的 AI 优化仅使用您自己配置的 API 提供程序。
 
@@ -43,9 +45,9 @@ CleanText Studio v1.6.0 已针对 **Windows x64** 发布。选择正常的每用
 
 |套餐 |预期用途 |下载 |
 | --- | --- | --- |
-|设置 |安装、开始菜单条目和卸载支持 | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Setup.exe) |
-|便携式|解压ZIP后运行；无需安装| [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/CleanText-Studio-v1.6.0-Windows-x64-Portable.zip) |
-|验证|检查下载的包 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/download/v1.6.0/SHA256SUMS.txt) |
+|设置 |安装、开始菜单条目和卸载支持 | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+|便携式|解压ZIP后运行；无需安装| [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+|验证|检查下载的包 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
 
 发布页面是可用文件的真实来源：[CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0)。
 
@@ -102,7 +104,7 @@ v1.6.0 将清洗阶段保护下来的内容统一转换为带类型的 `Document
 
 Markdown 表被解析为结构化表块。预览模式将表格显示为表格，DOCX 导出创建一个本机 Word 表格，其中包含标题行、可读单元格内容、边框和从内容中选择的宽度，而不是固定的等分割。如果活动清理设置允许，则在导出之前会清理 Markdown 分隔符行、残留强调标记、无意义的空列和意外的软换行符。
 
-![结构化表预览](assets/screenshots/v1.6.0/05-table-export.png)
+![结构化表预览](assets/screenshots/v1.6.0/04-table-preview-en.png)
 
 ### 数学公式和可编辑的 Word 方程
 
@@ -110,7 +112,8 @@ Markdown 表被解析为结构化表块。预览模式将表格显示为表格�
 
 复杂的自定义宏不会被默默地丢弃。当公式超出支持的转换范围时，应用程序会保留可读的回退并在导出质量信息中报告它。
 
-![公式感知预览](assets/screenshots/v1.6.0/06-word-export.png)
+![公式感知预览](assets/screenshots/v1.6.0/05-formula-preview-en.png)
+![Microsoft Word 中的可编辑公式](assets/screenshots/v1.6.0/06-word-export-en.png)
 
 ### 文本模式和预览模式
 
@@ -118,7 +121,9 @@ Markdown 表被解析为结构化表块。预览模式将表格显示为表格�
 
 ## 之前和之后以下紧凑的示例显示了该应用程序旨在清除的残留物类型，同时保留有用的内容。
 
-**来源**```markdown
+**来源**
+
+```markdown
 ### **Project notes** ✨
 ---
 Read the **draft** first.
@@ -131,7 +136,11 @@ Read the **draft** first.
 | Formula | \( E = mc^2 \) |
 
 https://example.com/reference
-```**结果概念**```text
+```
+
+**结果概念**
+
+```text
 Project notes
 
 Read the draft first.
@@ -140,9 +149,9 @@ Read the draft first.
 • Remove decorative labels
 
 The table and E = mc² formula remain structured in Preview and DOCX export.
-`
+```
 
-![来源和清理结果](assets/screenshots/v1.6.0/03-before-after-light.png)
+![来源和清理结果](assets/screenshots/v1.6.0/03-before-after-en.png)
 
 ## 导出格式
 
@@ -164,7 +173,8 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 浅色和深色主题共享相同的面板、控制、焦点和圆形表面系统。应用程序使用法律系统字体后备（如果可用）；它**不**捆绑 Apple PingFang 文件。
 
-![深色主题和圆形表面](assets/screenshots/v1.6.0/07-settings.png)
+![深色主题和圆形表面](assets/screenshots/v1.6.0/02-main-dark-en.png)
+![CleanText Studio 清理设置](assets/screenshots/v1.6.0/07-settings-en.png)
 
 ## 可选的AI优化（BYOK）
 
@@ -172,7 +182,7 @@ AI优化是可选的。基本清理、预览、TXT 导出和 DOCX 导出无需�
 
 可以通过 AI 设置对话框选择 DeepSeek 和已安装的应用程序配置公开的其他提供程序。提供者和模型标识符与翻译的显示标签保持分离。在发送敏感材料之前，请查看提供商自己的数据条款。
 
-![AI配置](assets/screenshots/v1.6.0/07-settings.png)
+![AI配置](assets/screenshots/v1.6.0/08-ai-config-en.png)
 
 ## 快速开始
 
@@ -218,7 +228,9 @@ Windows SmartScreen 可以针对新的未签名或低信誉版本显示信誉警
 
 ## 技术栈和项目架构
 
-CleanText Studio 是一个 Python 桌面应用程序，使用 PySide6 作为界面，使用 python-docx 进行 DOCX 编写，使用 PyInstaller 进行便携式打包，使用 Inno Setup 进行 Windows 安装程序，使用 pytest/Ruff/mypy 进行质量检查。清理和文档块模型位于表示层下方，允许文本、预览和导出使用相同的标准化结构。```text
+CleanText Studio 是一个 Python 桌面应用程序，使用 PySide6 作为界面，使用 python-docx 进行 DOCX 编写，使用 PyInstaller 进行便携式打包，使用 Inno Setup 进行 Windows 安装程序，使用 pytest/Ruff/mypy 进行质量检查。清理和文档块模型位于表示层下方，允许文本、预览和导出使用相同的标准化结构。
+
+```text
 src/cleantext_studio/
 ├── app.py                 # desktop window and presentation wiring
 ├── cleaners/              # stable text-cleaning pipeline
@@ -230,16 +242,24 @@ src/cleantext_studio/
 assets/                    # icon, screenshots, and packaged resources
 scripts/                   # validation, screenshot, and Windows-build helpers
 tests/                     # unit, GUI, integration, and regression checks
-```## 从源代码运行
+```
 
-以下命令与 PowerShell 上的存储库的开发布局相匹配。```powershell
+## 从源代码运行
+
+以下命令与 PowerShell 上的存储库的开发布局相匹配。
+
+```powershell
 git clone https://github.com/SiriZhao/CleanText-Studio.git
 cd CleanText-Studio
 py -3.12 -m venv .venv
 .\.venv\Scripts\pip install -e ".[dev]"
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\python -m cleantext_studio.main
-```## 测试和构建```powershell
+```
+
+## 测试和构建
+
+```powershell
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\ruff check .
 .\.venv\Scripts\mypy src/cleantext_studio
@@ -249,14 +269,20 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python scripts/check_screenshot_quality.py
 .\.venv\Scripts\python scripts/verify_cleaning_freeze.py
 .\scripts\build_windows.ps1
-```Windows 构建将其当前工件、校验和和发行说明写入 `dist/`。构建输出故意不提交到存储库。
+```
+
+Windows 构建将其当前工件、校验和和发行说明写入 `dist/`。构建输出故意不提交到存储库。
 
 ## 发布工件和 SHA256 验证
 
-每个版本都提供安装程序可执行文件、可移植 ZIP、`SHA256SUMS.txt` 和发行说明（如果有）。在 PowerShell 中，将下载的工件与发布的校验和进行比较：```powershell
+每个版本都提供安装程序可执行文件、可移植 ZIP、`SHA256SUMS.txt` 和发行说明（如果有）。在 PowerShell 中，将下载的工件与发布的校验和进行比较：
+
+```powershell
 Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
-```## 国际化和翻译贡献
+```
+
+## 国际化和翻译贡献
 
 官方语言环境目录为 `zh_CN`、`zh_TW`、`en_US`、`ja_JP`、`ko_KR`、`es_ES`、`fr_FR`、`de_DE`、`pt_BR`、`ru_RU`、`ar` 和`hi_IN`。在建议术语更改之前，请参阅 [docs/TRANSLATION_GLOSSARY.md](docs/TRANSLATION_GLOSSARY.md) 和 [docs/README_TRANSLATION_STATUS.md](docs/README_TRANSLATION_STATUS.md)。欢迎社区翻译评审；该存储库并不声称每个文档翻译都经过了母语人士的审查。
 
