@@ -1,5 +1,46 @@
 # Changelog
 
+## 2.0.0 - 2026-08-08
+
+### Added
+
+- Add script-aware line joining and sentence-boundary handling for Latin,
+  Cyrillic, Arabic, Devanagari, CJK, and Hangul text.
+- Add confidence-based heading and table detection, including Markdown, tab,
+  and aligned-text table sources.
+- Add a native-order DOCX source adapter that preserves interleaved
+  paragraphs, tables, links, lists, formatting, and document direction.
+- Add multilingual regression fixtures and Unicode/protected-span invariants
+  across all twelve supported interface languages.
+
+### Improved
+
+- Normalize Unicode conservatively without changing protected code, formulas,
+  URLs, or meaningful script-specific characters.
+- Use one validated document tree for Preview and DOCX export, including native
+  Word tables, editable OMML equations, hyperlinks, and RTL paragraphs.
+- Replace user-visible cleaner audit strings with locale-neutral machine IDs
+  and make optional AI prompts preserve the source language and untrusted-data
+  boundary.
+- Rebuild all twelve localized project homepages and capture the v2.0.0
+  showcase from the real Qt application and Microsoft Word.
+
+### Fixed
+
+- Avoid merging structural boundaries or complete sentences in multilingual
+  documents.
+- Preserve formula delimiters and protected spans during residual detection.
+- Prevent low-confidence prose from being promoted to headings or tables.
+- Keep DOCX blocks in their original document order instead of appending all
+  tables after all paragraphs.
+
+### Compatibility
+
+- FormulaShield, the Math AST and OMML renderer, Markdown table parsing,
+  DocumentTree, Preview, the DOCX renderer, and the GUI remain supported.
+- Basic cleaning remains local-first; optional AI optimization still requires a
+  provider configured explicitly by the user.
+
 ## 1.6.0 - 2026-07-22
 
 ### Added

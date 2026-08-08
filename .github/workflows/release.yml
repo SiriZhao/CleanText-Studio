@@ -35,17 +35,22 @@ jobs:
         run: |
           $version = python -c "from cleantext_studio import __version__; print(__version__)"
           @("Portable.zip", "Setup.exe") | ForEach-Object {
-            if (!(Test-Path "dist/release/CleanText-Studio-v$version-Windows-x64-$_")) { throw "Missing $_" }
+            if (!(Test-Path "dist/release/v$version/CleanText-Studio-v$version-Windows-x64-$_")) { throw "Missing $_" }
           }
-          if (!(Test-Path "dist/release/SHA256SUMS.txt")) { throw "Missing SHA256SUMS.txt" }
+          if (!(Test-Path "dist/release/v$version/SHA256SUMS.txt")) { throw "Missing SHA256SUMS.txt" }
           $process = Start-Process 'dist/CleanText Studio/CleanText Studio.exe' -PassThru
           Start-Sleep -Seconds 5
           if ($process.HasExited) { throw "Packaged application exited unexpectedly" }
           Stop-Process -Id $process.Id
       - uses: actions/upload-artifact@v4
-        with: {name: windows-release, path: dist/release/*}
+        with:
+          name: windows-release
+          path: dist/release/v${{ steps.package.outputs.version }}/*
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.package.outputs.version }}
-          files: 'dist/release/*'
-          generate_release_notes: true
+          body_path: release-notes.md
+          files: |
+            dist/release/v${{ steps.package.outputs.version }}/CleanText-Studio-v${{ steps.package.outputs.version }}-Windows-x64-Setup.exe
+            dist/release/v${{ steps.package.outputs.version }}/CleanText-Studio-v${{ steps.package.outputs.version }}-Windows-x64-Portable.zip
+            dist/release/v${{ steps.package.outputs.version }}/SHA256SUMS.txt

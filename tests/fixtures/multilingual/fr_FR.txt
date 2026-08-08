@@ -1,0 +1,11 @@
+# Chapitre 1 Test de structure
+C'est une information
+utile pour le document.
+
+Lien : https://example.com/fr?q=1
+
+La formule $x^2+y^2=z^2$ reste intacte.
+
+| Élément | Valeur |
+| --- | --- |
+| Rayon | $r=2$ |

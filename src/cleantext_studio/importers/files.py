@@ -3,7 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from charset_normalizer import from_bytes
-from docx import Document
+
+from cleantext_studio.document.adapters.docx import DocxSourceAdapter
 
 
 def import_file(path: Path, max_mb: int = 20) -> str:
@@ -16,12 +17,5 @@ def import_file(path: Path, max_mb: int = 20) -> str:
             raise UnicodeError("无法识别文本编码")
         return str(match)
     if suffix == ".docx":
-        doc = Document(str(path))
-        parts: list[str] = []
-        for paragraph in doc.paragraphs:
-            parts.append(paragraph.text)
-        for table in doc.tables:
-            for row in table.rows:
-                parts.append("| " + " | ".join(cell.text for cell in row.cells) + " |")
-        return "\n".join(parts)
+        return DocxSourceAdapter().read(path)
     raise ValueError(f"不支持的文件类型：{suffix}")

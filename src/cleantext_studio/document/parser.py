@@ -105,6 +105,8 @@ class DocumentParser:
             ordered = block.type == TextBlockType.ORDERED_LIST_ITEM
             if is_list:
                 item = self._base(block, ListItemNode(NodeType.LIST_ITEM, children=self._runs(block)))
+                item.metadata["list_level"] = block.list_level or 0
+                item.metadata["list_marker"] = block.list_marker
                 if pending is None or pending.ordered != ordered:
                     pending = ListNode(NodeType.LIST, ordered=ordered)
                     children.append(pending)
@@ -216,7 +218,15 @@ class DocumentParser:
                     header=False,
                 )
             )
-        node = TableNode(NodeType.TABLE, rows, metadata={"table": data})
+        node = TableNode(
+            NodeType.TABLE,
+            rows,
+            metadata={
+                "table": data,
+                "source_type": data.source_type,
+                "confidence": data.confidence,
+            },
+        )
         return self._base(block, node)  # type: ignore[return-value]
 
     def _cell(self, cell: object, column: int, alignment: str) -> TableCellNode:

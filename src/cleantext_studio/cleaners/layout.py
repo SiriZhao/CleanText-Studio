@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+from cleantext_studio.document.scripts import is_sentence_complete, join_text
 from cleantext_studio.models import ParagraphBreakMode, TextBlock, TextBlockType
 
 STRUCTURAL = {
@@ -40,7 +41,7 @@ class ParagraphLayoutEngine:
             ) or (
                 mode == ParagraphBreakMode.SMART_SECTIONS
                 and previous.type == block.type == TextBlockType.PARAGRAPH
-                and not previous.text.endswith(("。", "！", "？", ".", "!", "?"))
+                and not is_sentence_complete(previous.text)
             ):
                 output[-1] = self._join(output[-1], block.text)
                 removed += 1
@@ -56,11 +57,4 @@ class ParagraphLayoutEngine:
 
     @staticmethod
     def _join(left: str, right: str) -> str:
-        if (
-            left[-1:].isascii()
-            and right[:1].isascii()
-            and left[-1:].isalnum()
-            and right[:1].isalnum()
-        ):
-            return left + " " + right
-        return left + right
+        return join_text(left, right)

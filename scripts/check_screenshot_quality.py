@@ -1,4 +1,4 @@
-"""Quality gate for the committed v1.6.0 README screenshot set."""
+"""Quality gate for the committed v2.0.0 README screenshot set."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageStat
 
 ROOT = Path(__file__).parents[1]
-SCREENSHOTS = ROOT / "assets" / "screenshots" / "v1.6.0"
+SCREENSHOTS = ROOT / "assets" / "screenshots" / "v2.0.0"
 README_FILES = sorted(ROOT.glob("README*.md"))
 MIN_BYTES = 20_000
 MIN_WIDTH = 1_600
@@ -67,7 +67,7 @@ def main() -> int:
     if missing:
         errors.append(f"missing screenshots: {sorted(missing)}")
     if unexpected:
-        errors.append(f"unapproved v1.6.0 screenshots: {sorted(unexpected)}")
+        errors.append(f"unapproved v2.0.0 screenshots: {sorted(unexpected)}")
 
     hashes: dict[str, list[str]] = defaultdict(list)
     for name in sorted(EXPECTED & found):
@@ -105,7 +105,7 @@ def main() -> int:
         errors.append(f"README references missing screenshots: {sorted(missing_references)}")
     unreferenced = found - references
     if unreferenced:
-        errors.append(f"unreferenced v1.6.0 screenshots: {sorted(unreferenced)}")
+        errors.append(f"unreferenced v2.0.0 screenshots: {sorted(unreferenced)}")
 
     if errors:
         raise SystemExit("Screenshot quality check failed:\n- " + "\n- ".join(errors))

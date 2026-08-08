@@ -20,14 +20,14 @@ HEROES = {
 }
 
 
-def test_readmes_reference_v160_assets() -> None:
+def test_readmes_reference_v200_assets() -> None:
     root = Path(__file__).parents[2]
     for name, hero in HEROES.items():
         path = root / name
         content = path.read_text(encoding="utf-8")
-        assert "v1.6.0" in content, path.name
-        assert "assets/screenshots/v1.6.0/" in content, path.name
-        assert f"assets/screenshots/v1.6.0/{hero}" in content, path.name
+        assert "v2.0.0" in content, path.name
+        assert "assets/screenshots/v2.0.0/" in content, path.name
+        assert f"assets/screenshots/v2.0.0/{hero}" in content, path.name
         assert "assets/screenshots/v1.5.2/" not in content, path.name
         assert "assets/screenshots/v1.5.0/" not in content, path.name
         assert "assets/screenshots/v1.4" not in content, path.name

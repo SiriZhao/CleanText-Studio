@@ -1,10 +1,10 @@
-directory: assets/screenshots/v1.6.0
+directory: assets/screenshots/v2.0.0
 hero:
-  en: 01-main-light.png
-  zh_cn: hero-main-zh-cn.png
+  en: locale-main-en.png
+  zh_cn: locale-main-zh-CN.png
 required:
-  - 03-before-after-light.png
-  - 05-table-export.png
-  - 06-word-export.png
-  - 07-settings.png
-  - 08-about.png
+  - 03-before-after-en.png
+  - 04-table-preview-en.png
+  - 05-formula-preview-en.png
+  - 06-word-export-en.png
+  - 07-settings-en.png

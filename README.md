@@ -41,10 +41,10 @@
 </p>
 
 <div align="center">
-  <img src="assets/screenshots/v1.6.0/locale-main-en.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
+  <img src="assets/screenshots/v2.0.0/locale-main-en.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Current source tag:** v1.6.0 · **Published desktop platform:** Windows x64 · **Basic cleanup:** local-first
+> **Current source tag:** v2.0.0 · **Published desktop platform:** Windows x64 · **Basic cleanup:** local-first
 
 CleanText Studio helps turn copied pages, notes, and AI-assisted drafts into editable documents without flattening their useful structure. It cleans presentation residue, recovers headings, lists, tables, and supported mathematical expressions, then exports polished DOCX or UTF-8 TXT files.
 
@@ -73,7 +73,7 @@ Choose whether short source wraps should become compact prose, remain separated 
 
 ## Document Structure Recovery Engine
 
-v1.6.0 turns the protected output of cleaning into one typed `DocumentTree`.
+v2.0.0 turns the protected output of cleaning into one typed `DocumentTree`.
 Text mode, document preview, structure reporting, and DOCX export consume that
 same tree, so tables and formulas are not independently re-detected by each
 output path.
@@ -87,7 +87,7 @@ output path.
 
 The complex regression fixture contains 33 headings, 20 Markdown tables, 160
 data rows, 1,221 table cells including headers, and 39 formula nodes. The
-v1.6.0 parity gate verifies the same 20 tables, 180 table rows, 1,221 cells and
+v2.0.0 parity gate verifies the same 20 tables, 180 table rows, 1,221 cells and
 39 editable OMML equations in the generated DOCX, with zero supported LaTeX
 residue. Unsupported or malformed custom expressions remain reviewable and are
 reported; CleanText Studio does not claim complete LaTeX coverage.
@@ -160,28 +160,28 @@ When AI refinement is used, the selected provider receives only the material req
 ## Screenshots
 
 <div align="center">
-  <img src="assets/screenshots/v1.6.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
-  <img src="assets/screenshots/v1.6.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
-  <img src="assets/screenshots/v1.6.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
+  <img src="assets/screenshots/v2.0.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
+  <img src="assets/screenshots/v2.0.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
+  <img src="assets/screenshots/v2.0.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v1.6.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
-  <img src="assets/screenshots/v1.6.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
-  <img src="assets/screenshots/v1.6.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v2.0.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v2.0.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
+  <img src="assets/screenshots/v2.0.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v1.6.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
-  <img src="assets/screenshots/v1.6.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
-  <img src="assets/screenshots/v1.6.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
+  <img src="assets/screenshots/v2.0.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
+  <img src="assets/screenshots/v2.0.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
+  <img src="assets/screenshots/v2.0.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
 </div>
 
 All screenshots are captured from the real Qt application with public sample content. They contain no API key, private path, browser window, or generated mockup.
 
 ## Download for Windows
 
-CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) as the source of truth for published installers, portable ZIP files, release notes, and SHA256 checksums.
+CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) as the source of truth for published installers, portable ZIP files, release notes, and SHA256 checksums.
 
 **[Latest release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -191,7 +191,7 @@ CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](http
 | **Portable ZIP** | A self-contained folder | Extract first, then run the executable; no separate Python install. |
 | **SHA256SUMS.txt** | Download verification | Compare your downloaded package before installation. |
 
-> The v1.6.0 source tag is available. The release page states which package assets are currently published; this README intentionally does not fabricate direct download links for draft or incomplete releases.
+> The v2.0.0 source tag is available. The release page states which package assets are currently published; this README intentionally does not fabricate direct download links for draft or incomplete releases.
 
 ### Installer
 
@@ -204,14 +204,14 @@ Choose the portable ZIP when you want a self-contained folder. Extract it to a w
 
 Published release filenames:
 
-- `CleanText-Studio-v1.6.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v1.6.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.0.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.0.0-Windows-x64-Portable.zip`
 - `SHA256SUMS.txt`
 
 ### Verify a download
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -271,10 +271,10 @@ The table and supported formula remain structured in Preview and DOCX export.
 
 Markdown tables become structured table blocks. Preview mode displays a table, and DOCX export writes a native Word table with a header row and content-aware widths.
 
-For formulas, CleanText Studio protects supported math while surrounding prose is cleaned. v1.6.0 specifically improves expressions embedded in prose, lists, and table cells. The opinion-dynamics regression maps 172 source math nodes to 172 Preview and DOCX nodes with no dropped, duplicated, moved, failure-marker, or supported raw-LaTeX nodes.
+For formulas, CleanText Studio protects supported math while surrounding prose is cleaned. v2.0.0 specifically improves expressions embedded in prose, lists, and table cells. The opinion-dynamics regression maps 172 source math nodes to 172 Preview and DOCX nodes with no dropped, duplicated, moved, failure-marker, or supported raw-LaTeX nodes.
 
 <div align="center">
-  <img src="assets/screenshots/v1.6.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
+  <img src="assets/screenshots/v2.0.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
 </div>
 
 ### Table workflow

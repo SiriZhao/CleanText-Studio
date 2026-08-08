@@ -109,6 +109,8 @@ class TableData:
     caption: str | None = None
     header_cells: list[TableCellData] = field(default_factory=list)
     cell_rows: list[list[TableCellData]] = field(default_factory=list)
+    source_type: str = "markdown"
+    confidence: float = 1.0
 
     @property
     def column_count(self) -> int:
@@ -224,7 +226,7 @@ class ResidualWarning:
     excerpt: str
     column: int = 1
     severity: str = "warning"
-    suggestion: str = "再次清理或检查该位置"
+    suggestion: str = "review_required"
     block_id: str = ""
 
     @property

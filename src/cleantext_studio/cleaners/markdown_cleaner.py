@@ -41,7 +41,10 @@ class MarkdownCleaner:
             line = line[match.end() :]
         line = re.sub(
             r"!\[([^]]*)]\(([^)]+)\)",
-            lambda m: f"[图片：{m.group(1)}]" if m.group(1) else "[图片]",
+            # The cleaner must not inject UI-language prose into user text.
+            # Markdown alt text is the semantic fallback; presentation layers
+            # may localize an image label when they still have an ImageNode.
+            lambda m: m.group(1) or m.group(2),
             line,
         )
         links_processed = len(re.findall(r"(?<!!)\[([^]]+)]\(([^)]+)\)", line))

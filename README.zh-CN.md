@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
 
 **[最新版本](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -20,15 +20,15 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **当前版本：v1.6.0 · Windows x64 · 默认本地优先**
+> **当前版本：v2.0.0 · Windows x64 · 默认本地优先**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>下载安装程序</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>下载便携式 ZIP</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0">SHA256 校验和</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>下载安装程序</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>下载便携式 ZIP</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0">SHA256 校验和</a>
 </p>
 
-![CleanText Studio 英文界面](assets/screenshots/v1.6.0/locale-main-zh-CN.png)
+![CleanText Studio 英文界面](assets/screenshots/v2.0.0/locale-main-zh-CN.png)
 
 CleanText Studio 将杂乱的复制文本转换为可读、可编辑的文档，而不将有用的结构视为噪音。它删除多余的 Markdown 和装饰，恢复标题、列表、表格和常见数学符号，然后为您提供文本视图、结构化预览以及 DOCX 或 TXT 导出。对设备进行基本清理；可选的 AI 优化仅使用您自己配置的 API 提供程序。
 
@@ -41,15 +41,15 @@ CleanText Studio 将杂乱的复制文本转换为可读、可编辑的文档，
 
 ## 下载 Windows
 
-CleanText Studio v1.6.0 已针对 **Windows x64** 发布。选择正常的每用户安装的安装程序，或者当您希望从提取的文件夹运行时选择便携式 ZIP。这两个包都不需要单独安装 Python。
+CleanText Studio v2.0.0 已针对 **Windows x64** 发布。选择正常的每用户安装的安装程序，或者当您希望从提取的文件夹运行时选择便携式 ZIP。这两个包都不需要单独安装 Python。
 
 |套餐 |预期用途 |下载 |
 | --- | --- | --- |
-|设置 |安装、开始菜单条目和卸载支持 | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
-|便携式|解压ZIP后运行；无需安装| [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
-|验证|检查下载的包 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+|设置 |安装、开始菜单条目和卸载支持 | [CleanText-Studio-v2.0.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+|便携式|解压ZIP后运行；无需安装| [CleanText-Studio-v2.0.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+|验证|检查下载的包 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
 
-发布页面是可用文件的真实来源：[CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0)。
+发布页面是可用文件的真实来源：[CleanText Studio v2.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0)。
 
 ## CleanText Studio 的作用
 
@@ -71,14 +71,14 @@ CleanText Studio v1.6.0 已针对 **Windows x64** 发布。选择正常的每用
 
 ## 智能文档结构恢复引擎
 
-v1.6.0 将清洗阶段保护下来的内容统一转换为带类型的 `DocumentTree`。文本模式、文档预览、结构报告和 DOCX 导出消费同一棵树，表格与公式不会在不同输出路径中被重复识别。
+v2.0.0 将清洗阶段保护下来的内容统一转换为带类型的 `DocumentTree`。文本模式、文档预览、结构报告和 DOCX 导出消费同一棵树，表格与公式不会在不同输出路径中被重复识别。
 
 - 标题、段落、列表、引用和代码块保留明确节点类型。
 - 表格行、列和单元格保留结构；单元格可包含文本与公式子节点。
 - 行内公式和块级公式携带同一个数学 AST，并优先导出为可编辑 Word OMML。
 - 节点保存稳定 ID、来源范围、校验警告和明确的降级信息。
 
-真实复杂回归文档包含 33 个标题、20 张 Markdown 表格、160 个数据行、1,221 个含表头单元格和 39 个公式节点。v1.6.0 一致性检查在 DOCX 中验证了相同的 20 张表格、180 个含表头行、1,221 个单元格和 39 个可编辑 OMML 公式，支持范围内的 LaTeX 残留为 0。无法支持或格式错误的自定义表达式会进入可审查的降级路径并显示在结构报告中；项目不宣称完整支持所有 LaTeX。
+真实复杂回归文档包含 33 个标题、20 张 Markdown 表格、160 个数据行、1,221 个含表头单元格和 39 个公式节点。v2.0.0 一致性检查在 DOCX 中验证了相同的 20 张表格、180 个含表头行、1,221 个单元格和 39 个可编辑 OMML 公式，支持范围内的 LaTeX 残留为 0。无法支持或格式错误的自定义表达式会进入可审查的降级路径并显示在结构报告中；项目不宣称完整支持所有 LaTeX。
 
 ### 标题和列表
 
@@ -104,7 +104,7 @@ v1.6.0 将清洗阶段保护下来的内容统一转换为带类型的 `Document
 
 Markdown 表被解析为结构化表块。预览模式将表格显示为表格，DOCX 导出创建一个本机 Word 表格，其中包含标题行、可读单元格内容、边框和从内容中选择的宽度，而不是固定的等分割。如果活动清理设置允许，则在导出之前会清理 Markdown 分隔符行、残留强调标记、无意义的空列和意外的软换行符。
 
-![结构化表预览](assets/screenshots/v1.6.0/04-table-preview-en.png)
+![结构化表预览](assets/screenshots/v2.0.0/04-table-preview-en.png)
 
 ### 数学公式和可编辑的 Word 方程
 
@@ -112,8 +112,8 @@ Markdown 表被解析为结构化表块。预览模式将表格显示为表格�
 
 复杂的自定义宏不会被默默地丢弃。当公式超出支持的转换范围时，应用程序会保留可读的回退并在导出质量信息中报告它。
 
-![公式感知预览](assets/screenshots/v1.6.0/05-formula-preview-en.png)
-![Microsoft Word 中的可编辑公式](assets/screenshots/v1.6.0/06-word-export-en.png)
+![公式感知预览](assets/screenshots/v2.0.0/05-formula-preview-en.png)
+![Microsoft Word 中的可编辑公式](assets/screenshots/v2.0.0/06-word-export-en.png)
 
 ### 文本模式和预览模式
 
@@ -151,7 +151,7 @@ Read the draft first.
 The table and E = mc² formula remain structured in Preview and DOCX export.
 ```
 
-![来源和清理结果](assets/screenshots/v1.6.0/03-before-after-en.png)
+![来源和清理结果](assets/screenshots/v2.0.0/03-before-after-en.png)
 
 ## 导出格式
 
@@ -173,8 +173,8 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 浅色和深色主题共享相同的面板、控制、焦点和圆形表面系统。应用程序使用法律系统字体后备（如果可用）；它**不**捆绑 Apple PingFang 文件。
 
-![深色主题和圆形表面](assets/screenshots/v1.6.0/02-main-dark-en.png)
-![CleanText Studio 清理设置](assets/screenshots/v1.6.0/07-settings-en.png)
+![深色主题和圆形表面](assets/screenshots/v2.0.0/02-main-dark-en.png)
+![CleanText Studio 清理设置](assets/screenshots/v2.0.0/07-settings-en.png)
 
 ## 可选的AI优化（BYOK）
 
@@ -182,7 +182,7 @@ AI优化是可选的。基本清理、预览、TXT 导出和 DOCX 导出无需�
 
 可以通过 AI 设置对话框选择 DeepSeek 和已安装的应用程序配置公开的其他提供程序。提供者和模型标识符与翻译的显示标签保持分离。在发送敏感材料之前，请查看提供商自己的数据条款。
 
-![AI配置](assets/screenshots/v1.6.0/08-ai-config-en.png)
+![AI配置](assets/screenshots/v2.0.0/08-ai-config-en.png)
 
 ## 快速开始
 
@@ -278,7 +278,7 @@ Windows 构建将其当前工件、校验和和发行说明写入 `dist/`。构�
 每个版本都提供安装程序可执行文件、可移植 ZIP、`SHA256SUMS.txt` 和发行说明（如果有）。在 PowerShell 中，将下载的工件与发布的校验和进行比较：
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

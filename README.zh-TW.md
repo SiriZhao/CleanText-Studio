@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
 
 **[最新版本](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -20,15 +20,15 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **目前版本：v1.6.0 · Windows x64 · 預設本地優先**
+> **目前版本：v2.0.0 · Windows x64 · 預設本地優先**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>下載安裝程式</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>下載便攜式 ZIP</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0">SHA256 校驗與</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>下載安裝程式</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>下載便攜式 ZIP</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0">SHA256 校驗與</a>
 </p>
 
-![CleanText Studio 英文介面](assets/screenshots/v1.6.0/locale-main-zh-TW.png)
+![CleanText Studio 英文介面](assets/screenshots/v2.0.0/locale-main-zh-TW.png)
 
 CleanText Studio 將雜亂的複製文字轉換為可讀、可編輯的文檔，而不將有用的結構視為噪音。它刪除多餘的 Markdown 和裝飾，恢復標題、列表、表格和常見數學符號，然後為您提供文字視圖、結構化預覽以及 DOCX 或 TXT 匯出。對設備進行基本清理；可選的 AI 最佳化僅使用您自己配置的 API 提供者。
 
@@ -41,15 +41,15 @@ CleanText Studio 將雜亂的複製文字轉換為可讀、可編輯的文檔，
 
 ## 下載 Windows
 
-CleanText Studio v1.6.0 已針對 **Windows x64** 發布。選擇正常的每個使用者安裝的安裝程序，或當您希望從提取的資料夾運行時選擇便攜式 ZIP。這兩個包都不需要單獨安裝 Python。
+CleanText Studio v2.0.0 已針對 **Windows x64** 發布。選擇正常的每個使用者安裝的安裝程序，或當您希望從提取的資料夾運行時選擇便攜式 ZIP。這兩個包都不需要單獨安裝 Python。
 
 |套餐 |預期用途 |下載 |
 | --- | --- | --- |
-|設定 |安裝、開始功能表項目和卸載支援 | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
-|便攜式|解壓縮ZIP後運作；無需安裝| [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
-|驗證|檢查下載的套件 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+|設定 |安裝、開始功能表項目和卸載支援 | [CleanText-Studio-v2.0.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+|便攜式|解壓縮ZIP後運作；無需安裝| [CleanText-Studio-v2.0.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+|驗證|檢查下載的套件 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
 
-發布頁面是可用文件的真實來源：[CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0)。
+發布頁面是可用文件的真實來源：[CleanText Studio v2.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0)。
 
 ## CleanText Studio 的作用
 
@@ -97,7 +97,7 @@ CleanText Studio v1.6.0 已針對 **Windows x64** 發布。選擇正常的每個
 
 Markdown 表被解析為結構化表塊。預覽模式將表格顯示為表格，DOCX 匯出建立一個本機 Word 表格，其中包含標題行、可讀儲存格內容、邊框和從內容中選擇的寬度，而不是固定的等分割。如果活動清理設定允許，則在匯出之前會清理 Markdown 分隔符號行、殘留強調標記、無意義的空列和意外的軟換行符。
 
-![結構化表預覽](assets/screenshots/v1.6.0/04-table-preview-en.png)
+![結構化表預覽](assets/screenshots/v2.0.0/04-table-preview-en.png)
 
 ### 數學公式和可編輯的 Word 方程
 
@@ -105,8 +105,8 @@ Markdown 表被解析為結構化表塊。預覽模式將表格顯示為表格�
 
 複雜的自訂巨集不會被默默地丟棄。當公式超出支援的轉換範圍時，應用程式會保留可讀的回退並在匯出品質資訊中報告它。
 
-![公式感知預覽](assets/screenshots/v1.6.0/05-formula-preview-en.png)
-![Microsoft Word 中的可編輯公式](assets/screenshots/v1.6.0/06-word-export-en.png)
+![公式感知預覽](assets/screenshots/v2.0.0/05-formula-preview-en.png)
+![Microsoft Word 中的可編輯公式](assets/screenshots/v2.0.0/06-word-export-en.png)
 
 ### 文字模式與預覽模式
 
@@ -144,7 +144,7 @@ Read the draft first.
 The table and E = mc² formula remain structured in Preview and DOCX export.
 ```
 
-![來源與清理結果](assets/screenshots/v1.6.0/03-before-after-en.png)
+![來源與清理結果](assets/screenshots/v2.0.0/03-before-after-en.png)
 
 ## 匯出格式
 
@@ -166,8 +166,8 @@ The table and E = mc² formula remain structured in Preview and DOCX export.
 
 淺色和深色主題共享相同的面板、控制、焦點和圓形表面系統。應用程式使用法律系統字體後備（如果可用）；它**不**捆綁 Apple PingFang 檔案。
 
-![深色主題和圓形表面](assets/screenshots/v1.6.0/02-main-dark-en.png)
-![CleanText Studio 清理設定](assets/screenshots/v1.6.0/07-settings-en.png)
+![深色主題和圓形表面](assets/screenshots/v2.0.0/02-main-dark-en.png)
+![CleanText Studio 清理設定](assets/screenshots/v2.0.0/07-settings-en.png)
 
 ## 可選的AI優化（BYOK）
 
@@ -175,7 +175,7 @@ AI優化是可選的。基本清理、預覽、TXT 匯出和 DOCX 匯出無需�
 
 可透過 AI 設定對話方塊選擇 DeepSeek 和已安裝的應用程式設定公開的其他提供者。提供者和模型標識符與翻譯的顯示標籤保持分離。在發送敏感資料之前，請查看提供者自己的資料條款。
 
-![AI配置](assets/screenshots/v1.6.0/08-ai-config-en.png)
+![AI配置](assets/screenshots/v2.0.0/08-ai-config-en.png)
 
 ## 快速開始
 
@@ -271,7 +271,7 @@ Windows 建置將其目前工件、校驗和和發行說明寫入 `dist/`。建�
 每個版本都提供安裝程式可執行檔、可移植 ZIP、`SHA256SUMS.txt` 和發行說明（如果有）。在 PowerShell 中，將下載的工件與發佈的校驗和進行比較：
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

@@ -17,11 +17,22 @@ PATTERNS = (
     ("trailing_space", re.compile(r"[ \t]+$")),
     (
         "instructional_label",
-        re.compile(
-            r"^\s*(?:填写|输入|点击|打开|进入|选择|上传|等待|确认|保存|提交|访问|登录)\s*[：:]\s*$"
-        ),
+        re.compile(r"^\s*(?:填写|输入|点击|打开|进入|选择|上传|等待|确认|保存|提交|访问|登录)\s*[：:]\s*$"),
     ),
 )
+
+
+def _unmatched_math_delimiter(text: str) -> bool:
+    escaped = False
+    dollars = 0
+    for character in text:
+        if escaped:
+            escaped = False
+        elif character == "\\":
+            escaped = True
+        elif character == "$":
+            dollars += 1
+    return dollars % 2 == 1 or text.count(r"\(") != text.count(r"\)") or text.count(r"\[") != text.count(r"\]")
 
 
 def detect_residuals(text: str) -> list[ResidualWarning]:
@@ -42,7 +53,9 @@ def detect_residuals(text: str) -> list[ResidualWarning]:
             if emoji.emoji_count(line):
                 warnings.append(ResidualWarning(number, "emoji", line[:120]))
     if re.search(r"\n{3,}", text):
-        warnings.append(ResidualWarning(1, "excess_blank_lines", "连续空行"))
+        warnings.append(ResidualWarning(1, "excess_blank_lines", ""))
+    if _unmatched_math_delimiter(text):
+        warnings.append(ResidualWarning(1, "unmatched_math_delimiter", ""))
     return warnings
 
 
@@ -75,7 +88,7 @@ def detect_block_residuals(blocks: list[TextBlock], rendered_text: str) -> list[
                         block.text[:120],
                         match.start() + 1,
                         "warning",
-                        "检查该结构或再次清理",
+                        "review_structure",
                         block.block_id,
                     )
                 )
@@ -88,5 +101,7 @@ def detect_block_residuals(blocks: list[TextBlock], rendered_text: str) -> list[
                     )
                 )
     if re.search(r"\n{3,}", rendered_text):
-        warnings.append(ResidualWarning(1, "excess_blank_lines", "连续空行"))
+        warnings.append(ResidualWarning(1, "excess_blank_lines", ""))
+    if _unmatched_math_delimiter(rendered_text):
+        warnings.append(ResidualWarning(1, "unmatched_math_delimiter", ""))
     return warnings

@@ -1,4 +1,4 @@
-"""Strict quality gate for the twelve committed v1.6.0 project homepages."""
+"""Strict quality gate for the twelve committed v2.0.0 project homepages."""
 
 from __future__ import annotations
 
@@ -22,12 +22,12 @@ README_HEROES = {
     "README.ar.md": "locale-main-ar.png",
     "README.hi.md": "locale-main-hi.png",
 }
-VERSION = "v1.6.0"
-RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"
+VERSION = "v2.0.0"
+RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"
 LATEST = "https://github.com/SiriZhao/CleanText-Studio/releases/latest"
 ARTIFACTS = {
-    "CleanText-Studio-v1.6.0-Windows-x64-Setup.exe",
-    "CleanText-Studio-v1.6.0-Windows-x64-Portable.zip",
+    "CleanText-Studio-v2.0.0-Windows-x64-Setup.exe",
+    "CleanText-Studio-v2.0.0-Windows-x64-Portable.zip",
     "SHA256SUMS.txt",
 }
 REQUIRED_SHARED_IMAGES = {
@@ -64,7 +64,7 @@ FORBIDDEN = {
 }
 IMAGE_RE = re.compile(
     r"(?:!\[[^\]]+\]\(|<img[^>]+src=[\"'])"
-    r"(assets/screenshots/v1\.6\.0/[^\"')>\s]+\.png)"
+    r"(assets/screenshots/v2\.0\.0/[^\"')>\s]+\.png)"
 )
 MARKDOWN_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)")
 HTML_LINK_RE = re.compile(r"<a[^>]+href=[\"']([^\"']+)[\"']")

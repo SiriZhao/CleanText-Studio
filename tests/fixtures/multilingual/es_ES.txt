@@ -1,0 +1,11 @@
+# Capítulo 1 Prueba de estructura
+Esta es información
+útil para el documento.
+
+Enlace: https://example.com/es?q=1
+
+La fórmula $x^2+y^2=z^2$ se conserva.
+
+| Elemento | Valor |
+| --- | --- |
+| Radio | $r=2$ |

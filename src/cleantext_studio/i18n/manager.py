@@ -9,6 +9,8 @@ from typing import Any
 
 from PySide6.QtCore import QLocale, QObject, QSettings, Qt, Signal
 
+from cleantext_studio.document.scripts import plural_category
+
 
 @dataclass(frozen=True, slots=True)
 class Language:
@@ -145,8 +147,15 @@ class I18nManager(QObject):
         catalog = self._catalogs.get(self._active, fallback)
         value = str(catalog.get(key, fallback.get(key, key)))
         if "count" in values:
-            plural_key = f"{key}.one" if int(values["count"]) == 1 else f"{key}.other"
-            value = str(catalog.get(plural_key, fallback.get(plural_key, value)))
+            category = plural_category(self._active, int(values["count"]))
+            plural_key = f"{key}.{category}"
+            other_key = f"{key}.other"
+            value = str(
+                catalog.get(
+                    plural_key,
+                    catalog.get(other_key, fallback.get(plural_key, fallback.get(other_key, value))),
+                )
+            )
         return value.format(**values)
 
     def direction(self) -> Qt.LayoutDirection:

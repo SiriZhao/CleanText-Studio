@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .ast import DocumentNode, DocumentTree, HeadingNode, NodeType
+from .ast import DocumentNode, DocumentTree, HeadingNode, ListNode, NodeType, TableNode
 
 
 class StructureRecoveryEngine:
@@ -11,6 +11,7 @@ class StructureRecoveryEngine:
     def recover(self, tree: DocumentTree) -> DocumentTree:
         previous_heading = 0
         repaired = 0
+        warning_count = 0
         for node in tree.children:
             if isinstance(node, HeadingNode):
                 target = max(1, min(node.level, previous_heading + 1 if previous_heading else 1))
@@ -19,7 +20,24 @@ class StructureRecoveryEngine:
                     node.level = target
                     repaired += 1
                 previous_heading = node.level
+                confidence = node.metadata.get("heading_confidence")
+                if isinstance(confidence, float) and confidence < 0.58:
+                    node.warnings.append("low_confidence_heading")
+                    warning_count += 1
+            elif isinstance(node, ListNode):
+                for item in node.children:
+                    level = item.metadata.get("list_level", 0)
+                    if not isinstance(level, int) or level < 0:
+                        item.metadata["list_level"] = 0
+                        item.warnings.append("invalid_list_level")
+                        repaired += 1
+            elif isinstance(node, TableNode):
+                confidence = node.metadata.get("confidence", 1.0)
+                if isinstance(confidence, float) and confidence < 0.8:
+                    node.warnings.append("low_confidence_table")
+                    warning_count += 1
         tree.metadata["structure_repairs"] = repaired
+        tree.metadata["structure_warnings"] = warning_count
         return tree
 
     @staticmethod

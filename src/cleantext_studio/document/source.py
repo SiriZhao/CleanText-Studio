@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .adapters import DocxSourceAdapter, MarkdownSourceAdapter, PlainTextSourceAdapter
+from .ast import DocumentTree
 
 
 @dataclass(slots=True, frozen=True)
@@ -13,6 +14,7 @@ class SourceDocument:
     text: str
     source_format: str
     name: str = ""
+    tree: DocumentTree | None = None
 
 
 class SourceAdapter:
@@ -20,7 +22,8 @@ class SourceAdapter:
         suffix = path.suffix.lower()
         if suffix == ".docx":
             docx_adapter = DocxSourceAdapter()
-            return SourceDocument(docx_adapter.read(path), docx_adapter.source_format, path.name)
+            tree = docx_adapter.read_tree(path)
+            return SourceDocument(docx_adapter._tree_text(tree), docx_adapter.source_format, path.name, tree)
         if suffix in {".md", ".markdown"}:
             markdown_adapter = MarkdownSourceAdapter()
             return SourceDocument(

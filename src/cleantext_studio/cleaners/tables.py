@@ -4,8 +4,8 @@ import re
 import emoji
 from bs4 import BeautifulSoup
 
+from cleantext_studio.document.tables import TableDetector, TableSourceType
 from cleantext_studio.math.protector import MathProtector, ProtectedMath
-from cleantext_studio.math.span_scanner import MathSpanScanner
 from cleantext_studio.models import (
     InlineRun,
     InlineRunType,
@@ -24,29 +24,7 @@ SEPARATOR_CELL = re.compile(r"^:?-+:?$")
 
 
 def split_row(line: str) -> list[str]:
-    value = line.strip().replace("｜", "|")
-    if value.startswith("|"):
-        value = value[1:]
-    if value.endswith("|"):
-        value = value[:-1]
-    math_ranges = [(item.source_start, item.source_end) for item in MathSpanScanner().scan(value)]
-    cells: list[str] = []
-    current: list[str] = []
-    index = 0
-    while index < len(value):
-        if value.startswith(r"\|", index):
-            current.append("|")
-            index += 2
-            continue
-        inside_math = any(start <= index < end for start, end in math_ranges)
-        if value[index] == "|" and not inside_math:
-            cells.append("".join(current).strip())
-            current = []
-        else:
-            current.append(value[index])
-        index += 1
-    cells.append("".join(current).strip())
-    return cells
+    return TableDetector.split_pipe_row(line)
 
 
 class TableCellCleaningPipeline:
@@ -154,10 +132,15 @@ class TableWidthPlanner:
         return [score / total for score in scores]
 
 
-def parse_table(lines: list[str]) -> TableData | None:
-    """Parse a Markdown table only when the second row is a valid separator."""
+def parse_table(lines: list[str], source_type: str | None = None) -> TableData | None:
+    """Parse a high-confidence detected table without changing cell ownership."""
     if len(lines) < 2:
         return None
+    kind = source_type or _infer_source_type(lines)
+    if kind == TableSourceType.HTML.value:
+        return _parse_html_table(lines)
+    if kind in {TableSourceType.TSV.value, TableSourceType.ALIGNED.value}:
+        return _parse_delimited_table(lines, kind)
     cleaner = TableCellCleaningPipeline()
     header_cells = [cleaner.clean_cell(cell) for cell in split_row(lines[0])]
     header = [cell.text for cell in header_cells]
@@ -196,11 +179,71 @@ def parse_table(lines: list[str]) -> TableData | None:
         malformed_rows,
         header_cells=header_cells,
         cell_rows=cell_rows,
+        source_type=TableSourceType.MARKDOWN.value,
+        confidence=1.0,
     )
     removed = TablePostProcessor().process(data)
     if removed:
         data.malformed_rows.append(-removed)
     return data
+
+
+def _infer_source_type(lines: list[str]) -> str:
+    if lines and "<table" in lines[0].casefold():
+        return TableSourceType.HTML.value
+    if lines and "\t" in lines[0]:
+        return TableSourceType.TSV.value
+    if lines and "|" not in lines[0] and "｜" not in lines[0]:
+        return TableSourceType.ALIGNED.value
+    return TableSourceType.MARKDOWN.value
+
+
+def _parse_delimited_table(lines: list[str], source_type: str) -> TableData | None:
+    splitter = (lambda value: value.split("\t")) if source_type == TableSourceType.TSV.value else (lambda value: re.split(r"\s{2,}", value.strip()))
+    rows = [[cell.strip() for cell in splitter(line)] for line in lines if line.strip()]
+    if len(rows) < 2 or len(rows[0]) < 2 or any(len(row) != len(rows[0]) for row in rows):
+        return None
+    cleaner = TableCellCleaningPipeline()
+    header_cells = [cleaner.clean_cell(cell) for cell in rows[0]]
+    cell_rows = [[cleaner.clean_cell(cell) for cell in row] for row in rows[1:]]
+    confidence = 0.98 if source_type == TableSourceType.TSV.value else 0.82
+    return TableData(
+        [cell.text for cell in header_cells],
+        [[cell.text for cell in row] for row in cell_rows],
+        ["left"] * len(header_cells),
+        "\n".join(lines),
+        header_cells=header_cells,
+        cell_rows=cell_rows,
+        source_type=source_type,
+        confidence=confidence,
+    )
+
+
+def _parse_html_table(lines: list[str]) -> TableData | None:
+    soup = BeautifulSoup("\n".join(lines), "html.parser")
+    row_tags = soup.find_all("tr")
+    raw_rows = [
+        [cell.get_text("\n", strip=True) for cell in row.find_all(["th", "td"], recursive=False)]
+        for row in row_tags
+    ]
+    if not raw_rows or len(raw_rows[0]) < 2:
+        return None
+    width = len(raw_rows[0])
+    if any(len(row) != width for row in raw_rows):
+        return None
+    cleaner = TableCellCleaningPipeline()
+    header_cells = [cleaner.clean_cell(cell) for cell in raw_rows[0]]
+    cell_rows = [[cleaner.clean_cell(cell) for cell in row] for row in raw_rows[1:]]
+    return TableData(
+        [cell.text for cell in header_cells],
+        [[cell.text for cell in row] for row in cell_rows],
+        ["left"] * width,
+        "\n".join(lines),
+        header_cells=header_cells,
+        cell_rows=cell_rows,
+        source_type=TableSourceType.HTML.value,
+        confidence=1.0,
+    )
 
 
 def consolidate_table_blocks(blocks: list[TextBlock]) -> list[TextBlock]:
@@ -215,7 +258,8 @@ def consolidate_table_blocks(blocks: list[TextBlock]) -> list[TextBlock]:
         while end < len(blocks) and blocks[end].type == TextBlockType.TABLE:
             end += 1
         group = blocks[index:end]
-        data = parse_table([block.text for block in group])
+        source_type = str(group[0].metadata.get("table_source_type", "markdown"))
+        data = parse_table([block.text for block in group], source_type)
         if data:
             first = group[0]
             first.text = data.source

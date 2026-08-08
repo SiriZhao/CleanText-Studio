@@ -1,7 +1,6 @@
 """Unified, compatibility-safe document structure recovery pipeline."""
 
 from .ast import DocumentNode, DocumentTree
-from .engine import SmartDocumentEngine
 from .parity import ParityRecord, parity_records
 from .parser import DocumentParser
 from .recovery import StructureRecoveryEngine
@@ -15,5 +14,4 @@ __all__ = [
     "parity_records",
     "StructureRecoveryEngine",
     "StructuralValidator",
-    "SmartDocumentEngine",
 ]

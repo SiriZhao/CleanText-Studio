@@ -1,4 +1,4 @@
-"""Capture the official v1.6.0 README images from the real Qt application.
+"""Capture the official v2.0.0 README images from the real Qt application.
 
 The script uses native Windows Qt rendering, the application's FontManager,
 the production cleaning pipeline, and public synthetic content.  It never
@@ -27,10 +27,10 @@ from cleantext_studio.models import CleanOptions, DocumentTemplate
 from cleantext_studio.theme import Theme
 
 ROOT = Path(__file__).parents[1]
-OUTPUT = ROOT / "assets" / "screenshots" / "v1.6.0"
-TEMP = ROOT / ".tmp" / "v1.6.0-screenshots"
+OUTPUT = ROOT / "assets" / "screenshots" / "v2.0.0"
+TEMP = ROOT / ".tmp" / "v2.0.0-screenshots"
 WINDOW_SIZE = (1920, 1080)
-DIALOG_SIZE = (960, 640)
+DIALOG_SIZE = WINDOW_SIZE
 MIN_BYTES = 20_000
 
 MAIN_SAMPLE = r"""# Structured research notes
@@ -161,6 +161,8 @@ def save_widget(
         painter = QPainter(pixmap)
         painter.drawPixmap(0, 0, grabbed)
         painter.end()
+    # PNG compression is lossless, so the default encoder preserves UI text
+    # without inflating each 4K capture to tens of megabytes.
     if not pixmap.save(str(path), "PNG"):
         raise RuntimeError(f"could not write {path}")
     window.hide()  # type: ignore[attr-defined]
@@ -187,8 +189,8 @@ def load_result(window: MainWindow, sample: str, app: QApplication, mode: int) -
 def capture_word_output(tree: object, path: Path) -> None:
     """Render a page image from a DOCX that Microsoft Word opened and exported."""
     TEMP.mkdir(parents=True, exist_ok=True)
-    docx = TEMP / "CleanText-Studio-v1.6.0-Word-example.docx"
-    pdf = TEMP / "CleanText-Studio-v1.6.0-Word-example.pdf"
+    docx = TEMP / "CleanText-Studio-v2.0.0-Word-example.docx"
+    pdf = TEMP / "CleanText-Studio-v2.0.0-Word-example.pdf"
     export_docx_tree(  # type: ignore[arg-type]
         tree,
         docx,
@@ -294,7 +296,12 @@ def main() -> int:
     capture_word_output(formula_result.document_tree, OUTPUT / "06-word-export-en.png")
 
     load_result(window, MAIN_SAMPLE, app, mode=0)
+    window.clean_instructional.setChecked(True)
+    window.math_output_mode.setCurrentIndex(1)
+    pump(app, 250)
     save_widget(window, OUTPUT / "07-settings-en.png", app)
+    window.clean_instructional.setChecked(False)
+    window.math_output_mode.setCurrentIndex(0)
 
     provider = ProviderDialog(window)
     provider.setWindowTitle(window.tr("ai.title"))
@@ -328,13 +335,13 @@ def main() -> int:
     window.apply_theme(Theme.LIGHT)
     for locale, filename in LOCALE_FILES.items():
         set_locale(window, locale, app)
-        load_result(window, SAMPLE_BY_LOCALE[locale], app, mode=1)
+        load_result(window, SAMPLE_BY_LOCALE[locale], app, mode=2 if locale == "en_US" else 1)
         save_widget(window, OUTPUT / filename, app)
 
     window.close()
     validate()
-    print(f"Captured {len(EXPECTED)} real v1.6.0 screenshots in {OUTPUT}")
-    print(f"Word source DOCX: {TEMP / 'CleanText-Studio-v1.6.0-Word-example.docx'}")
+    print(f"Captured {len(EXPECTED)} real v2.0.0 screenshots in {OUTPUT}")
+    print(f"Word source DOCX: {TEMP / 'CleanText-Studio-v2.0.0-Word-example.docx'}")
     return 0
 
 

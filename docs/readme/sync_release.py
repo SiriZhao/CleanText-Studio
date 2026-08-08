@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).parents[2]
-RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"
+RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"
 LATEST = "https://github.com/SiriZhao/CleanText-Studio/releases/latest"
 TRANSLATED_LICENSE_TARGETS = {
     "الترخيص",
@@ -178,20 +178,20 @@ def _ensure_latest_link(name: str, content: str) -> str:
 def _sync_localized(name: str, content: str) -> str:
     content = _repair_localized_markdown(content)
     content = content.replace(
-        "assets/screenshots/v1.6.0/01-main-light.png",
-        f"assets/screenshots/v1.6.0/{README_HEROES[name]}",
+        "assets/screenshots/v2.0.0/01-main-light.png",
+        f"assets/screenshots/v2.0.0/{README_HEROES[name]}",
         1,
     )
     content = content.replace(
-        "assets/screenshots/v1.6.0/05-table-export.png",
-        "assets/screenshots/v1.6.0/04-table-preview-en.png",
+        "assets/screenshots/v2.0.0/05-table-export.png",
+        "assets/screenshots/v2.0.0/04-table-preview-en.png",
     )
     content = content.replace(
-        "assets/screenshots/v1.6.0/03-before-after-light.png",
-        "assets/screenshots/v1.6.0/03-before-after-en.png",
+        "assets/screenshots/v2.0.0/03-before-after-light.png",
+        "assets/screenshots/v2.0.0/03-before-after-en.png",
     )
-    formula_old = "assets/screenshots/v1.6.0/06-word-export.png"
-    formula_new = "assets/screenshots/v1.6.0/05-formula-preview-en.png"
+    formula_old = "assets/screenshots/v2.0.0/06-word-export.png"
+    formula_new = "assets/screenshots/v2.0.0/05-formula-preview-en.png"
     content = content.replace(formula_old, formula_new)
     formula_line = next(
         (line for line in content.splitlines() if formula_new in line),
@@ -199,33 +199,33 @@ def _sync_localized(name: str, content: str) -> str:
     )
     word_line = (
         f"\n![{WORD_ALT[name]}]"
-        "(assets/screenshots/v1.6.0/06-word-export-en.png)"
+        "(assets/screenshots/v2.0.0/06-word-export-en.png)"
     )
     if formula_line and "06-word-export-en.png" not in content:
         content = content.replace(formula_line, formula_line + word_line, 1)
 
-    old_settings = "assets/screenshots/v1.6.0/07-settings.png"
+    old_settings = "assets/screenshots/v2.0.0/07-settings.png"
     content = content.replace(
         old_settings,
-        "assets/screenshots/v1.6.0/02-main-dark-en.png",
+        "assets/screenshots/v2.0.0/02-main-dark-en.png",
         1,
     )
     content = content.replace(
         old_settings,
-        "assets/screenshots/v1.6.0/08-ai-config-en.png",
+        "assets/screenshots/v2.0.0/08-ai-config-en.png",
         1,
     )
     dark_line = next(
         (
             line
             for line in content.splitlines()
-            if "assets/screenshots/v1.6.0/02-main-dark-en.png" in line
+            if "assets/screenshots/v2.0.0/02-main-dark-en.png" in line
         ),
         "",
     )
     settings_line = (
         f"\n![{SETTINGS_ALT[name]}]"
-        "(assets/screenshots/v1.6.0/07-settings-en.png)"
+        "(assets/screenshots/v2.0.0/07-settings-en.png)"
     )
     if dark_line and "07-settings-en.png" not in content:
         content = content.replace(dark_line, dark_line + settings_line, 1)
@@ -248,25 +248,25 @@ def _sync_english(content: str) -> str:
         (
             line
             for line in content.splitlines()
-            if "assets/screenshots/v1.6.0/04-table-preview-en.png" in line
+            if "assets/screenshots/v2.0.0/04-table-preview-en.png" in line
         ),
         "",
     )
     formula_line = (
-        '  <img src="assets/screenshots/v1.6.0/05-formula-preview-en.png" '
+        '  <img src="assets/screenshots/v2.0.0/05-formula-preview-en.png" '
         'alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">'
     )
     if table_line and "05-formula-preview-en.png" not in content:
         content = content.replace(table_line, table_line + "\n" + formula_line, 1)
     main_line = (
-        '  <img src="assets/screenshots/v1.6.0/01-main-light-en.png" '
+        '  <img src="assets/screenshots/v2.0.0/01-main-light-en.png" '
         'alt="CleanText Studio light theme document preview" width="48%">'
     )
     dark_line = next(
         (
             line
             for line in content.splitlines()
-            if "assets/screenshots/v1.6.0/02-main-dark-en.png" in line
+            if "assets/screenshots/v2.0.0/02-main-dark-en.png" in line
         ),
         "",
     )
@@ -276,25 +276,25 @@ def _sync_english(content: str) -> str:
         (
             line
             for line in content.splitlines()
-            if "assets/screenshots/v1.6.0/10-about-en.png" in line
+            if "assets/screenshots/v2.0.0/10-about-en.png" in line
         ),
         "",
     )
     dialogs = (
-        '  <img src="assets/screenshots/v1.6.0/08-ai-config-en.png" '
+        '  <img src="assets/screenshots/v2.0.0/08-ai-config-en.png" '
         'alt="AI provider configuration with no API Key entered" width="48%">\n'
-        '  <img src="assets/screenshots/v1.6.0/09-help-en.png" '
+        '  <img src="assets/screenshots/v2.0.0/09-help-en.png" '
         'alt="Localized CleanText Studio help dialog" width="48%">'
     )
     if about_line and "08-ai-config-en.png" not in content:
         content = content.replace(about_line, about_line + "\n" + dialogs, 1)
     artifact_block = (
         "\nPublished release filenames:\n\n"
-        "- `CleanText-Studio-v1.6.0-Windows-x64-Setup.exe`\n"
-        "- `CleanText-Studio-v1.6.0-Windows-x64-Portable.zip`\n"
+        "- `CleanText-Studio-v2.0.0-Windows-x64-Setup.exe`\n"
+        "- `CleanText-Studio-v2.0.0-Windows-x64-Portable.zip`\n"
         "- `SHA256SUMS.txt`\n"
     )
-    if "CleanText-Studio-v1.6.0-Windows-x64-Portable.zip" not in content:
+    if "CleanText-Studio-v2.0.0-Windows-x64-Portable.zip" not in content:
         anchor = "### Verify a download"
         content = content.replace(anchor, artifact_block + "\n" + anchor, 1)
     return content

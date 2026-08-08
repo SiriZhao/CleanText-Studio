@@ -10,6 +10,7 @@ from docx.document import Document as DocumentType
 from docx.enum.section import WD_ORIENT
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
@@ -17,6 +18,7 @@ from docx.shared import Cm, Pt
 from cleantext_studio.cleaners.tables import TableWidthPlanner
 from cleantext_studio.document.ast import DocumentNode, DocumentTree, NodeType
 from cleantext_studio.document.parser import DocumentParser
+from cleantext_studio.document.scripts import Script, ScriptContext
 from cleantext_studio.math import OMMLConverter
 from cleantext_studio.models import (
     DocumentTemplate,
@@ -69,10 +71,32 @@ def export_txt(text: str, path: Path, encoding: str = "utf-8", newline: str = "\
 
 
 def _font(run: object, name: str, size: float, bold: bool = False) -> None:
-    run.font.name = name  # type: ignore[attr-defined]
+    text = str(getattr(run, "text", ""))
+    context = ScriptContext.analyze(text)
+    scripts = set(context.dominant_scripts)
+    latin = "Aptos"
+    east_asia = name if scripts & {Script.HAN, Script.HIRAGANA, Script.KATAKANA, Script.HANGUL} else "Microsoft YaHei"
+    complex_script = "Nirmala UI" if Script.DEVANAGARI in scripts else "Arial"
+    run.font.name = latin  # type: ignore[attr-defined]
     run.font.size = Pt(size)  # type: ignore[attr-defined]
     run.font.bold = bold  # type: ignore[attr-defined]
-    run._element.rPr.rFonts.set(qn("w:eastAsia"), name)  # type: ignore[attr-defined]
+    fonts = run._element.get_or_add_rPr().get_or_add_rFonts()  # type: ignore[attr-defined]
+    fonts.set(qn("w:ascii"), latin)
+    fonts.set(qn("w:hAnsi"), latin)
+    fonts.set(qn("w:eastAsia"), east_asia)
+    fonts.set(qn("w:cs"), complex_script)
+    if context.rtl_required:
+        rtl = OxmlElement("w:rtl")
+        run._element.get_or_add_rPr().append(rtl)  # type: ignore[attr-defined]
+
+
+def _paragraph_direction(paragraph: object, text: str) -> None:
+    if not ScriptContext.analyze(text).rtl_required:
+        return
+    properties = paragraph._p.get_or_add_pPr()  # type: ignore[attr-defined]
+    if properties.find(qn("w:bidi")) is None:
+        properties.append(OxmlElement("w:bidi"))
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT  # type: ignore[attr-defined]
 
 
 class DocxRenderer:
@@ -115,10 +139,12 @@ class DocxRenderer:
         self._header_footer(doc)
         return doc
 
-    def _tree_node(self, doc: DocumentType, node: DocumentNode) -> None:
+    def _tree_node(
+        self, doc: DocumentType, node: DocumentNode, list_ordered: bool | None = None
+    ) -> None:
         if node.node_type == NodeType.LIST:
             for child in node.children:
-                self._tree_node(doc, child)
+                self._tree_node(doc, child, bool(getattr(node, "ordered", False)))
             return
         block = node.metadata.get("legacy_block")
         if isinstance(block, TextBlock):
@@ -129,8 +155,113 @@ class DocxRenderer:
             else:
                 self._paragraph(doc, block)
             return
+        if node.node_type == NodeType.TABLE:
+            self._ast_table(doc, node)
+            return
+        if node.node_type == NodeType.MATH_BLOCK:
+            paragraph = doc.add_paragraph()
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            self._ast_inline(paragraph, [node])
+            return
+        if node.node_type in {
+            NodeType.HEADING,
+            NodeType.PARAGRAPH,
+            NodeType.LIST_ITEM,
+            NodeType.QUOTE,
+        }:
+            style: str | None = None
+            if node.node_type == NodeType.HEADING:
+                style = f"Heading {min(9, max(1, int(getattr(node, 'level', 1))))}"
+            elif node.node_type == NodeType.LIST_ITEM:
+                style = "List Number" if list_ordered else "List Bullet"
+            elif node.node_type == NodeType.QUOTE:
+                style = "Quote"
+            paragraph = doc.add_paragraph(style=style)
+            self._ast_inline(paragraph, node.children)
+            _paragraph_direction(paragraph, node.normalized_text)
+            return
         for child in node.children:
             self._tree_node(doc, child)
+
+    def _ast_inline(self, paragraph: object, nodes: list[DocumentNode]) -> None:
+        for node in nodes:
+            if node.node_type == NodeType.TEXT_RUN:
+                run = paragraph.add_run(node.normalized_text)  # type: ignore[attr-defined]
+                _font(
+                    run,
+                    self.template.body_font,
+                    self.template.body_size,
+                    bool(node.metadata.get("bold")),
+                )
+                run.font.italic = bool(node.metadata.get("italic"))
+            elif node.node_type == NodeType.INLINE_MATH:
+                formula = node.metadata.get("math")
+                if formula is None:
+                    continue
+                expression = getattr(formula, "expression_source", "") or node.normalized_text
+                result = self.math_converter.convert(expression)
+                if result.converted and result.element is not None:
+                    paragraph._p.append(result.element)  # type: ignore[attr-defined]
+                    self.formulas_as_omml += 1
+                else:
+                    run = paragraph.add_run(result.fallback_text)  # type: ignore[attr-defined]
+                    _font(run, "Cambria Math", self.template.body_size)
+                    self.formulas_as_text += 1
+            elif node.node_type == NodeType.MATH_BLOCK:
+                formula = node.metadata.get("math")
+                expression = getattr(formula, "expression_source", "") or node.normalized_text
+                result = self.math_converter.convert(expression, display=True)
+                if result.converted and result.element is not None:
+                    paragraph._p.append(result.element)  # type: ignore[attr-defined]
+                    self.formulas_as_omml += 1
+                else:
+                    run = paragraph.add_run(result.fallback_text)  # type: ignore[attr-defined]
+                    _font(run, "Cambria Math", self.template.body_size)
+                    self.formulas_as_text += 1
+            elif node.node_type == NodeType.LINK:
+                self._hyperlink(paragraph, node)
+            else:
+                self._ast_inline(paragraph, node.children)
+
+    def _hyperlink(self, paragraph: object, node: DocumentNode) -> None:
+        target = str(getattr(node, "target", ""))
+        text = "".join(child.normalized_text for child in node.children) or node.normalized_text
+        if not target:
+            run = paragraph.add_run(text)  # type: ignore[attr-defined]
+            _font(run, self.template.body_font, self.template.body_size)
+            return
+        relationship = paragraph.part.relate_to(  # type: ignore[attr-defined]
+            target, RELATIONSHIP_TYPE.HYPERLINK, is_external=True
+        )
+        hyperlink = OxmlElement("w:hyperlink")
+        hyperlink.set(qn("r:id"), relationship)
+        run_element = OxmlElement("w:r")
+        text_element = OxmlElement("w:t")
+        text_element.text = text
+        run_element.append(text_element)
+        hyperlink.append(run_element)
+        paragraph._p.append(hyperlink)  # type: ignore[attr-defined]
+
+    def _ast_table(self, doc: DocumentType, node: DocumentNode) -> None:
+        rows = node.children
+        if not rows:
+            return
+        columns = max((len(row.children) for row in rows), default=0)
+        if columns == 0:
+            return
+        table = doc.add_table(rows=len(rows), cols=columns)
+        table.style = "Table Grid"
+        table.alignment = WD_TABLE_ALIGNMENT.CENTER
+        for row_index, row in enumerate(rows):
+            for column, cell_node in enumerate(row.children):
+                cell = table.cell(row_index, column)
+                cell.text = ""
+                for paragraph_index, paragraph_node in enumerate(cell_node.children):
+                    paragraph = cell.paragraphs[0] if paragraph_index == 0 else cell.add_paragraph()
+                    self._ast_inline(paragraph, paragraph_node.children or [paragraph_node])
+                    _paragraph_direction(paragraph, paragraph_node.normalized_text)
+                cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+        table.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
 
     def _paragraph(self, doc: DocumentType, block: TextBlock) -> None:
         heading_styles = {
@@ -174,6 +305,7 @@ class DocxRenderer:
                 is_heading,
             )
         paragraph.paragraph_format.line_spacing = self.template.line_spacing
+        _paragraph_direction(paragraph, text)
         if is_heading:
             paragraph.paragraph_format.keep_with_next = True
         elif block.type == TextBlockType.PARAGRAPH:
@@ -273,6 +405,7 @@ class DocxRenderer:
             margins.append(margin)
         cell_properties.append(margins)
         paragraph = cell.paragraphs[0]  # type: ignore[attr-defined]
+        _paragraph_direction(paragraph, data.text)
         runs = data.runs or [InlineRun(InlineRunType.TEXT, data.text)]
         for item in runs:
             if item.type == InlineRunType.INLINE_MATH and item.math is not None:

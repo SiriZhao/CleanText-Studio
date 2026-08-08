@@ -107,8 +107,8 @@ def translate_document(target: str, text: str) -> str:
         flags=re.DOTALL,
     )
     result = result.replace(
-        "assets/screenshots/v1.6.0/locale-main-en.png",
-        f"assets/screenshots/v1.6.0/{HERO_BY_LOCALE[target]}",
+        "assets/screenshots/v2.0.0/locale-main-en.png",
+        f"assets/screenshots/v2.0.0/{HERO_BY_LOCALE[target]}",
         1,
     )
     if target == "ar":

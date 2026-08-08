@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
 
 **[Neueste Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -20,15 +20,15 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **Aktuelle Version: v1.6.0 · Windows x64 · standardmäßig lokal zuerst**
+> **Aktuelle Version: v2.0.0 · Windows x64 · standardmäßig lokal zuerst**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>Installationsprogramm herunterladen</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0"><strong>Portable ZIP herunterladen</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0">SHA256 Prüfsummen</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>Installationsprogramm herunterladen</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>Portable ZIP herunterladen</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0">SHA256 Prüfsummen</a>
 </p>
 
-![CleanText Studio Englische Schnittstelle](assets/screenshots/v1.6.0/locale-main-de.png)
+![CleanText Studio Englische Schnittstelle](assets/screenshots/v2.0.0/locale-main-de.png)
 
 CleanText Studio verwandelt unordentlichen kopierten Text in ein lesbares, bearbeitbares Dokument, ohne nützliche Strukturen als Rauschen zu behandeln. Es entfernt überflüssige Markdown und Verzierungen, stellt Überschriften, Listen, Tabellen und allgemeine mathematische Notationen wieder her und bietet Ihnen dann eine Textansicht, eine strukturierte Vorschau und einen DOCX- oder TXT-Export. Auf dem Gerät wird eine Grundreinigung durchgeführt; Die optionale KI-Optimierung verwendet nur einen API-Anbieter, den Sie selbst konfigurieren.
 
@@ -41,15 +41,15 @@ CleanText Studio verwandelt unordentlichen kopierten Text in ein lesbares, bearb
 
 ## Herunterladen für Windows
 
-CleanText Studio v1.6.0 ist für **Windows x64** veröffentlicht. Wählen Sie das Installationsprogramm für eine normale Installation pro Benutzer oder wählen Sie die tragbare ZIP-Datei, wenn Sie die Ausführung aus einem extrahierten Ordner bevorzugen. Für keines der Pakete ist eine separate Python-Installation erforderlich.
+CleanText Studio v2.0.0 ist für **Windows x64** veröffentlicht. Wählen Sie das Installationsprogramm für eine normale Installation pro Benutzer oder wählen Sie die tragbare ZIP-Datei, wenn Sie die Ausführung aus einem extrahierten Ordner bevorzugen. Für keines der Pakete ist eine separate Python-Installation erforderlich.
 
 | Paket | Verwendungszweck | Herunterladen |
 | --- | --- | --- |
-| Einrichtung | Installation, Startmenüeintrag und Deinstallationsunterstützung | [CleanText-Studio-v1.6.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
-| Tragbar | Nach dem Extrahieren der ZIP-Datei ausführen; keine Installation | [CleanText-Studio-v1.6.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
-| Verifizierung | Überprüfen Sie das heruntergeladene Paket | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0) |
+| Einrichtung | Installation, Startmenüeintrag und Deinstallationsunterstützung | [CleanText-Studio-v2.0.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+| Tragbar | Nach dem Extrahieren der ZIP-Datei ausführen; keine Installation | [CleanText-Studio-v2.0.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+| Verifizierung | Überprüfen Sie das heruntergeladene Paket | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
 
-Die Release-Seite ist die Quelle der Wahrheit für verfügbare Dateien: [CleanText Studio v1.6.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v1.6.0).
+Die Release-Seite ist die Quelle der Wahrheit für verfügbare Dateien: [CleanText Studio v2.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0).
 
 ## Was CleanText Studio macht
 
@@ -97,7 +97,7 @@ Die Linkverarbeitung kann Markdown beibehalten, nur den Anzeigetext beibehalten 
 
 Markdown Tabellen werden in strukturierte Tabellenblöcke analysiert. Im Vorschaumodus wird die Tabelle als Tabelle angezeigt, und der DOCX-Export erstellt eine native Word-Tabelle mit einer Kopfzeile, lesbarem Zelleninhalt, Rändern und Breiten, die aus dem Inhalt ausgewählt werden, und nicht mit einer festen, gleichen Aufteilung. Markdown Trennzeilen, verbleibende Hervorhebungsmarkierungen, bedeutungslose leere Spalten und versehentliche weiche Zeilenumbrüche werden vor dem Export bereinigt, wenn die aktiven Bereinigungseinstellungen dies zulassen.
 
-![Strukturierte Tabellenvorschau](assets/screenshots/v1.6.0/04-table-preview-en.png)
+![Strukturierte Tabellenvorschau](assets/screenshots/v2.0.0/04-table-preview-en.png)
 
 ### Mathematische Formeln und bearbeitbare Word Gleichungen
 
@@ -105,8 +105,8 @@ Gängige Inline- und Anzeigetrennzeichen LaTeX, mathematische Unicode-Ausdrücke
 
 Komplexe benutzerdefinierte Makros werden nicht stillschweigend verworfen. Wenn eine Formel außerhalb des unterstützten Konvertierungsbereichs liegt, behält die Anwendung einen lesbaren Fallback bei und meldet dies in den Exportqualitätsinformationen.
 
-![Formelbasierte Vorschau](assets/screenshots/v1.6.0/05-formula-preview-en.png)
-![Bearbeitbare Formeln in Microsoft Word](assets/screenshots/v1.6.0/06-word-export-en.png)
+![Formelbasierte Vorschau](assets/screenshots/v2.0.0/05-formula-preview-en.png)
+![Bearbeitbare Formeln in Microsoft Word](assets/screenshots/v2.0.0/06-word-export-en.png)
 
 ### Textmodus und Vorschaumodus
 
@@ -144,7 +144,7 @@ Read the draft first.
 The table and E = mc² formula remain structured in Preview and DOCX export.
 ```
 
-![Quelle und bereinigtes Ergebnis](assets/screenshots/v1.6.0/03-before-after-en.png)
+![Quelle und bereinigtes Ergebnis](assets/screenshots/v2.0.0/03-before-after-en.png)
 
 ## Formate exportieren
 
@@ -166,8 +166,8 @@ Die Desktop-Oberfläche bietet vereinfachtes Chinesisch, traditionelles Chinesis
 
 Helle und dunkle Themen haben das gleiche Panel, die gleiche Steuerung, den gleichen Fokus und das gleiche abgerundete Oberflächensystem. Die Anwendung verwendet, sofern verfügbar, Fallbacks für gesetzliche Systemschriften. Apple PingFang-Dateien werden **nicht** gebündelt.
 
-![Dunkles Thema und abgerundete Oberflächen](assets/screenshots/v1.6.0/02-main-dark-en.png)
-![Bereinigungseinstellungen in CleanText Studio](assets/screenshots/v1.6.0/07-settings-en.png)
+![Dunkles Thema und abgerundete Oberflächen](assets/screenshots/v2.0.0/02-main-dark-en.png)
+![Bereinigungseinstellungen in CleanText Studio](assets/screenshots/v2.0.0/07-settings-en.png)
 
 ## Optionale KI-Optimierung (BYOK)
 
@@ -175,7 +175,7 @@ KI-Optimierung ist optional. Einfache Bereinigung, Vorschau, TXT-Export und DOCX
 
 DeepSeek und andere Anbieter, die durch die installierte Anwendungskonfiguration verfügbar gemacht werden, können über den AI-Einstellungsdialog ausgewählt werden. Anbieter- und Modellkennungen bleiben von den übersetzten Anzeigebezeichnungen getrennt. Lesen Sie die Datenbedingungen des Anbieters, bevor Sie sensibles Material versenden.
 
-![AI-Konfiguration](assets/screenshots/v1.6.0/08-ai-config-en.png)
+![AI-Konfiguration](assets/screenshots/v2.0.0/08-ai-config-en.png)
 
 ## Schnellstart
 
@@ -271,7 +271,7 @@ Der Build Windows schreibt seine aktuellen Artefakte, Prüfsummen und Versionshi
 Jede Version enthält die ausführbare Setup-Datei, Portable ZIP, `SHA256SUMS.txt` und Versionshinweise, sofern verfügbar. Vergleichen Sie in PowerShell ein heruntergeladenes Artefakt mit der veröffentlichten Prüfsumme:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

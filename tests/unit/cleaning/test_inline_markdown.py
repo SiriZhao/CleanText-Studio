@@ -4,7 +4,7 @@ from cleantext_studio.models import CleanOptions, LinkMode
 
 def test_inline_markers_and_images() -> None:
     result = clean_text("***粗斜体*** **粗体** *斜体* `代码` ![说明](x.png)")
-    assert result.text == "粗斜体 粗体 斜体 代码 [图片：说明]"
+    assert result.text == "粗斜体 粗体 斜体 代码 说明"
 
 
 def test_link_modes() -> None:

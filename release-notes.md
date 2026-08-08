@@ -1,6 +1,6 @@
-# CleanText Studio v1.6.0
+# CleanText Studio v2.0.0
 
-CleanText Studio v1.6.0 introduces the Smart Document Structure Recovery
+CleanText Studio v2.0.0 introduces the Smart Document Structure Recovery
 Engine. It turns the protected structures discovered during local cleanup into
 one document tree used by preview and DOCX export.
 
@@ -14,7 +14,7 @@ one document tree used by preview and DOCX export.
   Word OMML export rather than parsing the source separately for each view.
 - Extends the supported formula subset with `\partial`, `\overline`, and
   `\underline`; malformed expressions remain visible and are reported.
-- Rebuilds all twelve localized README pages and the complete v1.6.0 showcase
+- Rebuilds all twelve localized README pages and the complete v2.0.0 showcase
   from the current Qt application and a real Microsoft Word export.
 
 ## Formula, table, and structure verification
@@ -44,18 +44,18 @@ malformed expressions may require review.
 
 Release files:
 
-- `CleanText-Studio-v1.6.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v1.6.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.0.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.0.0-Windows-x64-Portable.zip`
 - `SHA256SUMS.txt`
 
 Verify a download with PowerShell:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v1.6.0-Windows-x64-Portable.zip -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Portable.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
-## Upgrade from v1.5.2
+## Upgrade from v1.6.0
 
 Install the new Setup package over the current per-user installation, or
 extract the Portable ZIP into a new folder. Keep a backup of important input

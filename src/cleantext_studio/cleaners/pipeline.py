@@ -1,14 +1,15 @@
 from __future__ import annotations
 
-import html
 import re
 import time
-import unicodedata
 
 import emoji
-import ftfy
 from bs4 import BeautifulSoup
 
+from cleantext_studio.document.normalizer import SafeUnicodeNormalizer
+from cleantext_studio.document.scripts import ScriptContext, is_sentence_complete, join_text
+from cleantext_studio.document.structure import HeadingDetector
+from cleantext_studio.document.tables import TableDetector
 from cleantext_studio.math import (
     MathDetector,
     MathNormalizer,
@@ -51,11 +52,9 @@ DECORATIONS = "◆◇■□●○▶▷★☆🔹🔸"
 
 
 def _normalize(text: str) -> str:
-    text = html.unescape(text).replace("\r\n", "\n").replace("\r", "\n")
-    text = ftfy.fix_text(text)
-    text = unicodedata.normalize("NFKC", text)
+    text = SafeUnicodeNormalizer().normalize(text)
     text = re.sub(r"(?<=[\u4e00-\u9fff]),(?=(?:\s|$|[\u4e00-\u9fff]))", "，", text)
-    return re.sub(r"[\u00a0\u2000-\u200b\u202f\u205f\u3000]", " ", text)
+    return text
 
 
 def _html_to_text(text: str) -> str:
@@ -73,15 +72,8 @@ def _html_to_text(text: str) -> str:
 
 
 def _heading_type(markdown_level: int | None, line: str) -> TextBlockType:
-    number = re.match(r"^(\d+(?:\.\d+){0,3})", line)
-    if number:
-        depth = min(3, number.group(1).count(".") + 1)
-        return TextBlockType(f"heading_{depth}")
-    if markdown_level:
-        return TextBlockType(f"heading_{min(3, markdown_level)}")
-    if line.startswith("第") and ("章" in line[:8] or "节" in line[:8]):
-        return TextBlockType.HEADING_1
-    return TextBlockType.HEADING_1
+    assessment = HeadingDetector().assess(line, markdown_level=markdown_level)
+    return TextBlockType(f"heading_{min(3, assessment.level)}")
 
 
 def _should_merge(previous: TextBlock, current: TextBlock, level: MergeLevel) -> bool:
@@ -102,11 +94,12 @@ def _should_merge(previous: TextBlock, current: TextBlock, level: MergeLevel) ->
     if previous.type.value.startswith("heading") or current.type.value.startswith("heading"):
         return False
     a, b = previous.text, current.text
-    if not a or not b or END.search(a) or STEP.match(b) or REFERENCE.match(a) or REFERENCE.match(b):
+    if not a or not b or is_sentence_complete(a) or STEP.match(b) or REFERENCE.match(a) or REFERENCE.match(b):
         return False
     if a.endswith(("，", "、", "：", ",", ":", "和", "与", "及", "或")):
         return True
-    if a[-1:].isascii() and b[:1].islower():
+    context = ScriptContext.analyze(a + b)
+    if context.rtl_required or any(script.value in {"latin", "cyrillic", "devanagari", "hangul"} for script in context.dominant_scripts):
         return True
     limit = {MergeLevel.CONSERVATIVE: 24, MergeLevel.STANDARD: 60, MergeLevel.AGGRESSIVE: 100}[
         level
@@ -115,9 +108,7 @@ def _should_merge(previous: TextBlock, current: TextBlock, level: MergeLevel) ->
 
 
 def _join(a: str, b: str) -> str:
-    if a[-1:].isascii() and b[:1].isascii() and a[-1:].isalnum() and b[:1].isalnum():
-        return f"{a} {b}"
-    return a + b
+    return join_text(a, b)
 
 
 def _inline_runs(text: str, formulas: list[ProtectedMath]) -> list[InlineRun]:
@@ -138,11 +129,9 @@ def _inline_runs(text: str, formulas: list[ProtectedMath]) -> list[InlineRun]:
 
 
 def _promote_short_headings(blocks: list[TextBlock]) -> None:
-    """Use blank-line context before list handling can make a short title look like content."""
+    """Promote only lines with sufficient contextual structural evidence."""
     for index, block in enumerate(blocks):
-        if block.type != TextBlockType.PARAGRAPH or not block.text or len(block.text) > 24:
-            continue
-        if block.text.endswith(("。", "！", "？", "，", "、", "：", ".", "!", "?", ",", ":")):
+        if block.type != TextBlockType.PARAGRAPH or not block.text:
             continue
         previous_blank = index == 0 or blocks[index - 1].type == TextBlockType.BLANK
         next_index = index + 1
@@ -155,9 +144,16 @@ def _promote_short_headings(blocks: list[TextBlock]) -> None:
             TextBlockType.MATH_PARAGRAPH,
             TextBlockType.TABLE,
         }
-        if previous_blank and next_is_content:
-            block.type = TextBlockType.HEADING_1
-            block.reasons.append("contextual_short_heading")
+        assessment = HeadingDetector().assess(
+            block.text,
+            previous_blank=previous_blank,
+            next_is_content=next_is_content,
+        )
+        if assessment.is_heading:
+            block.type = TextBlockType(f"heading_{min(3, assessment.level)}")
+            block.reasons.append("heading_feature_score")
+            block.metadata["heading_confidence"] = assessment.confidence
+            block.metadata["heading_reasons"] = assessment.reasons
 
 
 def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
@@ -178,6 +174,10 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     markdown_count = emoji_count = separator_count = heading_count = links_processed = 0
     in_code = False
     raw_lines = text.split("\n")
+    table_lines: dict[int, str] = {}
+    for region in TableDetector().detect(raw_lines):
+        for line_index in range(region.start, region.end):
+            table_lines[line_index] = region.source_type.value
     line_offsets: list[int] = []
     cursor_offset = 0
     for raw_line in raw_lines:
@@ -294,7 +294,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
             # Markdown tables have precedence over un-delimited display math.
             # A formula inside a row may contain Unicode symbols or an equality;
             # classifying the whole row as a math block would split its columns.
-            if TABLE.match(line):
+            if position in table_lines:
                 blocks.append(
                     TextBlock(
                         TextBlockType.TABLE,
@@ -305,6 +305,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                         block_id=f"b{position}",
                         source_start=position,
                         source_end=position,
+                        metadata={"table_source_type": table_lines[position]},
                     )
                 )
                 position += 1
@@ -338,7 +339,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                 )
                 position += 1
                 continue
-        if TABLE.match(line):
+        if position in table_lines:
             blocks.append(
                 TextBlock(
                     TextBlockType.TABLE,
@@ -349,6 +350,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                     block_id=f"b{position}",
                     source_start=position,
                     source_end=position,
+                    metadata={"table_source_type": table_lines[position]},
                 )
             )
             position += 1
@@ -365,7 +367,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                     (position, position),
                     f"b{position}",
                     1,
-                    "删除独立 Markdown 分隔线",
+                    "horizontal_rule",
                 )
             )
             position += 1
@@ -408,6 +410,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
         if options.normalize_punctuation:
             line = re.sub(r"([!?！？。])\1+", r"\1", line)
             line = re.sub(r"(?<=[\u4e00-\u9fff]),(?=[\u4e00-\u9fff])", "，", line)
+        heading_assessment = HeadingDetector().assess(line, markdown_level=markdown_level)
         if not line:
             block_type = TextBlockType.BLANK
         elif quote_level:
@@ -418,8 +421,8 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                 if parsed_markdown and parsed_markdown.ordered_index is not None
                 else TextBlockType.LIST_ITEM
             )
-        elif markdown_level or NUMBERED.match(line):
-            block_type = _heading_type(markdown_level, line)
+        elif heading_assessment.is_heading:
+            block_type = TextBlockType(f"heading_{min(3, heading_assessment.level)}")
             heading_count += 1
         else:
             block_type = TextBlockType.PARAGRAPH
@@ -438,7 +441,11 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                 protected=block_type in {TextBlockType.CODE, TextBlockType.TABLE},
                 list_marker=parsed_markdown.list_marker if parsed_markdown else None,
                 ordered_index=parsed_markdown.ordered_index if parsed_markdown else None,
-                metadata={"inline_math": [item.data for item in inline_math]},
+                metadata={
+                    "inline_math": [item.data for item in inline_math],
+                    "heading_confidence": heading_assessment.confidence,
+                    "heading_reasons": heading_assessment.reasons,
+                },
                 runs=_inline_runs(line, inline_math),
             )
         )
@@ -527,7 +534,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
             source_range=(block.source_start, block.source_end),
             block_id=block.block_id,
             count=1,
-            reason="、".join(block.reasons) or "格式规范化",
+            reason=block.reasons[-1] if block.reasons else "block_cleanup",
         )
         for block in blocks
         if block.modified and block.original_text != block.text
@@ -581,13 +588,13 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
         ),
     )
     changes = [
-        f"删除 Markdown 标记 {markdown_count} 个",
-        f"删除 Emoji {emoji_count} 个",
-        f"删除分隔线 {separator_count} 条",
-        f"删除 AI 模板 {ai_pattern_count} 处",
-        f"清理多余空行 {formatted.removed_blank_lines} 处",
-        f"合并换行 {merged} 处",
-        f"识别标题 {heading_count} 个",
+        f"markdown_removed:{markdown_count}",
+        f"emoji_removed:{emoji_count}",
+        f"separators_removed:{separator_count}",
+        f"ai_scaffolds_removed:{ai_pattern_count}",
+        f"blank_lines_removed:{formatted.removed_blank_lines}",
+        f"linebreaks_merged:{merged}",
+        f"headings_detected:{heading_count}",
     ]
     result = CleanResult(result_text, blocks, stats, changes, residuals, change_records)
     # Late import avoids a cleaner/document-model cycle while making the same

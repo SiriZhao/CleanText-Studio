@@ -1,0 +1,11 @@
+# Kapitel 1 Strukturtest
+Dies ist ein wichtiger
+Beispielabsatz.
+
+Link: https://example.com/de?q=1
+
+Die Formel $x^2+y^2=z^2$ bleibt unverändert.
+
+| Element | Wert |
+| --- | --- |
+| Radius | $r=2$ |
