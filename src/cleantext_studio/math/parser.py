@@ -10,6 +10,7 @@ from .ast import (
     GreekLetter,
     Group,
     Identifier,
+    Limit,
     MathAccent,
     MathDelimiter,
     MathStyled,
@@ -92,7 +93,7 @@ RELATIONS = {
     "Rightarrow": "\u21d2",
     "equiv": "\u2261",
 }
-FUNCTIONS = {"ln", "log", "exp", "sin", "cos", "tan", "lim", "max", "min", "zeta"}
+FUNCTIONS = {"ln", "log", "exp", "sin", "cos", "tan", "max", "min", "zeta"}
 FUNCTIONS.update({"softmax"})
 STYLES = {
     "mathbf": "bold",
@@ -145,7 +146,7 @@ class FormulaParser:
         node = self._sequence()
         if self.position != len(self.source):
             raise FormulaParseError(f"unexpected formula input at {self.position}")
-        return node
+        return self._bind_semantic_operators(node)
 
     def _sequence(self, stop: str | None = None, stop_command: str | None = None) -> FormulaNode:
         children: list[FormulaNode] = []
@@ -169,7 +170,10 @@ class FormulaParser:
                     subscript = script
                 else:
                     exponent = script
-            if subscript and exponent:
+            if isinstance(atom, (Nary, Limit)):
+                atom.lower = subscript
+                atom.upper = exponent
+            elif subscript and exponent:
                 atom = SubSuperscript(atom, subscript, exponent)
             elif subscript:
                 atom = Subscript(atom, subscript)
@@ -198,6 +202,15 @@ class FormulaParser:
         if self.position >= len(self.source) or self.source[self.position] != "{":
             raise FormulaParseError("command requires a group")
         return self._group()
+
+    def _required_argument(self) -> FormulaNode:
+        """Read a TeX command argument that may be a group or one atom."""
+        self._skip_spaces()
+        if self.position >= len(self.source):
+            raise FormulaParseError("command requires an argument")
+        if self.source[self.position] == "{":
+            return self._group()
+        return self._atom()
 
     def _atom(self) -> FormulaNode:
         char = self.source[self.position]
@@ -252,24 +265,25 @@ class FormulaParser:
         if name in STYLES:
             return MathStyled(STYLES[name], self._required_group())
         if name in ACCENTS:
-            return MathAccent(ACCENTS[name], self._required_group())
+            return MathAccent(ACCENTS[name], self._required_argument())
         if name in GREEK:
             return GreekLetter(name, GREEK[name])
         if name in OPERATORS:
             return Operator(OPERATORS[name])
         if name in RELATIONS:
             return Relation(RELATIONS[name])
-        if name in FUNCTIONS:
-            return Function(name)
-        if name in {"sum", "int", "iint", "prod", "lim"}:
+        if name == "lim":
+            return Limit("lim", Sequence([]))
+        if name in {"sum", "int", "iint", "prod"}:
             symbol = {
                 "sum": "\u2211",
                 "int": "\u222b",
                 "iint": "\u222c",
                 "prod": "\u220f",
-                "lim": "lim",
             }[name]
             return Nary(symbol, Sequence([]))
+        if name in FUNCTIONS:
+            return Function(name)
         if name == "tag":
             # Equation numbers are also extracted into MathBlockData metadata;
             # keeping the command parseable prevents a valid formula from
@@ -347,3 +361,80 @@ class FormulaParser:
     def _skip_spaces(self) -> None:
         while self.position < len(self.source) and self.source[self.position].isspace():
             self.position += 1
+
+    def _bind_semantic_operators(self, node: FormulaNode) -> FormulaNode:
+        """Attach bounds and operands to semantic operators before returning the AST."""
+        if isinstance(node, Group):
+            node.content = self._bind_semantic_operators(node.content)
+            return node
+        if isinstance(node, MathStyled):
+            node.content = self._bind_semantic_operators(node.content)
+            return node
+        if isinstance(node, MathAccent):
+            node.content = self._bind_semantic_operators(node.content)
+            return node
+        if isinstance(node, MathDelimiter):
+            node.content = self._bind_semantic_operators(node.content)
+            return node
+        if isinstance(node, Fraction):
+            node.numerator = self._bind_semantic_operators(node.numerator)
+            node.denominator = self._bind_semantic_operators(node.denominator)
+            return node
+        if isinstance(node, Root):
+            node.radicand = self._bind_semantic_operators(node.radicand)
+            if node.degree is not None:
+                node.degree = self._bind_semantic_operators(node.degree)
+            return node
+        if isinstance(node, (Superscript, Subscript, SubSuperscript)):
+            node.base = self._bind_semantic_operators(node.base)
+            if isinstance(node, (Subscript, SubSuperscript)):
+                node.subscript = self._bind_semantic_operators(node.subscript)
+            if isinstance(node, (Superscript, SubSuperscript)):
+                node.exponent = self._bind_semantic_operators(node.exponent)
+            if isinstance(node.base, (Nary, Limit)):
+                if isinstance(node, (Subscript, SubSuperscript)):
+                    node.base.lower = node.subscript
+                if isinstance(node, (Superscript, SubSuperscript)):
+                    node.base.upper = node.exponent
+                return node.base
+            return node
+        if isinstance(node, (Nary, Limit)):
+            node.body = self._bind_semantic_operators(node.body)
+            if node.lower is not None:
+                node.lower = self._bind_semantic_operators(node.lower)
+            if node.upper is not None:
+                node.upper = self._bind_semantic_operators(node.upper)
+            return node
+        if isinstance(node, (Matrix, Cases)):
+            node.rows = [
+                [self._bind_semantic_operators(cell) for cell in row]
+                for row in node.rows
+            ]
+            return node
+        if not isinstance(node, Sequence):
+            return node
+
+        children = [self._bind_semantic_operators(child) for child in node.children]
+        for index in range(len(children) - 1, -1, -1):
+            operator = children[index]
+            if not isinstance(operator, (Nary, Limit)) or not self._empty(operator.body):
+                continue
+            end = index + 1
+            while end < len(children) and not self._operand_boundary(children[end]):
+                end += 1
+            if end == index + 1:
+                continue
+            operand = children[index + 1 : end]
+            operator.body = operand[0] if len(operand) == 1 else Sequence(operand)
+            del children[index + 1 : end]
+        return children[0] if len(children) == 1 else Sequence(children)
+
+    @staticmethod
+    def _empty(node: FormulaNode) -> bool:
+        return isinstance(node, Sequence) and not node.children
+
+    @staticmethod
+    def _operand_boundary(node: FormulaNode) -> bool:
+        return isinstance(node, Relation) or (
+            isinstance(node, Operator) and node.value in {"+", "-", "\u00b1"}
+        )

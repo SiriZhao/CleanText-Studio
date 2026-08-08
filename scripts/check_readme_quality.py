@@ -23,11 +23,11 @@ README_HEROES = {
     "README.hi.md": "locale-main-hi.png",
 }
 VERSION = "v2.0.0"
-RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"
+RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"
 LATEST = "https://github.com/SiriZhao/CleanText-Studio/releases/latest"
 ARTIFACTS = {
-    "CleanText-Studio-v2.0.0-Windows-x64-Setup.exe",
-    "CleanText-Studio-v2.0.0-Windows-x64-Portable.zip",
+    "CleanText-Studio-v2.0.1-Windows-x64-Setup.exe",
+    "CleanText-Studio-v2.0.1-Windows-x64-Portable.zip",
     "SHA256SUMS.txt",
 }
 REQUIRED_SHARED_IMAGES = {

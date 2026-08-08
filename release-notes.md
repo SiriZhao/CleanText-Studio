@@ -1,31 +1,33 @@
-# CleanText Studio v2.0.0
+# CleanText Studio v2.0.1
 
-CleanText Studio v2.0.0 introduces the Smart Document Structure Recovery
-Engine. It turns the protected structures discovered during local cleanup into
-one document tree used by preview and DOCX export.
+CleanText Studio v2.0.1 is a stability hotfix for Windows theme rendering and
+native Office Math semantics. It preserves the v2.0.0 cleaning and document
+structure baseline while repairing two user-visible correctness failures.
 
 ## Highlights
 
-- Adds a unified AST for headings, paragraphs, lists, quotations, code, tables,
-  inline mathematics, display mathematics, links, and safe raw fallbacks.
-- Recovers adjacent list items into a single structural list, preventing a
-  source marker and Word automatic numbering from being emitted together.
-- Shares protected formula/table data between the document preview and editable
-  Word OMML export rather than parsing the source separately for each view.
-- Extends the supported formula subset with `\partial`, `\overline`, and
-  `\underline`; malformed expressions remain visible and are reported.
-- Rebuilds all twelve localized README pages and the complete v2.0.0 showcase
-  from the current Qt application and a real Microsoft Word export.
+- Makes `QMainWindow`, `QDialog`, and `QMessageBox` paint opaque theme surfaces
+  on Windows; Light, Dark, and System mode now update open and future dialogs.
+- Represents `\lim`, `\sum`, `\prod`, `\int`, and `\iint` as complete semantic
+  AST nodes with owned lower/upper limits and operands.
+- Emits native `m:limLow` limit structures and non-empty `m:nary/m:e` operands
+  instead of generic subscripts or detached sibling expressions.
+- Preserves bounds and operands in Preview, Unicode fallback, DocumentTree, and
+  DOCX export through the same authoritative AST.
+- Adds real rendered GUI gates and namespace-aware semantic DOCX XML gates.
 
-## Formula, table, and structure verification
+## Theme, formula, and structure verification
 
-- The opinion-dynamics regression fixture maps 172 source math nodes to 172
-  Preview and DOCX nodes, with zero dropped, duplicated, moved, or supported
-  raw-LaTeX nodes.
-- Its three native tables retain their expected dimensions: 3×3, 6×5, and
-  6×4, including 18 formulas that stay in their source cells.
-- DOCX package validation checks relationships, Word-table dimensions, OMML
-  output, placeholders, failure markers, and supported LaTeX residue.
+- Real Qt Light/Dark captures cover Main, About, Help, and export confirmation;
+  pixel gates require opaque backgrounds, readable contrast, and live System
+  light → dark → light updates.
+- The complex semantic fixture covers entropy, conditional entropy, variance,
+  probability, nested sums, products, integrals, limits, matrices, cases,
+  lists, paragraphs, display math, inline math, and table-cell math.
+- AST-aware integrity validation checks ownership, order, and multiplicity for
+  fractions, roots, scripts, n-ary operators, limits, matrices, and cases.
+- The v2.0.0 opinion-dynamics, multilingual, table, DOCX native-order, and
+  ordinary cleaning-freeze regressions remain passing.
 
 Supported formulas can be exported as editable Word equations; unsupported or
 malformed expressions may require review.
@@ -44,18 +46,18 @@ malformed expressions may require review.
 
 Release files:
 
-- `CleanText-Studio-v2.0.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.0.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.0.1-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.0.1-Windows-x64-Portable.zip`
 - `SHA256SUMS.txt`
 
 Verify a download with PowerShell:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Portable.zip -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.1-Windows-x64-Portable.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
-## Upgrade from v1.6.0
+## Upgrade from v2.0.0
 
 Install the new Setup package over the current per-user installation, or
 extract the Portable ZIP into a new folder. Keep a backup of important input

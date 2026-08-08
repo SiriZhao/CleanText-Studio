@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
 
 **[Dernière version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -20,12 +20,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **Version actuelle : v2.0.0 · Windows x64 · local d'abord par défaut**
+> **Version actuelle : v2.0.1 · Windows x64 · local d'abord par défaut**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>Télécharger le programme d'installation</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>Télécharger le ZIP portable</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0">SHA256 sommes de contrôle</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>Télécharger le programme d'installation</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>Télécharger le ZIP portable</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1">SHA256 sommes de contrôle</a>
 </p>
 
 ![CleanText Studio interface anglaise](assets/screenshots/v2.0.0/locale-main-fr.png)
@@ -41,15 +41,15 @@ CleanText Studio transforme le texte copié en désordre en un document lisible 
 
 ## Télécharger pour Windows
 
-CleanText Studio v2.0.0 est publié pour **Windows x64**. Choisissez le programme d'installation pour une installation normale par utilisateur, ou choisissez le ZIP portable lorsque vous préférez exécuter à partir d'un dossier extrait. Aucun des deux packages ne nécessite une installation Python distincte.
+CleanText Studio v2.0.1 est publié pour **Windows x64**. Choisissez le programme d'installation pour une installation normale par utilisateur, ou choisissez le ZIP portable lorsque vous préférez exécuter à partir d'un dossier extrait. Aucun des deux packages ne nécessite une installation Python distincte.
 
 | Forfait | Utilisation prévue | Télécharger |
 | --- | --- | --- |
-| Configuration | Prise en charge de l'installation, de l'entrée du menu Démarrer et de la désinstallation | [CleanText-Studio-v2.0.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
-| Portable | Exécuter après avoir extrait le ZIP ; pas d'installation | [CleanText-Studio-v2.0.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
-| Vérification | Vérifiez le package téléchargé | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+| Configuration | Prise en charge de l'installation, de l'entrée du menu Démarrer et de la désinstallation | [CleanText-Studio-v2.0.1-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+| Portable | Exécuter après avoir extrait le ZIP ; pas d'installation | [CleanText-Studio-v2.0.1-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+| Vérification | Vérifiez le package téléchargé | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
 
-La page de version est la source de vérité pour les fichiers disponibles : [CleanText Studio v2.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0).
+La page de version est la source de vérité pour les fichiers disponibles : [CleanText Studio v2.0.1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1).
 
 ## Que fait CleanText Studio
 
@@ -271,7 +271,7 @@ La version Windows écrit ses artefacts, sommes de contrôle et notes de version
 Chaque version fournit l'exécutable d'installation, Portable ZIP, `SHA256SUMS.txt` et les notes de version lorsqu'elles sont disponibles. Dans PowerShell, comparez un artefact téléchargé avec la somme de contrôle publiée :
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.1-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

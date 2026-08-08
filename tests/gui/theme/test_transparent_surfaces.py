@@ -26,9 +26,9 @@ def test_display_mode_and_settings_content_are_transparent(qtbot: object) -> Non
 def test_theme_reserves_opaque_surfaces_for_cards_and_controls() -> None:
     css = stylesheet(Theme.DARK)
 
-    assert "QMainWindow, QDialog, QMessageBox { background:" in css
+    assert "QMainWindow, QDialog, QMessageBox { background-color:" in css
     assert "QWidget { color:" in css
-    assert "QWidget { background:" not in css
+    assert "QWidget { color:#edf0f7; background" not in css
     assert "QScrollArea#settingsScrollView, QScrollArea#settingsScrollView::viewport" in css
     assert "QScrollArea::viewport, QAbstractScrollArea::viewport" in css
     assert "QLabel, QCheckBox { background:transparent; }" in css

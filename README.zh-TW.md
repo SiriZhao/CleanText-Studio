@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
 
 **[最新版本](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -20,12 +20,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **目前版本：v2.0.0 · Windows x64 · 預設本地優先**
+> **目前版本：v2.0.1 · Windows x64 · 預設本地優先**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>下載安裝程式</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>下載便攜式 ZIP</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0">SHA256 校驗與</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>下載安裝程式</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>下載便攜式 ZIP</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1">SHA256 校驗與</a>
 </p>
 
 ![CleanText Studio 英文介面](assets/screenshots/v2.0.0/locale-main-zh-TW.png)
@@ -41,15 +41,15 @@ CleanText Studio 將雜亂的複製文字轉換為可讀、可編輯的文檔，
 
 ## 下載 Windows
 
-CleanText Studio v2.0.0 已針對 **Windows x64** 發布。選擇正常的每個使用者安裝的安裝程序，或當您希望從提取的資料夾運行時選擇便攜式 ZIP。這兩個包都不需要單獨安裝 Python。
+CleanText Studio v2.0.1 已針對 **Windows x64** 發布。選擇正常的每個使用者安裝的安裝程序，或當您希望從提取的資料夾運行時選擇便攜式 ZIP。這兩個包都不需要單獨安裝 Python。
 
 |套餐 |預期用途 |下載 |
 | --- | --- | --- |
-|設定 |安裝、開始功能表項目和卸載支援 | [CleanText-Studio-v2.0.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
-|便攜式|解壓縮ZIP後運作；無需安裝| [CleanText-Studio-v2.0.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
-|驗證|檢查下載的套件 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+|設定 |安裝、開始功能表項目和卸載支援 | [CleanText-Studio-v2.0.1-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+|便攜式|解壓縮ZIP後運作；無需安裝| [CleanText-Studio-v2.0.1-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+|驗證|檢查下載的套件 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
 
-發布頁面是可用文件的真實來源：[CleanText Studio v2.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0)。
+發布頁面是可用文件的真實來源：[CleanText Studio v2.0.1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1)。
 
 ## CleanText Studio 的作用
 
@@ -271,7 +271,7 @@ Windows 建置將其目前工件、校驗和和發行說明寫入 `dist/`。建�
 每個版本都提供安裝程式可執行檔、可移植 ZIP、`SHA256SUMS.txt` 和發行說明（如果有）。在 PowerShell 中，將下載的工件與發佈的校驗和進行比較：
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.1-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

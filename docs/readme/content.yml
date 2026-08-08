@@ -1,10 +1,10 @@
-version: v2.0.0
+version: v2.0.1
 repository: https://github.com/SiriZhao/CleanText-Studio
-release_page: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0
+release_page: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1
 platform: Windows x64
 artifacts:
-  installer: CleanText-Studio-v2.0.0-Windows-x64-Setup.exe
-  portable: CleanText-Studio-v2.0.0-Windows-x64-Portable.zip
+  installer: CleanText-Studio-v2.0.1-Windows-x64-Setup.exe
+  portable: CleanText-Studio-v2.0.1-Windows-x64-Portable.zip
   checksums: SHA256SUMS.txt
 facts:
   - Basic cleanup, preview, DOCX export, and TXT export are local-first.

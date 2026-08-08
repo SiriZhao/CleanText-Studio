@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
 
 **[नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -20,12 +20,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **वर्तमान रिलीज़: v2.0.0 · Windows x64 · डिफ़ॉल्ट रूप से स्थानीय-प्रथम**
+> **वर्तमान रिलीज़: v2.0.1 · Windows x64 · डिफ़ॉल्ट रूप से स्थानीय-प्रथम**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>इंस्टॉलर डाउनलोड करें</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>पोर्टेबल ज़िप डाउनलोड करें</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0">SHA256 चेकसम</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>इंस्टॉलर डाउनलोड करें</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>पोर्टेबल ज़िप डाउनलोड करें</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1">SHA256 चेकसम</a>
 </p>
 
 ![CleanText Studio अंग्रेजी इंटरफ़ेस](assets/screenshots/v2.0.0/locale-main-hi.png)
@@ -41,15 +41,15 @@ CleanText Studio उपयोगी संरचना को शोर सम�
 
 ## Windows के लिए डाउनलोड करें
 
-CleanText Studio v2.0.0 **Windows x64** के लिए जारी किया गया है। सामान्य प्रति-उपयोगकर्ता इंस्टॉलेशन के लिए इंस्टॉलर चुनें, या जब आप किसी निकाले गए फ़ोल्डर से चलाना पसंद करते हैं तो पोर्टेबल ज़िप चुनें। किसी भी पैकेज को अलग Python इंस्टालेशन की आवश्यकता नहीं है।
+CleanText Studio v2.0.1 **Windows x64** के लिए जारी किया गया है। सामान्य प्रति-उपयोगकर्ता इंस्टॉलेशन के लिए इंस्टॉलर चुनें, या जब आप किसी निकाले गए फ़ोल्डर से चलाना पसंद करते हैं तो पोर्टेबल ज़िप चुनें। किसी भी पैकेज को अलग Python इंस्टालेशन की आवश्यकता नहीं है।
 
 | पैकेज | इच्छित उपयोग | डाउनलोड करें |
 | --- | --- | --- |
-| सेटअप | इंस्टॉल करें, स्टार्ट-मेनू प्रविष्टि, और अनइंस्टॉल समर्थन | [CleanText-Studio-v2.0.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
-| पोर्टेबल | ज़िप निकालने के बाद चलाएँ; कोई इंस्टालेशन नहीं | [CleanText-Studio-v2.0.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
-| सत्यापन | डाउनलोड किए गए पैकेज की जाँच करें | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+| सेटअप | इंस्टॉल करें, स्टार्ट-मेनू प्रविष्टि, और अनइंस्टॉल समर्थन | [CleanText-Studio-v2.0.1-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+| पोर्टेबल | ज़िप निकालने के बाद चलाएँ; कोई इंस्टालेशन नहीं | [CleanText-Studio-v2.0.1-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+| सत्यापन | डाउनलोड किए गए पैकेज की जाँच करें | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
 
-रिलीज़ पृष्ठ उपलब्ध फ़ाइलों के लिए सत्य का स्रोत है: [CleanText Studio v2.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0)।
+रिलीज़ पृष्ठ उपलब्ध फ़ाइलों के लिए सत्य का स्रोत है: [CleanText Studio v2.0.1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1)।
 
 ## CleanText Studio क्या करता है
 
@@ -271,7 +271,7 @@ Windows बिल्ड अपने वर्तमान आर्टिफै
 प्रत्येक रिलीज़ सेटअप निष्पादन योग्य, पोर्टेबल ज़िप, `SHA256SUMS.txt` और उपलब्ध होने पर रिलीज़ नोट्स प्रदान करता है। PowerShell में, डाउनलोड किए गए आर्टिफैक्ट की तुलना प्रकाशित चेकसम से करें:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.1-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

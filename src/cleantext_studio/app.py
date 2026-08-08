@@ -415,6 +415,7 @@ class MainWindow(QMainWindow):
         self.output = QPlainTextEdit()
         self.output.setPlaceholderText(self.tr("placeholder.result"))
         self.preview_container = QWidget()
+        self.preview_container.setObjectName("previewContent")
         self.preview_layout = QVBoxLayout(self.preview_container)
         self.preview_layout.addStretch()
         self.preview = QScrollArea()

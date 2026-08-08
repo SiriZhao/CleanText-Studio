@@ -1,5 +1,38 @@
 # Changelog
 
+## 2.0.1 - 2026-08-08
+
+### Fixed
+
+- Fix Windows light-theme dialogs receiving transparent or black top-level
+  client backgrounds while retaining dark text.
+- Parse mathematical limits and n-ary operators as complete semantic AST
+  nodes, including their lower limit, upper limit, and operand.
+- Export `\lim` through native Office Math limit structures instead of a
+  generic subscript, and keep summation, product, and integral operands inside
+  the owning `m:nary/m:e` element.
+- Preserve n-ary and limit bounds through Preview and Unicode fallback output.
+- Keep preview scroll content and table viewports on the current theme surface
+  after a live light/dark/system-theme switch.
+
+### Improved
+
+- Replace leaf-presence formula checks with AST-aware OMML validation for
+  fractions, roots, scripts, n-ary operators, limits, matrices, cases, token
+  order, and token multiplicity.
+- Add real Qt render regression tests for Main, About, Help, AI configuration,
+  message boxes, existing dialogs, Preview, and System theme changes.
+- Add namespace-aware DOCX XML assertions and a complex mathematical semantics
+  fixture covering inline, display, list, paragraph, and table-cell formulas.
+- Reuse the authoritative math AST already stored in DocumentTree during DOCX
+  export instead of reparsing formula source.
+
+### Compatibility
+
+- The ordinary text-cleaning freeze remains unchanged. FormulaShield,
+  DocumentTree, Markdown tables, multilingual cleaning, AI configuration,
+  Preview, DOCX/TXT export, and the GUI remain supported.
+
 ## 2.0.0 - 2026-08-08
 
 ### Added

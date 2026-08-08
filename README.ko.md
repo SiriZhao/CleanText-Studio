@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
 
 **[최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -20,12 +20,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **현재 릴리스: v2.0.0 · Windows x64 · 기본적으로 로컬 우선**
+> **현재 릴리스: v2.0.1 · Windows x64 · 기본적으로 로컬 우선**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>설치 프로그램 다운로드</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>휴대용 ZIP 다운로드</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0">SHA256 체크섬</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>설치 프로그램 다운로드</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>휴대용 ZIP 다운로드</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1">SHA256 체크섬</a>
 </p>
 
 ![CleanText Studio 영어 인터페이스](assets/screenshots/v2.0.0/locale-main-ko.png)
@@ -41,15 +41,15 @@ CleanText Studio은 유용한 구조를 노이즈로 처리하지 않고 지저�
 
 ## Windows용 다운로드
 
-CleanText Studio v2.0.0은 **Windows x64**용으로 출시되었습니다. 일반 사용자별 설치를 위해 설치 프로그램을 선택하거나, 추출된 폴더에서 실행하려는 경우 휴대용 ZIP을 선택하세요. 두 패키지 모두 별도의 Python 설치가 필요하지 않습니다.
+CleanText Studio v2.0.1은 **Windows x64**용으로 출시되었습니다. 일반 사용자별 설치를 위해 설치 프로그램을 선택하거나, 추출된 폴더에서 실행하려는 경우 휴대용 ZIP을 선택하세요. 두 패키지 모두 별도의 Python 설치가 필요하지 않습니다.
 
 | 패키지 | 용도 | 다운로드 |
 | --- | --- | --- |
-| 설정 | 설치, 시작 메뉴 항목 및 제거 지원 | [CleanText-Studio-v2.0.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
-| 휴대용 | ZIP을 추출한 후 실행하십시오. 설치 없음 | [CleanText-Studio-v2.0.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
-| 검증 | 다운로드한 패키지 확인 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+| 설정 | 설치, 시작 메뉴 항목 및 제거 지원 | [CleanText-Studio-v2.0.1-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+| 휴대용 | ZIP을 추출한 후 실행하십시오. 설치 없음 | [CleanText-Studio-v2.0.1-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+| 검증 | 다운로드한 패키지 확인 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
 
-릴리스 페이지는 사용 가능한 파일의 정보 소스입니다: [CleanText Studio v2.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0).
+릴리스 페이지는 사용 가능한 파일의 정보 소스입니다: [CleanText Studio v2.0.1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1).
 
 ## CleanText Studio이 하는 일
 
@@ -271,7 +271,7 @@ Windows 빌드는 현재 아티팩트, 체크섬 및 릴리스 노트를 `dist/`
 각 릴리스는 설치 실행 파일, Portable ZIP, `SHA256SUMS.txt` 및 사용 가능한 경우 릴리스 노트를 제공합니다. PowerShell에서 다운로드한 아티팩트를 게시된 체크섬과 비교합니다.
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.1-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

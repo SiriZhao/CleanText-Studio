@@ -19,7 +19,8 @@ from cleantext_studio.cleaners.tables import TableWidthPlanner
 from cleantext_studio.document.ast import DocumentNode, DocumentTree, NodeType
 from cleantext_studio.document.parser import DocumentParser
 from cleantext_studio.document.scripts import Script, ScriptContext
-from cleantext_studio.math import OMMLConverter
+from cleantext_studio.math import OMMLConversionResult, OMMLConverter
+from cleantext_studio.math.ast import FormulaNode
 from cleantext_studio.models import (
     DocumentTemplate,
     InlineRun,
@@ -199,7 +200,7 @@ class DocxRenderer:
                 if formula is None:
                     continue
                 expression = getattr(formula, "expression_source", "") or node.normalized_text
-                result = self.math_converter.convert(expression)
+                result = self._convert_formula(formula, expression)
                 if result.converted and result.element is not None:
                     paragraph._p.append(result.element)  # type: ignore[attr-defined]
                     self.formulas_as_omml += 1
@@ -210,7 +211,7 @@ class DocxRenderer:
             elif node.node_type == NodeType.MATH_BLOCK:
                 formula = node.metadata.get("math")
                 expression = getattr(formula, "expression_source", "") or node.normalized_text
-                result = self.math_converter.convert(expression, display=True)
+                result = self._convert_formula(formula, expression, display=True)
                 if result.converted and result.element is not None:
                     paragraph._p.append(result.element)  # type: ignore[attr-defined]
                     self.formulas_as_omml += 1
@@ -335,7 +336,7 @@ class DocxRenderer:
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
         paragraph.paragraph_format.keep_together = True
         expression = block.math.expression_source or block.math.normalized_text
-        result = self.math_converter.convert(expression, display=True)
+        result = self._convert_formula(block.math, expression, display=True)
         if self.math_export_mode != MathExportMode.WORD_OMML:
             result.converted = False
         if result.converted and result.element is not None:
@@ -357,7 +358,8 @@ class DocxRenderer:
             formula = item.math
             assert formula is not None
             self._record_math_node(formula)
-            result = self.math_converter.convert(formula.expression_source or formula.normalized_text)
+            expression = formula.expression_source or formula.normalized_text
+            result = self._convert_formula(formula, expression)
             if self.math_export_mode != MathExportMode.WORD_OMML:
                 result.converted = False
             if result.converted and result.element is not None:
@@ -425,7 +427,8 @@ class DocxRenderer:
                 run = paragraph.add_run(item.text)  # type: ignore[attr-defined]
                 _font(run, self.template.body_font, self.template.body_size, bold)
                 continue
-            result = self.math_converter.convert(item.math.expression_source or item.math.normalized_text)
+            expression = item.math.expression_source or item.math.normalized_text
+            result = self._convert_formula(item.math, expression)
             self._record_math_node(item.math)
             if self.math_export_mode != MathExportMode.WORD_OMML:
                 result.converted = False
@@ -444,6 +447,23 @@ class DocxRenderer:
         node_id = metadata.get("math_node_id") if isinstance(metadata, dict) else None
         if isinstance(node_id, str) and node_id:
             self.math_node_ids.append(node_id)
+
+    def _convert_formula(
+        self,
+        formula: object,
+        expression: str,
+        *,
+        display: bool = False,
+    ) -> OMMLConversionResult:
+        metadata = getattr(formula, "metadata", {})
+        ast = metadata.get("ast") if isinstance(metadata, dict) else None
+        if isinstance(ast, FormulaNode):
+            return self.math_converter.convert_ast(
+                ast,
+                display=display,
+                fallback_source=expression,
+            )
+        return self.math_converter.convert(expression, display=display)
 
     def _header_footer(self, doc: DocumentType) -> None:
         section = doc.sections[0]

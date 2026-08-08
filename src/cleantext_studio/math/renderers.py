@@ -14,6 +14,7 @@ from .ast import (
     GreekLetter,
     Group,
     Identifier,
+    Limit,
     MathAccent,
     MathDelimiter,
     MathStyled,
@@ -64,7 +65,9 @@ class UnicodeFormulaRenderer:
         if isinstance(node, Root):
             return f"√({self.render(node.radicand)})"
         if isinstance(node, Nary):
-            return node.symbol + self.render(node.body)
+            return self._bounded(node.symbol, node.lower, node.upper) + self.render(node.body)
+        if isinstance(node, Limit):
+            return self._bounded(node.operator, node.lower, node.upper) + " " + self.render(node.body)
         if isinstance(node, Matrix):
             rows = [", ".join(self.render(cell) for cell in row) for row in node.rows]
             return "[" + "; ".join(rows) + "]"
@@ -72,6 +75,19 @@ class UnicodeFormulaRenderer:
             rows = [", ".join(self.render(cell) for cell in row) for row in node.rows]
             return "{ " + "; ".join(rows)
         raise TypeError(type(node).__name__)
+
+    def _bounded(
+        self,
+        operator: str,
+        lower: FormulaNode | None,
+        upper: FormulaNode | None,
+    ) -> str:
+        rendered = operator
+        if lower is not None:
+            rendered += f"_({self.render(lower)})"
+        if upper is not None:
+            rendered += f"^({self.render(upper)})"
+        return rendered
 
 
 class PreviewFormulaRenderer:
@@ -126,7 +142,9 @@ class PreviewFormulaRenderer:
         if isinstance(node, Root):
             return f'√<span style="border-top:1px solid">{self._node(node.radicand)}</span>'
         if isinstance(node, Nary):
-            return html.escape(node.symbol) + self._node(node.body)
+            return self._bounded(node.symbol, node.lower, node.upper) + self._node(node.body)
+        if isinstance(node, Limit):
+            return self._bounded(node.operator, node.lower, node.upper) + self._node(node.body)
         if isinstance(node, (Matrix, Cases)):
             rows = "".join(
                 "<tr>"
@@ -144,6 +162,19 @@ class PreviewFormulaRenderer:
                 f'<table style="display:inline-table">{rows}</table>{html.escape(right)}'
             )
         raise TypeError(type(node).__name__)
+
+    def _bounded(
+        self,
+        operator: str,
+        lower: FormulaNode | None,
+        upper: FormulaNode | None,
+    ) -> str:
+        rendered = f'<span style="font-style:normal">{html.escape(operator)}</span>'
+        if lower is not None:
+            rendered += f"<sub>{self._node(lower)}</sub>"
+        if upper is not None:
+            rendered += f"<sup>{self._node(upper)}</sup>"
+        return rendered
 
 
 class WordOMMLRenderer:
@@ -194,6 +225,8 @@ class WordOMMLRenderer:
             self._script(parent, node)
         elif isinstance(node, Nary):
             self._nary(parent, node.symbol, node.body, node.lower, node.upper)
+        elif isinstance(node, Limit):
+            self._limit(parent, node)
         elif isinstance(node, Matrix):
             self._matrix(parent, node.rows)
         elif isinstance(node, Cases):
@@ -215,6 +248,11 @@ class WordOMMLRenderer:
             lower = node.subscript if isinstance(node, (Subscript, SubSuperscript)) else None
             upper = node.exponent if isinstance(node, (Superscript, SubSuperscript)) else None
             self._nary(parent, node.base.symbol, node.base.body, lower, upper)
+            return
+        if isinstance(node.base, Limit):
+            lower = node.subscript if isinstance(node, (Subscript, SubSuperscript)) else None
+            upper = node.exponent if isinstance(node, (Superscript, SubSuperscript)) else None
+            self._limit(parent, Limit(node.base.operator, node.base.body, lower, upper))
             return
         tag = "m:sSubSup" if isinstance(node, SubSuperscript) else (
             "m:sSup" if isinstance(node, Superscript) else "m:sSub"
@@ -317,6 +355,33 @@ class WordOMMLRenderer:
         self._append(content, body)
         node.extend((sub, sup, content))
         parent.append(node)
+
+    def _limit(self, parent: Any, node: Limit) -> None:
+        function = OxmlElement("m:func")
+        function.append(OxmlElement("m:funcPr"))
+        name = OxmlElement("m:fName")
+
+        operator: Any = OxmlElement("m:e")
+        self._run(operator, node.operator)
+        if node.lower is not None:
+            low = OxmlElement("m:limLow")
+            condition = OxmlElement("m:lim")
+            self._append(condition, node.lower)
+            low.extend((operator, condition))
+            operator = low
+        if node.upper is not None:
+            upper = OxmlElement("m:limUpp")
+            base = OxmlElement("m:e")
+            base.append(operator)
+            condition = OxmlElement("m:lim")
+            self._append(condition, node.upper)
+            upper.extend((base, condition))
+            operator = upper
+        name.append(operator)
+        body = OxmlElement("m:e")
+        self._append(body, node.body)
+        function.extend((name, body))
+        parent.append(function)
 
     @staticmethod
     def _run(parent: Any, value: str, style: str | None = None) -> None:

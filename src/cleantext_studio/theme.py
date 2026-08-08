@@ -85,8 +85,11 @@ def stylesheet(theme: Theme) -> str:
     arrow = (root / "assets" / "icons" / "chevron-down.svg").as_posix()
     check = (root / "assets" / "icons" / "check.svg").as_posix()
     return f"""
-    QMainWindow, QDialog, QMessageBox {{ background:{token.background}; color:{token.text_primary}; }}
-    QWidget {{ color:{token.text_primary}; background:transparent; }}
+    /* Top-level windows must always paint an opaque client surface.  A broad
+       QWidget transparency rule makes QDialog transparent on Windows because
+       QDialog inherits QWidget. */
+    QMainWindow, QDialog, QMessageBox {{ background-color:{token.background}; color:{token.text_primary}; }}
+    QWidget {{ color:{token.text_primary}; }}
     QToolBar, QStatusBar, QSplitter#mainSplitter {{ background:{token.background}; border:0; }}
     QStatusBar::item {{ border:0; }}
     QFrame#cardPanel {{ background:{token.surface}; border:1px solid {token.border}; border-radius:{token.radius_large}px; }}
@@ -94,11 +97,15 @@ def stylesheet(theme: Theme) -> str:
     /* Qt scroll viewports do not composite transparent backgrounds reliably on Windows.
        Match the owning CardPanel surface instead of exposing the app background. */
     QScrollArea#settingsScrollView, QScrollArea#settingsScrollView::viewport, QWidget#settingsContent {{ background:{token.surface}; border:none; }}
+    QWidget#previewContent {{ background:{token.surface}; border:none; }}
     QLabel#panelTitle {{ background:transparent; padding:0 {token.xs}px; }}
     QLabel#ruleCount {{ background:{token.surface_alt}; border:1px solid {token.border}; border-radius:{token.radius_medium}px; padding:{token.sm}px; }}
     QPlainTextEdit, QTextEdit, QLineEdit, QSpinBox, QDoubleSpinBox {{ background:{token.surface}; color:{token.text_primary}; border:1px solid {token.border}; border-radius:{token.radius_medium}px; padding:8px; selection-background-color:{token.selection}; }}
-    QScrollArea, QAbstractScrollArea {{ background:transparent; border:0; }}
-    QScrollArea::viewport, QAbstractScrollArea::viewport {{ background:transparent; border:0; }}
+    QScrollArea, QAbstractScrollArea {{ background:{token.surface}; border:0; }}
+    QScrollArea::viewport, QAbstractScrollArea::viewport {{ background:{token.surface}; border:0; }}
+    QTableView, QTableWidget, QTableView::viewport, QTableWidget::viewport {{ background:{token.surface}; color:{token.text_primary}; gridline-color:{token.border}; }}
+    QTableView::item, QTableWidget::item {{ background:{token.surface}; color:{token.text_primary}; }}
+    QHeaderView::section {{ background:{token.surface_alt}; color:{token.text_primary}; border:1px solid {token.border}; padding:4px; }}
     QPlainTextEdit:focus, QLineEdit:focus, QComboBox:focus {{ border:1px solid {token.accent}; }}
     QPushButton, QToolButton {{ min-height:{token.control_height_medium}px; padding:2px 12px; border:1px solid {token.border}; border-radius:{token.radius_medium}px; background:{token.surface}; }}
     QPushButton:hover, QToolButton:hover {{ border-color:{token.border_hover}; background:{token.surface_alt}; }}

@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).parents[2]
-RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"
+RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"
 LATEST = "https://github.com/SiriZhao/CleanText-Studio/releases/latest"
 TRANSLATED_LICENSE_TARGETS = {
     "الترخيص",
@@ -290,11 +290,11 @@ def _sync_english(content: str) -> str:
         content = content.replace(about_line, about_line + "\n" + dialogs, 1)
     artifact_block = (
         "\nPublished release filenames:\n\n"
-        "- `CleanText-Studio-v2.0.0-Windows-x64-Setup.exe`\n"
-        "- `CleanText-Studio-v2.0.0-Windows-x64-Portable.zip`\n"
+        "- `CleanText-Studio-v2.0.1-Windows-x64-Setup.exe`\n"
+        "- `CleanText-Studio-v2.0.1-Windows-x64-Portable.zip`\n"
         "- `SHA256SUMS.txt`\n"
     )
-    if "CleanText-Studio-v2.0.0-Windows-x64-Portable.zip" not in content:
+    if "CleanText-Studio-v2.0.1-Windows-x64-Portable.zip" not in content:
         anchor = "### Verify a download"
         content = content.replace(anchor, artifact_block + "\n" + anchor, 1)
     return content

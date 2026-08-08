@@ -117,6 +117,14 @@ class Nary(FormulaNode):
 
 
 @dataclass(slots=True)
+class Limit(FormulaNode):
+    operator: str
+    body: FormulaNode
+    lower: FormulaNode | None = None
+    upper: FormulaNode | None = None
+
+
+@dataclass(slots=True)
 class Matrix(FormulaNode):
     rows: list[list[FormulaNode]]
     delimiter: str = "()"

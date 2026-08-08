@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
 
 **[أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -22,12 +22,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
 </p>
 
-> **الإصدار الحالي: v2.0.0 · Windows x64 · محلي أولاً افتراضيًا**
+> **الإصدار الحالي: v2.0.1 · Windows x64 · محلي أولاً افتراضيًا**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>تحميل المثبت</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0"><strong>تنزيل ملف ZIP</strong></a> المحمول ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0">SHA256 المجموع الاختباري</a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>تحميل المثبت</strong></a> ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>تنزيل ملف ZIP</strong></a> المحمول ·
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1">SHA256 المجموع الاختباري</a>
 </p>
 
 ![CleanText Studio الواجهة الإنجليزية](assets/screenshots/v2.0.0/locale-main-ar.png)
@@ -43,15 +43,15 @@ CleanText Studio يحول النص المنسوخ الفوضوي إلى مستن
 
 ## تنزيل لـ Windows
 
-تم إصدار CleanText Studio v2.0.0 لـ **Windows x64**. اختر برنامج التثبيت للتثبيت العادي لكل مستخدم، أو اختر ملف ZIP المحمول عندما تفضل التشغيل من مجلد مستخرج. لا تتطلب أي من الحزمتين تثبيت Python منفصلاً.
+تم إصدار CleanText Studio v2.0.1 لـ **Windows x64**. اختر برنامج التثبيت للتثبيت العادي لكل مستخدم، أو اختر ملف ZIP المحمول عندما تفضل التشغيل من مجلد مستخرج. لا تتطلب أي من الحزمتين تثبيت Python منفصلاً.
 
 | الحزمة | الاستخدام المقصود | تحميل |
 | --- | --- | --- |
-| الإعداد | التثبيت وإدخال قائمة ابدأ وإلغاء الدعم | [CleanText-Studio-v2.0.0-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
-| محمول | قم بالتشغيل بعد استخراج الملف المضغوط. لا يوجد تثبيت | [CleanText-Studio-v2.0.0-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
-| التحقق | تحقق من الحزمة التي تم تنزيلها | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0) |
+| الإعداد | التثبيت وإدخال قائمة ابدأ وإلغاء الدعم | [CleanText-Studio-v2.0.1-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+| محمول | قم بالتشغيل بعد استخراج الملف المضغوط. لا يوجد تثبيت | [CleanText-Studio-v2.0.1-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+| التحقق | تحقق من الحزمة التي تم تنزيلها | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
 
-صفحة الإصدار هي مصدر الحقيقة للملفات المتاحة: [CleanText Studio v2.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.0).
+صفحة الإصدار هي مصدر الحقيقة للملفات المتاحة: [CleanText Studio v2.0.1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1).
 
 ## ما يفعله CleanText Studio
 
@@ -273,7 +273,7 @@ $env:PYTHONPATH = "src"
 يوفر كل إصدار ملف الإعداد القابل للتنفيذ، وملف ZIP المحمول، `SHA256SUMS.txt`، وملاحظات الإصدار عند توفرها. في PowerShell، قارن بين العناصر التي تم تنزيلها والمجموع الاختباري المنشور:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.0.1-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

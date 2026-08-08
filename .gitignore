@@ -8,6 +8,7 @@
 !/dist/release/v1.5.2/SHA256SUMS.txt
 /dist/release/v1.6.0/
 /dist/release/v2.0.0/
+/dist/release/v2.0.1/
 /.pytest_cache/
 /.coverage
 /.ruff_cache/
