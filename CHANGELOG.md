@@ -1,5 +1,45 @@
 # Changelog
 
+## 2.1.0 - 2026-08-11
+
+### Added
+
+- Add native DOCX source import through `DocxSourceAdapter -> DocumentTree`
+  and a structure-aware `SmartDocumentEngine.process_tree()` path that avoids
+  flattening unedited DOCX back to text.
+- Add `SourceDocument`, source tree validity state, source revision metadata,
+  and explicit invalidation when the DOCX text projection is edited.
+- Add canonical merged-cell support: row/column, row span, column span, merge
+  anchor, continuation cell, merge origin, and header role.
+- Read DOCX `w:gridSpan` and `w:vMerge` directly from OOXML; read HTML
+  `rowspan` and `colspan` into the same model.
+- Render merged tables with real spans in Preview and restore horizontal and
+  vertical merges in Word export.
+- Add Word OMML import into the shared Formula AST with safe whole-formula
+  fallback for unsupported structures.
+- Add package coverage gates, deterministic fuzz coverage, a bounded
+  performance regression, dependency lock, dependency audit, user-visible
+  string audit, and CycloneDX SBOM generation.
+- Stop tracking historical release binaries and publish release artifacts only
+  through GitHub Releases.
+
+### Fixed
+
+- Remove hardcoded user-visible Qt strings from open/import/exit/AI/residual
+  dialogs and route them through all 12 translation catalogs.
+- Preserve HTML table structure when copied HTML tables are mixed with
+  surrounding prose.
+- Keep table formulas and native OMML in document order through DOCX import,
+  structure-aware cleaning, Preview, and DOCX export.
+
+### Compatibility
+
+- The v1.4.2 ordinary-cleaning freeze remains unchanged.
+- FormulaShield, Formula AST, OMML export, DocumentTree, Preview, DOCX/TXT
+  export, AI BYOK, themes, and the 12-language UI remain supported.
+- Plain Text and Markdown continue to use the existing text cleaning and
+  structure recovery path.
+
 ## 2.0.1 - 2026-08-08
 
 ### Fixed

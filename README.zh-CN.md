@@ -4,128 +4,255 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-<p align="center"><strong>本地优先文本清理、文档结构恢复、公式感知预览以及针对复制和 AI 生成文本的精炼 DOCX/TXT 导出。</strong></p>
+<p align="center"><strong>将杂乱的人工智能生成和复制的文本转换为干净、结构化、专业的文档。</strong></p>
+
+<p align="center">
+  Windows 的隐私优先、本地优先的 AI 文本清理和文档格式化应用程序。
+</p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
-
-**[最新版本](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
-
-> **当前版本：v2.0.1 · Windows x64 · 默认本地优先**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>下载安装程序</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>下载便携式 ZIP</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1">SHA256 校验和</a>
+  <a href="#download-for-windows"><strong>下载Windows</strong></a> ·
+  <a href="#quick-start">快速入门</a> ·
+  <a href="#contributing">贡献</a>
 </p>
 
-![CleanText Studio 英文界面](assets/screenshots/v2.0.0/locale-main-zh-CN.png)
+<div align="center">
+  <img src="assets/screenshots/v2.1.0/locale-main-zh-CN.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
+</div>
 
-CleanText Studio 将杂乱的复制文本转换为可读、可编辑的文档，而不将有用的结构视为噪音。它删除多余的 Markdown 和装饰，恢复标题、列表、表格和常见数学符号，然后为您提供文本视图、结构化预览以及 DOCX 或 TXT 导出。对设备进行基本清理；可选的 AI 优化仅使用您自己配置的 API 提供程序。
+> **当前源标签：** v2.1.0 · **发布的桌面平台：** Windows x64 · **基本清理：** 本地优先
 
-**为什么有用**
+CleanText Studio 有助于将复制的页面、笔记和人工智能辅助草稿转换为可编辑文档，而无需扁平化其有用结构。它会清理演示文稿残留物，恢复标题、列表、表格和支持的数学表达式，然后导出经过修饰的 DOCX 或 UTF-8 TXT 文件。
 
-- 保留含义，同时消除网页、聊天、笔记和生成草稿中的视觉残留。
-- 保留文档模型，以便标题、表格、链接和公式在导出之前不会默默地变平。
-- 在编写本机 Word 表、可编辑方程或 UTF-8 文本文件之前查看结果。
-- 在运行时切换界面语言和主题，无需更改源、结果或清理设置。
+- **保持结构：** 恢复标题、引文、列表、表格、链接和段落，而不是将文档视为字符流。
+- **保持公式可编辑：** 检测支持的 LaTeX，导入支持的 Word OMML，并发出本机 Word OMML 方程。
+- **保持 DOCX 结构原生：** 通过规范树打开 Word 文档，保留合并的表格单元格，并在不将源扁平化回文本的情况下进行清理。
+- **保持本地控制：** 设备上的基本清理、预览和导出工作；可选的人工智能细化是由用户明确发起的。
+- **保持循环查看：** 在导出之前检查文本模式或预览模式。
 
-## 下载 Windows
+## ✨ 特点
 
-CleanText Studio v2.0.1 已针对 **Windows x64** 发布。选择正常的每用户安装的安装程序，或者当您希望从提取的文件夹运行时选择便携式 ZIP。这两个包都不需要单独安装 Python。
+### AI 文本清理确保文档质量
 
-|套餐 |预期用途 |下载 |
-| --- | --- | --- |
-|设置 |安装、开始菜单条目和卸载支持 | [CleanText-Studio-v2.0.1-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
-|便携式|解压ZIP后运行；无需安装| [CleanText-Studio-v2.0.1-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
-|验证|检查下载的包 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+CleanText Studio 是一款提高写作效率和文档格式设置的工具。它可以从复制的文本和人工智能辅助的文本中删除不必要的格式残留，同时保留含义。其目的是文档质量、结构恢复和导出。
 
-发布页面是可用文件的真实来源：[CleanText Studio v2.0.1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1)。
+- 删除 Markdown 标记、强调残留、水平线、复制的 HTML 片段、装饰性表情符号和碎片说明标签。
+- 使用紧凑、智能部分或保留所有换行模式恢​​复自然段落。
+- 选择如何保留显示文本、链接和独立 URL。
 
-## CleanText Studio 的作用
+### Markdown 清理
 
-### 专为实用文档清理而设计
+删除仅表示的 Markdown，同时保留文档所需的内容：标题、强调含义、链接、代码和表格可以独立处理，而不是通过破坏性的全局替换来处理。
 
-复制的内容通常带有以标记、重复分隔符、装饰性表情符号、折线换行、教程标签、粘贴链接或仅在视觉上呈表格形式的表格形式编写的标题。 CleanText Studio 使这些选择变得明确，而不是应用隐藏的一刀切重写。选择一个预设，检查结果，然后仅在结构看起来正确后导出。
+### 段落细化
 
-### 典型场景- 规范化研究笔记、会议笔记、知识库摘录和网页副本。
-- 准备人工智能辅助草稿以进行编辑和专业文档交付。
-- 在将 Markdown 表作为本机 Word 表发送之前恢复它。
-- 保留简单的内联和块数学，同时消除周围的格式噪音。
-- 当不需要 Word 布局时，创建干净的 TXT 切换。
+选择简短的源代码包装是否应成为紧凑的散文，在有意义的边界上保持分隔，或保留每个段落分隔符以供编辑审查。
 
-## 核心能力
+## 文档结构恢复引擎
 
-### Markdown 和格式清理
+v2.1.0 将受保护的清理输出转换为一种类型的 `DocumentTree`。
+文本模式、文档预览、结构报告和 DOCX 导出消耗
+同一棵树，因此表格和公式不会被每个独立地重新检测
+输出路径。- 标题和层次结构
+- 有序和无序列表
+- 引号和代码块
+- Markdown 表和已清理的单元格
+- 段落、链接和源感知内联运行
+- 稳定的节点 ID、源范围、验证警告和显式回退元数据
 
-清理管道可以删除 Markdown 标题标记、强调标记、内联代码标记、图像语法、水平规则、复制的 HTML 残留物、装饰符号、表情符号和碎片教学标签。它保留普通文本并使清理选项在设置面板中可见。
+对于本机 DOCX 输入，源适配器读取段落、列表、超链接、
+表格、合并单元格、公式和正文顺序直接放入规范中
+树。未编辑的 DOCX 文本在清理过程中保持结构感知；编辑
+文本投影使源树无效并切换回正常状态
+文本恢复路径。 Word OMML 导入到使用的相同公式 AST 中
+预览和 DOCX 导出，因此支持的方程可以往返
+`Formula AST -> OMML -> Formula AST` 而不被视为纯文本。
 
-## 智能文档结构恢复引擎
+合并表用行跨度、列跨度、合并锚点和
+规范 AST 和预览中的延续单元。 DOCX `w:gridSpan` 和
+`w:vMerge`，加上 HTML `rowspan` 和 `colspan`，映射到该共享模型，并且是
+在 Word 导出期间恢复。
 
-v2.0.1 将清洗阶段保护下来的内容统一转换为带类型的 `DocumentTree`。文本模式、文档预览、结构报告和 DOCX 导出消费同一棵树，表格与公式不会在不同输出路径中被重复识别。
-
-- 标题、段落、列表、引用和代码块保留明确节点类型。
-- 表格行、列和单元格保留结构；单元格可包含文本与公式子节点。
-- 行内公式和块级公式携带同一个数学 AST，并优先导出为可编辑 Word OMML。
-- 节点保存稳定 ID、来源范围、校验警告和明确的降级信息。
-
-真实复杂回归文档包含 33 个标题、20 张 Markdown 表格、160 个数据行、1,221 个含表头单元格和 39 个公式节点。v2.0.1 一致性检查在 DOCX 中验证了相同的 20 张表格、180 个含表头行、1,221 个单元格和 39 个可编辑 OMML 公式，支持范围内的 LaTeX 残留为 0。无法支持或格式错误的自定义表达式会进入可审查的降级路径并显示在结构报告中；项目不宣称完整支持所有 LaTeX。
+复杂的回归夹具包含 33 个标题、20 个 Markdown 表、160 个
+数据行、1,221 个表格单元格（包括标题）和 39 个公式节点。的
+v2.1.0 奇偶校验门验证相同的 20 个表、180 个表行、1,221 个单元格和
+生成的 DOCX 中有 39 个可编辑的 OMML 方程，支持零 LaTeX
+残留物。不受支持或格式错误的自定义表达式仍然可以审查，并且可以
+报告； CleanText Studio 未声明完整的 LaTeX 覆盖范围。
 
 ### 标题和列表
 
-选择是保留标记、自然化结构还是在适当的情况下删除标记。该工具旨在保留有用的层次结构和列表语义；它不是一个发明新大纲的通用重写器。
+使用保存或归化模式来保留有用的层次结构，而不会将意外的 Markdown 标记带入专业文档中。
 
-### 段落和换行符
+### 表格和引文
 
-三种模式涵盖常见的源材料：
+Markdown 表格单元格获得与普通散文相同的清理保护，并且引用/代码块保持不同的块，而不是合并到周围的文本中。
 
-|模式|当 | 时使用它
+v2.1.0 添加了规范的合并单元支持。预览使用真实的行/列跨度，
+和 DOCX 导出从同一棵树写入水平和垂直合并。
+HTML 合并表被接受作为输入并转换为相同的规范
+代表。
+
+### 高级公式支持
+
+公式处理是故意结构化的，而不是显示文本替换的集合。
+
+- 检测散文、列表和表格单元格中的 `$...$`、`$$...$$`、`\(...\)`、`\[...]` 和有界裸公式候选。
+- 将安全的 LaTeX 子集解析为预览和 DOCX 导出共享的一个 AST。
+- 支持分数、索引根、脚本、分隔符、重音、常见样式、希腊符号、函数、积分、总和、乘积、限制和支持的矩阵。
+- 将支持的公式导出为可编辑的 Word OMML 而不是可见的 LaTeX 源。
+- 将支持的 Word OMML 导入公式 AST，而不是因文本扁平化而丢失本机方程。
+
+**检测边界。**
+
+在普通清理之前，候选配方受到保护。检测器会拒绝明显的 URL、Windows 路径、类似代码的文本和类似货币的美元值，以避免将普通文本转换为方程式。
+
+**公式标准化。**
+
+空格和明显的分隔符问题可以在受保护的公式运行中标准化。内联公式周围的源文本保留普通文本并保留其标点符号。
+
+**Word OMML.**
+
+支持的公式成为本机 Office Math 元素，例如分数、根、脚本、重音符号、分隔符、矩阵和 n 元运算符。它们旨在在 Word 中保持可编辑状态。
+
+**OMML 导入。**当 DOCX 已包含本机 Office Math 时，适配器会保留公式
+边界并将支持的结构解析为共享 AST。不支持
+OMML 在文本投影中保持可见，并标有警告，并且永远不会
+默默地被一个偏方程取代。
+
+### 导出和审核
+
+|能力|你得到什么 |
 | --- | --- |
-|紧凑|您希望将普通的换行源代码行连接成紧凑的段落。 |
-|智能版块|您需要自然的段落间距，同时保留有意义的分节符。 |
-|保留所有|您需要尽可能紧密地保持源段落边界。 |
+| **DOCX 导出** |原生 Word 标题、列表、表格和支持的可编辑方程。 |
+| **TXT 导出** |干净的 UTF-8 文本传递，没有丰富的文档对象。 |
+| **Markdown 输入** |清理 Markdown/MD 源，同时保留有意义的结构。 |
+| **文本和预览模式** |导出前查看规范化文本或面向文档的预览。 |
 
-### 链接和独立 URL
+### DOCX 导出
 
-链接处理可以保留 Markdown、仅保留显示文本或保留显示文本及其 URL。独立的 URL 可以保留、与前面的段落合并，或者当它们只是教程残留时删除。 URL 是经过有意处理的，而不是作为 Markdown 清理的副作用而消失。
+当收件人需要包含标题、列表、本机表格和支持的方程的可编辑文档时，请使用 DOCX。导出器报告结构限制，而不是默默地压平已识别的对象。
 
-## 表格、方程和预览
+### TXT 导出
 
-### Markdown 表和 Word 表
+使用 TXT 进行便携式 UTF-8 切换。它保留规范化的文本语义，但故意无法对本机 Word 表或 OMML 对象进行编码。
 
-Markdown 表被解析为结构化表块。预览模式将表格显示为表格，DOCX 导出创建一个本机 Word 表格，其中包含标题行、可读单元格内容、边框和从内容中选择的宽度，而不是固定的等分割。如果活动清理设置允许，则在导出之前会清理 Markdown 分隔符行、残留强调标记、无意义的空列和意外的软换行符。
+**交付前预览。**
 
-![结构化表预览](assets/screenshots/v2.0.0/04-table-preview-en.png)
+预览模式渲染导出时使用的相同块和公式模型。它是一个审查界面，而不是一个单独的重写引擎。
 
-### 数学公式和可编辑的 Word 方程
+### 隐私第一
 
-常见的内联和显示 LaTeX 分隔符、Unicode 数学表达式和简单方程受到保护，同时清除周围的文本。支持的公式以 Word OMML 本机方程形式发出，因此常见变量和表达式在 Word 中仍然可编辑。公式间距、明显的分隔符问题和公式编号可以根据所选选项进行标准化。
+- 基本清理、预览和 DOCX/TXT 导出在本地执行。
+- 文本不会仅仅因为粘贴、清理、预览或导出而被上传。
+- AI 增强是可选的，并使用您选择的提供商、端点、模型和 API 密钥。
+- API 键永远不会包含在导出的文档配置中。
 
-复杂的自定义宏不会被默默地丢弃。当公式超出支持的转换范围时，应用程序会保留可读的回退并在导出质量信息中报告它。
+**本地处理。**
 
-![公式感知预览](assets/screenshots/v2.0.0/05-formula-preview-en.png)
-![Microsoft Word 中的可编辑公式](assets/screenshots/v2.0.0/06-word-export-en.png)
+本地清理不需要帐户。该应用程序没有共享公钥，并且不会在普通粘贴、预览、清理或导出过程中上传文档。
 
-### 文本模式和预览模式
+**用户拥有的人工智能访问权限。**
 
-文本模式对于查看标准化的纯文本结果非常有用。预览模式以面向文档的形式显示标题、列表、表格、链接和公式。切换显示模式不会重新运行清理或更改结果。
+当使用人工智能细化时，选定的提供商仅接收用户发起的请求所需的材料。提供商条款和您组织的共享政策仍然适用。
 
-## 之前和之后以下紧凑的示例显示了该应用程序旨在清除的残留物类型，同时保留有用的内容。
+## 截图
 
-**来源**
+<div align="center">
+  <img src="assets/screenshots/v2.1.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
+  <img src="assets/screenshots/v2.1.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
+  <img src="assets/screenshots/v2.1.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
+</div>
+
+<div align="center">
+  <img src="assets/screenshots/v2.1.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v2.1.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
+  <img src="assets/screenshots/v2.1.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
+</div>
+
+<div align="center">
+  <img src="assets/screenshots/v2.1.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
+  <img src="assets/screenshots/v2.1.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
+  <img src="assets/screenshots/v2.1.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
+</div>
+
+所有屏幕截图均来自真实的 Qt 应用程序，其中包含公共示例内容。它们不包含 API 密钥、私有路径、浏览器窗口或生成的模型。
+
+## 下载Windows
+
+CleanText Studio 附带 Windows x64 软件包。使用 [GitHub 发布页面](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) 作为已发布安装程序、可移植 ZIP 文件、发行说明和 SHA256 校验和的真实来源。
+
+**[最新版本](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
+
+|套餐 |最适合 |笔记|
+| --- | --- | --- |
+| **Windows 安装程序** |日常使用|每用户安装、开始菜单条目和卸载支持。 |
+| **便携式 ZIP** |一个独立的文件夹 |先解压，然后运行可执行文件；无需单独安装 Python。 |
+| **SHA256SUMS.txt** |下载验证|安装前比较您下载的软件包。 |
+- CleanText-Studio-v2.1.0-SBOM.cdx.json
+
+> v2.1.0 源代码可用。发布页面说明当前发布了哪些包资产；本自述文件故意不为草稿或不完整版本制作直接下载链接。
+
+### 安装程序
+
+当您需要正常的 Windows 集成、开始菜单条目以及通过 Windows 卸载时，请选择安装程序。
+
+### 便携版当您需要一个独立的文件夹时，请选择便携式 ZIP。将其解压缩到可写位置并将解压缩的文件保存在一起。
+
+
+已发布的版本文件名：
+
+- `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `SHA256SUMS.txt`
+
+### 验证下载
+
+```powershell
+Get-FileHash .\CleanText-Studio-v2.1.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+```
+
+## 快速开始
+
+1. **粘贴或打开文本。** 添加复制的文本、Markdown、TXT 或支持的文档。
+2. **选择清理规则。** 选择预设，然后调整 Markdown、链接、段落、标题/列表、表格和公式选项。
+3. **处理和检查。** 单击**清理**，在文本和预览模式之间切换，并检查结果。
+4. **导出。** 选择 Word 用于恢复的文档结构，或选择 TXT 用于便携式规范化文本文件。
+
+### 导入文本
+
+直接粘贴到源面板或打开支持的文本/文档输入。使用档案、合同或出版材料时，请保留原始来源。
+
+### 选择规则
+
+从预设开始，然后仅更改当前文档所需的设置。清洁选择是稳定值而不是翻译标签。
+
+### 查看输出
+
+使用文本模式检查规范化文本，使用预览模式在提交导出之前检查标题、列表、表格和公式。
+
+## 一个简短的前后示例
+
+**输入**
 
 ```markdown
-### **Project notes** ✨
+### **Research notes** ✨
 ---
+
 Read the **draft** first.
 
 - Keep the main conclusion
@@ -138,115 +265,77 @@ Read the **draft** first.
 https://example.com/reference
 ```
 
-**结果概念**
+**结果**
 
 ```text
-Project notes
+Research notes
 
 Read the draft first.
 
 • Keep the main conclusion
 • Remove decorative labels
 
-The table and E = mc² formula remain structured in Preview and DOCX export.
+The table and supported formula remain structured in Preview and DOCX export.
 ```
 
-![来源和清理结果](assets/screenshots/v2.0.0/03-before-after-en.png)
+## 表格、公式和 Word 导出
 
-## 导出格式
+Markdown 表成为结构化表块。预览模式显示一个表格，DOCX 导出写入一个带有标题行和内容感知宽度的本机 Word 表。
 
-### 导出Word
+对于公式，CleanText Studio 会保护支持的数学，同时清理周围的散文。 v2.1.0 特别改进了嵌入散文、列表和表格单元格中的表达式。意见动态回归将 172 个源数学节点映射到 172 个预览和 DOCX 节点，没有删除、重复、移动、失败标记或受支持的原始 LaTeX 节点。
 
-当目标需要标题、列表、表格和支持的公式作为可编辑文档元素时，选择 Word 导出。导出器生成一个 `.docx` 文件；它不会自动执行本地安装的 Word 应用程序。在导出之前，应用程序可以显示结构和质量摘要，以便可恢复的公式/表格限制可见。
+<div align="center">
+  <img src="assets/screenshots/v2.1.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
+</div>
 
-### 导出TXT
+### 表工作流程
 
-选择 TXT 以获得可移植的 UTF-8 纯文本结果。 TXT 导出保留规范化文本内容，但不能将 Word 本机表或可编辑 OMML 方程表示为丰富的文档对象。
+在预览模式下查看表格标题、单元格和布局。 DOCX 结果是本机表，而不是粘贴的 Markdown 分隔符网格。
 
-|输入|输出|
-| --- | --- |
-| TXT、Markdown、医学博士、DOCX | UTF-8 TXT 和结构化 DOCX |
+### 公式工作流程
 
-## 语言、主题和可访问性
+将公式保留在文本上下文中。对于支持的语法，将 Word 方程导出为 OMML；对于未知的宏，请在交付前查看整个公式的后备警告。
 
-桌面界面提供简体中文、繁体中文、英语、日语、韩语、西班牙语、法语、德语、巴西葡萄牙语、俄语、阿拉伯语和印地语。语言更改在运行时应用并保留文本、结果、当前选择和撤消历史记录。阿拉伯语使用从右到左的界面，而 URL、API 键和代码等技术值仍然是从左到右可读的。
+## 可选的 AI 细化 (BYOK)
 
-浅色和深色主题共享相同的面板、控制、焦点和圆形表面系统。应用程序使用法律系统字体后备（如果可用）；它**不**捆绑 Apple PingFang 文件。
+AI 细化是可选的。本地清理不需要帐户、网络连接或 API 密钥。当您有意使用 AI 优化时，您需要提供自己的提供程序配置和 API 密钥。 DeepSeek 和已安装配置公开的其他提供程序显示在 AI 设置对话框中；在发送敏感材料之前查看所选提供商的数据条款。
 
-![深色主题和圆形表面](assets/screenshots/v2.0.0/02-main-dark-en.png)
-![CleanText Studio 清理设置](assets/screenshots/v2.0.0/07-settings-en.png)
+### 提供者配置
 
-## 可选的AI优化（BYOK）
+提供程序、端点、模型、API 样式和密钥存储在应用程序中配置。技术 ID 独立于本地化显示标签。
 
-AI优化是可选的。基本清理、预览、TXT 导出和 DOCX 导出无需网络连接即可使用。当您有意启用 AI 优化时，您可以选择受支持的提供商、端点、模型和您自己的 API 密钥。该应用程序不提供共享的免费 API 密钥或代理您的提供商帐户。
+### 数据流
 
-可以通过 AI 设置对话框选择 DeepSeek 和已安装的应用程序配置公开的其他提供程序。提供者和模型标识符与翻译的显示标签保持分离。在发送敏感材料之前，请查看提供商自己的数据条款。
+该应用程序不运行共享代理API。当您明确请求 AI 优化时，请求仅传输到您配置的提供商端点。
 
-![AI配置](assets/screenshots/v2.0.0/08-ai-config-en.png)
+## 本地化和主题
 
-## 快速开始
+桌面UI支持简体中文、繁体中文、英语、日语、韩语、西班牙语、法语、德语、巴西葡萄牙语、俄语、阿拉伯语和印地语。语言更改在运行时发生并保留源、结果、选择和撤消状态。阿拉伯语使用 RTL 布局，而 URL、代码和技术值仍然可读。
 
-1. 启动 CleanText Studio 并粘贴文本，或打开支持的文件。
-2. 选择清洁预设并仅调整本文档所需的选项。
-3. 单击**清理**，然后检查文本模式或预览模式。
-4. 导出到 Word 进行结构化交付，或导出到 TXT 进行标准化纯文本文件。
-5. 如果需要，配置您自己的 AI 提供程序并有意识地选择何时向其发送文本。
+浅色和深色主题共享一个圆形组件系统。该项目不会重新分发 Apple PingFang 字体。
 
-### 安装程序或便携式版本
+### 语言
 
-- **安装程序：**运行安装程序可执行文件，按照安装程序进行操作，然后从“开始”菜单启动 CleanText Studio。使用 Windows 应用程序设置或卸载程序将其删除。
-- **便携式：** 将 ZIP 解压到可写文件夹并启动其中的可执行文件。将提取的文件放在一起；不要直接从压缩档案运行它。
+检查 12 个官方 UI 目录的关键完整性和运行时文本一致性。欢迎社区对翻译进行审查。
 
-### 完整的工作流程
+### 主题
 
-1. 将源文本放入左侧面板中。
-2. 使用中心面板决定如何处理 Markdown、链接、段落、列表和公式。
-3. 查看右侧的清理结果并使用表格和方程的预览。
-4. 使用结果工具栏复制、撤消、恢复最新结果、清除、导出 TXT 或导出 Word。
-5. 当文档具有法律、档案或出版意义时，保留原始来源的副本。
-
-## 隐私、安全和数据流
-
-### 本地优先基本处理基本清理在本地运行。该应用程序没有帐户系统、广告服务、遥测服务或共享公共 API 密钥。您的文本不会仅仅因为在本地粘贴、预览、清理或导出而被上传。
-
-### AI 请求是选择性加入的
-
-只有显式 AI 优化操作才会使用您配置的第三方提供商。提供商根据自己的条款接收该请求所需的材料。请勿将提供商请求用于您无权共享的材料。
-
-### API 密钥处理
-
-API 密钥由用户提供，不会写入导出的文档配置中。在 Windows 上，应用程序使用其配置的凭证存储机制（如果可用）；如果安全凭证存储不可用，它会安全地回退，而不是默默地导出明文密钥。将您的操作系统帐户和提供商凭据视为安全边界。
+浅色和深色调色板使用相同的卡片、焦点、复选框和滚动表面规则，因此视觉层次结构保持一致。
 
 ## 系统要求
 
-- Windows x64。
-- 当前支持的 Windows 桌面环境。
-- 没有单独安装发布包的 Python 运行时。
-- 互联网接入是可选的，仅在 GitHub 下载、可选 AI 使用或用户打开的链接时需要。
+- Windows x64
+- 当前支持的 Windows 桌面环境
+- 发布包没有单独的 Python 运行时
+- 互联网仅用于 GitHub 下载、外部链接或您明确提出的 AI 请求
 
-Windows SmartScreen 可以针对新的未签名或低信誉版本显示信誉警告。仅从存储库发布页面下载，验证 SHA256 校验和，并遵循组织的软件安装策略。
+Windows SmartScreen 可以警告新的未签名或低信誉版本。从存储库发布页面下载，验证 SHA256 校验和，并遵循您组织的安装策略。
 
-## 技术栈和项目架构
+### 离线使用
 
-CleanText Studio 是一个 Python 桌面应用程序，使用 PySide6 作为界面，使用 python-docx 进行 DOCX 编写，使用 PyInstaller 进行便携式打包，使用 Inno Setup 进行 Windows 安装程序，使用 pytest/Ruff/mypy 进行质量检查。清理和文档块模型位于表示层下方，允许文本、预览和导出使用相同的标准化结构。
-
-```text
-src/cleantext_studio/
-├── app.py                 # desktop window and presentation wiring
-├── cleaners/              # stable text-cleaning pipeline
-├── math/                  # detection, parsing, preview, and OMML support
-├── exporters/             # DOCX and TXT exporters
-├── i18n/                  # locale catalogs and runtime translation service
-├── ui/                    # cards, controls, and theme components
-└── llm/                   # optional provider configuration and requests
-assets/                    # icon, screenshots, and packaged resources
-scripts/                   # validation, screenshot, and Windows-build helpers
-tests/                     # unit, GUI, integration, and regression checks
-```
+安装后本地清理、预览或 DOCX/TXT 导出不需要网络连接。
 
 ## 从源代码运行
-
-以下命令与 PowerShell 上的存储库的开发布局相匹配。
 
 ```powershell
 git clone https://github.com/SiriZhao/CleanText-Studio.git
@@ -257,6 +346,10 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python -m cleantext_studio.main
 ```
 
+### 开发环境
+
+使用 Python 3.12 和开发附加功能。该项目的 Windows 工具由 CI 在 Windows 运行器上执行。
+
 ## 测试和构建
 
 ```powershell
@@ -265,101 +358,115 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\mypy src/cleantext_studio
 .\.venv\Scripts\python -m pytest -q
 .\.venv\Scripts\python scripts/check_translations.py
-.\.venv\Scripts\python scripts/check_readme_quality.py
-.\.venv\Scripts\python scripts/check_screenshot_quality.py
+.\.venv\Scripts\python scripts/audit_user_visible_strings.py
+.\.venv\Scripts\pip-audit -r requirements.lock
 .\.venv\Scripts\python scripts/verify_cleaning_freeze.py
 .\scripts\build_windows.ps1
 ```
 
-Windows 构建将其当前工件、校验和和发行说明写入 `dist/`。构建输出故意不提交到存储库。
+该构建写入可移植和安装程序工件、校验和、SBOM 以及
+`dist/` 的发行说明。有意不提交构建输出。
 
-## 发布工件和 SHA256 验证
+### 质量门
 
-每个版本都提供安装程序可执行文件、可移植 ZIP、`SHA256SUMS.txt` 和发行说明（如果有）。在 PowerShell 中，将下载的工件与发布的校验和进行比较：
+Ruff、mypy、pytest、包覆盖门、翻译检查、
+用户可见的字符串审核、依赖性审核、屏幕截图检查以及
+清洁防冻装置在本地和 CI 中运行。影响稳定的变化
+清理输出必须解释并测试兼容性影响。
 
-```powershell
-Get-FileHash .\CleanText-Studio-v2.0.1-Windows-x64-Setup.exe -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt
+## 项目架构
+
+```text
+src/cleantext_studio/
+├── cleaners/    stable cleanup pipeline and document blocks
+├── math/        detection, parsing, preview, and Word OMML rendering
+├── exporters/   DOCX and TXT export
+├── i18n/        runtime locale service and catalogs
+├── ui/          themes, cards, and desktop widgets
+└── llm/         optional user-configured AI providers
 ```
 
-## 国际化和翻译贡献
+### 表示层
 
-官方语言环境目录为 `zh_CN`、`zh_TW`、`en_US`、`ja_JP`、`ko_KR`、`es_ES`、`fr_FR`、`de_DE`、`pt_BR`、`ru_RU`、`ar` 和`hi_IN`。在建议术语更改之前，请参阅 [docs/TRANSLATION_GLOSSARY.md](docs/TRANSLATION_GLOSSARY.md) 和 [docs/README_TRANSLATION_STATUS.md](docs/README_TRANSLATION_STATUS.md)。欢迎社区翻译评审；该存储库并不声称每个文档翻译都经过了母语人士的审查。
+桌面UI、主题系统和i18n服务提供稳定的数据和消息ID。切换语言或主题不应重新运行清理或更改文档状态。
+
+### 核心层
+
+清理器、公式解析、表处理和导出器使用结构化文档块。这种分离可以防止 UI 工作默默地改变内容语义。
 
 ## 路线图
 
-当前的公开版本是 Windows x64。未来的平台工作、更丰富的进口保真度和更广泛的配方覆盖范围是路线图主题，而不是当前的运输索赔。欢迎功能请求和问题报告，但路线图项目不是承诺或发布公告。
+### v1.5 — 已完成
+
+- 运行时多语言用户界面
+- 配方检测和Word OMML导出
+- 原生 Word 表、DOCX 导出和 Windows 打包
+
+### 未来探索
+
+- Linux支持
+- macOS 支持
+- 插件系统
+- 更多可选的AI提供商
+
+路线图项目不是承诺或当前发布的平台。
+
+### 社区优先事项
+
+高质量的错误报告、翻译审查、文档改进和可复制的导出装置都是特别有用的贡献。
 
 ## 已知限制
 
-- 复杂的自定义 LaTeX 宏可能需要可读的后备，而不是本机 Word 方程转换。
-- DOCX 导入无法保留任意 Word 文件中的每个原始样式、嵌入对象或布局功能。
-- TXT 无法编码丰富的 Word 原生表格或可编辑方程。
-- 可选的人工智能输出由您选择的第三方提供商生成，需要人工审核。
-- Windows 包装是此处所述的唯一发布平台； macOS、Linux、Android 和 iOS 目前尚未作为已发布版本进行宣传。
+- 未知的自定义 LaTeX 宏可能需要可读的整个公式后备，而不是本机 Word 方程。
+- DOCX 导入保留受支持的结构、合并的单元格和 OMML，但它无法保留每个原始 Word 布局、嵌入对象、页面设置或样式。
+- 不受支持的 Word OMML 仍然可见且可审查，但它不会默默地转换为猜测的公式。
+- TXT 无法携带本机 Word 表或可编辑方程。
+- 支持 Markdown 作为输入；当前版本导出 DOCX 和 TXT，而不是单独的 Markdown 输出格式。
+- macOS、Linux、Android 和 iOS 软件包当前尚未发布。
 
 ## 常见问题解答
 
-### 我必须在线吗？
+**我需要在线吗？** 不需要。本地清理、预览和本地导出可以离线工作。仅当您选择的操作（例如 AI 优化或打开外部链接）时才需要联网。
 
-不需要。无需网络连接即可进行本地清理、预览和本地导出。只有下载版本、打开外部链接或您选择发出的 AI 请求等操作才需要网络访问权限。
+### 我的文字会自动上传吗？
 
-### 应用程序会上传我的文本吗？
+**我的文档会被上传吗？** 不适用于正常的本地处理。仅当您通过自己的提供商显式调用 AI 优化时，才会发生第三方请求。
 
-不适用于基本的本地处理。仅当您通过自己配置的提供程序明确使用 AI 优化时，才会出现第三方请求。
+### 是否需要 API 密钥？
 
-### 我必须配置 API 密钥吗？
+**我需要 API 密钥吗？** 不需要。只有可选的 AI 优化才需要密钥。
 
-不需要。只有可选的 AI 优化才需要 API 密钥。
+### 支持哪些文档？
 
-### 我可以使用哪些文件？
+**为什么建议使用 Word 导出？** DOCX 比 TXT 更忠实地保留恢复的层次结构、本机表和支持的可编辑方程。
 
-应用程序接受 TXT、Markdown/MD 和 DOCX 输入，并可以导出 UTF-8 TXT 或结构化 DOCX。
+### 方程可以编辑吗？
 
-### Word 和 TXT 导出有什么区别？
+**公式是否可编辑？** 支持的公式导出为 Word OMML 方程。在发布文档之前检查未知的自定义宏。
 
-Word 可以保留丰富的结构，例如标题、本机表格和支持的可编辑方程。 TXT 是一个干净的 UTF-8 文本切换，没有丰富的文档对象。
+### 如何切换语言或主题？
 
-### 为什么某些文档建议使用 Word 导出？
+使用桌面 UI 中的语言和主题控件。运行时切换保留当前文档和清理选择。
 
-它是能够最忠实地承载恢复的文档结构的格式，尤其是表格和支持的公式。
+### 我怎样才能做出贡献？
 
-### 公式可以编辑吗？
-
-支持的公式导出为 Word OMML 本机方程。不受支持的复杂宏可能会使用可读的后备，应在发布前进行检查。
-
-### 表是否导出为 Word 表？
-
-选择 Word 导出时，结构化 Markdown 表将导出为本机 Word 表。
-
-### 如何更改语言或主题？
-
-使用应用程序工具栏/设置中的语言和主题控件。运行时开关保留活动文档和清理选择。
-
-### 我的 API 密钥存储在哪里？
-
-应用程序使用其配置的 Windows 凭证存储路径（如果可用），并且在导出的配置中不包含密钥。检查已安装版本的设置和您的系统安全策略。
-
-### 安装程序还是便携式 ZIP？
-
-选择正常 Windows 集成和卸载支持的安装程序。当您需要提取的独立文件夹时，请选择便携式。
-
-### 如何报告问题或贡献翻译？在 [SiriZhao/CleanText-Studio](https://github.com/SiriZhao/CleanText-Studio) 中打开问题或拉取请求，包括非敏感示例和可能的预期结果。
+**如何报告问题？** 使用问题模板并包含最小的非敏感示例以及预期结果。
 
 ## 贡献
 
-在打开拉取请求之前，请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。保持变更重点，在行为发生变化时添加测试，避免提交构建输出或凭据，并保留项目本地优先的隐私态势。
+欢迎贡献：错误报告、重点修复、测试、文档、翻译和平台研究。在打开拉取请求之前阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，在报告漏洞之前阅读 [SECURITY.md](SECURITY.md)。
 
-## 开发者
+如果 CleanText Studio 可以节省您的时间，**星** 可以帮助其他开发人员发现它并支持持续维护。 ⭐
 
-由 [SiriZhao](https://github.com/SiriZhao) 维护。项目主页：[SiriZhao/CleanText-Studio](https://github.com/SiriZhao/CleanText-Studio)。
+## 展示和发布材料
 
-## 第三方许可证
-
-有关分布式和运行时依赖项声明，请参阅 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。 CleanText Studio 不打包 Apple PingFang 字体文件。
+- [为什么 CleanText Studio？](docs/showcase.md)
+- [GitHub 启动副本](docs/launch/github-launch.md)
+- [开源启动套件](docs/launch/README.md)
+- [翻译词汇表](docs/TRANSLATION_GLOSSARY.md)
 
 ## 许可证
 
-CleanText Studio 可在 [MIT License]（许可证）下使用。
+CleanText Studio 可在 [MIT License]（许可证）下使用。请参阅 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) 了解依赖项和字体声明。
 
 > 欢迎社区协助审校本 README 的中文表述。

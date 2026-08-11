@@ -1,13 +1,14 @@
-version: v2.0.1
+version: v2.1.0
 repository: https://github.com/SiriZhao/CleanText-Studio
-release_page: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1
+release_page: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0
 platform: Windows x64
 artifacts:
-  installer: CleanText-Studio-v2.0.1-Windows-x64-Setup.exe
-  portable: CleanText-Studio-v2.0.1-Windows-x64-Portable.zip
+  installer: CleanText-Studio-v2.1.0-Windows-x64-Setup.exe
+  portable: CleanText-Studio-v2.1.0-Windows-x64-Portable.zip
   checksums: SHA256SUMS.txt
 facts:
   - Basic cleanup, preview, DOCX export, and TXT export are local-first.
+  - Native DOCX source structure, merged table spans, and supported Word OMML are preserved through the canonical document tree.
   - AI optimization is optional and uses a provider and API key configured by the user.
   - Published release support is Windows x64 only.
-  - Complex custom LaTeX macros can require a readable fallback.
+  - Complex custom LaTeX macros and unsupported OMML can require a readable whole-formula fallback.

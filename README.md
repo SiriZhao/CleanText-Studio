@@ -41,15 +41,16 @@
 </p>
 
 <div align="center">
-  <img src="assets/screenshots/v2.0.0/locale-main-en.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
+  <img src="assets/screenshots/v2.1.0/locale-main-en.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Current source tag:** v2.0.1 · **Published desktop platform:** Windows x64 · **Basic cleanup:** local-first
+> **Current source tag:** v2.1.0 · **Published desktop platform:** Windows x64 · **Basic cleanup:** local-first
 
 CleanText Studio helps turn copied pages, notes, and AI-assisted drafts into editable documents without flattening their useful structure. It cleans presentation residue, recovers headings, lists, tables, and supported mathematical expressions, then exports polished DOCX or UTF-8 TXT files.
 
 - **Keep structure:** recover headings, quotations, lists, tables, links, and paragraphs instead of treating the document as a character stream.
-- **Keep formulas editable:** detect supported LaTeX, normalize it safely, and emit native Word OMML equations.
+- **Keep formulas editable:** detect supported LaTeX, import supported Word OMML, and emit native Word OMML equations.
+- **Keep DOCX structure native:** open Word documents through a canonical tree, preserve merged table cells, and clean without flattening the source back to text.
 - **Keep control local:** basic cleanup, preview, and export work on-device; optional AI refinement is explicitly user initiated.
 - **Keep review in the loop:** inspect Text mode or Preview mode before exporting.
 
@@ -73,7 +74,7 @@ Choose whether short source wraps should become compact prose, remain separated 
 
 ## Document Structure Recovery Engine
 
-v2.0.1 turns the protected output of cleaning into one typed `DocumentTree`.
+v2.1.0 turns the protected output of cleaning into one typed `DocumentTree`.
 Text mode, document preview, structure reporting, and DOCX export consume that
 same tree, so tables and formulas are not independently re-detected by each
 output path.
@@ -85,9 +86,22 @@ output path.
 - Paragraphs, links, and source-aware inline runs
 - Stable node IDs, source ranges, validation warnings, and explicit fallback metadata
 
+For native DOCX input, the source adapter reads paragraphs, lists, hyperlinks,
+tables, merged cells, formulas, and body order directly into the canonical
+tree. Unedited DOCX text stays structure-aware during cleaning; editing the
+text projection invalidates the source tree and switches back to the normal
+text recovery path. Word OMML is imported into the same formula AST used by
+Preview and DOCX export, so supported equations can round-trip through
+`Formula AST -> OMML -> Formula AST` without being treated as plain text.
+
+Merged tables are represented with row spans, column spans, merge anchors, and
+continuation cells in both the canonical AST and Preview. DOCX `w:gridSpan` and
+`w:vMerge`, plus HTML `rowspan` and `colspan`, map to that shared model and are
+restored during Word export.
+
 The complex regression fixture contains 33 headings, 20 Markdown tables, 160
 data rows, 1,221 table cells including headers, and 39 formula nodes. The
-v2.0.1 parity gate verifies the same 20 tables, 180 table rows, 1,221 cells and
+v2.1.0 parity gate verifies the same 20 tables, 180 table rows, 1,221 cells and
 39 editable OMML equations in the generated DOCX, with zero supported LaTeX
 residue. Unsupported or malformed custom expressions remain reviewable and are
 reported; CleanText Studio does not claim complete LaTeX coverage.
@@ -100,6 +114,11 @@ Use preservation or naturalization modes to keep useful hierarchy without carryi
 
 Markdown table cells receive the same cleanup protection as normal prose, and quotations/code blocks remain distinct blocks rather than being merged into surrounding text.
 
+v2.1.0 adds canonical merged-cell support. Preview uses real row/column spans,
+and DOCX export writes horizontal and vertical merges from the same tree.
+HTML merged tables are accepted as input and converted to the same canonical
+representation.
+
 ### Advanced formula support
 
 Formula handling is deliberately structural rather than a collection of display-text replacements.
@@ -108,6 +127,7 @@ Formula handling is deliberately structural rather than a collection of display-
 - Parse a safe LaTeX subset into one AST shared by Preview and DOCX export.
 - Support fractions, indexed roots, scripts, delimiters, accents, common styles, Greek symbols, functions, integrals, sums, products, limits, and supported matrices.
 - Export supported formulas as editable Word OMML instead of visible LaTeX source.
+- Import supported Word OMML into the formula AST instead of losing native equations to text flattening.
 
 **Detection boundaries.**
 
@@ -120,6 +140,13 @@ Spacing and obvious delimiter problems can be normalized within the protected fo
 **Word OMML.**
 
 Supported formulas become native Office Math elements such as fractions, roots, scripts, accents, delimiters, matrices, and n-ary operators. They are intended to remain editable in Word.
+
+**OMML import.**
+
+When a DOCX already contains native Office Math, the adapter preserves formula
+boundaries and parses supported structures into the shared AST. Unsupported
+OMML is kept visible in the text projection, marked with a warning, and never
+silently replaced by a partial equation.
 
 ### Export and review
 
@@ -160,28 +187,28 @@ When AI refinement is used, the selected provider receives only the material req
 ## Screenshots
 
 <div align="center">
-  <img src="assets/screenshots/v2.0.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
-  <img src="assets/screenshots/v2.0.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
-  <img src="assets/screenshots/v2.0.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
+  <img src="assets/screenshots/v2.1.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
+  <img src="assets/screenshots/v2.1.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
+  <img src="assets/screenshots/v2.1.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v2.0.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
-  <img src="assets/screenshots/v2.0.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
-  <img src="assets/screenshots/v2.0.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v2.1.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v2.1.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
+  <img src="assets/screenshots/v2.1.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v2.0.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
-  <img src="assets/screenshots/v2.0.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
-  <img src="assets/screenshots/v2.0.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
+  <img src="assets/screenshots/v2.1.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
+  <img src="assets/screenshots/v2.1.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
+  <img src="assets/screenshots/v2.1.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
 </div>
 
 All screenshots are captured from the real Qt application with public sample content. They contain no API key, private path, browser window, or generated mockup.
 
 ## Download for Windows
 
-CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) as the source of truth for published installers, portable ZIP files, release notes, and SHA256 checksums.
+CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) as the source of truth for published installers, portable ZIP files, release notes, and SHA256 checksums.
 
 **[Latest release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -190,8 +217,9 @@ CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](http
 | **Windows Installer** | Everyday use | Per-user install, Start-menu entry, and uninstall support. |
 | **Portable ZIP** | A self-contained folder | Extract first, then run the executable; no separate Python install. |
 | **SHA256SUMS.txt** | Download verification | Compare your downloaded package before installation. |
+- CleanText-Studio-v2.1.0-SBOM.cdx.json
 
-> The v2.0.1 source tag is available. The release page states which package assets are currently published; this README intentionally does not fabricate direct download links for draft or incomplete releases.
+> The v2.1.0 source tag is available. The release page states which package assets are currently published; this README intentionally does not fabricate direct download links for draft or incomplete releases.
 
 ### Installer
 
@@ -204,14 +232,14 @@ Choose the portable ZIP when you want a self-contained folder. Extract it to a w
 
 Published release filenames:
 
-- `CleanText-Studio-v2.0.1-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.0.1-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
 - `SHA256SUMS.txt`
 
 ### Verify a download
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.0.1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.1.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -271,10 +299,10 @@ The table and supported formula remain structured in Preview and DOCX export.
 
 Markdown tables become structured table blocks. Preview mode displays a table, and DOCX export writes a native Word table with a header row and content-aware widths.
 
-For formulas, CleanText Studio protects supported math while surrounding prose is cleaned. v2.0.1 specifically improves expressions embedded in prose, lists, and table cells. The opinion-dynamics regression maps 172 source math nodes to 172 Preview and DOCX nodes with no dropped, duplicated, moved, failure-marker, or supported raw-LaTeX nodes.
+For formulas, CleanText Studio protects supported math while surrounding prose is cleaned. v2.1.0 specifically improves expressions embedded in prose, lists, and table cells. The opinion-dynamics regression maps 172 source math nodes to 172 Preview and DOCX nodes with no dropped, duplicated, moved, failure-marker, or supported raw-LaTeX nodes.
 
 <div align="center">
-  <img src="assets/screenshots/v2.0.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
+  <img src="assets/screenshots/v2.1.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
 </div>
 
 ### Table workflow
@@ -347,15 +375,21 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\mypy src/cleantext_studio
 .\.venv\Scripts\python -m pytest -q
 .\.venv\Scripts\python scripts/check_translations.py
+.\.venv\Scripts\python scripts/audit_user_visible_strings.py
+.\.venv\Scripts\pip-audit -r requirements.lock
 .\.venv\Scripts\python scripts/verify_cleaning_freeze.py
 .\scripts\build_windows.ps1
 ```
 
-The build writes portable and installer artifacts, checksums, and release notes to `dist/`. Build output is intentionally not committed.
+The build writes portable and installer artifacts, checksums, an SBOM, and
+release notes to `dist/`. Build output is intentionally not committed.
 
 ### Quality gates
 
-Ruff, mypy, pytest, translation checks, screenshot checks, and the cleaning freeze guard run locally and in CI. A change that affects stable cleanup output must explain and test that compatibility impact.
+Ruff, mypy, pytest, package coverage gates, translation checks,
+user-visible string audits, dependency audits, screenshot checks, and the
+cleaning freeze guard run locally and in CI. A change that affects stable
+cleanup output must explain and test that compatibility impact.
 
 ## Project architecture
 
@@ -401,7 +435,8 @@ High-quality bug reports, translation review, documentation improvements, and re
 ## Known limitations
 
 - Unknown custom LaTeX macros can require a readable whole-formula fallback instead of native Word equations.
-- DOCX import cannot preserve every original Word layout, embedded object, or style.
+- DOCX import preserves supported structure, merged cells, and OMML, but it cannot preserve every original Word layout, embedded object, page setting, or style.
+- Unsupported Word OMML remains visible and reviewable, but it is not silently converted to a guessed formula.
 - TXT cannot carry native Word tables or editable equations.
 - Markdown is supported as input; the current release exports DOCX and TXT, not a separate Markdown-output format.
 - macOS, Linux, Android, and iOS packages are not currently published.

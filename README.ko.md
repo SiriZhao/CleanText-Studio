@@ -4,121 +4,255 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-<p align="center"><strong>로컬 우선 텍스트 정리, 문서 구조 복구, 수식 인식 미리 보기 및 세련된 DOCX/TXT 복사 및 AI 생성 텍스트 내보내기.</strong></p>
+<p align="center"><strong>복잡한 AI 생성 및 복사된 텍스트를 깔끔하고 구조화된 전문 문서로 변환합니다.</strong></p>
+
+<p align="center">
+  Windows을 위한 개인 정보 보호 우선, 로컬 우선 AI 텍스트 정리 및 문서 서식 지정 애플리케이션입니다.
+</p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio?display_name=tag&sort=semver" alt="Latest release"></a>
-
-**[최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
-
-> **현재 릴리스: v2.0.1 · Windows x64 · 기본적으로 로컬 우선**
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>설치 프로그램 다운로드</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1"><strong>휴대용 ZIP 다운로드</strong></a> ·
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1">SHA256 체크섬</a>
+  <a href="#download-for-windows"><strong>Windows</strong></a>용 다운로드 ·
+  <a href="#quick-start">빠른 시작</a> ·
+  <a href="#contributing">기여</a>
 </p>
 
-![CleanText Studio 영어 인터페이스](assets/screenshots/v2.0.0/locale-main-ko.png)
+<div align="center">
+  <img src="assets/screenshots/v2.1.0/locale-main-ko.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
+</div>
 
-CleanText Studio은 유용한 구조를 노이즈로 처리하지 않고 지저분하게 복사된 텍스트를 읽기 가능하고 편집 가능한 문서로 바꿉니다. 중복된 Markdown 및 장식을 제거하고 제목, 목록, 표 및 일반적인 수학 표기법을 복구한 다음 텍스트 보기, 구조화된 미리 보기 및 DOCX 또는 TXT 내보내기를 제공합니다. 기본 정리는 장치에서 수행됩니다. 선택적 AI 최적화는 사용자가 직접 구성한 API 공급자만 사용합니다.
+> **현재 소스 태그:** v2.1.0 · **게시된 데스크톱 플랫폼:** Windows x64 · **기본 정리:** 로컬 우선
 
-**유용한 이유**
+CleanText Studio은 유용한 구조를 단순화하지 않고도 복사된 페이지, 메모 및 AI 지원 초안을 편집 가능한 문서로 변환하는 데 도움이 됩니다. 프레젠테이션 잔여물을 정리하고 제목, 목록, 표 및 지원되는 수학 표현식을 복구한 다음 세련된 DOCX 또는 UTF-8 TXT 파일을 내보냅니다.
 
-- 웹페이지, 채팅, 메모, 생성된 초안에서 시각적 잔여물을 제거하면서 의미를 유지하세요.
-- 내보내기 전에 제목, 표, 링크 및 수식이 자동으로 병합되지 않도록 문서 모델을 유지합니다.
-- 기본 Word 테이블, 편집 가능한 방정식 또는 UTF-8 텍스트 파일을 작성하기 전에 결과를 검토하세요.
-- 소스, 결과 또는 정리 설정을 변경하지 않고 런타임에 인터페이스 언어와 테마를 전환합니다.
+- **구조 유지:** 문서를 문자 스트림으로 처리하는 대신 제목, 인용문, 목록, 표, 링크 및 단락을 복구합니다.
+- **수식을 편집 가능하게 유지:** 지원되는 LaTeX을 감지하고, 지원되는 Word OMML을 가져오고, 기본 Word OMML 방정식을 내보냅니다.
+- **DOCX 구조 기본 유지:** 표준 트리를 통해 Word 문서를 열고, 병합된 테이블 셀을 보존하고, 소스를 다시 텍스트로 평면화하지 않고 정리합니다.
+- **로컬 제어 유지:** 장치 내 기본 정리, 미리 보기 및 내보내기 작업; 선택적 AI 개선은 명시적으로 사용자가 시작합니다.
+- **루프에서 검토 유지:** 내보내기 전에 텍스트 모드 또는 미리보기 모드를 검사합니다.
 
-## Windows용 다운로드
+## ✨ 특징
 
-CleanText Studio v2.0.1은 **Windows x64**용으로 출시되었습니다. 일반 사용자별 설치를 위해 설치 프로그램을 선택하거나, 추출된 폴더에서 실행하려는 경우 휴대용 ZIP을 선택하세요. 두 패키지 모두 별도의 Python 설치가 필요하지 않습니다.
+### 문서 품질을 위한 AI 텍스트 정리
 
-| 패키지 | 용도 | 다운로드 |
-| --- | --- | --- |
-| 설정 | 설치, 시작 메뉴 항목 및 제거 지원 | [CleanText-Studio-v2.0.1-Windows-x64-Setup.exe](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
-| 휴대용 | ZIP을 추출한 후 실행하십시오. 설치 없음 | [CleanText-Studio-v2.0.1-Windows-x64-Portable.zip](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
-| 검증 | 다운로드한 패키지 확인 | [SHA256SUMS.txt](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1) |
+CleanText Studio은 쓰기 생산성 및 문서 서식 지정 도구입니다. 의미를 유지하면서 복사된 텍스트와 AI 지원 텍스트에서 불필요한 서식 잔여물을 제거합니다. 그 목적은 문서 품질, 구조 복구, 내보내기입니다.
 
-릴리스 페이지는 사용 가능한 파일의 정보 소스입니다: [CleanText Studio v2.0.1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.0.1).
+- Markdown 마커, 강조 잔여물, 가로 규칙, 복사된 HTML 조각, 장식용 이모티콘 및 조각난 지침 레이블을 제거합니다.
+- 압축, 스마트 섹션 또는 모든 줄 바꿈 모드를 사용하여 자연스러운 단락을 복원합니다.
+- 표시 텍스트, 링크 및 독립형 URL을 보관하는 방법을 선택합니다.
 
-## CleanText Studio이 하는 일
+### Markdown 정리
 
-### 실용적인 문서 정리를 위해 제작됨
+문서에 필요한 콘텐츠를 유지하면서 프레젠테이션 전용 Markdown을 제거합니다. 제목, 강조 의미, 링크, 코드 및 표는 파괴적인 전역 교체 대신 독립적으로 처리될 수 있습니다.
 
-복사된 콘텐츠는 표식으로 작성된 제목, 반복 구분 기호, 장식용 이모티콘, 줄바꿈 줄바꿈, 튜토리얼 라벨, 붙여넣은 링크 또는 시각적으로만 표 형식인 표와 함께 도착하는 경우가 많습니다. CleanText Studio은 숨겨진 일률적인 재작성을 적용하는 대신 이러한 선택을 명시적으로 만듭니다. 사전 설정을 선택하고 결과를 검사한 후 구조가 올바르게 보이는 경우에만 내보냅니다.
+### 단락 개선
 
-### 일반적인 시나리오- 연구 노트, 회의 노트, 지식 기반 추출, 웹페이지 사본을 표준화합니다.
-- 편집 및 전문적인 문서 전달을 위해 AI 지원 초안을 준비합니다.
-- 네이티브 Word 테이블로 보내기 전에 Markdown 테이블을 복구합니다.
-- 주변 서식 노이즈를 제거하면서 간단한 인라인 및 블록 수학을 유지합니다.
-- Word 레이아웃이 불필요한 경우 깨끗한 TXT 핸드오프를 만듭니다.
+짧은 소스 랩을 간결한 산문으로 만들어야 할지, 의미 있는 경계에서 분리된 상태로 유지해야 할지, 편집 검토를 위해 모든 단락 구분을 유지해야 할지 선택하세요.
 
-## 핵심 기능
+## 문서 구조 복구 엔진
 
-### Markdown 및 서식 정리
+v2.1.0은 보호된 청소 출력을 `DocumentTree` 유형으로 바꿉니다.
+텍스트 모드, 문서 미리보기, 구조 보고 및 DOCX 내보내기는 이를 사용합니다.
+동일한 트리이므로 테이블과 수식이 각각 독립적으로 다시 감지되지 않습니다.
+출력 경로.- 제목 및 계층 구조
+- 순서가 있는 목록과 순서가 없는 목록
+- 인용문 및 코드 블록
+- Markdown 테이블 및 정리된 셀
+- 단락, 링크 및 소스 인식 인라인 실행
+- 안정적인 노드 ID, 소스 범위, 유효성 검사 경고 및 명시적인 대체 메타데이터
 
-정리 파이프라인은 Markdown 제목 표시자, 강조 표시자, 인라인 코드 표시자, 이미지 구문, 가로 규칙, 복사된 HTML 잔여물, 장식 기호, 이모티콘 및 조각난 지침 레이블을 제거할 수 있습니다. 일반 텍스트를 유지하고 설정 패널에 정리 옵션을 표시합니다.
+기본 DOCX 입력의 경우 소스 어댑터는 단락, 목록, 하이퍼링크를 읽습니다.
+테이블, 병합된 셀, 수식 및 본문 순서를 표준에 직접 추가
+나무. 편집되지 않은 DOCX 텍스트는 청소 중에도 구조를 인식합니다. 편집
+텍스트 투영은 소스 트리를 무효화하고 다시 일반으로 전환합니다.
+텍스트 복구 경로. Word OMML은 다음에서 사용하는 것과 동일한 공식 AST로 가져옵니다.
+미리보기 및 DOCX 내보내기를 통해 지원되는 방정식을 왕복할 수 있습니다.
+`Formula AST -> OMML -> Formula AST`은 일반 텍스트로 처리되지 않습니다.
 
-### 문서 구조 복구
+병합된 테이블은 행 범위, 열 범위, 병합 앵커로 표시됩니다.
+표준 AST와 미리보기 모두의 연속 셀입니다. DOCX `w:gridSpan` 및
+`w:vMerge`와 HTML `rowspan` 및 `colspan`는 해당 공유 모델에 매핑되며
+Word 내보내기 중에 복원되었습니다.
 
-제목, 목록, 인용문, 코드 블록, 단락, 표, 링크 및 수학 블록은 맹목적으로 문자 스트림으로 축소되지 않고 문서 구조로 표현됩니다. 이것이 미리보기와 내보내기가 동일한 구조적 결정을 내릴 수 있는 이유입니다.
+복잡한 회귀 고정 장치에는 제목 33개, Markdown 테이블 20개, 테이블 160개가 포함되어 있습니다.
+데이터 행, 헤더를 포함한 1,221개의 테이블 셀, 39개의 공식 노드. 는
+v2.1.0 패리티 게이트는 동일한 20개의 테이블, 180개의 테이블 행, 1,221개의 셀 및
+생성된 DOCX의 편집 가능한 39개 OMML 방정식(0 지원 LaTeX 포함)
+잔여물. 지원되지 않거나 잘못된 형식의 사용자 정의 표현식은 계속 검토 가능하며
+보고됨; CleanText Studio은 완전한 LaTeX 보장을 청구하지 않습니다.
 
 ### 제목 및 목록
 
-마커를 보존할지, 구조를 자연화할지, 적절한 경우 마커를 제거할지 선택합니다. 이 도구는 유용한 계층 구조와 목록 의미를 유지하도록 설계되었습니다. 새로운 개요를 만들어내는 일반적인 재작성이 아닙니다.
+보존 또는 귀화 모드를 사용하면 실수로 Markdown 마커를 전문 문서에 포함하지 않고 유용한 계층 구조를 유지할 수 있습니다.
 
-### 단락 및 줄 바꿈
+### 표 및 인용문
 
-일반적인 소스 자료를 다루는 세 가지 모드는 다음과 같습니다.
+Markdown 테이블 셀은 일반 산문과 동일한 정리 보호를 받으며 인용문/코드 블록은 주변 텍스트에 병합되지 않고 별개의 블록으로 유지됩니다.
 
-| 모드 | 다음과 같은 경우에 사용하세요 |
+v2.1.0에는 표준 병합 셀 지원이 추가되었습니다. 미리보기에서는 실제 행/열 범위를 사용합니다.
+및 DOCX 내보내기는 동일한 트리에서 수평 및 수직 병합을 작성합니다.
+HTML 병합 테이블은 입력으로 허용되고 동일한 표준으로 변환됩니다.
+표현.
+
+### 고급 수식 지원
+
+수식 처리는 표시 텍스트 대체 모음이 아니라 의도적으로 구조적입니다.
+
+- 산문, 목록 및 표 셀에서 `$...$`, `$$...$$`, `\(...\)`, `\[...]` 및 제한된 수식 후보를 감지합니다.
+- 안전한 LaTeX 하위 집합을 미리 보기 및 DOCX 내보내기에서 공유하는 하나의 AST로 구문 분석합니다.
+- 분수, 인덱싱된 루트, 스크립트, 구분 기호, 악센트, 일반 스타일, 그리스 기호, 함수, 적분, 합계, 곱, 극한 및 지원되는 행렬을 지원합니다.
+- 지원되는 수식을 눈에 보이는 LaTeX 소스 대신 편집 가능한 Word OMML로 내보냅니다.
+- 텍스트 병합으로 인해 기본 방정식을 잃는 대신 지원되는 Word OMML을 수식 AST로 가져옵니다.
+
+**감지 경계.**
+
+수식 후보는 일반 정리 전에 보호됩니다. 탐지기는 일반 텍스트가 방정식으로 바뀌는 것을 방지하기 위해 명확한 URL, Windows 경로, 코드와 유사한 텍스트 및 통화와 유사한 달러 값을 거부합니다.
+
+**수식 정규화.**
+
+공백 및 명확한 구분 기호 문제는 보호된 수식 실행 내에서 정규화될 수 있습니다. 인라인 수식 주변의 소스 텍스트는 일반 텍스트로 유지되며 구두점도 유지됩니다.
+
+**Word OMML.**
+
+지원되는 수식은 분수, 근, 스크립트, 액센트, 구분 기호, 행렬 및 n항 연산자와 같은 기본 Office 수학 요소가 됩니다. Word에서 편집 가능한 상태로 유지됩니다.
+
+**OMML 가져오기.**DOCX에 이미 기본 Office Math가 포함되어 있는 경우 어댑터는 수식을 유지합니다.
+경계를 파악하고 지원되는 구조를 공유 AST로 구문 분석합니다. 지원되지 않음
+OMML은 텍스트 투영에 계속 표시되고 경고로 표시되며 절대
+자동으로 부분 방정식으로 대체됩니다.
+
+### 내보내기 및 검토
+
+| 능력 | 당신이 얻는 것 |
 | --- | --- |
-| 컴팩트 | 일반 래핑된 소스 줄을 압축된 단락으로 결합하려고 합니다. |
-| 스마트 섹션 | 의미 있는 섹션 나누기를 유지하면서 자연스러운 단락 간격을 원합니다. |
-| 모두 보존 | 소스 단락 경계를 최대한 가깝게 유지해야 합니다. |
+| **DOCX 내보내기** | 기본 Word 제목, 목록, 표 및 지원되는 편집 가능한 방정식. |
+| **TXT 내보내기** | 풍부한 문서 객체 없이 깔끔한 UTF-8 텍스트 전달. |
+| **Markdown 입력** | 의미 있는 구조를 유지하면서 Markdown/MD 소스를 정리합니다. |
+| **텍스트 및 미리보기 모드** | 내보내기 전에 정규화된 텍스트나 문서 중심 미리보기를 검토하세요. |
 
-### 링크 및 독립형 URL
+### DOCX 내보내기
 
-링크 처리에서는 Markdown을 유지하거나 표시 텍스트만 유지하거나 URL과 함께 표시 텍스트를 보존할 수 있습니다. 독립 실행형 URL은 유지되거나 이전 단락과 병합되거나 튜토리얼 잔여물인 경우 제거될 수 있습니다. URL은 Markdown 정리의 부작용으로 사라지지 않고 의도적으로 처리됩니다.
+수신자에게 제목, 목록, 기본 테이블 및 지원되는 방정식이 포함된 편집 가능한 문서가 필요한 경우 DOCX을 사용하세요. 내보내기는 인식된 개체를 자동으로 병합하는 대신 구조적 제한 사항을 보고합니다.
 
-## 표, 방정식 및 미리보기
+### TXT 내보내기
 
-### Markdown 테이블 및 Word 테이블
+휴대용 UTF-8 핸드오프에는 TXT을 사용하세요. 정규화된 텍스트 의미 체계를 유지하지만 의도적으로 기본 Word 테이블 또는 OMML 개체를 인코딩할 수 없습니다.
 
-Markdown 테이블은 구조화된 테이블 블록으로 구문 분석됩니다. 미리보기 모드는 테이블을 테이블로 표시하고 DOCX 내보내기는 고정된 동일 분할 대신 헤더 행, 읽을 수 있는 셀 내용, 테두리 및 콘텐츠에서 선택한 너비가 있는 기본 Word 테이블을 생성합니다. Markdown 구분 행, 잔여 강조 표식, 무의미한 빈 열 및 실수로 소프트 라인 분리는 활성 정리 설정에서 허용하는 경우 내보내기 전에 정리됩니다.
+**배송 전 미리보기.**
 
-![구조화된 테이블 미리보기](assets/screenshots/v2.0.0/04-table-preview-en.png)
+미리보기 모드는 내보내기에 사용되는 것과 동일한 블록 및 수식 모델을 렌더링합니다. 별도의 재작성 엔진이 아닌 검토 표면입니다.
 
-### 수학 공식 및 편집 가능한 Word 방정식
+### 개인정보 보호 우선
 
-일반적인 인라인 및 디스플레이 LaTeX 구분 기호, 유니코드 수학 표현식 및 간단한 방정식은 주변 텍스트를 정리하는 동안 보호됩니다. 지원되는 수식은 Word OMML 기본 방정식으로 내보내지므로 일반 변수와 표현식은 Word에서 편집 가능한 상태로 유지됩니다. 수식 간격, 명확한 구분 기호 문제 및 수식 번호 매기기는 선택한 옵션에 따라 정규화될 수 있습니다.
+- 기본 정리, 미리보기 및 DOCX/TXT 내보내기가 로컬에서 수행됩니다.
+- 단순히 붙여넣기, 정리, 미리보기, 내보내기 등의 작업만으로 텍스트가 업로드되지 않습니다.
+- AI 향상은 선택 사항이며 귀하가 선택한 공급자, 엔드포인트, 모델 및 API 키를 사용합니다.
+- API 키는 내보낸 문서 구성에 포함되지 않습니다.
 
-복잡한 사용자 정의 매크로는 자동으로 삭제되지 않습니다. 수식이 지원되는 변환 범위를 벗어나면 애플리케이션은 읽을 수 있는 대체를 유지하고 이를 내보내기 품질 정보에 보고합니다.
+**로컬 처리.**
 
-![수식 인식 미리보기](assets/screenshots/v2.0.0/05-formula-preview-en.png)
-![Microsoft Word의 편집 가능한 수식](assets/screenshots/v2.0.0/06-word-export-en.png)
+로컬 정리에는 계정이 필요하지 않습니다. 애플리케이션에는 공유 공개 키가 없으며 일반적인 붙여넣기, 미리 보기, 정리 또는 내보내기의 일부로 문서를 업로드하지 않습니다.
 
-### 텍스트 모드 및 미리보기 모드
+**사용자 소유 AI 액세스.**
 
-텍스트 모드는 정규화된 일반 결과를 검토하는 데 유용합니다. 미리보기 모드에서는 제목, 목록, 표, 링크, 수식을 문서 중심 형식으로 보여줍니다. 디스플레이 모드를 전환해도 정리가 다시 실행되거나 결과가 변경되지 않습니다.
+AI 개선을 사용하면 선택한 공급자는 사용자가 시작한 요청에 필요한 자료만 받습니다. 공급자 약관과 조직의 공유 정책은 계속 적용됩니다.
 
-## 전후다음의 간략한 예는 유용한 콘텐츠를 보존하면서 청소하도록 설계된 잔류물의 종류를 보여줍니다.
+## 스크린샷
 
-**원천**
+<div align="center">
+  <img src="assets/screenshots/v2.1.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
+  <img src="assets/screenshots/v2.1.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
+  <img src="assets/screenshots/v2.1.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
+</div>
+
+<div align="center">
+  <img src="assets/screenshots/v2.1.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v2.1.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
+  <img src="assets/screenshots/v2.1.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
+</div>
+
+<div align="center">
+  <img src="assets/screenshots/v2.1.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
+  <img src="assets/screenshots/v2.1.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
+  <img src="assets/screenshots/v2.1.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
+</div>
+
+모든 스크린샷은 공개 샘플 콘텐츠가 포함된 실제 Qt 애플리케이션에서 캡처됩니다. 여기에는 API 키, 개인 경로, 브라우저 창 또는 생성된 모형이 포함되어 있지 않습니다.
+
+## Windows용 다운로드
+
+CleanText Studio은 Windows x64 패키지를 제공합니다. 게시된 설치 프로그램, 휴대용 ZIP 파일, 릴리스 노트 및 SHA256 체크섬에 대한 정보 소스로 [GitHub 릴리스 페이지](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0)를 사용하세요.
+
+**[최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
+
+| 패키지 | | 메모 |
+| --- | --- | --- |
+| **Windows 설치 프로그램** | 일상적인 사용 | 사용자별 설치, 시작 메뉴 항목 및 제거 지원. |
+| **휴대용 ZIP** | 자체 포함된 폴더 | 먼저 압축을 푼 다음 실행 파일을 실행하세요. 별도의 Python을 설치하지 않습니다. |
+| **SHA256SUMS.txt** | 다운로드 확인 | 설치하기 전에 다운로드한 패키지를 비교하십시오. |
+- CleanText-Studio-v2.1.0-SBOM.cdx.json
+
+> v2.1.0 소스 태그를 사용할 수 있습니다. 릴리스 페이지에는 현재 게시된 패키지 자산이 나와 있습니다. 이 README는 초안 또는 불완전한 릴리스에 대한 직접 다운로드 링크를 의도적으로 제작하지 않습니다.
+
+### 설치 프로그램
+
+일반적인 Windows 통합, 시작 메뉴 항목 및 Windows을 통한 제거를 원할 경우 설치 프로그램을 선택하십시오.
+
+### 휴대용 버전자체 폴더를 원할 경우 휴대용 ZIP을 선택하세요. 쓰기 가능한 위치에 압축을 풀고 추출된 파일을 함께 보관하세요.
+
+
+출판된 릴리스 파일 이름:
+
+- `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `SHA256SUMS.txt`
+
+### 다운로드 확인
+
+```powershell
+Get-FileHash .\CleanText-Studio-v2.1.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+```
+
+## 빠른 시작
+
+1. **텍스트를 붙여넣거나 엽니다.** 복사한 텍스트, Markdown, TXT 또는 지원되는 문서를 추가합니다.
+2. **정리 규칙을 선택합니다.** 사전 설정을 선택한 다음 Markdown, 링크, 단락, 제목/목록, 표 및 수식 옵션을 조정합니다.
+3. **처리 및 검토.** **Clean**을 클릭하고 텍스트 모드와 미리 보기 모드 간에 전환한 다음 결과를 검사합니다.
+4. **내보내기.** 복구된 문서 구조의 경우 Word을 선택하고 이식 가능한 정규화된 텍스트 파일의 경우 TXT을 선택합니다.
+
+### 텍스트 가져오기
+
+소스 패널에 직접 붙여넣거나 지원되는 텍스트/문서 입력을 엽니다. 보관, 계약 또는 출판 자료로 작업할 때 원본 소스를 유지하십시오.
+
+### 규칙 선택
+
+사전 설정으로 시작한 다음 현재 문서에 필요한 설정만 변경하세요. 정리 선택은 번역된 레이블이 아닌 안정적인 값입니다.
+
+### 검토 결과
+
+내보내기를 시작하기 전에 텍스트 모드를 사용하여 정규화된 텍스트를 검사하고 미리보기 모드를 사용하여 제목, 목록, 표 및 수식을 검사하세요.
+
+## 간단한 전후 예시
+
+**입력**
 
 ```markdown
-### **Project notes** ✨
+### **Research notes** ✨
 ---
+
 Read the **draft** first.
 
 - Keep the main conclusion
@@ -131,115 +265,77 @@ Read the **draft** first.
 https://example.com/reference
 ```
 
-**결과 개념**
+**결과**
 
 ```text
-Project notes
+Research notes
 
 Read the draft first.
 
 • Keep the main conclusion
 • Remove decorative labels
 
-The table and E = mc² formula remain structured in Preview and DOCX export.
+The table and supported formula remain structured in Preview and DOCX export.
 ```
 
-![소스 및 정리된 결과](assets/screenshots/v2.0.0/03-before-after-en.png)
+## 테이블, 수식 및 Word 내보내기
 
-## 내보내기 형식
+Markdown 테이블은 구조화된 테이블 블록이 됩니다. 미리보기 모드는 테이블을 표시하고 DOCX 내보내기는 헤더 행과 내용 인식 너비가 있는 기본 Word 테이블을 작성합니다.
 
-### 내보내기 Word
+수식의 경우 CleanText Studio은 주변 산문을 정리하는 동안 지원되는 수학을 보호합니다. v2.1.0은 특히 산문, 목록 및 표 셀에 포함된 표현을 개선합니다. 의견 역학 회귀는 172개의 소스 수학 노드를 삭제, 복제, 이동, 실패 표시 또는 지원되는 원시 LaTeX 노드 없이 172개의 미리 보기 및 DOCX 노드에 매핑합니다.
 
-대상에 편집 가능한 문서 요소로 제목, 목록, 표 및 지원되는 수식이 필요한 경우 Word 내보내기를 선택합니다. 내보내기는 `.docx` 파일을 생성합니다. 로컬에 설치된 Word 애플리케이션을 자동화하지 않습니다. 내보내기 전에 앱은 복구 가능한 공식/표 제한 사항을 볼 수 있도록 구조 및 품질 요약을 표시할 수 있습니다.
+<div align="center">
+  <img src="assets/screenshots/v2.1.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
+</div>
 
-### 내보내기 TXT
+### 테이블 워크플로
 
-이식 가능한 UTF-8 일반 텍스트 결과를 얻으려면 TXT을 선택하세요. TXT 내보내기는 정규화된 텍스트 콘텐츠를 유지하지만 Word 기본 테이블이나 편집 가능한 OMML 방정식을 풍부한 문서 개체로 나타낼 수 없습니다.
+미리보기 모드에서 테이블 헤더, 셀, 레이아웃을 검토하세요. DOCX 결과는 붙여넣은 Markdown 구분 기호 그리드가 아닌 기본 테이블입니다.
 
-| 입력 | 출력 |
-| --- | --- |
-| TXT, Markdown, MD, DOCX | UTF-8 TXT 및 구조화된 DOCX |
+### 수식 작업 흐름
 
-## 언어, 테마 및 접근성
+수식을 텍스트 맥락에 맞게 유지하세요. 지원되는 구문을 보려면 Word 방정식을 OMML로 내보내세요. 알 수 없는 매크로의 경우 배송 전에 전체 수식 대체 경고를 검토하세요.
 
-데스크탑 인터페이스는 중국어 간체, 중국어 번체, 영어, 일본어, 한국어, 스페인어, 프랑스어, 독일어, 브라질 포르투갈어, 러시아어, 아랍어 및 힌디어를 제공합니다. 언어 변경 사항은 런타임에 적용되며 텍스트, 결과, 현재 선택 사항 및 실행 취소 기록을 유지합니다. 아랍어는 오른쪽에서 왼쪽 인터페이스를 사용하지만 URL, API 키, 코드와 같은 기술 값은 왼쪽에서 오른쪽으로 읽을 수 있습니다.
+## 선택적 AI 개선(BYOK)
 
-밝은 테마와 어두운 테마는 동일한 패널, 컨트롤, 포커스 및 둥근 표면 시스템을 공유합니다. 애플리케이션은 가능한 경우 법적 시스템 글꼴 대체를 사용합니다. Apple PingFang 파일을 번들로 묶지 **않습니다**.
+AI 개선은 선택 사항입니다. 로컬 정리에는 계정, 네트워크 연결 또는 API 키가 필요하지 않습니다. 의도적으로 AI 개선을 사용하는 경우 자체 공급자 구성과 API 키를 제공합니다. DeepSeek 및 설치된 구성에 의해 노출된 기타 공급자는 AI 설정 대화 상자에 표시됩니다. 민감한 자료를 보내기 전에 선택한 제공업체의 데이터 약관을 검토하세요.
 
-![어두운 테마와 둥근 표면](assets/screenshots/v2.0.0/02-main-dark-en.png)
-![CleanText Studio 정리 설정](assets/screenshots/v2.0.0/07-settings-en.png)
+### 공급자 구성
 
-## 선택적 AI 최적화(BYOK)
+공급자, 엔드포인트, 모델, API 스타일 및 키 저장소는 애플리케이션에서 구성됩니다. 기술 ID는 현지화된 디스플레이 라벨과 독립적으로 유지됩니다.
 
-AI 최적화는 선택 사항입니다. 기본 정리, 미리보기, TXT 내보내기 및 DOCX 내보내기는 네트워크 연결 없이 사용할 수 있습니다. 의도적으로 AI 최적화를 활성화하는 경우 지원되는 공급자, 엔드포인트, 모델 및 자체 API 키를 선택합니다. 애플리케이션은 공유된 무료 API 키를 제공하거나 공급자 계정을 프록시하지 않습니다.
+### 데이터 흐름
 
-DeepSeek 및 설치된 애플리케이션 구성에 의해 노출되는 기타 공급자는 AI 설정 대화 상자를 통해 선택할 수 있습니다. 공급자 및 모델 식별자는 번역된 표시 라벨과 별도로 유지됩니다. 민감한 자료를 보내기 전에 제공업체의 자체 데이터 약관을 검토하세요.
+앱이 공유 프록시 API을(를) 운영하지 않습니다. 요청은 AI 개선을 명시적으로 요청할 때 구성한 공급자 엔드포인트로만 이동합니다.
 
-![AI 구성](assets/screenshots/v2.0.0/08-ai-config-en.png)
+## 현지화 및 테마
 
-## 빠른 시작
+데스크탑 UI는 중국어 간체, 중국어 번체, 영어, 일본어, 한국어, 스페인어, 프랑스어, 독일어, 브라질 포르투갈어, 러시아어, 아랍어 및 힌디어를 지원합니다. 언어 변경은 런타임 시 발생하며 소스, 결과, 선택 사항 및 실행 취소 상태를 유지합니다. 아랍어는 RTL 레이아웃을 사용하지만 URL, 코드 및 기술 값은 계속 읽을 수 있습니다.
 
-1. CleanText Studio을 실행하고 텍스트를 붙여넣거나 지원되는 파일을 엽니다.
-2. 청소 사전 설정을 선택하고 이 문서에 필요한 옵션만 조정합니다.
-3. **Clean**을 클릭한 다음 텍스트 모드 또는 미리보기 모드를 검사합니다.
-4. 구조화된 전달의 경우 Word로 내보내고 정규화된 일반 텍스트 파일의 경우 TXT로 내보냅니다.
-5. 필요한 경우 자체 AI 제공자를 구성하고 의식적으로 텍스트를 보낼 시기를 선택하십시오.
+밝은 테마와 어두운 테마는 둥근 구성 요소 시스템을 공유합니다. 이 프로젝트는 Apple PingFang 글꼴을 재배포하지 않습니다.
 
-### 설치 프로그램 또는 휴대용 버전
+### 언어
 
-- **설치 프로그램:** 설치 실행 파일을 실행하고 설치 프로그램에 따라 시작 메뉴에서 CleanText Studio을 실행합니다. Windows 앱 설정이나 제거 프로그램을 사용하여 제거하세요.
-- **이식 가능:** 쓰기 가능한 폴더에 ZIP 압축을 풀고 그 안에서 실행 파일을 시작합니다. 추출된 파일을 함께 보관하십시오. 압축된 아카이브에서 직접 실행하지 마십시오.
+12개의 공식 UI 카탈로그를 통해 핵심 완성도와 런타임 텍스트 일관성을 확인합니다. 번역에 대한 커뮤니티 검토를 환영합니다.
 
-### 작업 흐름 완료
+### 테마
 
-1. 왼쪽 패널에 소스 텍스트를 입력하세요.
-2. 중앙 패널을 사용하여 Markdown, 링크, 단락, 목록 및 수식을 처리하는 방법을 결정합니다.
-3. 오른쪽에서 정리된 결과를 검토하고 표와 방정식에 대한 미리보기를 사용합니다.
-4. 결과 도구 모음을 사용하여 가장 최근 결과를 복사, 실행 취소, 복원하고, TXT을 지우거나 내보내거나 Word을 내보냅니다.
-5. 문서가 법적, 보관 또는 출판의 중요성을 가질 때마다 원본 소스의 사본을 보관하십시오.
-
-## 개인정보 보호, 보안, 데이터 흐름
-
-### 로컬 우선 기본 처리기본 정리는 로컬로 실행됩니다. 애플리케이션에는 계정 시스템, 광고 서비스, 원격 측정 서비스 또는 공유 공개 API 키가 없습니다. 텍스트를 붙여넣거나, 미리 보거나, 정리하거나, 로컬로 내보낸다는 이유만으로 텍스트가 업로드되지 않습니다.
-
-### AI 요청은 선택 사항입니다.
-
-명시적인 AI 최적화 작업만 구성한 타사 공급자를 사용합니다. 공급자는 자체 조건에 따라 해당 요청에 필요한 자료를 받습니다. 공유할 자격이 없는 자료에 대해 공급자 요청을 사용하지 마십시오.
-
-### API 키 처리
-
-API 키는 사용자가 제공하며 내보낸 문서 구성에 기록되지 않습니다. Windows에서 애플리케이션은 사용 가능한 경우 구성된 자격 증명 저장 메커니즘을 사용합니다. 보안 자격 증명 저장소를 사용할 수 없는 경우 일반 텍스트 키를 자동으로 내보내는 대신 안전하게 대체됩니다. 운영 체제 계정과 공급자 자격 증명을 보안 경계로 취급하십시오.
+밝은 팔레트와 어두운 팔레트는 동일한 카드, 포커스, 확인란 및 스크롤 표면 규칙을 사용하므로 시각적 계층 구조가 일관되게 유지됩니다.
 
 ## 시스템 요구사항
 
-- Windows x64.
-- 현재 지원되는 Windows 데스크탑 환경입니다.
-- 릴리스 패키지에 대해 별도로 설치된 Python 런타임이 없습니다.
-- 인터넷 접속은 선택 사항이며 GitHub 다운로드, 선택적 AI 사용 또는 사용자가 연 링크에만 필요합니다.
+- Windows x64
+- 현재 지원되는 Windows 데스크탑 환경
+- 릴리스 패키지에 대한 별도의 Python 런타임이 없습니다.
+- GitHub 다운로드, 외부 링크 또는 귀하가 명시적으로 만든 AI 요청에 대한 인터넷 전용
 
-Windows SmartScreen은 서명되지 않았거나 평판이 낮은 새 빌드에 대한 평판 경고를 표시할 수 있습니다. 저장소 릴리스 페이지에서만 다운로드하고 SHA256 체크섬을 확인하고 조직의 소프트웨어 설치 정책을 따르십시오.
+Windows SmartScreen은 서명되지 않았거나 평판이 낮은 새로운 빌드에 대해 경고할 수 있습니다. 저장소 릴리스 페이지에서 다운로드하고 SHA256 체크섬을 확인한 후 조직의 설치 정책을 따르십시오.
 
-## 기술 스택 및 프로젝트 아키텍처
+### 오프라인 사용
 
-CleanText Studio은 인터페이스용 PySide6, 쓰기용 python-docx, 휴대용 패키징용 PyInstaller, Windows 설치 프로그램용 Inno Setup, 품질 검사용 pytest/Ruff/mypy를 사용하는 Python 데스크톱 애플리케이션입니다. 정리 및 문서 블록 모델은 프레젠테이션 레이어 아래에 위치하므로 텍스트, 미리 보기 및 내보내기가 동일한 정규화된 구조를 사용할 수 있습니다.
-
-```text
-src/cleantext_studio/
-├── app.py                 # desktop window and presentation wiring
-├── cleaners/              # stable text-cleaning pipeline
-├── math/                  # detection, parsing, preview, and OMML support
-├── exporters/             # DOCX and TXT exporters
-├── i18n/                  # locale catalogs and runtime translation service
-├── ui/                    # cards, controls, and theme components
-└── llm/                   # optional provider configuration and requests
-assets/                    # icon, screenshots, and packaged resources
-scripts/                   # validation, screenshot, and Windows-build helpers
-tests/                     # unit, GUI, integration, and regression checks
-```
+설치 후 로컬 정리, 미리 보기 또는 DOCX/TXT 내보내기에는 네트워크 연결이 필요하지 않습니다.
 
 ## 소스에서 실행
-
-다음 명령은 PowerShell의 저장소 개발 레이아웃과 일치합니다.
 
 ```powershell
 git clone https://github.com/SiriZhao/CleanText-Studio.git
@@ -250,6 +346,10 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python -m cleantext_studio.main
 ```
 
+### 개발 환경
+
+Python 3.12 및 개발 추가 기능을 사용하세요. 프로젝트의 Windows 도구는 Windows 실행기에서 CI에 의해 실행됩니다.
+
 ## 테스트 및 빌드
 
 ```powershell
@@ -258,101 +358,115 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\mypy src/cleantext_studio
 .\.venv\Scripts\python -m pytest -q
 .\.venv\Scripts\python scripts/check_translations.py
-.\.venv\Scripts\python scripts/check_readme_quality.py
-.\.venv\Scripts\python scripts/check_screenshot_quality.py
+.\.venv\Scripts\python scripts/audit_user_visible_strings.py
+.\.venv\Scripts\pip-audit -r requirements.lock
 .\.venv\Scripts\python scripts/verify_cleaning_freeze.py
 .\scripts\build_windows.ps1
 ```
 
-Windows 빌드는 현재 아티팩트, 체크섬 및 릴리스 노트를 `dist/`에 기록합니다. 빌드 출력은 의도적으로 저장소에 커밋되지 않습니다.
+빌드는 이식 가능 및 설치 프로그램 아티팩트, 체크섬, SBOM 및
+`dist/`에 대한 릴리스 노트. 빌드 출력은 의도적으로 커밋되지 않습니다.
 
-## 릴리스 아티팩트 및 SHA256 확인
+### 품질 게이트
 
-각 릴리스는 설치 실행 파일, Portable ZIP, `SHA256SUMS.txt` 및 사용 가능한 경우 릴리스 노트를 제공합니다. PowerShell에서 다운로드한 아티팩트를 게시된 체크섬과 비교합니다.
+Ruff, mypy, pytest, 패키지 적용 범위 게이트, 번역 확인,
+사용자에게 표시되는 문자열 감사, 종속성 감사, 스크린샷 확인 및
+동결 가드 청소는 로컬 및 CI에서 실행됩니다. 안정성에 영향을 미치는 변화
+정리 출력에서는 호환성 영향을 설명하고 테스트해야 합니다.
 
-```powershell
-Get-FileHash .\CleanText-Studio-v2.0.1-Windows-x64-Setup.exe -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt
+## 프로젝트 아키텍처
+
+```text
+src/cleantext_studio/
+├── cleaners/    stable cleanup pipeline and document blocks
+├── math/        detection, parsing, preview, and Word OMML rendering
+├── exporters/   DOCX and TXT export
+├── i18n/        runtime locale service and catalogs
+├── ui/          themes, cards, and desktop widgets
+└── llm/         optional user-configured AI providers
 ```
 
-## 국제화 및 번역 기여
+### 프리젠테이션 레이어
 
-공식 로케일 카탈로그는 `zh_CN`, `zh_TW`, `en_US`, `ja_JP`, `ko_KR`, `es_ES`, `fr_FR`, `de_DE`, `pt_BR`, `ru_RU`, `ar` 및 `hi_IN`. 용어 변경을 제안하기 전에 [docs/TRANSLATION_GLOSSARY.md](docs/TRANSLATION_GLOSSARY.md) 및 [docs/README_TRANSLATION_STATUS.md](docs/README_TRANSLATION_STATUS.md)를 참조하세요. 커뮤니티 번역 검토를 환영합니다. 이 저장소는 모든 문서 번역이 원어민의 검토를 받았다고 주장하지 않습니다.
+데스크탑 UI, 테마 시스템 및 i18n 서비스는 안정적인 데이터 및 메시지 ID를 렌더링합니다. 언어나 테마를 전환해도 정리를 다시 실행하거나 문서 상태를 변경해서는 안 됩니다.
+
+### 코어 레이어
+
+클리너, 수식 구문 분석, 테이블 처리 및 내보내기는 구조화된 문서 블록을 사용합니다. 이러한 분리로 인해 UI 작업이 콘텐츠 의미 체계를 자동으로 변경하지 못하게 됩니다.
 
 ## 로드맵
 
-현재 공개 릴리스는 Windows x64입니다. 향후 플랫폼 작업, 더욱 풍부한 수입 충실성, 더욱 폭넓은 포뮬러 적용 범위는 현재의 배송 주장보다는 로드맵 주제입니다. 기능 요청 및 문제 보고서는 환영하지만 로드맵 항목은 약속이나 릴리스 발표가 아닙니다.
+### v1.5 — 완료
+
+- 런타임 다국어 UI
+- 수식 감지 및 Word OMML 내보내기
+- 네이티브 Word 테이블, DOCX 내보내기 및 Windows 패키징
+
+### 미래 탐색
+
+- 리눅스 지원
+- macOS 지원
+- 플러그인 시스템
+- 더 많은 선택적 AI 제공업체
+
+로드맵 항목은 약속이나 현재 출시된 플랫폼이 아닙니다.
+
+### 커뮤니티 우선순위
+
+고품질 버그 보고서, 번역 검토, 문서 개선 및 재현 가능한 내보내기 장치는 특히 유용한 기여입니다.
 
 ## 알려진 제한사항
 
-- 복잡한 사용자 정의 LaTeX 매크로에는 기본 Word 방정식 변환 대신 읽기 가능한 대체가 필요할 수 있습니다.
-- DOCX 가져오기는 임의의 Word 파일의 모든 원본 스타일, 포함된 개체 또는 레이아웃 기능을 보존할 수 없습니다.
-- TXT은 풍부한 Word 기본 테이블이나 편집 가능한 방정식을 인코딩할 수 없습니다.
-- 선택적 AI 출력은 귀하가 선택한 제3자 제공업체에 의해 생성되며 사람의 검토가 필요합니다.
-- Windows 패키징은 여기에 언급된 유일한 공개 플랫폼입니다. macOS, Linux, Android 및 iOS는 현재 릴리스된 빌드로 광고되지 않습니다.
+- 알 수 없는 사용자 정의 LaTeX 매크로에는 기본 Word 방정식 대신 읽기 가능한 전체 수식 대체가 필요할 수 있습니다.
+- DOCX 가져오기는 지원되는 구조, 병합된 셀 및 OMML을 유지하지만 원본 Word 레이아웃, 포함된 개체, 페이지 설정 또는 스타일을 모두 유지할 수는 없습니다.
+- 지원되지 않는 Word OMML은 계속 표시되고 검토 가능하지만 추측된 수식으로 자동 변환되지는 않습니다.
+- TXT은 기본 Word 테이블이나 편집 가능한 방정식을 전달할 수 없습니다.
+- Markdown이 입력으로 지원됩니다. 현재 릴리스에서는 별도의 Markdown 출력 형식이 아닌 DOCX 및 TXT을 내보냅니다.
+- macOS, Linux, Android 및 iOS 패키지는 현재 게시되지 않습니다.
 
 ## FAQ
 
-### 온라인 상태여야 하나요?
+**온라인 상태여야 합니까?** 아니요. 로컬 정리, 미리 보기 및 로컬 내보내기는 오프라인에서 작동합니다. 네트워킹은 AI 개선이나 외부 링크 열기 등 선택한 작업에만 필요합니다.
 
-아니요. 로컬 정리, 미리보기 및 로컬 내보내기는 네트워크 연결 없이 작동합니다. 네트워크 액세스는 릴리스 다운로드, 외부 링크 열기 또는 선택한 AI 요청과 같은 작업에만 필요합니다.
+### 내 텍스트가 자동으로 업로드되나요?
 
-### 애플리케이션이 내 텍스트를 업로드하나요?
+**내 문서가 업로드됩니까?** 일반적인 로컬 처리용이 아닙니다. 타사 요청은 자체 공급자를 통해 AI 개선을 명시적으로 호출하는 경우에만 발생합니다.
 
-기본적인 로컬 처리용이 아닙니다. 타사 요청은 자체 구성된 공급자와 함께 AI 최적화를 명시적으로 사용하는 경우에만 발생합니다.
+### API 키가 필요합니까?
 
-### API 키를 구성해야 하나요?
+**API 키가 필요합니까?** 아니요. 키는 선택적 AI 개선에만 필요합니다.
 
-아니요. API 키는 선택적 AI 최적화에만 필요합니다.
+### 어떤 문서가 지원되나요?
 
-### 어떤 파일을 사용할 수 있나요?
+**Word 내보내기가 권장되는 이유는 무엇입니까?** DOCX은 복구된 계층 구조, 기본 테이블 및 지원되는 편집 가능한 방정식을 TXT보다 더 충실하게 보존합니다.
 
-애플리케이션은 TXT, Markdown/MD 및 DOCX 입력을 허용하고 UTF-8 TXT 또는 구조화된 DOCX을 내보낼 수 있습니다.
+### 방정식을 편집할 수 있나요?
 
-### Word과 TXT 내보내기의 차이점은 무엇인가요?
+**수식을 편집할 수 있습니까?** 지원되는 수식은 Word OMML 방정식으로 내보내집니다. 문서를 게시하기 전에 알려지지 않은 사용자 정의 매크로를 확인하세요.
 
-Word은 제목, 기본 테이블 및 지원되는 편집 가능한 방정식과 같은 풍부한 구조를 유지할 수 있습니다. TXT은 풍부한 문서 개체가 없는 깔끔한 UTF-8 텍스트 전달입니다.
+### 언어나 테마를 어떻게 전환하나요?
 
-### 일부 문서에 Word 내보내기가 권장되는 이유는 무엇인가요?
+데스크탑 UI에서 언어 및 테마 컨트롤을 사용합니다. 런타임 전환은 현재 문서 및 정리 선택 사항을 유지합니다.
 
-복구된 문서 구조, 특히 테이블과 지원되는 수식을 가장 충실하게 전달할 수 있는 형식입니다.
+### 어떻게 기여할 수 있나요?
 
-### 수식을 편집할 수 있나요?
-
-지원되는 수식은 Word OMML 기본 방정식으로 내보내집니다. 지원되지 않는 복잡한 매크로는 읽기 가능한 대체 매크로를 사용할 수 있으므로 게시하기 전에 확인해야 합니다.
-
-### 테이블을 Word 테이블로 내보내나요?
-
-Word 내보내기를 선택하면 구조화된 Markdown 테이블이 기본 Word 테이블로 내보내집니다.
-
-### 언어나 테마를 어떻게 변경하나요?
-
-애플리케이션 도구 모음/설정에서 언어 및 테마 컨트롤을 사용하세요. 런타임 스위치는 활성 문서 및 정리 선택 항목을 유지합니다.
-
-### 내 API 키는 어디에 저장되어 있나요?
-
-앱은 사용 가능한 경우 구성된 Windows 자격 증명 저장소 경로를 사용하고 내보낸 구성에 키를 포함하지 않습니다. 설치된 빌드의 설정과 시스템 보안 정책을 검토하세요.
-
-### 설치 프로그램 또는 휴대용 ZIP?
-
-일반적인 Windows 통합 및 제거 지원을 위해 설치 프로그램을 선택하세요. 추출된 자체 포함 폴더를 원할 경우 휴대용을 선택하십시오.
-
-### 문제를 신고하거나 번역을 제공하려면 어떻게 해야 하나요?가능하다면 민감하지 않은 샘플과 예상 결과를 포함하여 [SiriZhao/CleanText-Studio](https://github.com/SiriZhao/CleanText-Studio)에서 이슈나 끌어오기 요청을 엽니다.
+**문제를 보고하려면 어떻게 해야 합니까?** 문제 템플릿을 사용하고 민감하지 않은 최소한의 샘플과 예상 결과를 포함하십시오.
 
 ## 기여
 
-끌어오기 요청을 열기 전에 [CONTRIBUTING.md](CONTRIBUTING.md)를 읽어보세요. 변경 사항에 초점을 맞추고, 동작 변경 시 테스트를 추가하고, 빌드 출력 또는 자격 증명 커밋을 방지하고, 프로젝트의 로컬 우선 개인 정보 보호 정책을 유지하세요.
+버그 보고서, 집중 수정, 테스트, 문서화, 번역, 플랫폼 연구 등의 기여를 환영합니다. 풀 요청을 열기 전에 [CONTRIBUTING.md](CONTRIBUTING.md)를 읽고, 취약점을 보고하기 전에 [SECURITY.md](SECURITY.md)를 읽어보세요.
 
-## 개발자
+CleanText Studio을 사용하여 시간을 절약한다면 **별표**는 다른 개발자가 이를 발견하고 지속적인 유지 관리를 지원하는 데 도움이 됩니다. ⭐
 
-[SiriZhao](https://github.com/SiriZhao)에서 관리합니다. 프로젝트 홈: [SiriZhao/CleanText-Studio](https://github.com/SiriZhao/CleanText-Studio).
+## 쇼케이스 및 출시 자료
 
-## 타사 라이선스
-
-분산 및 런타임 종속성 알림은 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)를 참조하세요. CleanText Studio은 Apple PingFang 글꼴 파일을 패키지하지 않습니다.
+- [왜 CleanText Studio인가요?](docs/showcase.md)
+- [GitHub 실행 사본](docs/launch/github-launch.md)
+- [오픈소스 출시 키트](docs/launch/README.md)
+- [번역 용어집](docs/TRANSLATION_GLOSSARY.md)
 
 ## 라이센스
 
-CleanText Studio은 [MIT License](LICENSE)에 따라 사용할 수 있습니다.
+CleanText Studio은 [MIT License](LICENSE)에서 사용할 수 있습니다. 종속성 및 글꼴 공지는 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)를 참조하세요.
 
 > 이 README의 번역 검토에 대한 커뮤니티 참여를 환영합니다.
