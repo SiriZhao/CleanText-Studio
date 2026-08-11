@@ -7,7 +7,7 @@
 <p align="center"><strong>Transform messy AI-generated and copied text into clean, structured, professional documents.</strong></p>
 
 <p align="center">
-  A privacy-first, local-first AI text cleanup and document formatting application for Windows.
+  A privacy-first, local-first AI text cleanup and document formatting application for Windows, macOS, and Linux.
 </p>
 
 <p align="center">
@@ -30,12 +30,14 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
+  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
+  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
 
 <p align="center">
-  <a href="#download-for-windows"><strong>Download for Windows</strong></a> ·
+  <a href="#download"><strong>Download for Windows, macOS, and Linux</strong></a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#contributing">Contribute</a>
 </p>
@@ -44,7 +46,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-en.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Current source tag:** v2.1.0 · **Published desktop platform:** Windows x64 · **Basic cleanup:** local-first
+> **Current source tag:** v2.1.0 · **Published desktop platform:** Windows / macOS / Linux · **Basic cleanup:** local-first
 
 CleanText Studio helps turn copied pages, notes, and AI-assisted drafts into editable documents without flattening their useful structure. It cleans presentation residue, recovers headings, lists, tables, and supported mathematical expressions, then exports polished DOCX or UTF-8 TXT files.
 
@@ -206,9 +208,11 @@ When AI refinement is used, the selected provider receives only the material req
 
 All screenshots are captured from the real Qt application with public sample content. They contain no API key, private path, browser window, or generated mockup.
 
-## Download for Windows
+<a id="download"></a>
 
-CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) as the source of truth for published installers, portable ZIP files, release notes, and SHA256 checksums.
+## Download for Windows, macOS, and Linux
+
+CleanText Studio ships Windows / macOS / Linux packages. Use the [GitHub Releases page](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) as the source of truth for published installers, portable ZIP files, release notes, and SHA256 checksums.
 
 **[Latest release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -216,6 +220,8 @@ CleanText Studio ships Windows x64 packages. Use the [GitHub Releases page](http
 | --- | --- | --- |
 | **Windows Installer** | Everyday use | Per-user install, Start-menu entry, and uninstall support. |
 | **Portable ZIP** | A self-contained folder | Extract first, then run the executable; no separate Python install. |
+| **macOS ZIP** | Apple Silicon | Extract and open `CleanText Studio.app`; unsigned build. |
+| **Linux tar.gz** | Standalone folder | Extract and run `CleanText-Studio.sh`. |
 | **SHA256SUMS.txt** | Download verification | Compare your downloaded package before installation. |
 - CleanText-Studio-v2.1.0-SBOM.cdx.json
 
@@ -229,11 +235,28 @@ Choose the installer when you want normal Windows integration, a Start-menu entr
 
 Choose the portable ZIP when you want a self-contained folder. Extract it to a writable location and keep the extracted files together.
 
+### macOS (Apple Silicon)
+
+Download `CleanText-Studio-v2.1.0-macOS-arm64.zip`, extract it, and open
+`CleanText Studio.app`. This is an unsigned build. macOS may show a
+Gatekeeper warning on first launch; do not disable system security.
+
+### Linux (x86_64)
+
+Download `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz` and extract it:
+
+```bash
+tar -xzf CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz
+./CleanText-Studio-v2.1.0-Linux-x86_64/CleanText-Studio.sh
+```
+
 
 Published release filenames:
 
 - `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
 - `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
 - `SHA256SUMS.txt`
 
 ### Verify a download
@@ -341,8 +364,8 @@ The light and dark palettes use the same card, focus, checkbox, and scroll-surfa
 
 ## System requirements
 
-- Windows x64
-- A current supported Windows desktop environment
+- Windows / macOS / Linux
+- A current supported Windows, macOS, or Linux desktop environment
 - No separate Python runtime for release packages
 - Internet only for GitHub downloads, external links, or an AI request you explicitly make
 
@@ -354,6 +377,8 @@ No network connection is needed for local cleanup, preview, or DOCX/TXT export a
 
 ## Run from source
 
+### Windows
+
 ```powershell
 git clone https://github.com/SiriZhao/CleanText-Studio.git
 cd CleanText-Studio
@@ -363,11 +388,23 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python -m cleantext_studio.main
 ```
 
+### macOS and Linux
+
+```bash
+git clone https://github.com/SiriZhao/CleanText-Studio.git
+cd CleanText-Studio
+python3.12 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+PYTHONPATH=src .venv/bin/python -m cleantext_studio.main
+```
+
 ### Development environment
 
-Use Python 3.12 and the development extras. The project’s Windows tooling is exercised by CI on a Windows runner.
+Use Python 3.12 and the development extras. All platform tooling is exercised by CI on real Windows, macOS, and Linux runners.
 
 ## Test and build
+
+### Windows build
 
 ```powershell
 $env:PYTHONPATH = "src"
@@ -381,7 +418,21 @@ $env:PYTHONPATH = "src"
 .\scripts\build_windows.ps1
 ```
 
-The build writes portable and installer artifacts, checksums, an SBOM, and
+### macOS and Linux build
+
+```bash
+PYTHONPATH=src .venv/bin/ruff check .
+PYTHONPATH=src .venv/bin/mypy src
+QT_QPA_PLATFORM=offscreen PYTHONPATH=src .venv/bin/pytest -q
+.venv/bin/python scripts/check_translations.py
+.venv/bin/python scripts/audit_user_visible_strings.py
+.venv/bin/pip-audit -r requirements.lock
+.venv/bin/python scripts/verify_cleaning_freeze.py
+python -m PyInstaller --noconfirm --clean cleantext-studio.spec
+python scripts/package_posix.py
+```
+
+The build writes platform packages, checksums, an SBOM, and
 release notes to `dist/`. Build output is intentionally not committed.
 
 ### Quality gates

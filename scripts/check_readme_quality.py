@@ -28,6 +28,8 @@ LATEST = "https://github.com/SiriZhao/CleanText-Studio/releases/latest"
 ARTIFACTS = {
     "CleanText-Studio-v2.1.0-Windows-x64-Setup.exe",
     "CleanText-Studio-v2.1.0-Windows-x64-Portable.zip",
+    "CleanText-Studio-v2.1.0-macOS-arm64.zip",
+    "CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz",
     "SHA256SUMS.txt",
     "CleanText-Studio-v2.1.0-SBOM.cdx.json",
 }

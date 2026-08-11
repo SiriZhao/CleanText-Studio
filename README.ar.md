@@ -9,7 +9,7 @@
 <p align="center"><strong>تحويل النص الفوضوي الذي تم إنشاؤه بواسطة الذكاء الاصطناعي ونسخه إلى مستندات نظيفة ومنظمة واحترافية.</strong></p>
 
 <p align="center">
-  تطبيق يقوم على الخصوصية أولاً، وتنظيف النص بالذكاء الاصطناعي وتنسيق المستندات محليًا أولاً لـ Windows.
+  تطبيق يقوم على الخصوصية أولاً، وتنظيف النص بالذكاء الاصطناعي وتنسيق المستندات محليًا أولاً لـ Windows و macOS و Linux.
 </p>
 
 <p align="center">
@@ -21,12 +21,14 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
+  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
+  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
 
 <p align="center">
-  <a href="#download-for-windows"><strong>تحميل لـ Windows</strong></a> ·
+  <a href="#download"><strong>تحميل لـ Windows</strong></a> ·
   <a href="#quick-start">بداية سريعة</a> ·
   <a href="#contributing">مساهمة</a>
 </p>
@@ -35,7 +37,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-ar.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **علامة المصدر الحالية:** الإصدار 2.1.0 · **منصة سطح المكتب المنشورة:** Windows x64 · **التنظيف الأساسي:** محلي أولاً
+> **علامة المصدر الحالية:** الإصدار 2.1.0 · **منصة سطح المكتب المنشورة:** Windows / macOS / Linux · **التنظيف الأساسي:** محلي أولاً
 
 يساعد CleanText Studio في تحويل الصفحات المنسوخة والملاحظات والمسودات المدعومة بالذكاء الاصطناعي إلى مستندات قابلة للتحرير دون تسطيح بنيتها المفيدة. فهو ينظف بقايا العرض التقديمي، ويستعيد العناوين، والقوائم، والجداول، والتعبيرات الرياضية المدعومة، ثم يصدر ملفات DOCX أو UTF-8 TXT المصقولة.
 
@@ -193,7 +195,9 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 
 يتم التقاط جميع لقطات الشاشة من تطبيق Qt الحقيقي مع محتوى عينة عام. لا تحتوي على مفتاح API أو مسار خاص أو نافذة متصفح أو نموذج بالحجم الطبيعي تم إنشاؤه.
 
-## تنزيل لـ Windows
+<a id="download"></a>
+
+## تنزيل لـ Windows و macOS و Linux و macOS و Linux
 
 CleanText Studio السفن Windows حزم x64. استخدم [GitHub صفحة الإصدارات](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) كمصدر الحقيقة للمثبتات المنشورة، وملفات ZIP المحمولة، وملاحظات الإصدار، والمجاميع الاختبارية SHA256.
 
@@ -219,6 +223,8 @@ CleanText Studio السفن Windows حزم x64. استخدم [GitHub صفحة ا
 
 - `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
 - `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
 - `SHA256SUMS.txt`
 
 ### التحقق من التنزيل
@@ -326,8 +332,8 @@ The table and supported formula remain structured in Preview and DOCX export.
 
 ## متطلبات النظام
 
-- Windows x64
-- بيئة سطح المكتب Windows المدعومة حاليًا
+- Windows / macOS / Linux
+- بيئة سطح المكتب Windows و macOS و Linux المدعومة حاليًا
 - لا يوجد وقت تشغيل منفصل لحزم الإصدار Python
 - الإنترنت فقط لتنزيلات GitHub أو الروابط الخارجية أو طلب الذكاء الاصطناعي الذي تقدمه صراحةً
 
@@ -350,7 +356,7 @@ $env:PYTHONPATH = "src"
 
 ### بيئة التطوير
 
-استخدم Python 3.12 وإضافات التطوير. يتم ممارسة أدوات المشروع Windows بواسطة CI على عداء Windows.
+استخدم Python 3.12 وإضافات التطوير. يتم ممارسة أدوات جميع منصات المشروع بواسطة CI على عداءات حقيقية لـ Windows و macOS و Linux.
 
 ## الاختبار والبناء
 

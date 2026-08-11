@@ -7,7 +7,7 @@
 <p align="center"><strong>Verwandeln Sie chaotischen KI-generierten und kopierten Text in saubere, strukturierte, professionelle Dokumente.</strong></p>
 
 <p align="center">
-  Eine KI-Anwendung zur Textbereinigung und Dokumentformatierung für Windows, bei der der Datenschutz und die Lokalität im Vordergrund stehen.
+  Eine KI-Anwendung zur Textbereinigung und Dokumentformatierung für Windows, macOS und Linux, bei der der Datenschutz und die Lokalität im Vordergrund stehen.
 </p>
 
 <p align="center">
@@ -19,12 +19,14 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
+  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
+  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
 
 <p align="center">
-  <a href="#download-for-windows"><strong>Download für Windows</strong></a> ·
+  <a href="#download"><strong>Download für Windows</strong></a> ·
   <a href="#quick-start">Schnellstart</a> ·
   <a href="#contributing">Contribute</a>
 </p>
@@ -33,7 +35,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-de.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Aktuelles Quell-Tag:** v2.1.0 · **Veröffentlichte Desktop-Plattform:** Windows x64 · **Grundlegende Bereinigung:** lokal zuerst
+> **Aktuelles Quell-Tag:** v2.1.0 · **Veröffentlichte Desktop-Plattform:** Windows / macOS / Linux · **Grundlegende Bereinigung:** lokal zuerst
 
 CleanText Studio hilft dabei, kopierte Seiten, Notizen und KI-gestützte Entwürfe in bearbeitbare Dokumente umzuwandeln, ohne ihre nützliche Struktur zu verflachen. Es bereinigt Präsentationsreste, stellt Überschriften, Listen, Tabellen und unterstützte mathematische Ausdrücke wieder her und exportiert dann polierte DOCX- oder UTF-8 TXT-Dateien.
 
@@ -191,9 +193,11 @@ Bei Verwendung der KI-Verfeinerung erhält der ausgewählte Anbieter nur das Mat
 
 Alle Screenshots stammen von der echten Qt-Anwendung mit öffentlichen Beispielinhalten. Sie enthalten keinen API-Schlüssel, keinen privaten Pfad, kein Browserfenster und kein generiertes Modell.
 
-## Herunterladen für Windows
+<a id="download"></a>
 
-CleanText Studio versendet Windows x64-Pakete. Verwenden Sie die [GitHub Releases-Seite](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) als Quelle der Wahrheit für veröffentlichte Installationsprogramme, portable ZIP-Dateien, Versionshinweise und SHA256 Prüfsummen.
+## Herunterladen für Windows, macOS und Linux, macOS und Linux
+
+CleanText Studio versendet Windows / macOS / Linux-Pakete. Verwenden Sie die [GitHub Releases-Seite](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) als Quelle der Wahrheit für veröffentlichte Installationsprogramme, portable ZIP-Dateien, Versionshinweise und SHA256 Prüfsummen.
 
 **[Neueste Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -217,6 +221,8 @@ Dateinamen der veröffentlichten Veröffentlichungen:
 
 - `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
 - `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
 - `SHA256SUMS.txt`
 
 ### Überprüfen Sie einen Download
@@ -324,8 +330,8 @@ Die hellen und dunklen Paletten verwenden dieselben Karten-, Fokus-, Kontrollkä
 
 ## Systemanforderungen
 
-- Windows x64
-- Eine aktuell unterstützte Windows-Desktopumgebung
+- Windows / macOS / Linux
+- Eine aktuell unterstützte Windows-, macOS- oder Linux-Desktopumgebung
 – Keine separate Python-Laufzeit für Release-Pakete
 - Internet nur für GitHub-Downloads, externe Links oder eine von Ihnen explizit gestellte KI-Anfrage
 
@@ -348,7 +354,7 @@ $env:PYTHONPATH = "src"
 
 ### Entwicklungsumgebung
 
-Verwenden Sie Python 3.12 und die Entwicklungs-Extras. Die Windows-Tools des Projekts werden von CI auf einem Windows-Läufer ausgeführt.
+Verwenden Sie Python 3.12 und die Entwicklungs-Extras. Alle Plattform-Tools des Projekts werden von CI auf echten Windows-, macOS- und Linux-Läufern ausgeführt.
 
 ## Testen und erstellen
 

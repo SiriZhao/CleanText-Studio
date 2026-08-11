@@ -7,7 +7,7 @@
 <p align="center"><strong>अव्यवस्थित AI-जनरेटेड और कॉपी किए गए टेक्स्ट को साफ़, संरचित, पेशेवर दस्तावेज़ों में बदलें।</strong></p>
 
 <p align="center">
-  Windows के लिए एक गोपनीयता-प्रथम, स्थानीय-प्रथम AI टेक्स्ट क्लीनअप और दस्तावेज़ फ़ॉर्मेटिंग एप्लिकेशन।
+  Windows, macOS और Linux के लिए एक गोपनीयता-प्रथम, स्थानीय-प्रथम AI टेक्स्ट क्लीनअप और दस्तावेज़ फ़ॉर्मेटिंग एप्लिकेशन।
 </p>
 
 <p align="center">
@@ -19,12 +19,14 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
+  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
+  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
 
 <p align="center">
-  <a href="#download-for-windows"><strong>Windows</strong></a> के लिए डाउनलोड करें ·
+  <a href="#download"><strong>Windows</strong></a> के लिए डाउनलोड करें ·
   <a href="#quick-start">त्वरित प्रारंभ</a> ·
   <a href="#contributing">योगदान</a>
 </p>
@@ -33,7 +35,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-hi.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **वर्तमान स्रोत टैग:** v2.1.0 · **प्रकाशित डेस्कटॉप प्लेटफ़ॉर्म:** Windows x64 · **बुनियादी सफ़ाई:** स्थानीय-प्रथम
+> **वर्तमान स्रोत टैग:** v2.1.0 · **प्रकाशित डेस्कटॉप प्लेटफ़ॉर्म:** Windows / macOS / Linux · **बुनियादी सफ़ाई:** स्थानीय-प्रथम
 
 CleanText Studio कॉपी किए गए पृष्ठों, नोट्स और AI-सहायता वाले ड्राफ्ट को उनकी उपयोगी संरचना को समतल किए बिना संपादन योग्य दस्तावेज़ों में बदलने में मदद करता है। यह प्रस्तुति अवशेषों को साफ करता है, शीर्षकों, सूचियों, तालिकाओं को पुनर्प्राप्त करता है और गणितीय अभिव्यक्तियों का समर्थन करता है, फिर पॉलिश की गई DOCX या UTF-8 TXT फ़ाइलों को निर्यात करता है।
 
@@ -191,9 +193,11 @@ OMML को टेक्स्ट प्रोजेक्शन में द�
 
 सभी स्क्रीनशॉट सार्वजनिक नमूना सामग्री के साथ वास्तविक Qt एप्लिकेशन से कैप्चर किए गए हैं। उनमें कोई API कुंजी, निजी पथ, ब्राउज़र विंडो या जेनरेट किया गया मॉकअप नहीं है।
 
-## Windows के लिए डाउनलोड करें
+<a id="download"></a>
 
-CleanText Studio जहाज Windows x64 पैकेज। प्रकाशित इंस्टॉलरों, पोर्टेबल ज़िप फ़ाइलों, रिलीज़ नोट्स और SHA256 चेकसम के लिए सत्य के स्रोत के रूप में [GitHub रिलीज़ पृष्ठ](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) का उपयोग करें।
+## Windows, macOS और Linux के लिए डाउनलोड करें
+
+CleanText Studio जहाज Windows / macOS / Linux पैकेज। प्रकाशित इंस्टॉलरों, पोर्टेबल ज़िप फ़ाइलों, रिलीज़ नोट्स और SHA256 चेकसम के लिए सत्य के स्रोत के रूप में [GitHub रिलीज़ पृष्ठ](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) का उपयोग करें।
 
 **[नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -217,6 +221,8 @@ CleanText Studio जहाज Windows x64 पैकेज। प्रकाश�
 
 - `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
 - `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
 - `SHA256SUMS.txt`
 
 ### डाउनलोड सत्यापित करें
@@ -324,8 +330,8 @@ Markdown टेबल संरचित टेबल ब्लॉक बन ज
 
 ## सिस्टम आवश्यकताएँ
 
-- Windows x64
-- एक वर्तमान समर्थित Windows डेस्कटॉप वातावरण
+- Windows / macOS / Linux
+- एक वर्तमान समर्थित Windows, macOS और Linux डेस्कटॉप वातावरण
 - रिलीज़ पैकेज़ के लिए कोई अलग Python रनटाइम नहीं
 - इंटरनेट केवल GitHub डाउनलोड, बाहरी लिंक, या आपके द्वारा स्पष्ट रूप से किए गए AI अनुरोध के लिए
 
@@ -348,7 +354,7 @@ $env:PYTHONPATH = "src"
 
 ### विकास का माहौल
 
-Python 3.12 और विकास अतिरिक्त का उपयोग करें। प्रोजेक्ट की Windows टूलींग का प्रयोग CI द्वारा Windows धावक पर किया जाता है।
+Python 3.12 और विकास अतिरिक्त का उपयोग करें। प्रोजेक्ट के सभी प्लेटफ़ॉर्म टूलिंग का प्रयोग CI द्वारा वास्तविक Windows, macOS और Linux धावकों पर किया जाता है।
 
 ## परीक्षण करें और निर्माण करें
 

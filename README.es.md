@@ -7,7 +7,7 @@
 <p align="center"><strong>Transforme texto desordenado generado y copiado por IA en documentos limpios, estructurados y profesionales.</strong></p>
 
 <p align="center">
-  Una aplicación de formato de documentos y limpieza de texto con IA que prioriza la privacidad y lo local para Windows.
+  Una aplicación de formato de documentos y limpieza de texto con IA que prioriza la privacidad y lo local para Windows, macOS y Linux.
 </p>
 
 <p align="center">
@@ -19,12 +19,14 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
+  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
+  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
 
 <p align="center">
-  <a href="#download-for-windows"><strong>Descargar para Windows</strong></a> ·
+  <a href="#download"><strong>Descargar para Windows, macOS y Linux</strong></a> ·
   <a href="#quick-start">Inicio rápido</a> ·
   <a href="#contributing">Contribuir</a>
 </p>
@@ -33,7 +35,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-es.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Etiqueta de origen actual:** v2.1.0 · **Plataforma de escritorio publicada:** Windows x64 · **Limpieza básica:** local-first
+> **Etiqueta de origen actual:** v2.1.0 · **Plataforma de escritorio publicada:** Windows / macOS / Linux · **Limpieza básica:** local-first
 
 CleanText Studio ayuda a convertir páginas copiadas, notas y borradores asistidos por IA en documentos editables sin aplanar su útil estructura. Limpia los residuos de la presentación, recupera títulos, listas, tablas y expresiones matemáticas admitidas y luego exporta archivos pulidos DOCX o UTF-8 TXT.
 
@@ -191,7 +193,9 @@ Cuando se utiliza el refinamiento de la IA, el proveedor seleccionado recibe sol
 
 Todas las capturas de pantalla se capturan desde la aplicación Qt real con contenido de muestra público. No contienen ninguna clave API, ruta privada, ventana del navegador ni maqueta generada.
 
-## Descargar para Windows
+<a id="download"></a>
+
+## Descargar para Windows, macOS y Linux, macOS y Linux
 
 CleanText Studio envía Windows paquetes x64. Utilice la [GitHub página de versiones](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) como fuente de verdad para instaladores publicados, archivos ZIP portátiles, notas de versión y SHA256 sumas de verificación.
 
@@ -217,6 +221,8 @@ Nombres de archivos de lanzamiento publicados:
 
 - `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
 - `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
 - `SHA256SUMS.txt`
 
 ### Verificar una descarga
@@ -324,8 +330,8 @@ Las paletas claras y oscuras utilizan las mismas reglas de tarjeta, enfoque, cas
 
 ## Requisitos del sistema
 
-- Windows x64
-- Un entorno de escritorio Windows compatible actualmente
+- Windows / macOS / Linux
+- Un entorno de escritorio Windows, macOS o Linux compatible actualmente
 - No hay tiempo de ejecución Python separado para los paquetes de lanzamiento
 - Internet solo para descargas de GitHub, enlaces externos o una solicitud de IA que usted realice explícitamente
 
@@ -348,7 +354,7 @@ $env:PYTHONPATH = "src"
 
 ### Entorno de desarrollo
 
-Utilice Python 3.12 y los extras de desarrollo. CI ejerce las herramientas Windows del proyecto en un ejecutor Windows.
+Utilice Python 3.12 y los extras de desarrollo. Las herramientas de todas las plataformas del proyecto se ejecutan en CI en ejecutores reales de Windows, macOS y Linux.
 
 ## Probar y construir
 

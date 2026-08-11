@@ -7,7 +7,7 @@
 <p align="center"><strong>복잡한 AI 생성 및 복사된 텍스트를 깔끔하고 구조화된 전문 문서로 변환합니다.</strong></p>
 
 <p align="center">
-  Windows을 위한 개인 정보 보호 우선, 로컬 우선 AI 텍스트 정리 및 문서 서식 지정 애플리케이션입니다.
+  Windows, macOS, Linux를 위한 개인 정보 보호 우선, 로컬 우선 AI 텍스트 정리 및 문서 서식 지정 애플리케이션입니다.
 </p>
 
 <p align="center">
@@ -19,12 +19,14 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
+  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
+  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
 
 <p align="center">
-  <a href="#download-for-windows"><strong>Windows</strong></a>용 다운로드 ·
+  <a href="#download"><strong>Windows</strong></a>용 다운로드 ·
   <a href="#quick-start">빠른 시작</a> ·
   <a href="#contributing">기여</a>
 </p>
@@ -33,7 +35,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-ko.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **현재 소스 태그:** v2.1.0 · **게시된 데스크톱 플랫폼:** Windows x64 · **기본 정리:** 로컬 우선
+> **현재 소스 태그:** v2.1.0 · **게시된 데스크톱 플랫폼:** Windows / macOS / Linux · **기본 정리:** 로컬 우선
 
 CleanText Studio은 유용한 구조를 단순화하지 않고도 복사된 페이지, 메모 및 AI 지원 초안을 편집 가능한 문서로 변환하는 데 도움이 됩니다. 프레젠테이션 잔여물을 정리하고 제목, 목록, 표 및 지원되는 수학 표현식을 복구한 다음 세련된 DOCX 또는 UTF-8 TXT 파일을 내보냅니다.
 
@@ -191,9 +193,11 @@ AI 개선을 사용하면 선택한 공급자는 사용자가 시작한 요청�
 
 모든 스크린샷은 공개 샘플 콘텐츠가 포함된 실제 Qt 애플리케이션에서 캡처됩니다. 여기에는 API 키, 개인 경로, 브라우저 창 또는 생성된 모형이 포함되어 있지 않습니다.
 
-## Windows용 다운로드
+<a id="download"></a>
 
-CleanText Studio은 Windows x64 패키지를 제공합니다. 게시된 설치 프로그램, 휴대용 ZIP 파일, 릴리스 노트 및 SHA256 체크섬에 대한 정보 소스로 [GitHub 릴리스 페이지](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0)를 사용하세요.
+## Windows, macOS, Linux용 다운로드
+
+CleanText Studio은 Windows / macOS / Linux 패키지를 제공합니다. 게시된 설치 프로그램, 휴대용 ZIP 파일, 릴리스 노트 및 SHA256 체크섬에 대한 정보 소스로 [GitHub 릴리스 페이지](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0)를 사용하세요.
 
 **[최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -217,6 +221,8 @@ CleanText Studio은 Windows x64 패키지를 제공합니다. 게시된 설치 �
 
 - `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
 - `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
 - `SHA256SUMS.txt`
 
 ### 다운로드 확인
@@ -324,8 +330,8 @@ AI 개선은 선택 사항입니다. 로컬 정리에는 계정, 네트워크 �
 
 ## 시스템 요구사항
 
-- Windows x64
-- 현재 지원되는 Windows 데스크탑 환경
+- Windows / macOS / Linux
+- 현재 지원되는 Windows, macOS, Linux 데스크탑 환경
 - 릴리스 패키지에 대한 별도의 Python 런타임이 없습니다.
 - GitHub 다운로드, 외부 링크 또는 귀하가 명시적으로 만든 AI 요청에 대한 인터넷 전용
 
@@ -348,7 +354,7 @@ $env:PYTHONPATH = "src"
 
 ### 개발 환경
 
-Python 3.12 및 개발 추가 기능을 사용하세요. 프로젝트의 Windows 도구는 Windows 실행기에서 CI에 의해 실행됩니다.
+Python 3.12 및 개발 추가 기능을 사용하세요. 프로젝트의 모든 플랫폼 도구는 실제 Windows, macOS, Linux 실행기에서 CI에 의해 실행됩니다.
 
 ## 테스트 및 빌드
 

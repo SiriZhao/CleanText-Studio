@@ -22,6 +22,9 @@
   string audit, and CycloneDX SBOM generation.
 - Stop tracking historical release binaries and publish release artifacts only
   through GitHub Releases.
+- Add macOS Apple Silicon support, Linux x86_64 support, platform-aware paths
+  and resources, platform-aware shortcuts, and real Windows/macOS/Linux CI
+  package builds.
 
 ### Fixed
 
@@ -39,6 +42,8 @@
   export, AI BYOK, themes, and the 12-language UI remain supported.
 - Plain Text and Markdown continue to use the existing text cleaning and
   structure recovery path.
+- Windows behavior is unchanged; macOS and Linux desktop packages are added
+  without a version bump.
 
 ## 2.0.1 - 2026-08-08
 

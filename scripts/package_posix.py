@@ -15,6 +15,11 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 
 
+def _default_platform() -> str:
+    system = platform.system().lower()
+    return "macos" if system == "darwin" else system
+
+
 def _version() -> str:
     namespace: dict[str, str] = {}
     exec((ROOT / "src" / "cleantext_studio" / "version.py").read_text(encoding="utf-8"), namespace)
@@ -103,7 +108,7 @@ def package_macos() -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--platform", choices=("linux", "macos"), default=platform.system().lower())
+    parser.add_argument("--platform", choices=("linux", "macos"), default=_default_platform())
     args = parser.parse_args()
     try:
         artifact = package_linux() if args.platform == "linux" else package_macos()

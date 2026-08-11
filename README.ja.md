@@ -7,7 +7,7 @@
 <p align="center"><strong>AI によって生成およびコピーされた乱雑なテキストを、きれいで構造化されたプロフェッショナルなドキュメントに変換します。</strong></p>
 
 <p align="center">
-  Windows 用のプライバシー優先、ローカル優先の AI テキスト クリーンアップおよびドキュメント フォーマット アプリケーション。
+  Windows、macOS、Linux 用のプライバシー優先、ローカル優先の AI テキスト クリーンアップおよびドキュメント フォーマット アプリケーション。
 </p>
 
 <p align="center">
@@ -19,12 +19,14 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
+  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
+  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
 
 <p align="center">
-  <a href="#download-for-windows"><strong>Windows</strong></a> のダウンロード ·
+  <a href="#download"><strong>Windows</strong></a> のダウンロード ·
   <a href="#quick-start">クイックスタート</a> ·
   <a href="#contributing">貢献</a>
 </p>
@@ -33,7 +35,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-ja.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **現在のソースタグ:** v2.1.0 · **公開されたデスクトッププラットフォーム:** Windows x64 · **基本的なクリーンアップ:** local-first
+> **現在のソースタグ:** v2.1.0 · **公開されたデスクトッププラットフォーム:** Windows / macOS / Linux · **基本的なクリーンアップ:** local-first
 
 CleanText Studio は、コピーしたページ、メモ、AI 支援の下書きを、有用な構造をフラットにすることなく編集可能なドキュメントに変換するのに役立ちます。プレゼンテーションの残留物をクリーンアップし、見出し、リスト、表、サポートされている数式を回復し、洗練された DOCX または UTF-8 TXT ファイルをエクスポートします。
 
@@ -191,9 +193,11 @@ AI 改良が使用される場合、選択されたプロバイダーは、ユ�
 
 すべてのスクリーンショットは、公開サンプル コンテンツを含む実際の Qt アプリケーションからキャプチャされたものです。これらには、API キー、プライベート パス、ブラウザ ウィンドウ、生成されたモックアップは含まれません。
 
-## Windows をダウンロード
+<a id="download"></a>
 
-CleanText Studio には Windows x64 パッケージが同梱されます。公開されたインストーラー、ポータブル ZIP ファイル、リリース ノート、SHA256 チェックサムの信頼できる情報源として、[GitHub リリース ページ](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) を使用してください。
+## Windows、macOS、Linux をダウンロード
+
+CleanText Studio には Windows / macOS / Linux パッケージが同梱されます。公開されたインストーラー、ポータブル ZIP ファイル、リリース ノート、SHA256 チェックサムの信頼できる情報源として、[GitHub リリース ページ](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) を使用してください。
 
 **[最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -217,6 +221,8 @@ CleanText Studio には Windows x64 パッケージが同梱されます。公�
 
 - `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
 - `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
 - `SHA256SUMS.txt`
 
 ### ダウンロードを確認する
@@ -324,8 +330,8 @@ AI の改良はオプションです。ローカル クリーンアップには�
 
 ## システム要件
 
-- Windows x64
-- 現在サポートされている Windows デスクトップ環境
+- Windows / macOS / Linux
+- 現在サポートされている Windows、macOS、Linux デスクトップ環境
 - リリース パッケージ用の個別の Python ランタイムはありません
 - GitHub ダウンロード、外部リンク、または明示的に行った AI リクエストの場合のみインターネット
 
@@ -348,7 +354,7 @@ $env:PYTHONPATH = "src"
 
 ### 開発環境
 
-Python 3.12 および開発エクストラを使用します。プロジェクトの Windows ツールは、Windows ランナー上の CI によって実行されます。
+Python 3.12 および開発エクストラを使用します。プロジェクトの全プラットフォーム ツールは、実際の Windows、macOS、Linux ランナー上の CI によって実行されます。
 
 ## テストとビルド
 

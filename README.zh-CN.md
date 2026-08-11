@@ -7,7 +7,7 @@
 <p align="center"><strong>将杂乱的人工智能生成和复制的文本转换为干净、结构化、专业的文档。</strong></p>
 
 <p align="center">
-  Windows 的隐私优先、本地优先的 AI 文本清理和文档格式化应用程序。
+  Windows、macOS、Linux 的隐私优先、本地优先的 AI 文本清理和文档格式化应用程序。
 </p>
 
 <p align="center">
@@ -19,12 +19,14 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
+  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
+  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
 
 <p align="center">
-  <a href="#download-for-windows"><strong>下载Windows</strong></a> ·
+  <a href="#download"><strong>下载 Windows、macOS、Linux</strong></a> ·
   <a href="#quick-start">快速入门</a> ·
   <a href="#contributing">贡献</a>
 </p>
@@ -33,7 +35,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-zh-CN.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **当前源标签：** v2.1.0 · **发布的桌面平台：** Windows x64 · **基本清理：** 本地优先
+> **当前源标签：** v2.1.0 · **发布的桌面平台：** Windows / macOS / Linux · **基本清理：** 本地优先
 
 CleanText Studio 有助于将复制的页面、笔记和人工智能辅助草稿转换为可编辑文档，而无需扁平化其有用结构。它会清理演示文稿残留物，恢复标题、列表、表格和支持的数学表达式，然后导出经过修饰的 DOCX 或 UTF-8 TXT 文件。
 
@@ -191,9 +193,11 @@ OMML 在文本投影中保持可见，并标有警告，并且永远不会
 
 所有屏幕截图均来自真实的 Qt 应用程序，其中包含公共示例内容。它们不包含 API 密钥、私有路径、浏览器窗口或生成的模型。
 
-## 下载Windows
+<a id="download"></a>
 
-CleanText Studio 附带 Windows x64 软件包。使用 [GitHub 发布页面](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) 作为已发布安装程序、可移植 ZIP 文件、发行说明和 SHA256 校验和的真实来源。
+## 下载 Windows、macOS、Linux
+
+CleanText Studio 附带 Windows / macOS / Linux 软件包。使用 [GitHub 发布页面](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) 作为已发布安装程序、可移植 ZIP 文件、发行说明和 SHA256 校验和的真实来源。
 
 **[最新版本](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -217,6 +221,8 @@ CleanText Studio 附带 Windows x64 软件包。使用 [GitHub 发布页面](htt
 
 - `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
 - `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
 - `SHA256SUMS.txt`
 
 ### 验证下载
@@ -324,8 +330,8 @@ AI 细化是可选的。本地清理不需要帐户、网络连接或 API 密钥
 
 ## 系统要求
 
-- Windows x64
-- 当前支持的 Windows 桌面环境
+- Windows / macOS / Linux
+- 当前支持的 Windows、macOS 或 Linux 桌面环境
 - 发布包没有单独的 Python 运行时
 - 互联网仅用于 GitHub 下载、外部链接或您明确提出的 AI 请求
 
@@ -348,7 +354,7 @@ $env:PYTHONPATH = "src"
 
 ### 开发环境
 
-使用 Python 3.12 和开发附加功能。该项目的 Windows 工具由 CI 在 Windows 运行器上执行。
+使用 Python 3.12 和开发附加功能。该项目的所有平台工具由 CI 在真实的 Windows、macOS 和 Linux 运行器上执行。
 
 ## 测试和构建
 

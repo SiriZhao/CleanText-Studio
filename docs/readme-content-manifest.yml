@@ -2,10 +2,12 @@ version: v2.1.0
 repository: https://github.com/SiriZhao/CleanText-Studio
 latest_release: https://github.com/SiriZhao/CleanText-Studio/releases/latest
 version_release: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0
-platform: Windows x64
+platform: Windows x64 / macOS Apple Silicon / Linux x86_64
 artifacts:
   installer: CleanText-Studio-v2.1.0-Windows-x64-Setup.exe
   portable: CleanText-Studio-v2.1.0-Windows-x64-Portable.zip
+  macos_arm64: CleanText-Studio-v2.1.0-macOS-arm64.zip
+  linux_x86_64: CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz
   checksums: SHA256SUMS.txt
 required_sections:
   - hero

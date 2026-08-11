@@ -22,6 +22,8 @@
 
 - **Windows Installer:** `CleanText-Studio-vX.Y.Z-Windows-x64-Setup.exe`
 - **Portable ZIP:** `CleanText-Studio-vX.Y.Z-Windows-x64-Portable.zip`
+- **macOS Apple Silicon ZIP:** `CleanText-Studio-vX.Y.Z-macOS-arm64.zip`
+- **Linux x86_64 tar.gz:** `CleanText-Studio-vX.Y.Z-Linux-x86_64.tar.gz`
 - **Verification:** `SHA256SUMS.txt`
 
 Verify downloads with:

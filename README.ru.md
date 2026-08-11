@@ -7,7 +7,7 @@
 <p align="center"><strong>Преобразуйте беспорядочный, сгенерированный и скопированный ИИ текст в чистые, структурированные профессиональные документы.</strong></p>
 
 <p align="center">
-  Приложение для очистки текста и форматирования документов с использованием искусственного интеллекта, ориентированное на конфиденциальность и локальное использование, для Windows.
+  Приложение для очистки текста и форматирования документов с использованием искусственного интеллекта, ориентированное на конфиденциальность и локальное использование, для Windows, macOS и Linux.
 </p>
 
 <p align="center">
@@ -19,12 +19,14 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
+  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
+  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
 
 <p align="center">
-  <a href="#download-for-windows"><strong>Загрузить для Windows</strong></a> ·
+  <a href="#download"><strong>Загрузить для Windows</strong></a> ·
   <a href="#quick-start">Быстрый старт</a> ·
   <a href="#contributing">Внести вклад</a>
 </p>
@@ -33,7 +35,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-ru.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Текущий тег источника:** v2.1.0 · **Опубликованная платформа для настольных компьютеров:** Windows x64 · **Базовая очистка:** сначала локально
+> **Текущий тег источника:** v2.1.0 · **Опубликованная платформа для настольных компьютеров:** Windows / macOS / Linux · **Базовая очистка:** сначала локально
 
 CleanText Studio помогает превращать скопированные страницы, заметки и черновики с помощью искусственного интеллекта в редактируемые документы, не выравнивая их полезную структуру. Он очищает остатки представления, восстанавливает заголовки, списки, таблицы и поддерживаемые математические выражения, а затем экспортирует исправленные файлы DOCX или UTF-8 TXT.
 
@@ -191,9 +193,11 @@ OMML остается видимым в текстовой проекции, п�
 
 Все снимки экрана сделаны из реального приложения Qt с общедоступным примером содержимого. Они не содержат ключа API, личного пути, окна браузера или созданного макета.
 
-## Скачать для Windows
+<a id="download"></a>
 
-CleanText Studio поставляет пакеты Windows x64. Используйте [страницу GitHub выпусков](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) в качестве источника достоверной информации об опубликованных установщиках, переносимых ZIP-файлах, примечаниях к выпуску и контрольных суммах SHA256.
+## Скачать для Windows, macOS и Linux, macOS и Linux
+
+CleanText Studio поставляет пакеты Windows / macOS / Linux. Используйте [страницу GitHub выпусков](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) в качестве источника достоверной информации об опубликованных установщиках, переносимых ZIP-файлах, примечаниях к выпуску и контрольных суммах SHA256.
 
 **[Последний выпуск](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -217,6 +221,8 @@ CleanText Studio поставляет пакеты Windows x64. Использу
 
 - `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
 - `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
 - `SHA256SUMS.txt`
 
 ### Проверьте загрузку
@@ -324,8 +330,8 @@ The table and supported formula remain structured in Preview and DOCX export.
 
 ## Системные требования
 
-- Windows x64
-- Текущая поддерживаемая среда рабочего стола Windows.
+- Windows / macOS / Linux
+- Текущая поддерживаемая среда рабочего стола Windows, macOS и Linux.
 - Нет отдельной среды выполнения Python для пакетов выпуска.
 - Интернет только для загрузок GitHub, внешних ссылок или запросов ИИ, которые вы явно делаете.
 
@@ -348,7 +354,7 @@ $env:PYTHONPATH = "src"
 
 ### Среда разработки
 
-Используйте Python 3.12 и дополнительные средства разработки. Инструментарий Windows проекта используется CI на бегуне Windows.
+Используйте Python 3.12 и дополнительные средства разработки. Инструментарий всех платформ проекта используется CI на реальных бегунах Windows, macOS и Linux.
 
 ## Тестирование и сборка
 
