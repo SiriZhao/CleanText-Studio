@@ -10,8 +10,11 @@ from docx.document import Document as DocumentObject
 from docx.oxml.ns import qn
 from docx.table import Table, _Cell
 from docx.text.paragraph import Paragraph
+from lxml import etree  # type: ignore[import-untyped]
 
+from cleantext_studio.math import OMMLImporter
 from cleantext_studio.math.protector import MathProtector
+from cleantext_studio.models import MathBlockData, MathDisplayMode, MathFormat
 
 from ..ast import (
     DocumentNode,
@@ -21,6 +24,7 @@ from ..ast import (
     LinkNode,
     ListItemNode,
     ListNode,
+    MathBlockNode,
     NodeType,
     ParagraphNode,
     TableCellNode,
@@ -120,37 +124,100 @@ class DocxSourceAdapter:
         )
 
     def _paragraph_children(self, paragraph: Paragraph) -> list[DocumentNode]:
+        """Read paragraph XML in document order, including native Office Math."""
+
         children: list[DocumentNode] = []
-        iterator = getattr(paragraph, "iter_inner_content", None)
-        contents: list[Any] = list(iterator()) if callable(iterator) else list(paragraph.runs)
-        for item in contents:
-            if hasattr(item, "url"):
-                text = str(getattr(item, "text", ""))
-                target = str(getattr(item, "url", ""))
-                children.append(
-                    LinkNode(
-                        NodeType.LINK,
-                        children=self._inline_nodes(text),
-                        target=target,
-                        source_format=self.source_format,
-                        original_text=text,
-                        normalized_text=text,
-                    )
-                )
+        for child in paragraph._p.iterchildren():
+            if child.tag in {
+                qn("w:pPr"),
+                qn("w:bookmarkStart"),
+                qn("w:bookmarkEnd"),
+                qn("w:proofErr"),
+                qn("w:commentRangeStart"),
+                qn("w:commentRangeEnd"),
+                qn("w:commentReference"),
+            }:
                 continue
-            text = str(getattr(item, "text", ""))
-            if not text:
-                continue
-            formatting = {
-                "bold": bool(getattr(item, "bold", False)),
-                "italic": bool(getattr(item, "italic", False)),
-            }
-            inline = self._inline_nodes(text)
-            for node in inline:
-                if node.node_type == NodeType.TEXT_RUN:
-                    node.metadata.update(formatting)
-            children.extend(inline)
+            if child.tag == qn("w:r"):
+                children.extend(self._xml_run(child))
+            elif child.tag == qn("w:hyperlink"):
+                children.append(self._xml_hyperlink(paragraph, child))
+            elif child.tag == qn("m:oMath"):
+                children.append(self._omml_node(child, display=False))
+            elif child.tag == qn("m:oMathPara"):
+                children.append(self._omml_node(child, display=True))
         return children or self._inline_nodes(paragraph.text)
+
+    @staticmethod
+    def _xml_run(run: Any) -> list[DocumentNode]:
+        text = "".join(item.text or "" for item in run.findall(qn("w:t")))
+        if not text:
+            return []
+        run_properties = run.find(qn("w:rPr"))
+        formatting = {
+            "bold": run_properties is not None and run_properties.find(qn("w:b")) is not None,
+            "italic": run_properties is not None and run_properties.find(qn("w:i")) is not None,
+        }
+        inline = DocxSourceAdapter._inline_nodes(text)
+        for node in inline:
+            if node.node_type == NodeType.TEXT_RUN:
+                node.metadata.update(formatting)
+        return inline
+
+    def _xml_hyperlink(self, paragraph: Paragraph, element: Any) -> LinkNode:
+        target = ""
+        relationship_id = element.get(qn("r:id"))
+        if relationship_id:
+            relationship = paragraph.part.rels.get(relationship_id)
+            if relationship is not None:
+                target = str(getattr(relationship, "target_ref", ""))
+        children: list[DocumentNode] = []
+        for child in element:
+            if child.tag == qn("w:r"):
+                children.extend(self._xml_run(child))
+            elif child.tag == qn("m:oMath"):
+                children.append(self._omml_node(child, display=False))
+        if not children:
+            children = [TextRunNode(NodeType.TEXT_RUN, original_text="", normalized_text="")]
+        text = "".join(node.normalized_text for node in children)
+        return LinkNode(
+            NodeType.LINK,
+            children=children,
+            target=target,
+            source_format=self.source_format,
+            original_text=text,
+            normalized_text=text,
+        )
+
+    def _omml_node(self, element: Any, *, display: bool) -> DocumentNode:
+        result = OMMLImporter().import_element(element)
+        raw = etree.tostring(element, encoding="unicode")
+        fallback = result.fallback_text or raw
+        data = MathBlockData(
+            source_text=fallback,
+            normalized_text=fallback,
+            math_format=MathFormat.UNKNOWN,
+            display_mode=MathDisplayMode.BLOCK if display else MathDisplayMode.INLINE,
+            warnings=list(result.warnings),
+            metadata={
+                "ast": result.ast,
+                "source_format": "omml",
+                "parse_status": "native_ast" if result.ast is not None else "unsupported_omml",
+                "omml_raw": raw,
+            },
+            raw_source=raw,
+            expression_source=raw,
+            conversion_status="imported",
+        )
+        node_type = NodeType.MATH_BLOCK if display else NodeType.INLINE_MATH
+        node_class = MathBlockNode if display else InlineMathNode
+        return node_class(
+            node_type,
+            metadata={"math": data},
+            original_text=fallback,
+            normalized_text=fallback,
+            source_format=self.source_format,
+        )
 
     @staticmethod
     def _inline_nodes(text: str) -> list[DocumentNode]:
@@ -180,10 +247,7 @@ class DocxSourceAdapter:
 
     def _table(self, table: Table, position: int) -> TableNode:
         rows: list[DocumentNode] = []
-        for row_index, row in enumerate(table.rows):
-            cells: list[DocumentNode] = []
-            for column, cell in enumerate(row.cells):
-                cells.append(self._cell(cell, column, row_index == 0))
+        for row_index, cells in enumerate(self._logical_table_nodes(table)):
             rows.append(
                 TableRowNode(
                     NodeType.TABLE_ROW,
@@ -206,15 +270,89 @@ class DocxSourceAdapter:
         for paragraph in paragraphs:
             paragraph.source_format = self.source_format
         text = "\n".join(paragraph.text for paragraph in cell.paragraphs)
-        return TableCellNode(
+        node = TableCellNode(
             NodeType.TABLE_CELL,
             children=paragraphs,
+            row=0,
             column=column,
             source_format=self.source_format,
             metadata={"header": header},
             original_text=text,
             normalized_text=text,
         )
+        node.metadata["header_role"] = "header" if header else "data"
+        return node
+
+    @staticmethod
+    def _logical_table_nodes(table: Table) -> list[list[DocumentNode]]:
+        """Read OOXML directly so gridSpan/vMerge are not flattened by row.cells."""
+
+        physical_rows: list[list[tuple[_Cell, int, str | None]]] = []
+        for row in table.rows:
+            cells: list[tuple[_Cell, int, str | None]] = []
+            for tc in row._tr.findall(qn("w:tc")):
+                tc_pr = tc.tcPr
+                grid_span = 1
+                v_merge: str | None = None
+                if tc_pr is not None:
+                    grid = tc_pr.find(qn("w:gridSpan"))
+                    if grid is not None:
+                        try:
+                            grid_span = max(1, int(grid.get(qn("w:val"), "1")))
+                        except ValueError:
+                            grid_span = 1
+                    merge = tc_pr.find(qn("w:vMerge"))
+                    if merge is not None:
+                        v_merge = str(merge.get(qn("w:val")) or "continue")
+                cells.append((_Cell(tc, table), grid_span, v_merge))
+            physical_rows.append(cells)
+
+        node_rows: list[list[DocumentNode]] = []
+        for row_index, row in enumerate(physical_rows):
+            nodes: list[TableCellNode] = []
+            column = 0
+            for cell, grid_span, v_merge in row:
+                node = DocxSourceAdapter()._cell(cell, column, row_index == 0)
+                node.row = row_index
+                node.column = column
+                node.col_span = grid_span
+                if v_merge is None or v_merge == "restart":
+                    node.is_merge_anchor = True
+                    node.is_merge_continuation = False
+                    node.row_span = 1
+                else:
+                    node.is_merge_anchor = False
+                    node.is_merge_continuation = True
+                    node.row_span = 0
+                nodes.append(node)
+                column += grid_span
+            node_rows.append(list[DocumentNode](nodes))
+
+        for row_index, row in enumerate(node_rows):
+            for table_cell in row:
+                if not bool(getattr(table_cell, "is_merge_anchor", True)):
+                    continue
+                row_span = 1
+                for next_row_index in range(row_index + 1, len(node_rows)):
+                    continuation = next(
+                        (
+                            item
+                            for item in node_rows[next_row_index]
+                            if int(getattr(item, "column", 0))
+                            == int(getattr(table_cell, "column", 0))
+                            and bool(getattr(item, "is_merge_continuation", False))
+                        ),
+                        None,
+                    )
+                    if continuation is None:
+                        break
+                    continuation.merge_origin = (  # type: ignore[attr-defined]
+                        row_index,
+                        int(getattr(table_cell, "column", 0)),
+                    )
+                    row_span += 1
+                table_cell.row_span = row_span  # type: ignore[attr-defined]
+        return node_rows
 
     @staticmethod
     def _heading_level(style: str) -> int | None:
@@ -264,7 +402,13 @@ class DocxSourceAdapter:
         for node in tree.children:
             if node.node_type == NodeType.TABLE:
                 for row in node.children:
-                    lines.append("\t".join(cell.normalized_text for cell in row.children))
+                    lines.append(
+                        "\t".join(
+                            cell.normalized_text
+                            for cell in row.children
+                            if bool(getattr(cell, "is_merge_anchor", True))
+                        )
+                    )
             elif node.node_type == NodeType.LIST:
                 lines.extend(item.normalized_text for item in node.children)
             else:

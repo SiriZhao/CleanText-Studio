@@ -1,5 +1,6 @@
 import html
 import re
+from typing import Any
 
 import emoji
 from bs4 import BeautifulSoup
@@ -98,6 +99,14 @@ class TablePostProcessor:
     def process(self, data: TableData) -> int:
         removable: list[int] = []
         for column, header in enumerate(data.headers):
+            if any(
+                cell.col_span > 1 or cell.row_span > 1
+                for cell in [
+                    *data.header_cells,
+                    *(row[column] for row in data.cell_rows if column < len(row)),
+                ]
+            ):
+                continue
             values = [row[column].strip() for row in data.rows]
             if header.strip().casefold() in self._decorative_headers and not any(values):
                 removable.append(column)
@@ -134,7 +143,7 @@ class TableWidthPlanner:
 
 def parse_table(lines: list[str], source_type: str | None = None) -> TableData | None:
     """Parse a high-confidence detected table without changing cell ownership."""
-    if len(lines) < 2:
+    if len(lines) < 2 and not (lines and "<table" in lines[0].casefold()):
         return None
     kind = source_type or _infer_source_type(lines)
     if kind == TableSourceType.HTML.value:
@@ -222,18 +231,18 @@ def _parse_delimited_table(lines: list[str], source_type: str) -> TableData | No
 def _parse_html_table(lines: list[str]) -> TableData | None:
     soup = BeautifulSoup("\n".join(lines), "html.parser")
     row_tags = soup.find_all("tr")
-    raw_rows = [
-        [cell.get_text("\n", strip=True) for cell in row.find_all(["th", "td"], recursive=False)]
-        for row in row_tags
-    ]
-    if not raw_rows or len(raw_rows[0]) < 2:
-        return None
-    width = len(raw_rows[0])
-    if any(len(row) != width for row in raw_rows):
+    raw_rows = [row.find_all(["th", "td"], recursive=False) for row in row_tags]
+    if not raw_rows:
         return None
     cleaner = TableCellCleaningPipeline()
-    header_cells = [cleaner.clean_cell(cell) for cell in raw_rows[0]]
-    cell_rows = [[cleaner.clean_cell(cell) for cell in row] for row in raw_rows[1:]]
+    grid = _build_html_grid(raw_rows, cleaner)
+    if not grid or len(grid) < 2 or len(grid[0]) < 2:
+        return None
+    header_cells = grid[0]
+    cell_rows = grid[1:]
+    width = max(len(row) for row in grid)
+    if any(len(row) != width for row in grid):
+        return None
     return TableData(
         [cell.text for cell in header_cells],
         [[cell.text for cell in row] for row in cell_rows],
@@ -244,6 +253,87 @@ def _parse_html_table(lines: list[str]) -> TableData | None:
         source_type=TableSourceType.HTML.value,
         confidence=1.0,
     )
+
+
+def _build_html_grid(
+    raw_rows: list[list[Any]], cleaner: TableCellCleaningPipeline
+) -> list[list[TableCellData]]:
+    """Build a rectangular logical grid preserving rowspan/colspan ownership."""
+
+    from dataclasses import replace
+
+    occupied: dict[tuple[int, int], tuple[int, int]] = {}
+    grid_rows: list[list[TableCellData]] = []
+    max_width = 0
+
+    for row_index, tags in enumerate(raw_rows):
+        row: list[TableCellData] = []
+        column = 0
+        cell_index = 0
+        while cell_index < len(tags):
+            while (row_index, column) in occupied:
+                origin = occupied[(row_index, column)]
+                row.append(
+                    TableCellData(
+                        "",
+                        "",
+                        is_merge_anchor=False,
+                        is_merge_continuation=True,
+                        merge_origin=origin,
+                        row_span=0,
+                        col_span=0,
+                        row=row_index,
+                        column=column,
+                    )
+                )
+                column += 1
+            if cell_index >= len(tags):
+                break
+            tag = tags[cell_index]
+            cell_index += 1
+            row_span = max(1, int(tag.get("rowspan") or 1))
+            col_span = max(1, int(tag.get("colspan") or 1))
+            cleaned = cleaner.clean_cell(str(tag.get_text("\n", strip=True)))
+            cell = replace(
+                cleaned,
+                row=row_index,
+                column=column,
+                row_span=row_span,
+                col_span=col_span,
+                is_merge_anchor=True,
+                is_merge_continuation=False,
+                merge_origin=(row_index, column),
+                header_role="header" if getattr(tag, "name", "") == "th" else "data",
+            )
+            row.append(cell)
+            for rr in range(row_index, row_index + row_span):
+                for cc in range(column, column + col_span):
+                    occupied[(rr, cc)] = (row_index, column)
+            column += col_span
+        max_width = max(max_width, column)
+        grid_rows.append(row)
+
+    for row_index, row in enumerate(grid_rows):
+        while len(row) < max_width:
+            column = len(row)
+            origin_value = occupied.get((row_index, column))
+            is_continuation = origin_value is not None
+            if origin_value is None:
+                origin_value = (0, 0)
+            row.append(
+                TableCellData(
+                    "",
+                    "",
+                    is_merge_anchor=False,
+                    is_merge_continuation=is_continuation,
+                    merge_origin=origin_value,
+                    row_span=0,
+                    col_span=0,
+                    row=row_index,
+                    column=column,
+                )
+            )
+    return grid_rows
 
 
 def consolidate_table_blocks(blocks: list[TextBlock]) -> list[TextBlock]:

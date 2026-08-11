@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 from cleantext_studio.document.normalizer import SafeUnicodeNormalizer
 from cleantext_studio.document.scripts import ScriptContext, is_sentence_complete, join_text
 from cleantext_studio.document.structure import HeadingDetector
-from cleantext_studio.document.tables import TableDetector
+from cleantext_studio.document.tables import TableDetector, TableSourceType
 from cleantext_studio.math import (
     MathDetector,
     MathNormalizer,
@@ -161,7 +161,32 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     started = time.perf_counter()
     options = options or CleanOptions()
     original = text
-    text = _html_to_text(_normalize(text))
+    normalized = _normalize(text)
+    source_lines = normalized.split("\n")
+    html_regions = [
+        region
+        for region in TableDetector().detect(source_lines)
+        if region.source_type == TableSourceType.HTML
+    ]
+    if html_regions:
+        masked_lines = [
+            f"CTSTABLEHTMLREGION{index}"
+            if any(region.start <= index < region.end for region in html_regions)
+            else line
+            for index, line in enumerate(source_lines)
+        ]
+        converted = _html_to_text("\n".join(masked_lines)).split("\n")
+        restored: list[str] = []
+        marker_index = 0
+        for line in converted:
+            if line.startswith("CTSTABLEHTMLREGION"):
+                restored.append(source_lines[marker_index])
+                marker_index += 1
+            else:
+                restored.append(line)
+        text = "\n".join(restored)
+    else:
+        text = _html_to_text(normalized)
     # Scan explicit formula spans before Markdown, emoji, punctuation, table,
     # list or whitespace processing. These stable source objects are bound to
     # the resulting AST after structural parsing.

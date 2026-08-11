@@ -2,6 +2,7 @@ from .delimiters import DelimitedFormula, strip_formula_delimiters
 from .detector import MathDetector, MathRegion
 from .normalizer import MathNormalizer
 from .omml_converter import OMMLConversionResult, OMMLConverter
+from .omml_importer import OMMLImporter, OMMLImportResult, UnsupportedOmml
 from .parser import FormulaParseError, FormulaParser
 from .protector import FormulaShield, MathProtector, ProtectedMath
 from .render_service import MathRenderService
@@ -16,6 +17,9 @@ __all__ = [
     "MathNormalizer",
     "OMMLConverter",
     "OMMLConversionResult",
+    "OMMLImporter",
+    "OMMLImportResult",
+    "UnsupportedOmml",
     "detect_math_warnings",
     "DelimitedFormula",
     "strip_formula_delimiters",

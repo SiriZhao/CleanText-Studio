@@ -13,6 +13,10 @@ class TextSerializer:
             if node.node_type in {NodeType.TEXT_RUN, NodeType.INLINE_MATH}:
                 chunks.append(node.normalized_text)
                 return
+            if node.node_type == NodeType.TABLE_CELL and not bool(
+                getattr(node, "is_merge_anchor", True)
+            ):
+                return
             if node.node_type == NodeType.MATH_BLOCK:
                 chunks.append(node.normalized_text)
                 chunks.append("\n")

@@ -6,8 +6,44 @@ import ast
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-METHODS = {"setText", "setWindowTitle", "setPlaceholderText", "setToolTip", "addItem", "addAction"}
-ALLOW = {"UTF-8", "TXT", "Word", "Markdown", "LaTeX", "API", "Base URL", "Temperature", "MIT License"}
+METHODS = {
+    "setText",
+    "setWindowTitle",
+    "setPlaceholderText",
+    "setToolTip",
+    "addItem",
+    "addAction",
+    "setTitle",
+    "setTabText",
+    "setLabelText",
+    "setStatusTip",
+    "showMessage",
+}
+MESSAGE_METHODS = {"question", "warning", "critical", "information"}
+DIALOG_METHODS = {"getOpenFileName", "getSaveFileName", "getExistingDirectory"}
+CONSTRUCTORS = {"QLabel", "QPushButton", "QCheckBox", "QAction", "QMenu", "QToolBar"}
+ALLOW = {
+    "UTF-8",
+    "TXT",
+    "Word",
+    "Markdown",
+    "LaTeX",
+    "API",
+    "Base URL",
+    "Temperature",
+    "MIT License",
+    "CleanText Studio",
+    "global",
+    "CleanText_cleaned.txt",
+    "CleanText_cleaned.docx",
+    "TXT (*.txt)",
+    "Word (*.docx)",
+    "*",
+}
+
+
+def _allowed(value: str) -> bool:
+    return value in ALLOW or not value.strip()
 
 
 def _audit(path: Path) -> list[str]:
@@ -25,10 +61,43 @@ def _audit(path: Path) -> list[str]:
         if (
             isinstance(literal, ast.Constant)
             and isinstance(literal.value, str)
-            and literal.value.strip()
-            and literal.value not in ALLOW
+            and not _allowed(literal.value)
         ):
             findings.append(f"{path.relative_to(ROOT)}:{node.lineno}: {node.func.attr}({literal.value!r})")
+        if isinstance(node.func.value, ast.Name) and node.func.attr in MESSAGE_METHODS:
+            for literal in node.args[1:3]:
+                if (
+                    isinstance(literal, ast.Constant)
+                    and isinstance(literal.value, str)
+                    and not _allowed(literal.value)
+                ):
+                    findings.append(
+                        f"{path.relative_to(ROOT)}:{node.lineno}: {node.func.attr}({literal.value!r})"
+                    )
+        if (
+            isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "QFileDialog"
+            and node.func.attr in DIALOG_METHODS
+        ):
+            for literal in node.args[1:4]:
+                if (
+                    isinstance(literal, ast.Constant)
+                    and isinstance(literal.value, str)
+                    and not _allowed(literal.value)
+                ):
+                    findings.append(
+                        f"{path.relative_to(ROOT)}:{node.lineno}: {node.func.attr}({literal.value!r})"
+                    )
+        if isinstance(node.func, ast.Name) and node.func.id in CONSTRUCTORS:
+            for literal in node.args[:1]:
+                if (
+                    isinstance(literal, ast.Constant)
+                    and isinstance(literal.value, str)
+                    and not _allowed(literal.value)
+                ):
+                    findings.append(
+                        f"{path.relative_to(ROOT)}:{node.lineno}: {node.func.id}({literal.value!r})"
+                    )
     return findings
 
 

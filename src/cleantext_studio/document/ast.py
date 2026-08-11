@@ -120,8 +120,15 @@ class TableRowNode(DocumentNode):
 
 @dataclass(slots=True)
 class TableCellNode(DocumentNode):
+    row: int = 0
     column: int = 0
     alignment: str = "left"
+    row_span: int = 1
+    col_span: int = 1
+    is_merge_anchor: bool = True
+    is_merge_continuation: bool = False
+    merge_origin: tuple[int, int] | None = None
+    header_role: str = "data"
 
 
 @dataclass(slots=True)

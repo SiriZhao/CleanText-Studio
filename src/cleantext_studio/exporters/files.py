@@ -14,6 +14,7 @@ from docx.opc.constants import RELATIONSHIP_TYPE
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
+from docx.table import Table, _Cell
 
 from cleantext_studio.cleaners.tables import TableWidthPlanner
 from cleantext_studio.document.ast import DocumentNode, DocumentTree, NodeType
@@ -126,7 +127,7 @@ class DocxRenderer:
         section = doc.sections[0]
         if any(
             node.node_type == NodeType.TABLE
-            and getattr(node.metadata.get("table"), "column_count", 0) >= 7
+            and self._table_columns(node) >= 7
             for node in tree.children
         ):
             section.orientation = WD_ORIENT.LANDSCAPE
@@ -140,12 +141,39 @@ class DocxRenderer:
         self._header_footer(doc)
         return doc
 
+    @staticmethod
+    def _table_columns(node: DocumentNode) -> int:
+        legacy = node.metadata.get("table")
+        if legacy is not None:
+            column_count = getattr(legacy, "column_count", 0)
+            if isinstance(column_count, int):
+                return column_count
+        return max(
+            (
+                max(
+                    int(getattr(cell, "column", index))
+                    + max(1, int(getattr(cell, "col_span", 1)))
+                    for index, cell in enumerate(row.children)
+                )
+                for row in node.children
+            ),
+            default=0,
+        )
+
     def _tree_node(
         self, doc: DocumentType, node: DocumentNode, list_ordered: bool | None = None
     ) -> None:
         if node.node_type == NodeType.LIST:
             for child in node.children:
                 self._tree_node(doc, child, bool(getattr(node, "ordered", False)))
+            return
+        if node.node_type == NodeType.TABLE:
+            self._ast_table(doc, node)
+            return
+        if node.node_type == NodeType.MATH_BLOCK:
+            paragraph = doc.add_paragraph()
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            self._ast_inline(paragraph, [node])
             return
         block = node.metadata.get("legacy_block")
         if isinstance(block, TextBlock):
@@ -155,14 +183,6 @@ class DocxRenderer:
                 self._math_paragraph(doc, block)
             else:
                 self._paragraph(doc, block)
-            return
-        if node.node_type == NodeType.TABLE:
-            self._ast_table(doc, node)
-            return
-        if node.node_type == NodeType.MATH_BLOCK:
-            paragraph = doc.add_paragraph()
-            paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            self._ast_inline(paragraph, [node])
             return
         if node.node_type in {
             NodeType.HEADING,
@@ -199,6 +219,7 @@ class DocxRenderer:
                 formula = node.metadata.get("math")
                 if formula is None:
                     continue
+                self._record_math_node(formula)
                 expression = getattr(formula, "expression_source", "") or node.normalized_text
                 result = self._convert_formula(formula, expression)
                 if result.converted and result.element is not None:
@@ -210,6 +231,8 @@ class DocxRenderer:
                     self.formulas_as_text += 1
             elif node.node_type == NodeType.MATH_BLOCK:
                 formula = node.metadata.get("math")
+                if formula is not None:
+                    self._record_math_node(formula)
                 expression = getattr(formula, "expression_source", "") or node.normalized_text
                 result = self._convert_formula(formula, expression, display=True)
                 if result.converted and result.element is not None:
@@ -247,22 +270,113 @@ class DocxRenderer:
         rows = node.children
         if not rows:
             return
-        columns = max((len(row.children) for row in rows), default=0)
+        columns = max(
+            (
+                max(
+                    (
+                        int(getattr(cell, "column", index))
+                        + max(1, int(getattr(cell, "col_span", 1)))
+                        for index, cell in enumerate(row.children)
+                    ),
+                    default=0,
+                )
+                for row in rows
+            ),
+            default=0,
+        )
         if columns == 0:
             return
-        table = doc.add_table(rows=len(rows), cols=columns)
+        table: Table = doc.add_table(rows=len(rows), cols=columns)
         table.style = "Table Grid"
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
         for row_index, row in enumerate(rows):
-            for column, cell_node in enumerate(row.children):
-                cell = table.cell(row_index, column)
-                cell.text = ""
-                for paragraph_index, paragraph_node in enumerate(cell_node.children):
-                    paragraph = cell.paragraphs[0] if paragraph_index == 0 else cell.add_paragraph()
-                    self._ast_inline(paragraph, paragraph_node.children or [paragraph_node])
-                    _paragraph_direction(paragraph, paragraph_node.normalized_text)
-                cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-        table.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+            row_element = table.rows[row_index]._tr
+            physical_nodes = [
+                cell_node
+                for cell_node in row.children
+                if not (
+                    bool(getattr(cell_node, "is_merge_continuation", False))
+                    and getattr(cell_node, "merge_origin", None) is not None
+                    and getattr(cell_node, "merge_origin", (0, 0))[0] == row_index
+                )
+            ]
+            while len(row_element.tc_lst) > len(physical_nodes):
+                row_element.remove(row_element.tc_lst[-1])
+            for physical_index, cell_node in enumerate(physical_nodes):
+                tc = row_element.tc_lst[physical_index]
+                self._ast_cell(_Cell(tc, table), cell_node)
+        self._apply_table_spans(table, rows)
+        if rows:
+            table.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+
+    def _ast_cell(self, cell: _Cell, cell_node: DocumentNode) -> None:
+        cell.text = ""
+        for paragraph_index, paragraph_node in enumerate(cell_node.children):
+            paragraph = cell.paragraphs[0] if paragraph_index == 0 else cell.add_paragraph()
+            self._ast_inline(paragraph, paragraph_node.children or [paragraph_node])
+            _paragraph_direction(paragraph, paragraph_node.normalized_text)
+        cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+
+    @staticmethod
+    def _apply_table_spans(table: Table, rows: list[DocumentNode]) -> None:
+        for row_index, row in enumerate(rows):
+            row_element = table.rows[row_index]._tr
+            physical_nodes = [
+                cell_node
+                for cell_node in row.children
+                if not (
+                    bool(getattr(cell_node, "is_merge_continuation", False))
+                    and getattr(cell_node, "merge_origin", None) is not None
+                    and getattr(cell_node, "merge_origin", (0, 0))[0] == row_index
+                )
+            ]
+            for physical_index, cell_node in enumerate(physical_nodes):
+                if not bool(getattr(cell_node, "is_merge_anchor", True)):
+                    continue
+                col_span = int(getattr(cell_node, "col_span", 1))
+                row_span = int(getattr(cell_node, "row_span", 1))
+                tc = row_element.tc_lst[physical_index]
+                cell_properties = tc.get_or_add_tcPr()
+                if col_span > 1:
+                    grid_span = OxmlElement("w:gridSpan")
+                    grid_span.set(qn("w:val"), str(col_span))
+                    cell_properties.append(grid_span)
+                if row_span > 1:
+                    restart = OxmlElement("w:vMerge")
+                    restart.set(qn("w:val"), "restart")
+                    cell_properties.append(restart)
+                    for rr in range(row_index + 1, row_index + row_span):
+                        if rr >= len(rows):
+                            continue
+                        continuation_node = next(
+                            (
+                                child
+                                for child in rows[rr].children
+                                if not bool(getattr(child, "is_merge_anchor", True))
+                                and int(getattr(child, "column", 0)) == int(getattr(cell_node, "column", 0))
+                            ),
+                            None,
+                        )
+                        if continuation_node is None:
+                            continue
+                        next_physical_index = next(
+                            (
+                                index
+                                for index, child in enumerate(
+                                    child
+                                    for child in rows[rr].children
+                                    if not (
+                                        bool(getattr(child, "is_merge_continuation", False))
+                                        and getattr(child, "merge_origin", None) is not None
+                                        and getattr(child, "merge_origin", (0, 0))[0] == rr
+                                    )
+                                )
+                                if child is continuation_node
+                            ),
+                            int(getattr(cell_node, "column", 0)),
+                        )
+                        next_tc = table.rows[rr]._tr.tc_lst[next_physical_index]
+                        next_tc.get_or_add_tcPr().append(OxmlElement("w:vMerge"))
 
     def _paragraph(self, doc: DocumentType, block: TextBlock) -> None:
         heading_styles = {

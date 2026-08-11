@@ -97,6 +97,14 @@ class TableCellData:
     text: str
     cell_type: TableCellType = TableCellType.TEXT
     runs: list[InlineRun] = field(default_factory=list)
+    row: int = 0
+    column: int = 0
+    row_span: int = 1
+    col_span: int = 1
+    is_merge_anchor: bool = True
+    is_merge_continuation: bool = False
+    merge_origin: tuple[int, int] | None = None
+    header_role: str = "data"
 
 
 @dataclass(slots=True)

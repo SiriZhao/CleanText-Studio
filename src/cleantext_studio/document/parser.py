@@ -192,7 +192,7 @@ class DocumentParser:
         data = block.table
         rows: list[DocumentNode] = []
         header_cells: list[DocumentNode] = [
-            self._cell(cell, index, data.alignments[index] if index < len(data.alignments) else "left")
+            self._cell(cell, 0, index, data.alignments[index] if index < len(data.alignments) else "left")
             for index, cell in enumerate(data.header_cells)
         ]
         for cell in header_cells:
@@ -207,7 +207,7 @@ class DocumentParser:
         )
         for row_index, row in enumerate(data.cell_rows, start=1):
             cells: list[DocumentNode] = [
-                self._cell(cell, column, data.alignments[column] if column < len(data.alignments) else "left")
+                self._cell(cell, row_index, column, data.alignments[column] if column < len(data.alignments) else "left")
                 for column, cell in enumerate(row)
             ]
             rows.append(
@@ -229,16 +229,25 @@ class DocumentParser:
         )
         return self._base(block, node)  # type: ignore[return-value]
 
-    def _cell(self, cell: object, column: int, alignment: str) -> TableCellNode:
+    def _cell(self, cell: object, row: int, column: int, alignment: str) -> TableCellNode:
         from cleantext_studio.models import TableCellData
 
         assert isinstance(cell, TableCellData)
         synthetic = TextBlock(TextBlockType.PARAGRAPH, cell.raw_source, cell.text, 0, runs=cell.runs)
-        return TableCellNode(
+        node = TableCellNode(
             NodeType.TABLE_CELL,
             children=[ParagraphNode(NodeType.PARAGRAPH, children=self._runs(synthetic))],
+            row=row,
             column=column,
             alignment=alignment,
+            row_span=cell.row_span,
+            col_span=cell.col_span,
+            is_merge_anchor=cell.is_merge_anchor,
+            is_merge_continuation=cell.is_merge_continuation,
+            merge_origin=cell.merge_origin,
+            header_role=cell.header_role,
             original_text=cell.raw_source,
             normalized_text=cell.text,
         )
+        node.metadata["header"] = bool(row == 0 or cell.header_role == "header")
+        return node

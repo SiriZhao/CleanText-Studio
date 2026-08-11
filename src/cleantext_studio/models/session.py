@@ -10,6 +10,10 @@ from .core import CleanStats, ResidualWarning, TextBlock
 @dataclass(slots=True)
 class DocumentSession:
     source_text: str = ""
+    source_tree: object | None = None
+    source_tree_valid: bool = False
+    source_revision: int = 0
+    source_format: str = "plain_text"
     source_blocks: list[TextBlock] = field(default_factory=list)
     local_result_text: str = ""
     result_blocks: list[TextBlock] = field(default_factory=list)
@@ -26,4 +30,5 @@ class DocumentSession:
     result_outdated: bool = False
     current_file: Path | None = None
     encoding: str = "UTF-8"
+    source_encoding: str = "UTF-8"
     processing_state: str = "idle"

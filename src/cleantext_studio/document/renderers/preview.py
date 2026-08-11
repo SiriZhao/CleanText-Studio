@@ -62,8 +62,18 @@ class PreviewRenderer:
         if node.node_type == NodeType.TABLE_ROW:
             return f"<tr>{body}</tr>"
         if node.node_type == NodeType.TABLE_CELL:
+            if not bool(getattr(node, "is_merge_anchor", True)):
+                return ""
             tag = "th" if bool(node.metadata.get("header")) else "td"
-            return f"<{tag}>{body}</{tag}>"
+            attributes = []
+            row_span = int(getattr(node, "row_span", 1))
+            col_span = int(getattr(node, "col_span", 1))
+            if row_span > 1:
+                attributes.append(f'rowspan="{row_span}"')
+            if col_span > 1:
+                attributes.append(f'colspan="{col_span}"')
+            suffix = f" { ' '.join(attributes)}" if attributes else ""
+            return f"<{tag}{suffix}>{body}</{tag}>"
         if node.node_type == NodeType.HORIZONTAL_RULE:
             return "<hr>"
         if node.node_type == NodeType.LINK:

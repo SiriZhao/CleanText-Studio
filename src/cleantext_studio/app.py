@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import html
 import sys
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from contextlib import suppress
 from pathlib import Path
 from typing import cast
@@ -29,7 +29,6 @@ from PySide6.QtWidgets import (
     QSplitter,
     QStackedWidget,
     QTableWidget,
-    QTableWidgetItem,
     QToolBar,
     QToolButton,
     QVBoxLayout,
@@ -39,14 +38,15 @@ from PySide6.QtWidgets import (
 from cleantext_studio.about_dialog import AboutDialog
 from cleantext_studio.ai_dialogs import AIDiffDialog, ProviderDialog, SendConfirmationDialog
 from cleantext_studio.cleaners import clean_text
-from cleantext_studio.cleaners.tables import TableWidthPlanner
-from cleantext_studio.document.ast import DocumentTree
+from cleantext_studio.document.ast import DocumentNode, DocumentTree, NodeType
 from cleantext_studio.document.engine import SmartDocumentEngine
+from cleantext_studio.document.renderers import PreviewRenderer
+from cleantext_studio.document.source import SourceDocument
 from cleantext_studio.exporters import export_docx_blocks, export_docx_tree, export_txt
 from cleantext_studio.font_manager import FontManager
 from cleantext_studio.help_dialog import HelpDialog
 from cleantext_studio.i18n import I18nService
-from cleantext_studio.importers import import_file
+from cleantext_studio.importers import import_source
 from cleantext_studio.llm.base import LLMProvider
 from cleantext_studio.llm.config_store import ProviderConfigStore
 from cleantext_studio.llm.credentials import CredentialStore
@@ -75,6 +75,12 @@ from cleantext_studio.system_theme import SystemThemeWatcher
 from cleantext_studio.theme import Theme, stylesheet
 from cleantext_studio.ui.card_panel import CardPanel
 
+
+def _iter_nodes(node: DocumentNode) -> Iterable[DocumentNode]:
+    yield node
+    for child in node.children:
+        yield from _iter_nodes(child)
+
 SAMPLE = """## 一、项目背景
 
 ---
@@ -92,15 +98,17 @@ class CleanWorker(QThread):
     completed = Signal(object)
     failed = Signal(str)
 
-    def __init__(self, text: str, options: CleanOptions) -> None:
+    def __init__(
+        self, source: str | SourceDocument | DocumentTree, options: CleanOptions
+    ) -> None:
         super().__init__()
-        self.text = text
+        self.source = source
         self.options = options
 
     def run(self) -> None:
         try:
             if not self.isInterruptionRequested():
-                self.completed.emit(SmartDocumentEngine().process(self.text, self.options))
+                self.completed.emit(SmartDocumentEngine().process(self.source, self.options))
         except Exception as exc:
             self.failed.emit(str(exc))
 
@@ -519,6 +527,8 @@ class MainWindow(QMainWindow):
 
     def _source_changed(self) -> None:
         text = self.input.toPlainText()
+        if self.session.source_tree is not None:
+            self.session.source_tree_valid = text == self.session.source_text
         self.session.source_text = text
         self.session.source_modified = True
         self.clean_button.setEnabled(
@@ -577,7 +587,12 @@ class MainWindow(QMainWindow):
         self.clean_button.setText(self.tr("action.cancel_clean"))
         self.clean_button.setEnabled(True)
         self.session.cleaning_options = self._options()
-        self.worker = CleanWorker(self.input.toPlainText(), self.session.cleaning_options)
+        source: str | SourceDocument | DocumentTree
+        if self.session.source_tree_valid and isinstance(self.session.source_tree, DocumentTree):
+            source = self.session.source_tree
+        else:
+            source = self.input.toPlainText()
+        self.worker = CleanWorker(source, self.session.cleaning_options)
         self.worker.completed.connect(self._cleaned)
         self.worker.failed.connect(self._failed)
         self.worker.start()
@@ -596,9 +611,10 @@ class MainWindow(QMainWindow):
         self.output.blockSignals(True)
         self.output.setPlainText(result.text)
         self.output.blockSignals(False)
-        self._render_preview(result.blocks)
+        tree = result.document_tree if isinstance(result.document_tree, DocumentTree) else None
+        self._render_preview(tree)
         self.structure_output.setPlainText(self._structure_report_text(result.structure_report))
-        if any(block.table for block in result.blocks):
+        if tree is not None and any(node.node_type == NodeType.TABLE for node in tree.children):
             self.result_mode.setCurrentIndex(1)
         self.clean_button.setText(self.tr("action.clean"))
         self.clean_button.setEnabled(True)
@@ -621,61 +637,81 @@ class MainWindow(QMainWindow):
         if not self.session.residual_warnings:
             return
         details = "\n".join(
-            f"第 {item.line_number} 行 · {item.warning_type} · {item.snippet}"
+            self.tr(
+                "dialog.residual_line",
+                line=item.line_number,
+                kind=item.warning_type,
+                snippet=item.snippet,
+            )
             for item in self.session.residual_warnings[:50]
         )
-        QMessageBox.warning(self, "可能的格式残留", details)
+        QMessageBox.warning(self, self.tr("dialog.residual_title"), details)
 
-    def _render_preview(self, blocks: list[TextBlock]) -> None:
+    def _render_preview(self, tree: DocumentTree | None) -> None:
         while self.preview_layout.count() > 1:
             item = self.preview_layout.takeAt(0)
             if item is not None:
                 widget = item.widget()
                 if widget is not None:
                     widget.deleteLater()
-        for block in blocks:
-            if block.table is not None:
-                data = block.table
-                assert data is not None
-                table = QTableWidget(len(data.rows), len(data.headers))
-                table.setHorizontalHeaderLabels(data.headers)
-                table.setWordWrap(True)
-                table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
-                table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
-                for column, ratio in enumerate(TableWidthPlanner().proportions(data)):
-                    table.setColumnWidth(column, max(120, int(430 * ratio)))
-                table.verticalHeader().hide()
-                for row, values in enumerate(data.rows):
-                    for column, value in enumerate(values):
-                        cell_data = data.cell_rows[row][column]
-                        if any(run.math is not None for run in cell_data.runs):
-                            cell = QLabel(self._runs_rich_text(cell_data.runs, cell_data.text))
-                            cell.setTextFormat(Qt.TextFormat.RichText)
-                            cell.setWordWrap(True)
-                            cell.setMargin(6)
-                            table.setCellWidget(row, column, cell)
-                        else:
-                            table.setItem(row, column, QTableWidgetItem(value))
-                table.resizeRowsToContents()
-                table.setMinimumHeight(
-                    min(420, 70 + sum(table.rowHeight(i) for i in range(table.rowCount())))
-                )
-                self.preview_layout.insertWidget(self.preview_layout.count() - 1, table)
-            elif getattr(block, "text", ""):
-                label = QLabel(block.text)
-                label.setWordWrap(True)
-                if block.math is not None:
-                    label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                    label.setObjectName("mathPreview")
-                    label.setTextFormat(Qt.TextFormat.RichText)
-                    label.setText(self._math_block_html(block.math))
-                    label.setToolTip(self.tr("tip.word_omml"))
-                else:
-                    formulas = cast(list[MathBlockData], block.metadata.get("inline_math", []))
-                    if formulas:
-                        label.setTextFormat(Qt.TextFormat.RichText)
-                        label.setText(self._runs_rich_text(block.runs, block.text))
-                self.preview_layout.insertWidget(self.preview_layout.count() - 1, label)
+        if tree is None:
+            return
+        renderer = PreviewRenderer()
+        for node in tree.children:
+            if node.node_type == NodeType.TABLE:
+                self._preview_table(node)
+                continue
+            label = QLabel(renderer.render(DocumentTree([node])))
+            label.setWordWrap(True)
+            label.setTextFormat(Qt.TextFormat.RichText)
+            if node.node_type == NodeType.MATH_BLOCK:
+                label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                label.setObjectName("mathPreview")
+                label.setToolTip(self.tr("tip.word_omml"))
+            self.preview_layout.insertWidget(self.preview_layout.count() - 1, label)
+
+    def _preview_table(self, node: DocumentNode) -> None:
+        rows = node.children
+        if not rows:
+            return
+        columns = max((len(row.children) for row in rows), default=0)
+        if columns == 0:
+            return
+        table = QTableWidget(len(rows), columns)
+        table.setWordWrap(True)
+        table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        table.verticalHeader().hide()
+        header_labels: list[str] = [""] * columns
+        first_row = rows[0].children
+        for column, cell_node in enumerate(first_row):
+            if not bool(getattr(cell_node, "is_merge_anchor", True)):
+                continue
+            header_labels[column] = cell_node.normalized_text
+            for offset in range(1, int(getattr(cell_node, "col_span", 1))):
+                if column + offset < columns:
+                    header_labels[column + offset] = ""
+        table.setHorizontalHeaderLabels(header_labels)
+        renderer = PreviewRenderer()
+        for row_index, row in enumerate(rows):
+            for column, cell_node in enumerate(row.children):
+                if not bool(getattr(cell_node, "is_merge_anchor", True)):
+                    continue
+                html = renderer.render(DocumentTree([cell_node]))
+                cell = QLabel(html)
+                cell.setTextFormat(Qt.TextFormat.RichText)
+                cell.setWordWrap(True)
+                cell.setMargin(6)
+                table.setCellWidget(row_index, column, cell)
+                row_span = max(1, int(getattr(cell_node, "row_span", 1)))
+                col_span = max(1, int(getattr(cell_node, "col_span", 1)))
+                if row_span > 1 or col_span > 1:
+                    table.setSpan(row_index, column, row_span, col_span)
+        table.resizeRowsToContents()
+        table.setMinimumHeight(
+            min(420, 70 + sum(table.rowHeight(i) for i in range(table.rowCount())))
+        )
+        self.preview_layout.insertWidget(self.preview_layout.count() - 1, table)
 
     @staticmethod
     def _runs_rich_text(runs: Sequence[object], fallback: str) -> str:
@@ -705,14 +741,18 @@ class MainWindow(QMainWindow):
 
     def _structure_report_text(self, report: dict[str, int]) -> str:
         table_formulae = 0
-        for block in self.session.result_blocks:
-            if block.table is None:
-                continue
-            table_formulae += sum(
-                run.math is not None
-                for row in block.table.cell_rows
-                for cell in row
-                for run in cell.runs
+        tree = self.session.document_tree
+        if isinstance(tree, DocumentTree):
+            def count_table_math(node: DocumentNode) -> int:
+                return sum(
+                    child.node_type in {NodeType.INLINE_MATH, NodeType.MATH_BLOCK}
+                    for child in _iter_nodes(node)
+                )
+
+            table_formulae = sum(
+                count_table_math(table)
+                for table in tree.children
+                if table.node_type == NodeType.TABLE
             )
         return self.tr(
             "statistics.structure_report",
@@ -748,7 +788,11 @@ class MainWindow(QMainWindow):
     def new(self) -> None:
         if (
             self.session.result_modified
-            and QMessageBox.question(self, "确认", "清空未保存内容？")
+            and QMessageBox.question(
+                self,
+                self.tr("dialog.confirm"),
+                self.tr("dialog.clear_confirmation"),
+            )
             != QMessageBox.StandardButton.Yes
         ):
             return
@@ -759,15 +803,39 @@ class MainWindow(QMainWindow):
 
     def open(self) -> None:
         name, _ = QFileDialog.getOpenFileName(
-            self, "打开", "", "支持文件 (*.txt *.md *.markdown *.docx)"
+            self,
+            self.tr("dialog.open"),
+            "",
+            self.tr("dialog.open_filter"),
         )
         if name:
             try:
-                self.input.setPlainText(import_file(Path(name)))
+                source = import_source(Path(name))
+                self.session.source_text = source.text
+                self.session.source_tree = source.tree
+                self.session.source_tree_valid = source.tree is not None
+                self.session.source_format = source.source_format
+                self.session.source_encoding = source.encoding
+                self.session.source_revision += 1
                 self.session.current_file = Path(name)
+                self.session.encoding = source.encoding
                 self.file_label.setText(Path(name).name)
+                self.input.setPlainText(source.text)
             except Exception as exc:
-                QMessageBox.critical(self, "导入失败", str(exc))
+                self._import_error(exc)
+
+    def _import_error(self, exc: Exception) -> None:
+        code = getattr(exc, "code", None)
+        params = dict(getattr(exc, "params", {}) or {})
+        if code == "file_too_large":
+            message = self.tr("dialog.file_too_large", **params)
+        elif code == "encoding_detection_failed":
+            message = self.tr("dialog.encoding_failed")
+        elif code == "unsupported_file_type":
+            message = self.tr("dialog.unsupported_file_type", **params)
+        else:
+            message = str(exc)
+        QMessageBox.critical(self, self.tr("dialog.import_failed"), message)
 
     def paste_source(self) -> None:
         self.input.setFocus()
@@ -812,7 +880,11 @@ class MainWindow(QMainWindow):
             export_blocks = self.session.result_blocks
             export_tree = self.session.document_tree
             residuals = self.session.residual_warnings
-        counts = self._word_structure_counts(export_blocks)
+        counts = (
+            self._word_structure_counts(export_blocks, export_tree)
+            if isinstance(export_tree, DocumentTree)
+            else self._word_structure_counts(export_blocks)
+        )
         if any(counts.values()) or residuals:
             box = QMessageBox(self)
             box.setWindowTitle(self.tr("dialog.export_word_title"))
@@ -872,7 +944,29 @@ class MainWindow(QMainWindow):
                 QMessageBox.critical(self, self.tr("dialog.export_failed"), str(exc))
 
     @staticmethod
-    def _word_structure_counts(blocks: list[TextBlock]) -> dict[str, int]:
+    def _word_structure_counts(
+        blocks: list[TextBlock], tree: DocumentTree | None = None
+    ) -> dict[str, int]:
+        if tree is not None:
+            counts = {
+                "structure.headings": 0,
+                "structure.lists": 0,
+                "structure.tables": 0,
+                "structure.quotes": 0,
+                "structure.code_blocks": 0,
+            }
+            for node in _iter_nodes(tree):
+                if node.node_type == NodeType.HEADING:
+                    counts["structure.headings"] += 1
+                elif node.node_type == NodeType.LIST_ITEM:
+                    counts["structure.lists"] += 1
+                elif node.node_type == NodeType.TABLE:
+                    counts["structure.tables"] += 1
+                elif node.node_type == NodeType.QUOTE:
+                    counts["structure.quotes"] += 1
+                elif node.node_type == NodeType.CODE_BLOCK:
+                    counts["structure.code_blocks"] += 1
+            return counts
         return {
             "structure.headings": sum(b.type.value.startswith("heading") for b in blocks),
             "structure.lists": sum("list_item" in b.type.value for b in blocks),
@@ -1030,7 +1124,9 @@ class MainWindow(QMainWindow):
                 else:
                     dialog.start_connection_test(provider)
             except Exception as exc:
-                QMessageBox.warning(dialog, "配置不完整", str(exc))
+                QMessageBox.warning(
+                    dialog, self.tr("dialog.ai_config_incomplete"), str(exc)
+                )
 
         dialog.test_button.clicked.connect(lambda: start_connection(False))
         dialog.fetch_models.clicked.connect(lambda: start_connection(True))
@@ -1043,13 +1139,17 @@ class MainWindow(QMainWindow):
                 config.name, dialog.api_key.text(), dialog.remember.currentIndex() == 0
             )
             message = (
-                "配置已保存，API Key 已写入 Windows 凭据库。"
+                self.tr("dialog.ai_config_saved_key")
                 if stored
-                else "配置已保存，API Key 仅保留在本次会话。"
+                else self.tr("dialog.ai_config_saved_session")
             )
-            QMessageBox.information(self, "AI 配置", message)
+            QMessageBox.information(
+                self, self.tr("dialog.ai_config_title"), message
+            )
         except Exception as exc:
-            QMessageBox.critical(self, "配置无效", str(exc))
+            QMessageBox.critical(
+                self, self.tr("dialog.ai_config_invalid"), str(exc)
+            )
 
     def start_ai_optimization(self) -> None:
         if self.ai_worker and self.ai_worker.isRunning():
@@ -1058,16 +1158,28 @@ class MainWindow(QMainWindow):
             self.ai_button.setText(self.tr("action.cancelling"))
             return
         if not self.output.toPlainText():
-            QMessageBox.information(self, "AI 智能优化", "请先完成本地清洗。")
+            QMessageBox.information(
+                self,
+                self.tr("dialog.ai_optimization_title"),
+                self.tr("dialog.ai_requires_clean"),
+            )
             return
         providers = self.provider_store.load()
         if not providers:
-            QMessageBox.information(self, "AI 智能优化", "请先在设置中配置你自己的 API。")
+            QMessageBox.information(
+                self,
+                self.tr("dialog.ai_optimization_title"),
+                self.tr("dialog.ai_requires_config"),
+            )
             return
         config = providers[0]
         key = self.credential_store.get(config.name)
         if not key:
-            QMessageBox.warning(self, "AI 智能优化", "未找到 API Key，请重新配置。")
+            QMessageBox.warning(
+                self,
+                self.tr("dialog.ai_optimization_title"),
+                self.tr("dialog.ai_missing_key"),
+            )
             return
         provider = create_provider(config, key)
         redacted = redact_sensitive(self.output.toPlainText())
@@ -1093,7 +1205,11 @@ class MainWindow(QMainWindow):
 
     def _ai_failed(self, message: str) -> None:
         self.ai_button.setText(self.tr("action.ai"))
-        QMessageBox.critical(self, "AI 优化失败", f"{message}\n本地清洗结果未被覆盖。")
+        QMessageBox.critical(
+            self,
+            self.tr("dialog.ai_optimization_failed"),
+            self.tr("dialog.ai_result_preserved", message=message),
+        )
 
     def show_help(self) -> None:
         HelpDialog(self.i18n, self).exec()
@@ -1107,7 +1223,11 @@ class MainWindow(QMainWindow):
         self.credential_store.clear_session()
         if (
             self.session.result_modified
-            and QMessageBox.question(self, "退出", "结果尚未保存，确定退出？")
+            and QMessageBox.question(
+                self,
+                self.tr("dialog.exit_title"),
+                self.tr("dialog.exit_confirmation"),
+            )
             != QMessageBox.StandardButton.Yes
         ):
             event.ignore()
