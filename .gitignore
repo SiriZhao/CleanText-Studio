@@ -34,7 +34,7 @@ htmlcov/
 /checks/
 /coverage/
 /coverage.json
-/docs/audits/*.junit.xml
+docs/audits/*.xml
 assets/screenshots/_temporary/
 .idea/
 .vscode/
