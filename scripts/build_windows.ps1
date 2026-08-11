@@ -70,9 +70,7 @@ if ($Iscc) {
 }
 $env:PYTHONIOENCODING = 'utf-8'
 $Sbom = "$Release\CleanText-Studio-v$Version-SBOM.cdx.json"
-$CycloneDx = Get-Command cyclonedx-py -ErrorAction SilentlyContinue
-if (-not $CycloneDx) { $CycloneDx = '.\.venv\Scripts\cyclonedx-py.exe' }
-& $CycloneDx requirements --pyproject pyproject.toml --sv 1.6 --output-reproducible -o $Sbom requirements.lock
+& $Python scripts/build_sbom.py --requirements requirements.lock --pyproject pyproject.toml --output $Sbom
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Sbom)) { throw 'SBOM generation failed.' }
 Get-ChildItem $Release -File | Where-Object Name -notin @('SHA256SUMS.txt', 'release-notes.md') | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content "$Release\SHA256SUMS.txt"
 Get-Content "$Release\SHA256SUMS.txt" | Set-Content 'dist\logs\checksum.log'

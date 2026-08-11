@@ -30,8 +30,8 @@ largest remaining structural gaps.
 
 ## Structural quality gates
 
-- 463 tests pass locally with 88.5% combined coverage across cleaners, math,
-  document, importers, exporters, and i18n.
+- Final GitHub Actions CI: 465 tests passed with 89.12% combined coverage
+  across cleaners, math, document, importers, exporters, and i18n.
 - New package coverage gates cover document structure, exporters, importers,
   and i18n in addition to the existing cleaners + math >= 90% gate.
 - Deterministic fuzz coverage exercises Markdown escaping, formula delimiters,
