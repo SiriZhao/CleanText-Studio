@@ -30,9 +30,12 @@ def _coverage(report: dict[str, object], prefixes: tuple[str, ...]) -> float:
         raise RuntimeError("coverage.json is missing the files map")
     statements = 0
     covered = 0
-    normalized = [prefix.replace("/", "\\") for prefix in prefixes]
+    normalized = [prefix.replace("\\", "/") for prefix in prefixes]
     for path, value in files.items():
-        if normalized and not any(path.startswith(prefix) for prefix in normalized):
+        normalized_path = path.replace("\\", "/")
+        if normalized and not any(
+            normalized_path.startswith(prefix) for prefix in normalized
+        ):
             continue
         summary = value.get("summary")
         if not isinstance(summary, dict):
