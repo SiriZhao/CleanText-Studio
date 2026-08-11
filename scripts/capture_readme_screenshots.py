@@ -1,4 +1,4 @@
-"""Capture the official v2.0.0 README images from the real Qt application.
+"""Capture the official v2.1.0 README images from the real Qt application.
 
 The script uses native Windows Qt rendering, the application's FontManager,
 the production cleaning pipeline, and public synthetic content.  It never
@@ -27,8 +27,8 @@ from cleantext_studio.models import CleanOptions, DocumentTemplate
 from cleantext_studio.theme import Theme
 
 ROOT = Path(__file__).parents[1]
-OUTPUT = ROOT / "assets" / "screenshots" / "v2.0.0"
-TEMP = ROOT / ".tmp" / "v2.0.0-screenshots"
+OUTPUT = ROOT / "assets" / "screenshots" / "v2.1.0"
+TEMP = ROOT / ".tmp" / "v2.1.0-screenshots"
 WINDOW_SIZE = (1920, 1080)
 DIALOG_SIZE = WINDOW_SIZE
 MIN_BYTES = 20_000
@@ -58,12 +58,12 @@ TABLE_SAMPLE = r"""# Experimental summary
 
 The preview and DOCX export consume the same document tree.
 
-| Parameter | Formula | Interpretation |
-| --- | --- | --- |
-| Learning rate | \(\alpha=0.3\) | Moderate adaptation |
-| Mean opinion | \(\bar{p}=0.7\) | Group average |
-| Variance | \(\sigma^2=0.12\) | Dispersion |
-| Energy | \(E=mc^2\) | Editable equation |
+<table>
+<tr><th rowspan="2">Parameter</th><th colspan="2">Structured result</th></tr>
+<tr><td>Formula</td><td>Interpretation</td></tr>
+<tr><td>Learning rate</td><td>\(\alpha=0.3\)</td><td>Moderate adaptation</td></tr>
+<tr><td>Energy</td><td>\(E=mc^2\)</td><td>Editable equation</td></tr>
+</table>
 """
 
 FORMULA_SAMPLE = r"""# Formula-aware document preview
@@ -189,8 +189,8 @@ def load_result(window: MainWindow, sample: str, app: QApplication, mode: int) -
 def capture_word_output(tree: object, path: Path) -> None:
     """Render a page image from a DOCX that Microsoft Word opened and exported."""
     TEMP.mkdir(parents=True, exist_ok=True)
-    docx = TEMP / "CleanText-Studio-v2.0.0-Word-example.docx"
-    pdf = TEMP / "CleanText-Studio-v2.0.0-Word-example.pdf"
+    docx = TEMP / "CleanText-Studio-v2.1.0-Word-example.docx"
+    pdf = TEMP / "CleanText-Studio-v2.1.0-Word-example.pdf"
     export_docx_tree(  # type: ignore[arg-type]
         tree,
         docx,
@@ -340,8 +340,8 @@ def main() -> int:
 
     window.close()
     validate()
-    print(f"Captured {len(EXPECTED)} real v2.0.0 screenshots in {OUTPUT}")
-    print(f"Word source DOCX: {TEMP / 'CleanText-Studio-v2.0.0-Word-example.docx'}")
+    print(f"Captured {len(EXPECTED)} real v2.1.0 screenshots in {OUTPUT}")
+    print(f"Word source DOCX: {TEMP / 'CleanText-Studio-v2.1.0-Word-example.docx'}")
     return 0
 
 

@@ -7,10 +7,10 @@ jobs:
   release:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with: {python-version: '3.12', cache: pip}
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev]" -c requirements.lock
       - name: Read package version
         id: package
         shell: pwsh
@@ -26,8 +26,11 @@ jobs:
       - run: choco install innosetup -y
       - run: ruff check .
       - run: mypy src
-      - run: pytest --cov=cleantext_studio.cleaners --cov=cleantext_studio.math --cov-report=term --cov-fail-under=90
+      - run: python scripts/audit_user_visible_strings.py
+      - run: pip-audit -r requirements.lock
+      - run: pytest --cov=cleantext_studio.cleaners --cov=cleantext_studio.math --cov=cleantext_studio.document --cov=cleantext_studio.importers --cov=cleantext_studio.exporters --cov=cleantext_studio.i18n --cov-report=term --cov-report=json:coverage.json --cov-fail-under=85
         env: {QT_QPA_PLATFORM: offscreen}
+      - run: python scripts/check_package_coverage.py coverage.json
       - shell: pwsh
         run: ./scripts/build_windows.ps1 -SkipChecks
       - name: Verify release assets
@@ -38,15 +41,16 @@ jobs:
             if (!(Test-Path "dist/release/v$version/CleanText-Studio-v$version-Windows-x64-$_")) { throw "Missing $_" }
           }
           if (!(Test-Path "dist/release/v$version/SHA256SUMS.txt")) { throw "Missing SHA256SUMS.txt" }
+          if (!(Test-Path "dist/release/v$version/CleanText-Studio-v$version-SBOM.cdx.json")) { throw "Missing SBOM" }
           $process = Start-Process 'dist/CleanText Studio/CleanText Studio.exe' -PassThru
           Start-Sleep -Seconds 5
           if ($process.HasExited) { throw "Packaged application exited unexpectedly" }
           Stop-Process -Id $process.Id
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: windows-release
           path: dist/release/v${{ steps.package.outputs.version }}/*
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: v${{ steps.package.outputs.version }}
           body_path: release-notes.md
@@ -54,3 +58,4 @@ jobs:
             dist/release/v${{ steps.package.outputs.version }}/CleanText-Studio-v${{ steps.package.outputs.version }}-Windows-x64-Setup.exe
             dist/release/v${{ steps.package.outputs.version }}/CleanText-Studio-v${{ steps.package.outputs.version }}-Windows-x64-Portable.zip
             dist/release/v${{ steps.package.outputs.version }}/SHA256SUMS.txt
+            dist/release/v${{ steps.package.outputs.version }}/CleanText-Studio-v${{ steps.package.outputs.version }}-SBOM.cdx.json

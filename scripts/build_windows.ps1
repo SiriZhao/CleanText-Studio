@@ -12,7 +12,7 @@ if (-not (Test-Path $Python)) {
 $PythonVersion = & $Python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
 if ($LASTEXITCODE -ne 0 -or $PythonVersion -ne '3.12') { throw "Python 3.12 is required; found $PythonVersion." }
 if (-not $SkipChecks) {
-  & .\.venv\Scripts\python -m pip install -e ".[dev]"
+  & .\.venv\Scripts\python -m pip install -e ".[dev]" -c requirements.lock
   if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
   & .\.venv\Scripts\ruff check .
   if ($LASTEXITCODE -ne 0) { throw 'Ruff failed.' }
@@ -68,6 +68,12 @@ if ($Iscc) {
   $InnoProcess = Start-Process $Iscc -ArgumentList @("/DAppVersion=$Version", "/DReleaseDir=$Release", 'installer.iss') -Wait -PassThru -NoNewWindow -RedirectStandardOutput 'dist\logs\inno-setup.log' -RedirectStandardError 'dist\logs\inno-setup-error.log'
   if ($InnoProcess.ExitCode -ne 0) { throw 'Inno Setup build failed; see dist/logs/inno-setup-error.log.' }
 }
+$env:PYTHONIOENCODING = 'utf-8'
+$Sbom = "$Release\CleanText-Studio-v$Version-SBOM.cdx.json"
+$CycloneDx = Get-Command cyclonedx-py -ErrorAction SilentlyContinue
+if (-not $CycloneDx) { $CycloneDx = '.\.venv\Scripts\cyclonedx-py.exe' }
+& $CycloneDx requirements --pyproject pyproject.toml --sv 1.6 --output-reproducible -o $Sbom requirements.lock
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Sbom)) { throw 'SBOM generation failed.' }
 Get-ChildItem $Release -File | Where-Object Name -notin @('SHA256SUMS.txt', 'release-notes.md') | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content "$Release\SHA256SUMS.txt"
 Get-Content "$Release\SHA256SUMS.txt" | Set-Content 'dist\logs\checksum.log'
 Copy-Item release-notes.md "$Release\release-notes.md" -Force

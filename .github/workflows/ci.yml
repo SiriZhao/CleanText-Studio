@@ -4,19 +4,22 @@ jobs:
   test:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with: {python-version: '3.12', cache: pip}
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev]" -c requirements.lock
       - run: ruff check .
       - run: mypy src
       - run: python scripts/check_translations.py
       - run: python scripts/check_ui_language_consistency.py
+      - run: python scripts/audit_user_visible_strings.py
+      - run: pip-audit -r requirements.lock
       - run: python scripts/check_screenshot_quality.py
       - run: python scripts/check_showcase_assets.py
       - run: python scripts/verify_cleaning_freeze.py
-      - run: pytest --junitxml=test-results.xml --cov=cleantext_studio.cleaners --cov=cleantext_studio.math --cov-report=term --cov-fail-under=90
+      - run: pytest --junitxml=test-results.xml --cov=cleantext_studio.cleaners --cov=cleantext_studio.math --cov=cleantext_studio.document --cov=cleantext_studio.importers --cov=cleantext_studio.exporters --cov=cleantext_studio.i18n --cov-report=term --cov-report=json:coverage.json --cov-fail-under=85
         env: {QT_QPA_PLATFORM: offscreen}
+      - run: python scripts/check_package_coverage.py coverage.json
       - name: Verify DOCX structure export
         run: pytest -o addopts='' tests/integration/test_docx_structure_export.py tests/unit/tables/test_table_docx_renderer.py tests/integration/test_math_docx_export.py tests/unit/math/test_omml_converter.py
       - name: Secret pattern scan
@@ -39,6 +42,6 @@ jobs:
           Start-Sleep -Seconds 5
           if ($process.HasExited) { throw "Packaged application exited unexpectedly" }
           Stop-Process -Id $process.Id
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: {name: test-results, path: test-results.xml}

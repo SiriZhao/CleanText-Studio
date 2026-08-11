@@ -1,4 +1,4 @@
-"""Validate the formal v2.0.0 showcase assets used by every README."""
+"""Validate the formal v2.1.0 showcase assets used by every README."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-SCREENSHOTS = ROOT / "assets" / "screenshots" / "v2.0.0"
+SCREENSHOTS = ROOT / "assets" / "screenshots" / "v2.1.0"
 EXPECTED = {
     "01-main-light-en.png",
     "02-main-dark-en.png",
@@ -62,7 +62,7 @@ def main() -> int:
             errors.append(f"{name}: insufficient size {width}x{height}")
     if errors:
         raise SystemExit("Showcase asset check failed:\n- " + "\n- ".join(errors))
-    print(f"Showcase assets OK: {len(EXPECTED)} v2.0.0 PNG files")
+    print(f"Showcase assets OK: {len(EXPECTED)} v2.1.0 PNG files")
     return 0
 
 
