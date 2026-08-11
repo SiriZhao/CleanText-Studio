@@ -1,14 +1,13 @@
 from __future__ import annotations
 
 import html
-import sys
 from collections.abc import Iterable, Sequence
 from contextlib import suppress
 from pathlib import Path
 from typing import cast
 
-from PySide6.QtCore import QSettings, Qt, QThread, QUrl, Signal
-from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QIcon, QKeySequence
+from PySide6.QtCore import QSettings, Qt, QThread, Signal
+from PySide6.QtGui import QAction, QCloseEvent, QIcon, QKeySequence
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -71,6 +70,7 @@ from cleantext_studio.models import (
     ParagraphBreakMode,
     TextBlock,
 )
+from cleantext_studio.platform import open_path, resource_path, shortcut_sequence
 from cleantext_studio.system_theme import SystemThemeWatcher
 from cleantext_studio.theme import Theme, stylesheet
 from cleantext_studio.ui.card_panel import CardPanel
@@ -154,8 +154,7 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(self.tr("app.title"))
         self.resize(1440, 900)
         self.setMinimumSize(1100, 700)
-        root = Path(getattr(sys, "_MEIPASS", Path(__file__).parents[3]))
-        icon = root / "assets" / "icon.png"
+        icon = resource_path("assets", "icon.png")
         if icon.exists():
             self.setWindowIcon(QIcon(str(icon)))
         self._global_toolbar()
@@ -498,7 +497,7 @@ class MainWindow(QMainWindow):
             ("F1", self.show_help),
         ]:
             action = QAction(self)
-            action.setShortcut(QKeySequence(sequence))
+            action.setShortcut(QKeySequence(shortcut_sequence(sequence)))
             action.triggered.connect(callback)
             self.addAction(action)
 
@@ -937,9 +936,9 @@ class MainWindow(QMainWindow):
                 self.open_folder_button.show()
                 with suppress(RuntimeError):
                     self.open_folder_button.clicked.disconnect()
-                self.open_folder_button.clicked.connect(
-                    lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(Path(name).parent)))
-                )
+                    self.open_folder_button.clicked.connect(
+                        lambda: open_path(Path(name).parent)
+                    )
             except Exception as exc:
                 QMessageBox.critical(self, self.tr("dialog.export_failed"), str(exc))
 
@@ -1238,4 +1237,7 @@ class MainWindow(QMainWindow):
 def create_app() -> tuple[QApplication, MainWindow]:
     app = cast(QApplication | None, QApplication.instance()) or QApplication([])
     app.setApplicationName("CleanText Studio")
+    icon = resource_path("assets", "icon.png")
+    if icon.exists():
+        app.setWindowIcon(QIcon(str(icon)))
     return app, MainWindow()

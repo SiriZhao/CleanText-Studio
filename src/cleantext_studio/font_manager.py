@@ -1,6 +1,6 @@
-import platform
-
 from PySide6.QtGui import QFont, QFontDatabase
+
+from cleantext_studio.platform import is_macos
 
 
 class FontManager:
@@ -10,23 +10,32 @@ class FontManager:
 
     def ui_family(self) -> str:
         locale_candidates = {
-            "zh_CN": ["Noto Sans CJK SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI"],
-            "zh_TW": ["Noto Sans CJK TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Segoe UI"],
-            "ja_JP": ["Noto Sans CJK JP", "Yu Gothic UI", "Meiryo UI", "Segoe UI"],
-            "ko_KR": ["Noto Sans CJK KR", "Malgun Gothic", "Segoe UI"],
-            "ar": ["Noto Sans Arabic", "Segoe UI", "Arial"],
-            "hi_IN": ["Noto Sans Devanagari", "Nirmala UI", "Segoe UI"],
-        }
-        candidates = locale_candidates.get(self.locale, (
-            ["PingFang SC", "SF Pro Text", "Helvetica Neue"]
-            if platform.system() == "Darwin"
-            else [
-                "Noto Sans",
+            "zh_CN": [
+                "PingFang SC",
+                "Noto Sans CJK SC",
+                "Noto Sans SC",
                 "Microsoft YaHei UI",
                 "Microsoft YaHei",
-                "Segoe UI",
-            ]
-        ))
+            ],
+            "zh_TW": [
+                "PingFang TC",
+                "Noto Sans CJK TC",
+                "Microsoft JhengHei UI",
+                "Microsoft JhengHei",
+            ],
+            "ja_JP": ["Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo UI"],
+            "ko_KR": ["Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic"],
+            "ar": ["Geeza Pro", "Noto Sans Arabic", "Segoe UI", "Arial"],
+            "hi_IN": ["Noto Sans Devanagari", "Nirmala UI", "Segoe UI"],
+        }
+        candidates = locale_candidates.get(
+            self.locale,
+            (
+                ["SF Pro Text", "Helvetica Neue", "Microsoft YaHei UI", "Segoe UI"]
+                if is_macos()
+                else ["Noto Sans", "Ubuntu", "DejaVu Sans", "Microsoft YaHei UI", "Segoe UI"]
+            ),
+        )
         return next(
             (name for name in candidates if name in self.families),
             QFont().defaultFamily() or "Sans Serif",
@@ -37,7 +46,19 @@ class FontManager:
 
     def code_family(self) -> str:
         return next(
-            (name for name in ["Cascadia Mono", "Consolas", "Menlo"] if name in self.families),
+            (
+                name
+                for name in [
+                    "Cascadia Mono",
+                    "Consolas",
+                    "Menlo",
+                    "JetBrains Mono",
+                    "Noto Sans Mono",
+                    "Ubuntu Mono",
+                    "DejaVu Sans Mono",
+                ]
+                if name in self.families
+            ),
             QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont).family(),
         )
 

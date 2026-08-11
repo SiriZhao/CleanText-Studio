@@ -10,6 +10,7 @@ from typing import Any
 from PySide6.QtCore import QLocale, QObject, QSettings, Qt, Signal
 
 from cleantext_studio.document.scripts import plural_category
+from cleantext_studio.platform import is_macos
 
 
 @dataclass(frozen=True, slots=True)
@@ -156,7 +157,10 @@ class I18nManager(QObject):
                     catalog.get(other_key, fallback.get(plural_key, fallback.get(other_key, value))),
                 )
             )
-        return value.format(**values)
+        value = value.format(**values)
+        if is_macos():
+            value = value.replace("Ctrl+", "Cmd+")
+        return value
 
     def direction(self) -> Qt.LayoutDirection:
         return Qt.LayoutDirection.RightToLeft if self._active == "ar" else Qt.LayoutDirection.LeftToRight

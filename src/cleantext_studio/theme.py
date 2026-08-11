@@ -1,8 +1,7 @@
-import sys
 from dataclasses import dataclass
 from enum import StrEnum
-from pathlib import Path
 
+from cleantext_studio.platform import resource_path
 from cleantext_studio.ui.theme.tokens import CONTROL_HEIGHT, RADIUS, SPACING
 
 
@@ -81,9 +80,8 @@ DARK = DesignToken(
 
 def stylesheet(theme: Theme) -> str:
     token = DARK if theme == Theme.DARK else LIGHT
-    root = Path(getattr(sys, "_MEIPASS", Path(__file__).parents[2]))
-    arrow = (root / "assets" / "icons" / "chevron-down.svg").as_posix()
-    check = (root / "assets" / "icons" / "check.svg").as_posix()
+    arrow = resource_path("assets", "icons", "chevron-down.svg").as_posix()
+    check = resource_path("assets", "icons", "check.svg").as_posix()
     return f"""
     /* Top-level windows must always paint an opaque client surface.  A broad
        QWidget transparency rule makes QDialog transparent on Windows because

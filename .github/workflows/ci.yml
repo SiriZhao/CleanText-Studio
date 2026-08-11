@@ -1,12 +1,30 @@
 name: CI
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
-    runs-on: windows-latest
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            python: "3.12"
+          - name: macOS
+            os: macos-14
+            python: "3.12"
+          - name: Linux
+            os: ubuntu-latest
+            python: "3.12"
+    env:
+      QT_QPA_PLATFORM: offscreen
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with: {python-version: '3.12', cache: pip}
+        with: {python-version: "${{ matrix.python }}", cache: pip}
       - run: pip install -e ".[dev]" -c requirements.lock
       - run: ruff check .
       - run: mypy src
@@ -18,21 +36,36 @@ jobs:
       - run: python scripts/check_showcase_assets.py
       - run: python scripts/verify_cleaning_freeze.py
       - run: pytest --junitxml=test-results.xml --cov=cleantext_studio.cleaners --cov=cleantext_studio.math --cov=cleantext_studio.document --cov=cleantext_studio.importers --cov=cleantext_studio.exporters --cov=cleantext_studio.i18n --cov-report=term --cov-report=json:coverage.json --cov-fail-under=85
-        env: {QT_QPA_PLATFORM: offscreen}
       - run: python scripts/check_package_coverage.py coverage.json
       - name: Verify DOCX structure export
         run: pytest -o addopts='' tests/integration/test_docx_structure_export.py tests/unit/tables/test_table_docx_renderer.py tests/integration/test_math_docx_export.py tests/unit/math/test_omml_converter.py
       - name: Secret pattern scan
-        shell: pwsh
+        shell: bash
         run: |
-          $hits = git grep -n -E '(sk-[A-Za-z0-9]{20,}|api[_-]?key\s*[:=]\s*["''][^"'']+)' -- ':!*.md'
-          if ($LASTEXITCODE -gt 1) { throw "git grep failed" }
-          if ($hits) { $hits; exit 1 }
-          exit 0
+          hits="$(git grep -n -E '(sk-[A-Za-z0-9]{20,}|api[_-]?key\s*[:=]\s*["'"'"'][^"'"'"']+)' -- ':!*.md' || true)"
+          if [ -n "$hits" ]; then
+            printf '%s\n' "$hits"
+            exit 1
+          fi
+      - name: Create macOS icon
+        if: runner.os == 'macOS'
+        run: bash scripts/create_macos_icon.sh
       - name: Windows package build
+        if: runner.os == 'Windows'
         shell: pwsh
         run: ./scripts/build_windows.ps1 -SkipChecks
-      - name: Verify packaged application
+      - name: macOS package build
+        if: runner.os == 'macOS'
+        run: |
+          python -m PyInstaller --noconfirm --clean cleantext-studio.spec
+          python scripts/package_posix.py --platform macos
+      - name: Linux package build
+        if: runner.os == 'Linux'
+        run: |
+          python -m PyInstaller --noconfirm --clean cleantext-studio.spec
+          python scripts/package_posix.py --platform linux
+      - name: Verify Windows packaged application
+        if: runner.os == 'Windows'
         shell: pwsh
         run: |
           if (!(Test-Path 'dist/CleanText Studio/_internal/PySide6/plugins/platforms/qwindows.dll')) { exit 1 }
@@ -42,6 +75,19 @@ jobs:
           Start-Sleep -Seconds 5
           if ($process.HasExited) { throw "Packaged application exited unexpectedly" }
           Stop-Process -Id $process.Id
+      - name: List packaged artifact
+        if: runner.os != 'Windows'
+        run: |
+          version="$(python -c 'from cleantext_studio import __version__; print(__version__)')"
+          ls -la "dist/release/v${version}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
-        with: {name: test-results, path: test-results.xml}
+        with:
+          name: test-results-${{ matrix.name }}
+          path: test-results.xml
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: release-${{ matrix.name }}
+          path: dist/release/v*/*
+          if-no-files-found: error

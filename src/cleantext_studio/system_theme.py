@@ -1,10 +1,20 @@
-from PySide6.QtCore import QObject, QTimer, Signal
+from typing import cast
+
+from PySide6.QtCore import QObject, Qt, QTimer, Signal
+from PySide6.QtGui import QGuiApplication
 
 from .theme import Theme
 
 
 class SystemThemeReader:
     def current(self) -> Theme:
+        app = cast(QGuiApplication | None, QGuiApplication.instance())
+        if app is not None:
+            scheme = app.styleHints().colorScheme()
+            if scheme == Qt.ColorScheme.Dark:
+                return Theme.DARK
+            if scheme == Qt.ColorScheme.Light:
+                return Theme.LIGHT
         try:
             import winreg
 
@@ -14,7 +24,7 @@ class SystemThemeReader:
             )
             value, _ = winreg.QueryValueEx(key, "AppsUseLightTheme")
             return Theme.LIGHT if value else Theme.DARK
-        except OSError:
+        except (ModuleNotFoundError, OSError):
             return Theme.LIGHT
 
 

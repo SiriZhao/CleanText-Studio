@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import platform
-import sys
-from pathlib import Path
 
 import PySide6
 from PySide6.QtCore import Qt, QUrl
@@ -24,6 +22,7 @@ from PySide6.QtWidgets import (
 from cleantext_studio import __version__
 from cleantext_studio.about_view_model import HOMEPAGE_URL, AboutViewModel
 from cleantext_studio.i18n import I18nService
+from cleantext_studio.platform import resource_path
 
 REPOSITORY = HOMEPAGE_URL
 
@@ -124,7 +123,7 @@ class AboutDialog(QDialog):
         self.notice.setText(self.service.tr("about.copy_version"))
 
     def show_license(self) -> None:
-        path = Path(getattr(sys, "_MEIPASS", Path(__file__).parents[2])) / "LICENSE"
+        path = resource_path("LICENSE")
         try:
             text = path.read_text(encoding="utf-8")
         except OSError:
