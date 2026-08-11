@@ -1,4 +1,4 @@
-from typing import cast
+from typing import Any, cast
 
 from PySide6.QtCore import QObject, Qt, QTimer, Signal
 from PySide6.QtGui import QGuiApplication
@@ -16,13 +16,12 @@ class SystemThemeReader:
             if scheme == Qt.ColorScheme.Light:
                 return Theme.LIGHT
         try:
-            import winreg
-
-            key = winreg.OpenKey(
-                winreg.HKEY_CURRENT_USER,
+            winreg_module = cast(Any, __import__("winreg"))
+            key = winreg_module.OpenKey(
+                winreg_module.HKEY_CURRENT_USER,
                 r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
             )
-            value, _ = winreg.QueryValueEx(key, "AppsUseLightTheme")
+            value, _ = winreg_module.QueryValueEx(key, "AppsUseLightTheme")
             return Theme.LIGHT if value else Theme.DARK
         except (ModuleNotFoundError, OSError):
             return Theme.LIGHT
