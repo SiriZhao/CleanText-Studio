@@ -1,0 +1,42 @@
+/.venv/
+/.tmp/
+/build/
+/dist/*
+/dist/release/v1.6.0/
+/dist/release/v2.0.0/
+/dist/release/v2.0.1/
+/.pytest_cache/
+/.coverage
+/.ruff_cache/
+/.mypy_cache/
+__pycache__/
+*.py[cod]
+*.log
+*.autosave
+*.tmp
+*.bak
+*.old
+*.exe
+*.zip
+assets/*.icns
+assets/*.iconset/
+htmlcov/
+
+# Local cleanup archive: preserve historical build evidence without committing
+# generated logs, extracted packages, or old binaries.
+/archive/old-build-logs/
+/archive/old-release/
+/archive/old-verification/
+/archive/old-experiments/
+/archive/dist-old/
+/archive/logs/
+
+# Local verification output
+/verification/
+/checks/
+/coverage/
+/coverage.json
+docs/audits/*.xml
+assets/screenshots/_temporary/
+.idea/
+.vscode/

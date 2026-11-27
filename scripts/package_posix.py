@@ -1,0 +1,123 @@
+"""Package and smoke-test macOS/Linux PyInstaller outputs for v2.1.0."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import tarfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).parents[1]
+
+
+def _default_platform() -> str:
+    system = platform.system().lower()
+    return "macos" if system == "darwin" else system
+
+
+def _version() -> str:
+    namespace: dict[str, str] = {}
+    exec((ROOT / "src" / "cleantext_studio" / "version.py").read_text(encoding="utf-8"), namespace)
+    return namespace["__version__"]
+
+
+def _package_stage() -> Path:
+    path = ROOT / ".tmp" / "posix-package"
+    if path.exists():
+        shutil.rmtree(path)
+    path.mkdir(parents=True)
+    return path
+
+
+def _copy_legal(stage: Path) -> None:
+    shutil.copy2(ROOT / "README.md", stage / "README.md")
+    shutil.copy2(ROOT / "LICENSE", stage / "LICENSE")
+    shutil.copy2(ROOT / "THIRD_PARTY_LICENSES.md", stage / "THIRD_PARTY_LICENSES.md")
+
+
+def _smoke_executable(executable: Path) -> None:
+    env = os.environ.copy()
+    env["QT_QPA_PLATFORM"] = "offscreen"
+    process = subprocess.Popen([str(executable)], env=env)
+    time.sleep(6)
+    if process.poll() is not None:
+        raise RuntimeError(f"Packaged executable exited early with code {process.returncode}")
+    process.terminate()
+    try:
+        process.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait(timeout=10)
+
+
+def package_linux() -> Path:
+    version = _version()
+    bundle = ROOT / "dist" / "CleanText Studio"
+    if not (bundle / "CleanText Studio").exists():
+        raise RuntimeError("Linux PyInstaller bundle is missing")
+    stage = _package_stage() / f"CleanText-Studio-v{version}-Linux-x86_64"
+    shutil.copytree(bundle, stage / "CleanText-Studio")
+    _copy_legal(stage)
+    launcher = stage / "CleanText-Studio.sh"
+    launcher.write_text(
+        "#!/usr/bin/env sh\n"
+        'cd "$(dirname "$0")"\n'
+        'exec "./CleanText-Studio/CleanText Studio" "$@"\n',
+        encoding="utf-8",
+    )
+    launcher.chmod(0o755)
+    (stage / "CleanText-Studio" / "CleanText Studio").chmod(0o755)
+    release = ROOT / "dist" / "release" / f"v{version}"
+    release.mkdir(parents=True, exist_ok=True)
+    archive = release / f"CleanText-Studio-v{version}-Linux-x86_64.tar.gz"
+    if archive.exists():
+        archive.unlink()
+    with tarfile.open(archive, "w:gz") as tar:
+        tar.add(stage, arcname=stage.name)
+    _smoke_executable(bundle / "CleanText Studio")
+    return archive
+
+
+def package_macos() -> Path:
+    version = _version()
+    app = ROOT / "dist" / "CleanText Studio.app"
+    if not (app / "Contents" / "MacOS" / "CleanText Studio").exists():
+        raise RuntimeError("macOS .app bundle is missing")
+    machine = platform.machine().lower()
+    arch = "arm64" if machine in {"arm64", "aarch64"} else "x86_64"
+    release = ROOT / "dist" / "release" / f"v{version}"
+    release.mkdir(parents=True, exist_ok=True)
+    archive = release / f"CleanText-Studio-v{version}-macOS-{arch}.zip"
+    if archive.exists():
+        archive.unlink()
+    ditto = shutil.which("ditto")
+    if ditto is None:
+        raise RuntimeError("ditto is required for macOS packaging")
+    subprocess.run(
+        [ditto, "-c", "-k", "--sequesterRsrc", "--keepParent", str(app), str(archive)],
+        check=True,
+    )
+    _smoke_executable(app / "Contents" / "MacOS" / "CleanText Studio")
+    return archive
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--platform", choices=("linux", "macos"), default=_default_platform())
+    args = parser.parse_args()
+    try:
+        artifact = package_linux() if args.platform == "linux" else package_macos()
+    except Exception as error:
+        print(f"Packaging failed: {error}", file=sys.stderr)
+        return 1
+    print(artifact)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

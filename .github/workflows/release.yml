@@ -1,0 +1,131 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            python: "3.12"
+          - name: macOS
+            os: macos-14
+            python: "3.12"
+          - name: Linux
+            os: ubuntu-latest
+            python: "3.12"
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: {python-version: "${{ matrix.python }}", cache: pip}
+      - name: Install Linux Qt runtime libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libx11-xcb1 libxfixes3 libxi6 libsm6 libice6 libdbus-1-3 libfontconfig1 libfreetype6
+      - run: pip install -e ".[dev]" -c requirements.lock
+      - name: Read package version
+        id: package
+        run: |
+          version="$(python -c 'from cleantext_studio import __version__; print(__version__)')"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+      - name: Verify tag version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="$(python -c 'from cleantext_studio import __version__; print(__version__)')"
+          if [ "v${version}" != "${{ github.ref_name }}" ]; then
+            echo "Tag and package version differ"
+            exit 1
+          fi
+      - run: ruff check .
+      - run: mypy src
+      - run: python scripts/check_translations.py
+      - run: python scripts/check_ui_language_consistency.py
+      - run: python scripts/audit_user_visible_strings.py
+      - run: pip-audit -r requirements.lock
+      - run: python scripts/check_screenshot_quality.py
+      - run: python scripts/check_showcase_assets.py
+      - run: python scripts/verify_cleaning_freeze.py
+      - run: pytest --junitxml=test-results.xml --cov=cleantext_studio.cleaners --cov=cleantext_studio.math --cov=cleantext_studio.document --cov=cleantext_studio.importers --cov=cleantext_studio.exporters --cov=cleantext_studio.i18n --cov-report=term --cov-report=json:coverage.json --cov-fail-under=85
+      - run: python scripts/check_package_coverage.py coverage.json
+      - name: Verify DOCX structure export
+        run: pytest -o addopts='' tests/integration/test_docx_structure_export.py tests/unit/tables/test_table_docx_renderer.py tests/integration/test_math_docx_export.py tests/unit/math/test_omml_converter.py
+      - name: Create macOS icon
+        if: runner.os == 'macOS'
+        run: bash scripts/create_macos_icon.sh
+      - name: Install Inno Setup
+        if: runner.os == 'Windows'
+        run: choco install innosetup -y
+      - name: Windows package build
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/build_windows.ps1 -SkipChecks
+      - name: macOS package build
+        if: runner.os == 'macOS'
+        run: |
+          python -m PyInstaller --noconfirm --clean cleantext-studio.spec
+          python scripts/package_posix.py --platform macos
+      - name: Linux package build
+        if: runner.os == 'Linux'
+        run: |
+          python -m PyInstaller --noconfirm --clean cleantext-studio.spec
+          python scripts/package_posix.py --platform linux
+      - name: Verify Windows packaged application
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = python -c "from cleantext_studio import __version__; print(__version__)"
+          @("Portable.zip", "Setup.exe") | ForEach-Object {
+            if (!(Test-Path "dist/release/v$version/CleanText-Studio-v$version-Windows-x64-$_")) { throw "Missing $_" }
+          }
+          $process = Start-Process 'dist/CleanText Studio/CleanText Studio.exe' -PassThru
+          Start-Sleep -Seconds 5
+          if ($process.HasExited) { throw "Packaged application exited unexpectedly" }
+          Stop-Process -Id $process.Id
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-${{ matrix.name }}
+          path: dist/release/v*/*
+  publish:
+    name: Publish release assets
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Download platform artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts/windows artifacts/macos artifacts/linux
+          gh run download "${{ github.run_id }}" -n release-Windows -D artifacts/windows
+          gh run download "${{ github.run_id }}" -n release-macOS -D artifacts/macos
+          gh run download "${{ github.run_id }}" -n release-Linux -D artifacts/linux
+      - name: Stage release assets and checksums
+        run: |
+          set -euo pipefail
+          version="$(python -c 'from pathlib import Path; text=Path("src/cleantext_studio/version.py").read_text(); print(text.split("=",1)[1].strip().strip(chr(34)))')"
+          mkdir -p release-assets
+          find artifacts -type f ! -name SHA256SUMS.txt ! -name release-notes.md -exec cp -f {} release-assets/ \;
+          cd release-assets
+          for file in *; do
+            sha256sum "$file" > SHA256SUMS.txt.tmp
+            cat SHA256SUMS.txt.tmp >> SHA256SUMS.txt
+          done
+          rm -f SHA256SUMS.txt.tmp
+          ls -la
+          echo "RELEASE_VERSION=${version}" >> "$GITHUB_ENV"
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "v${RELEASE_VERSION}" --clobber release-assets/*

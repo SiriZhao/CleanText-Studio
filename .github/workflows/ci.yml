@@ -1,0 +1,98 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            python: "3.12"
+          - name: macOS
+            os: macos-14
+            python: "3.12"
+          - name: Linux
+            os: ubuntu-latest
+            python: "3.12"
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: {python-version: "${{ matrix.python }}", cache: pip}
+      - name: Install Linux Qt runtime libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libx11-xcb1 libxfixes3 libxi6 libsm6 libice6 libdbus-1-3 libfontconfig1 libfreetype6
+      - run: pip install -e ".[dev]" -c requirements.lock
+      - run: ruff check .
+      - run: mypy src
+      - run: python scripts/check_translations.py
+      - run: python scripts/check_ui_language_consistency.py
+      - run: python scripts/audit_user_visible_strings.py
+      - run: pip-audit -r requirements.lock
+      - run: python scripts/check_screenshot_quality.py
+      - run: python scripts/check_showcase_assets.py
+      - run: python scripts/verify_cleaning_freeze.py
+      - run: pytest --junitxml=test-results.xml --cov=cleantext_studio.cleaners --cov=cleantext_studio.math --cov=cleantext_studio.document --cov=cleantext_studio.importers --cov=cleantext_studio.exporters --cov=cleantext_studio.i18n --cov-report=term --cov-report=json:coverage.json --cov-fail-under=85
+      - run: python scripts/check_package_coverage.py coverage.json
+      - name: Verify DOCX structure export
+        run: pytest -o addopts='' tests/integration/test_docx_structure_export.py tests/unit/tables/test_table_docx_renderer.py tests/integration/test_math_docx_export.py tests/unit/math/test_omml_converter.py
+      - name: Secret pattern scan
+        shell: bash
+        run: |
+          hits="$(git grep -n -E '(sk-[A-Za-z0-9]{20,}|api[_-]?key\s*[:=]\s*["'"'"'][^"'"'"']+)' -- ':!*.md' || true)"
+          if [ -n "$hits" ]; then
+            printf '%s\n' "$hits"
+            exit 1
+          fi
+      - name: Create macOS icon
+        if: runner.os == 'macOS'
+        run: bash scripts/create_macos_icon.sh
+      - name: Windows package build
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/build_windows.ps1 -SkipChecks
+      - name: macOS package build
+        if: runner.os == 'macOS'
+        run: |
+          python -m PyInstaller --noconfirm --clean cleantext-studio.spec
+          python scripts/package_posix.py --platform macos
+      - name: Linux package build
+        if: runner.os == 'Linux'
+        run: |
+          python -m PyInstaller --noconfirm --clean cleantext-studio.spec
+          python scripts/package_posix.py --platform linux
+      - name: Verify Windows packaged application
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'dist/CleanText Studio/_internal/PySide6/plugins/platforms/qwindows.dll')) { exit 1 }
+          $version = python -c "from cleantext_studio import __version__; print(__version__)"
+          if (!(Test-Path "dist/release/v$version/CleanText-Studio-v$version-Windows-x64-Portable.zip")) { exit 1 }
+          $process = Start-Process 'dist/CleanText Studio/CleanText Studio.exe' -PassThru
+          Start-Sleep -Seconds 5
+          if ($process.HasExited) { throw "Packaged application exited unexpectedly" }
+          Stop-Process -Id $process.Id
+      - name: List packaged artifact
+        if: runner.os != 'Windows'
+        run: |
+          version="$(python -c 'from cleantext_studio import __version__; print(__version__)')"
+          ls -la "dist/release/v${version}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.name }}
+          path: test-results.xml
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: release-${{ matrix.name }}
+          path: dist/release/v*/*
+          if-no-files-found: warn

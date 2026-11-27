@@ -1,0 +1,11 @@
+# Capítulo 1 Teste de estrutura
+Esta é uma informação
+útil para o documento.
+
+Link: https://example.com/pt?q=1
+
+A fórmula $x^2+y^2=z^2$ permanece intacta.
+
+| Item | Valor |
+| --- | --- |
+| Raio | $r=2$ |

@@ -1,0 +1,10 @@
+directory: assets/screenshots/v2.1.0
+hero:
+  en: locale-main-en.png
+  zh_cn: locale-main-zh-CN.png
+required:
+  - 03-before-after-en.png
+  - 04-table-preview-en.png
+  - 05-formula-preview-en.png
+  - 06-word-export-en.png
+  - 07-settings-en.png
