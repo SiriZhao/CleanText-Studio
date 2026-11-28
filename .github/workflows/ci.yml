@@ -88,17 +88,17 @@ jobs:
       - name: Windows package build
         if: runner.os == 'Windows'
         shell: pwsh
-        run: ./scripts/build_windows.ps1 -SkipChecks
+        run: ./scripts/build_windows.ps1 -SkipChecks -LocalCandidate
       - name: macOS package build
         if: runner.os == 'macOS'
         run: |
           python -m PyInstaller --noconfirm --clean cleantext-studio.spec
-          python scripts/package_posix.py --platform macos
+          python scripts/package_posix.py --platform macos --local-candidate
       - name: Linux package build
         if: runner.os == 'Linux'
         run: |
           python -m PyInstaller --noconfirm --clean cleantext-studio.spec
-          python scripts/package_posix.py --platform linux
+          python scripts/package_posix.py --platform linux --local-candidate
       - name: Verify Windows packaged application
         if: runner.os == 'Windows'
         shell: pwsh

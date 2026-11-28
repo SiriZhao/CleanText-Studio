@@ -52,7 +52,9 @@ def _copy_legal(stage: Path) -> None:
         shutil.copy2(python_license, stage / "PYTHON_LICENSE.txt")
 
 
-def _write_release_metadata(release: Path, platform_name: str, version: str) -> None:
+def _write_release_metadata(
+    release: Path, platform_name: str, version: str, *, local_candidate: bool
+) -> None:
     sbom = release / f"CleanText-Studio-v{version}-{platform_name}-SBOM.cdx.json"
     subprocess.run(
         [
@@ -72,20 +74,19 @@ def _write_release_metadata(release: Path, platform_name: str, version: str) -> 
         check=True,
         cwd=ROOT,
     )
-    subprocess.run(
-        [
-            sys.executable,
-            str(ROOT / "scripts" / "build_provenance.py"),
-            "--target",
-            platform_name.split("-", 1)[0].lower(),
-            "--version",
-            version,
-            "--output",
-            str(release / f"CleanText-Studio-v{version}-{platform_name}-BUILD_MANIFEST.json"),
-        ],
-        check=True,
-        cwd=ROOT,
-    )
+    provenance_args = [
+        sys.executable,
+        str(ROOT / "scripts" / "build_provenance.py"),
+        "--target",
+        platform_name.split("-", 1)[0].lower(),
+        "--version",
+        version,
+        "--output",
+        str(release / f"CleanText-Studio-v{version}-{platform_name}-BUILD_MANIFEST.json"),
+    ]
+    if local_candidate:
+        provenance_args.append("--local-candidate")
+    subprocess.run(provenance_args, check=True, cwd=ROOT)
 
 
 def _smoke_executable(executable: Path) -> None:
@@ -103,7 +104,7 @@ def _smoke_executable(executable: Path) -> None:
         process.wait(timeout=10)
 
 
-def package_linux() -> Path:
+def package_linux(*, local_candidate: bool = False) -> Path:
     version = _version()
     bundle = ROOT / "dist" / "CleanText Studio"
     if not (bundle / "CleanText Studio").exists():
@@ -133,11 +134,13 @@ def package_linux() -> Path:
     with tarfile.open(archive, "w:gz") as tar:
         tar.add(stage, arcname=stage.name)
     _smoke_executable(bundle / "CleanText Studio")
-    _write_release_metadata(release, "Linux-x86_64", version)
+    _write_release_metadata(
+        release, "Linux-x86_64", version, local_candidate=local_candidate
+    )
     return archive
 
 
-def package_macos() -> Path:
+def package_macos(*, local_candidate: bool = False) -> Path:
     version = _version()
     app = ROOT / "dist" / "CleanText Studio.app"
     if not (app / "Contents" / "MacOS" / "CleanText Studio").exists():
@@ -171,16 +174,23 @@ def package_macos() -> Path:
         check=True,
     )
     _smoke_executable(app / "Contents" / "MacOS" / "CleanText Studio")
-    _write_release_metadata(release, platform_name, version)
+    _write_release_metadata(
+        release, platform_name, version, local_candidate=local_candidate
+    )
     return archive
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform", choices=("linux", "macos"), default=_default_platform())
+    parser.add_argument("--local-candidate", action="store_true")
     args = parser.parse_args()
     try:
-        artifact = package_linux() if args.platform == "linux" else package_macos()
+        artifact = (
+            package_linux(local_candidate=args.local_candidate)
+            if args.platform == "linux"
+            else package_macos(local_candidate=args.local_candidate)
+        )
     except Exception as error:
         print(f"Packaging failed: {error}", file=sys.stderr)
         return 1

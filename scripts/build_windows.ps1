@@ -1,4 +1,4 @@
-param([switch]$SkipChecks)
+param([switch]$SkipChecks, [switch]$LocalCandidate)
 $ErrorActionPreference = 'Stop'
 $Python = '.\.venv\Scripts\python.exe'
 if (-not (Test-Path $Python)) {
@@ -27,9 +27,10 @@ New-Item 'dist\logs' -ItemType Directory -Force | Out-Null
 Remove-Item build, 'dist\CleanText Studio' -Recurse -Force -ErrorAction SilentlyContinue
 $PyInstallerProcess = Start-Process $Python -ArgumentList @('-m', 'PyInstaller', '--clean', '-y', 'cleantext-studio.spec') -Wait -PassThru -NoNewWindow -RedirectStandardOutput 'dist\logs\pyinstaller.log' -RedirectStandardError 'dist\logs\pyinstaller-error.log'
 if ($PyInstallerProcess.ExitCode -ne 0) { throw 'PyInstaller build failed; see dist/logs/pyinstaller-error.log.' }
-$LicenseProcess = Start-Process $Python -ArgumentList @('scripts/build_runtime_licenses.py', '--output', 'dist\CleanText Studio') -Wait -PassThru -NoNewWindow -RedirectStandardOutput 'dist\logs\license-staging.log' -RedirectStandardError 'dist\logs\license-staging-error.log'
-if ($LicenseProcess.ExitCode -ne 0) {
-  Get-Content 'dist\logs\license-staging-error.log'
+$LicenseOutput = 'dist\CleanText Studio'
+& $Python 'scripts/build_runtime_licenses.py' --output $LicenseOutput *> 'dist\logs\license-staging.log'
+if ($LASTEXITCODE -ne 0) {
+  Get-Content 'dist\logs\license-staging.log'
   throw 'Runtime license staging failed; release is blocked.'
 }
 $Executable = 'dist\CleanText Studio\CleanText Studio.exe'
@@ -81,7 +82,9 @@ $env:PYTHONIOENCODING = 'utf-8'
 $Sbom = "$Release\CleanText-Studio-v$Version-Windows-x64-SBOM.cdx.json"
 & $Python scripts/build_sbom.py --requirements requirements.lock --pyproject pyproject.toml --target windows --version $Version --output $Sbom
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Sbom)) { throw 'SBOM generation failed.' }
-& $Python scripts/build_provenance.py --target windows --version $Version --output "$Release\CleanText-Studio-v$Version-Windows-x64-BUILD_MANIFEST.json"
+$ProvenanceArguments = @('scripts/build_provenance.py', '--target', 'windows', '--version', $Version, '--output', "$Release\CleanText-Studio-v$Version-Windows-x64-BUILD_MANIFEST.json")
+if ($LocalCandidate) { $ProvenanceArguments += '--local-candidate' }
+& $Python @ProvenanceArguments
 if ($LASTEXITCODE -ne 0) { throw 'Build provenance generation failed.' }
 Get-ChildItem $Release -File | Where-Object Name -notin @('SHA256SUMS.txt', 'release-notes.md') | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content "$Release\SHA256SUMS.txt"
 Get-Content "$Release\SHA256SUMS.txt" | Set-Content 'dist\logs\checksum.log'
