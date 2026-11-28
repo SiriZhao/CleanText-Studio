@@ -17,6 +17,7 @@ from cyclonedx_py._internal.requirements import RequirementsBB
 ROOT = Path(__file__).resolve().parents[1]
 
 PYTHON_LICENSE = Path(sys.base_prefix) / "LICENSE.txt"
+CPYTHON_312_LICENSE = ROOT / "assets" / "licenses" / "CPython-3.12-LICENSE.txt"
 QT_PYSIDE_NAMES = {"pyside6", "pyside6-addons", "pyside6-essentials", "shiboken6"}
 PYSIDE_LGPL_SHA256 = (
     "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
@@ -105,12 +106,20 @@ def prepare_runtime_licenses(output: Path) -> None:
             notice = source.read_text(encoding="utf-8", errors="replace").strip()
             notices.append(f"## {component.name} {component.version} - {filename}\n\n{notice}")
 
-    if not PYTHON_LICENSE.is_file():
+    python_license = PYTHON_LICENSE
+    python_license_source = "interpreter distribution"
+    if not python_license.is_file() and sys.version_info[:2] == (3, 12):
+        python_license = CPYTHON_312_LICENSE
+        python_license_source = "official CPython v3.12.14 source"
+    if not python_license.is_file():
         missing.append(f"CPython {sys.version_info.major}.{sys.version_info.minor} license text")
     else:
-        shutil.copyfile(PYTHON_LICENSE, license_directory / "CPython-LICENSE.txt")
-        notice = PYTHON_LICENSE.read_text(encoding="utf-8", errors="replace").strip()
-        notices.append(f"## CPython {sys.version_info.major}.{sys.version_info.minor}\n\n{notice}")
+        shutil.copyfile(python_license, license_directory / "CPython-LICENSE.txt")
+        notice = python_license.read_text(encoding="utf-8", errors="replace").strip()
+        notices.append(
+            f"## CPython {sys.version_info.major}.{sys.version_info.minor} "
+            f"({python_license_source})\n\n{notice}"
+        )
 
     qt_license = ROOT / "assets" / "licenses" / "LGPL-3.0-only.txt"
     qt_notice = ROOT / "assets" / "licenses" / "Qt-LGPL-3.0-NOTICE.md"

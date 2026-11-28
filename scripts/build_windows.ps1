@@ -28,7 +28,10 @@ Remove-Item build, 'dist\CleanText Studio' -Recurse -Force -ErrorAction Silently
 $PyInstallerProcess = Start-Process $Python -ArgumentList @('-m', 'PyInstaller', '--clean', '-y', 'cleantext-studio.spec') -Wait -PassThru -NoNewWindow -RedirectStandardOutput 'dist\logs\pyinstaller.log' -RedirectStandardError 'dist\logs\pyinstaller-error.log'
 if ($PyInstallerProcess.ExitCode -ne 0) { throw 'PyInstaller build failed; see dist/logs/pyinstaller-error.log.' }
 $LicenseProcess = Start-Process $Python -ArgumentList @('scripts/build_runtime_licenses.py', '--output', 'dist\CleanText Studio') -Wait -PassThru -NoNewWindow -RedirectStandardOutput 'dist\logs\license-staging.log' -RedirectStandardError 'dist\logs\license-staging-error.log'
-if ($LicenseProcess.ExitCode -ne 0) { throw 'Runtime license staging failed; release is blocked.' }
+if ($LicenseProcess.ExitCode -ne 0) {
+  Get-Content 'dist\logs\license-staging-error.log'
+  throw 'Runtime license staging failed; release is blocked.'
+}
 $Executable = 'dist\CleanText Studio\CleanText Studio.exe'
 if (-not (Test-Path $Executable)) { throw 'Packaged executable is missing.' }
 $GplQtAssets = Get-ChildItem 'dist\CleanText Studio' -Recurse -File | Where-Object { $_.FullName -match 'qt6(canvaspainter|coap|graphs|grpc|httpserver|lottie|mqtt|networkauth(orization)?|qmlcompiler|quick3d(physics)?|quicktimeline|virtualkeyboard|waylandcompositor)|qtvirtualkeyboard|virtualkeyboard' }

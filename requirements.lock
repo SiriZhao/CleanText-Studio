@@ -35,6 +35,8 @@ cachecontrol==0.14.4
     # via
     #   cachecontrol
     #   pip-audit
+cffi==2.1.1 ; sys_platform == "linux"
+    # via cryptography
 certifi==2026.10.18
     # via
     #   httpcore
@@ -54,6 +56,8 @@ colorama==0.4.6
     #   click
     #   pytest
     #   tqdm
+cryptography==50.0.2 ; sys_platform == "linux"
+    # via secretstorage
 coverage==7.15.4
     # via pytest-cov
 cyclonedx-bom==7.3.1
@@ -109,6 +113,10 @@ jiter==0.16.0
     # via
     #   anthropic
     #   openai
+jeepney==0.9.0 ; sys_platform == "linux"
+    # via
+    #   keyring
+    #   secretstorage
 jsonpointer==3.1.1
     # via jsonschema
 jsonschema==4.26.0
@@ -184,6 +192,8 @@ pluggy==1.6.0
     #   pytest-qt
 py-serializable==2.1.0
     # via cyclonedx-python-lib
+pycparser==3.12 ; sys_platform == "linux"
+    # via cffi
 pydantic==2.13.4
     # via
     #   anthropic
@@ -272,6 +282,8 @@ sortedcontainers==2.4.0
     # via
     #   cyclonedx-python-lib
     #   hypothesis
+secretstorage==3.5.0 ; sys_platform == "linux"
+    # via keyring
 soupsieve==4.0
     # via beautifulsoup4
 tomli==2.4.1
