@@ -1,4 +1,4 @@
-"""Update committed READMEs with verified v2.1.0 cross-platform facts."""
+"""Update committed READMEs with verified v2.5.0 cross-platform facts."""
 
 from __future__ import annotations
 
@@ -48,6 +48,14 @@ DOWNLOAD_HEADING_NEW = {
     "README.ru.md": "## Скачать для Windows, macOS и Linux",
     "README.ar.md": "## تنزيل لـ Windows و macOS و Linux",
     "README.hi.md": "## Windows, macOS और Linux के लिए डाउनलोड करें",
+}
+DUPLICATE_DOWNLOAD_HEADINGS = {
+    "README.ar.md": "## تنزيل لـ Windows و macOS و Linux و macOS و Linux",
+    "README.de.md": "## Herunterladen für Windows, macOS und Linux, macOS und Linux",
+    "README.es.md": "## Descargar para Windows, macOS y Linux, macOS y Linux",
+    "README.fr.md": "## Télécharger pour Windows, macOS et Linux, macOS et Linux",
+    "README.pt-BR.md": "## Baixar para Windows, macOS e Linux, macOS e Linux",
+    "README.ru.md": "## Скачать для Windows, macOS и Linux, macOS и Linux",
 }
 INTRO_REPLACEMENTS = {
     "README.md": (
@@ -196,8 +204,8 @@ DEVELOPMENT_CI_REPLACEMENTS = {
     ),
 }
 PLATFORM_ARTIFACTS = (
-    "- `CleanText-Studio-v2.1.0-macOS-arm64.zip`\n",
-    "- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`\n",
+    "- `CleanText-Studio-v2.5.0-macOS-arm64.zip`\n",
+    "- `CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz`\n",
 )
 
 
@@ -206,11 +214,12 @@ def sync_file(name: str) -> None:
     content = path.read_text(encoding="utf-8")
     old_heading = DOWNLOAD_HEADINGS[name]
     new_heading = DOWNLOAD_HEADING_NEW[name]
+    duplicate_heading = DUPLICATE_DOWNLOAD_HEADINGS.get(name)
+    if duplicate_heading:
+        content = content.replace(duplicate_heading, new_heading, 1)
     content = content.replace(new_heading + ", macOS, and Linux", new_heading, 1)
     if new_heading not in content:
         content = content.replace(old_heading, new_heading, 1)
-    if '<a id="download"></a>' not in content:
-        content = content.replace(new_heading, '<a id="download"></a>\n\n' + new_heading, 1)
     content = content.replace('href="#download-for-windows"', 'href="#download"')
 
     windows_badge = '<img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">'
@@ -235,22 +244,17 @@ def sync_file(name: str) -> None:
 
     old_intro, new_intro = INTRO_REPLACEMENTS[name]
     content = content.replace(old_intro, new_intro, 1)
-    content = content.replace("Windows x64", "Windows / macOS / Linux")
-    content = content.replace('alt="Windows / macOS / Linux"', 'alt="Windows x64"', 1)
-    if name == "README.pt-BR.md":
-        content = content.replace("-Windowsx64", "- Windows / macOS / Linux", 1)
-
     old_nav = DOWNLOAD_HEADINGS[name].replace("## ", "").strip()
     new_nav = DOWNLOAD_HEADING_NEW[name].replace("## ", "").strip()
     content = content.replace(f"<strong>{old_nav}</strong>", f"<strong>{new_nav}</strong>", 1)
 
-    portable = "- `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`\n"
-    if "CleanText-Studio-v2.1.0-macOS-arm64.zip" not in content:
+    portable = "- `CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`\n"
+    if "CleanText-Studio-v2.5.0-macOS-arm64.zip" not in content:
         content = content.replace(portable, portable + "".join(PLATFORM_ARTIFACTS), 1)
     if name == "README.pt-BR.md":
         content = content.replace(
-            "-`CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`",
-            "- `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`\n"
+            "-`CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`",
+            "- `CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`\n"
             + "".join(PLATFORM_ARTIFACTS),
             1,
         )

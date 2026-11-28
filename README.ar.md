@@ -206,7 +206,7 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 
 <a id="download"></a>
 
-## تنزيل لـ Windows و macOS و Linux و macOS و Linux
+## تنزيل لـ Windows و macOS و Linux
 
 يوفر CleanText Studio v2.5.0 حزم Windows x64 وmacOS arm64 وLinux x86_64. نزّل الملفات وراجع ملاحظات الإصدار ومجاميع SHA256 في [GitHub Release v2.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0).
 
@@ -217,9 +217,8 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 | **Windows المثبت** | الاستخدام اليومي | التثبيت لكل مستخدم، وإدخال قائمة ابدأ، ودعم إلغاء التثبيت. |
 | **الرمز البريدي المحمول** | مجلد قائم بذاته | قم بالاستخراج أولاً، ثم قم بتشغيل الملف القابل للتنفيذ؛ لا يوجد تثبيت منفصل لـ Python. |
 | **SHA256SUMS.txt** | تحميل التحقق | قارن الحزمة التي تم تنزيلها قبل التثبيت. |
-- CleanText-Studio-v2.1.0-SBOM.cdx.json
 
-> الإصدار v2.5.0 هو الإصدار المستقر الحالي. نزّل حزمة منصتك وتحقق منها باستخدام `SHA256SUMS.txt` في صفحة الإصدار.
+> الإصدار v2.5.0 هو الإصدار المستقر الرسمي. نزّل حزمة منصتك من GitHub Releases وتحقق منها باستخدام ملف SHA256SUMS.txt المرفق.
 
 ### المثبت
 
@@ -230,16 +229,21 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 
 أسماء ملفات الإصدار المنشور:
 
-- `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
-- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.5.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.0-Web.zip`
+- `CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-Web-SBOM.cdx.json`
 - `SHA256SUMS.txt`
 
 ### التحقق من التنزيل
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.1.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

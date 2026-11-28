@@ -1,13 +1,18 @@
-version: v2.1.0
+version: v2.5.0
 repository: https://github.com/SiriZhao/CleanText-Studio
 latest_release: https://github.com/SiriZhao/CleanText-Studio/releases/latest
-version_release: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0
-platform: Windows x64 / macOS Apple Silicon / Linux x86_64
+version_release: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0
+platform: Windows x64 / macOS arm64 / Linux x86_64 / Web
 artifacts:
-  installer: CleanText-Studio-v2.1.0-Windows-x64-Setup.exe
-  portable: CleanText-Studio-v2.1.0-Windows-x64-Portable.zip
-  macos_arm64: CleanText-Studio-v2.1.0-macOS-arm64.zip
-  linux_x86_64: CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz
+  installer: CleanText-Studio-v2.5.0-Windows-x64-Setup.exe
+  portable: CleanText-Studio-v2.5.0-Windows-x64-Portable.zip
+  macos_arm64: CleanText-Studio-v2.5.0-macOS-arm64.zip
+  linux_x86_64: CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz
+  web: CleanText-Studio-v2.5.0-Web.zip
+  windows_sbom: CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json
+  macos_sbom: CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json
+  linux_sbom: CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json
+  web_sbom: CleanText-Studio-v2.5.0-Web-SBOM.cdx.json
   checksums: SHA256SUMS.txt
 required_sections:
   - hero

@@ -1,4 +1,4 @@
-"""Strict quality gate for the twelve committed v2.1.0 project homepages."""
+"""Strict quality gate for the twelve localized project homepages."""
 
 from __future__ import annotations
 
@@ -22,16 +22,20 @@ README_HEROES = {
     "README.ar.md": "locale-main-ar.png",
     "README.hi.md": "locale-main-hi.png",
 }
-VERSION = "v2.1.0"
-RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0"
+VERSION = "v2.5.0"
+RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0"
 LATEST = "https://github.com/SiriZhao/CleanText-Studio/releases/latest"
 ARTIFACTS = {
-    "CleanText-Studio-v2.1.0-Windows-x64-Setup.exe",
-    "CleanText-Studio-v2.1.0-Windows-x64-Portable.zip",
-    "CleanText-Studio-v2.1.0-macOS-arm64.zip",
-    "CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz",
+    "CleanText-Studio-v2.5.0-Windows-x64-Setup.exe",
+    "CleanText-Studio-v2.5.0-Windows-x64-Portable.zip",
+    "CleanText-Studio-v2.5.0-macOS-arm64.zip",
+    "CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz",
+    "CleanText-Studio-v2.5.0-Web.zip",
     "SHA256SUMS.txt",
-    "CleanText-Studio-v2.1.0-SBOM.cdx.json",
+    "CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json",
+    "CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json",
+    "CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json",
+    "CleanText-Studio-v2.5.0-Web-SBOM.cdx.json",
 }
 REQUIRED_SHARED_IMAGES = {
     "03-before-after-en.png",
@@ -201,6 +205,8 @@ def main() -> int:
                 errors.append(f"{name}: contains forbidden content {forbidden}")
         if "v1.5.2" in content or "CleanText-Studio-v1.5.2" in content:
             errors.append(f"{name}: contains stale current-version reference")
+        if re.search(r"CleanText-Studio-v2\.1\.0-(?:Windows|macOS|Linux|SBOM)", content):
+            errors.append(f"{name}: contains stale release asset filename")
         if WINDOWS_PATH_RE.search(content) or "/Users/" in content:
             errors.append(f"{name}: contains a local absolute path")
         if "\ufffd" in content or "□□" in content:

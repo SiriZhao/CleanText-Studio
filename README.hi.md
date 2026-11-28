@@ -215,9 +215,8 @@ CleanText Studio v2.5.0 Windows x64, macOS arm64 और Linux x86_64 पैक�
 | **Windows इंस्टालर** | दैनिक उपयोग | प्रति-उपयोगकर्ता इंस्टॉल, स्टार्ट-मेनू प्रविष्टि, और अनइंस्टॉल समर्थन। |
 | **पोर्टेबल ज़िप** | एक स्व-निहित फ़ोल्डर | पहले निकालें, फिर निष्पादन योग्य चलाएँ; कोई अलग Python इंस्टॉल नहीं। |
 | **SHA256SUMS.txt** | सत्यापन डाउनलोड करें | स्थापना से पहले अपने डाउनलोड किए गए पैकेज की तुलना करें। |
-- CleanText-Studio-v2.1.0-SBOM.cdx.json
 
-> v2.1.0 स्रोत टैग उपलब्ध है। रिलीज़ पृष्ठ बताता है कि वर्तमान में कौन सी पैकेज संपत्तियाँ प्रकाशित हैं; यह README जानबूझकर ड्राफ्ट या अपूर्ण रिलीज़ के लिए सीधे डाउनलोड लिंक नहीं बनाता है।
+> v2.5.0 आधिकारिक स्थिर रिलीज़ है। GitHub Releases से अपने प्लेटफ़ॉर्म का पैकेज डाउनलोड करें और शामिल SHA256SUMS.txt से उसकी जाँच करें।
 
 ### इंस्टॉलर
 
@@ -228,16 +227,21 @@ CleanText Studio v2.5.0 Windows x64, macOS arm64 और Linux x86_64 पैक�
 
 प्रकाशित रिलीज़ फ़ाइल नाम:
 
-- `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
-- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.5.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.0-Web.zip`
+- `CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-Web-SBOM.cdx.json`
 - `SHA256SUMS.txt`
 
 ### डाउनलोड सत्यापित करें
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.1.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

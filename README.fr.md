@@ -204,7 +204,7 @@ Toutes les captures d'écran sont capturées à partir de la véritable applicat
 
 <a id="download"></a>
 
-## Télécharger pour Windows, macOS et Linux, macOS et Linux
+## Télécharger pour Windows, macOS et Linux
 
 CleanText Studio v2.5.0 propose des packages Windows x64, macOS arm64 et Linux x86_64. Retrouvez les téléchargements, les notes et les sommes SHA256 dans la [GitHub Release v2.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0).
 
@@ -215,9 +215,8 @@ CleanText Studio v2.5.0 propose des packages Windows x64, macOS arm64 et Linux x
 | **Windows Installateur** | Utilisation quotidienne | Installation par utilisateur, entrée du menu Démarrer et prise en charge de la désinstallation. |
 | **ZIP portable** | Un dossier autonome | Extrayez d'abord, puis exécutez l'exécutable ; pas d'installation Python distincte. |
 | **SHA256SUMS.txt** | Télécharger la vérification | Comparez votre package téléchargé avant l'installation. |
-- CleanText-Studio-v2.1.0-SBOM.cdx.json
 
-> v2.5.0 est un candidat de développement local, pas encore balisé ni publié. Consultez GitHub Releases pour connaître les fichiers actuellement publiés.
+> v2.5.0 est la version stable officielle. Téléchargez le package correspondant à votre plateforme depuis GitHub Releases et vérifiez-le avec le fichier SHA256SUMS.txt fourni.
 
 ### Installateur
 
@@ -228,16 +227,21 @@ Choisissez le programme d'installation lorsque vous souhaitez une intégration n
 
 Noms de fichiers des versions publiées :
 
-- `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
-- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.5.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.0-Web.zip`
+- `CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-Web-SBOM.cdx.json`
 - `SHA256SUMS.txt`
 
 ### Vérifier un téléchargement
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.1.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

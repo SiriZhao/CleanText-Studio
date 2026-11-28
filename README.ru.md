@@ -204,7 +204,7 @@ OMML остается видимым в текстовой проекции, п�
 
 <a id="download"></a>
 
-## Скачать для Windows, macOS и Linux, macOS и Linux
+## Скачать для Windows, macOS и Linux
 
 Выпуск CleanText Studio v2.5.0 включает пакеты Windows x64, macOS arm64 и Linux x86_64. Загрузки, примечания и контрольные суммы SHA256 доступны в [GitHub Release v2.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0).
 
@@ -215,9 +215,8 @@ OMML остается видимым в текстовой проекции, п�
 | **Windows Установщик** | Повседневное использование | Индивидуальная установка для каждого пользователя, вход в меню «Пуск» и поддержка удаления. |
 | **Портативный ZIP** | Автономная папка | Сначала извлеките, а затем запустите исполняемый файл; нет отдельной установки Python. |
 | **SHA256SUMS.txt** | Скачать проверку | Сравните загруженный пакет перед установкой. |
-- CleanText-Studio-v2.1.0-SBOM.cdx.json
 
-> Доступен исходный тег v2.1.0. На странице выпуска указано, какие ресурсы пакета опубликованы в данный момент; этот README намеренно не создает прямых ссылок для скачивания черновых или неполных версий.
+> v2.5.0 — официальный стабильный выпуск. Скачайте пакет для своей платформы из GitHub Releases и проверьте его по приложенному файлу SHA256SUMS.txt.
 
 ### Установщик
 
@@ -228,16 +227,21 @@ OMML остается видимым в текстовой проекции, п�
 
 Имена файлов опубликованных релизов:
 
-- `CleanText-Studio-v2.1.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.1.0-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.1.0-macOS-arm64.zip`
-- `CleanText-Studio-v2.1.0-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.5.0-macOS-arm64.zip`
+- `CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.0-Web.zip`
+- `CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.0-Web-SBOM.cdx.json`
 - `SHA256SUMS.txt`
 
 ### Проверьте загрузку
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.1.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
