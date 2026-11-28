@@ -4,6 +4,7 @@ web/node_modules/
 web/dist/
 web/.playwright-browsers/
 web/test-results/
+web/test-results-run*/
 web/playwright-report/
 web/.tmp/
 web/web.SBOM.cdx.json

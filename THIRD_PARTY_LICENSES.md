@@ -10,18 +10,21 @@ The current locked Windows x64 runtime closure contains 41 Python
 distributions. Build and test tools in the lock are excluded from the runtime
 SBOM.
 
-CleanText Studio selects the LGPL-3.0-only option offered for Qt and PySide6.
-The full LGPL text is at `assets/licenses/LGPL-3.0-only.txt`. The Qt-specific
-distribution notice is at `assets/licenses/Qt-LGPL-3.0-NOTICE.md`. A release
-must identify the exact corresponding Qt and PySide6 source packages and
-provide the required relinking materials.
+The locked `webencodings==0.5.1` release declares BSD on PyPI. Its upstream
+`SimonSapin/python-webencodings` tag `v0.5.1` supplies the complete BSD-3-Clause
+text, preserved at `assets/licenses/webencodings-0.5.1-BSD-3-Clause.txt`.
+
+CleanText Studio selects the LGPL-3.0-only option declared by the locked Qt and
+PySide6 components. The license text at `assets/licenses/LGPL-3.0-only.txt`
+matches the PySide 6.11.1 upstream tag by SHA-256. The Qt-specific distribution
+notice at `assets/licenses/Qt-LGPL-3.0-NOTICE.md` identifies the exact Qt and
+PySide corresponding source archives, verifies the Qt source checksum, and
+describes the separately replaceable runtime libraries.
 
 The PyInstaller packaging spec filters Virtual Keyboard module and plugin
 files. The Windows release check rejects any remaining package path containing
 `virtualkeyboard`. The final bundle still needs platform-specific inspection.
 
-**Release status:** `webencodings==0.5.1` is part of the runtime dependency
-closure. Its wheel and source archive declare only `BSD` and include no full
-license text. The desktop package builder refuses to produce a distributable
-package while this required notice is unavailable. Confirm the upstream BSD
-variant and obtain its full license text before releasing.
+The runtime package builder uses the vendored notice only for the exact locked
+`webencodings==0.5.1` release; an unexpected version still requires its own
+license evidence.

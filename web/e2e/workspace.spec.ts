@@ -7,12 +7,13 @@ test("converts local instructions to Markdown and downloads DOCX", async ({ page
   await page.goto("./");
   await page.getByRole("button", { name: "Document Conversion" }).click();
   await page.locator("#sourceText").fill(
-    "1. Deployment steps\nUse C:\\Users\\Siri\\project\n```powershell\nGet-ChildItem C:\\Users\\Siri\\project\n```",
+    "1. Deployment steps\nUse C:\\Users\\Siri\\project\n中文内容与公式 $x^2 + y^2 = z^2$\n```powershell\nGet-ChildItem C:\\Users\\Siri\\project\n```",
   );
   await page.locator("#preset").selectOption("agent-ready");
   await page.getByRole("button", { name: "Convert document" }).click();
   await expect(page.locator("#resultText")).toHaveValue(/# Deployment steps/);
   await expect(page.locator("#resultText")).toHaveValue(/C:\\Users\\Siri\\project/);
+  await expect(page.locator("#resultText")).toHaveValue(/中文内容与公式 \$x\^2 \+ y\^2 = z\^2\$/);
 
   await page.locator("#targetFormat").selectOption("docx");
   await page.getByRole("button", { name: "Convert document" }).click();
@@ -40,10 +41,19 @@ test("imports generated DOCX and renders untrusted Markdown without executing it
   await expect(page.locator("#diagnosticText")).toContainText("Browser DOCX import");
   await expect(page.locator("#sourceText")).toHaveValue("# Imported title\n\nA local paragraph.\n");
   await expect(page.locator("#warningStats")).not.toHaveText("0");
-  await page.locator("#sourceText").fill('<img src="https://example.invalid/pixel.png" onerror="document.body.dataset.injected=\"true\"">');
+  await page.locator("#sourceText").fill("![tracking pixel](https://example.invalid/pixel.png)");
   await page.getByRole("button", { name: "Convert document" }).click();
   await expect(page.locator("#preview img")).toHaveCount(1);
-  await expect(page.locator("#preview img")).not.toHaveAttribute("src", /example\.invalid/);
+  await expect(page.locator("#preview img")).toHaveAttribute("alt", "tracking pixel");
+  await expect(page.locator("#preview img")).not.toHaveAttribute("src", /.+/);
+
+  const sourcePaneTab = page.locator('.pane-tab[data-pane="source"]');
+  if (await sourcePaneTab.isVisible()) await sourcePaneTab.click();
+  await page.locator("#sourceText").fill('<img src="https://example.invalid/pixel.png" onerror="document.body.dataset.injected=true">');
+  await page.getByRole("button", { name: "Convert document" }).click();
+  await expect(page.locator("#preview img")).toHaveCount(1);
+  await expect(page.locator("#preview img")).not.toHaveAttribute("src", /.+/);
+  await expect(page.locator("#preview img")).not.toHaveAttribute("onerror", /.+/);
   await expect(page.locator("body")).not.toHaveAttribute("data-injected", "true");
   expect(externalRequests).toEqual([]);
 });

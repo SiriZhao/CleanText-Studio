@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.metadata
 import logging
 import shutil
@@ -17,6 +18,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PYTHON_LICENSE = Path(sys.base_prefix) / "LICENSE.txt"
 QT_PYSIDE_NAMES = {"pyside6", "pyside6-addons", "pyside6-essentials", "shiboken6"}
+PYSIDE_LGPL_SHA256 = (
+    "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+)
+VENDORED_LICENSES = {
+    ("webencodings", "0.5.1"): ROOT
+    / "assets"
+    / "licenses"
+    / "webencodings-0.5.1-BSD-3-Clause.txt"
+}
 
 
 def component_map(components: list[Component]) -> dict[str, Component]:
@@ -80,6 +90,11 @@ def prepare_runtime_licenses(output: Path) -> None:
         if normalized_name in QT_PYSIDE_NAMES:
             continue
         files = bundled_license_files(component)
+        vendored_license = VENDORED_LICENSES.get(
+            (normalized_name, str(component.version))
+        )
+        if not files and vendored_license and vendored_license.is_file():
+            files = [(vendored_license, vendored_license.name)]
         if not files:
             missing.append(f"{component.name} {component.version} ({declared})")
             continue
@@ -102,13 +117,26 @@ def prepare_runtime_licenses(output: Path) -> None:
     if not qt_license.is_file() or not qt_notice.is_file():
         missing.append("Qt 6 / PySide6 LGPL-3.0-only license text and notice")
     else:
+        actual_license_hash = hashlib.sha256(qt_license.read_bytes()).hexdigest()
+        if actual_license_hash != PYSIDE_LGPL_SHA256:
+            missing.append(
+                "PySide 6.11.1 upstream LGPL-3.0-only license text "
+                f"(expected SHA-256 {PYSIDE_LGPL_SHA256}, got {actual_license_hash})"
+            )
         shutil.copyfile(qt_license, license_directory / "LGPL-3.0-only.txt")
         shutil.copyfile(qt_notice, output / "QT_LGPL_NOTICE.md")
         notice = qt_notice.read_text(encoding="utf-8").strip()
         notices.append(f"## Qt 6 and PySide6 LGPL-3.0-only\n\n{notice}")
-        if "not a source tarball or written source offer" in notice:
+        if not all(
+            item in notice
+            for item in (
+                "qt-everywhere-src-6.11.1.tar.xz",
+                "252acef8c5ae68074d91cadba2ee4a83465051bbb970dd26e8f0daa0f3904e03",
+                "pyside-setup/archive/73fb12a067c2e8f7a464a310aaee2860fa2b64d2.tar.gz",
+            )
+        ):
             missing.append(
-                "Verified corresponding Qt/PySide6 source archives and LGPL relinking materials"
+                "Verified Qt 6.11.1 and PySide 6.11.1 corresponding-source references"
             )
 
     (output / "THIRD_PARTY_LICENSES.md").write_text(
