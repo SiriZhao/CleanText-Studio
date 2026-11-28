@@ -16,14 +16,18 @@ CleanText Studio v2.5.0 is the Document & Markdown Studio release for humans and
 
 | Platform | Architecture | Status |
 | --- | --- | --- |
-| Windows | x86_64 | Setup and portable CI targets |
-| macOS | arm64 | Unsigned ZIP CI target |
-| Linux | x86_64 | Standalone tar.gz CI target |
-| Web | Static GitHub Pages | Release-tag deployment target |
+| Windows | x86_64 | Per-user Setup installer and portable ZIP |
+| macOS | arm64 | ZIP application bundle |
+| Linux | x86_64 | Standalone tar.gz archive |
+| Web | Static GitHub Pages | Browser workspace |
 
-The macOS artifact is unsigned and not notarized because no Apple Developer
-certificate is configured. The browser workspace does not claim binary `.doc`
-conversion. Install LibreOffice locally for `.doc` input in the desktop app.
+The Windows installer is unsigned. The macOS artifact is unsigned and not
+notarized because no Apple Developer certificate is configured. The browser
+workspace does not claim binary `.doc` conversion. Install LibreOffice locally
+for `.doc` input in the desktop app.
+
+Use the [Web workspace](https://sirizhao.github.io/CleanText-Studio/) for
+local-in-browser Markdown, TXT, and DOCX workflows. Documents are not uploaded.
 
 ## Privacy
 

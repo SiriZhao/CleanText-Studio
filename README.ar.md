@@ -6,7 +6,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **مرشح التطوير v2.5.0 (غير منشور)** · [تعليمات تشغيل مساحة الويب محليًا](web/README.md) · [نزّل تطبيق سطح المكتب](https://github.com/SiriZhao/CleanText-Studio/releases)
+> **الإصدار المستقر CleanText Studio v2.5.0** · [استخدم مساحة Web عبر الإنترنت](https://sirizhao.github.io/CleanText-Studio/) · [نزّل حزم سطح المكتب](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · [تعليمات التشغيل المحلي](web/README.md)
 >
 > CleanText Studio مساحة مفتوحة المصدر للمستندات وMarkdown صُممت للأشخاص ووكلاء الذكاء الاصطناعي. تزيل ميزة تنظيف النص آثار التنسيق، وتحافظ ميزة تحويل المستندات على البنية عبر Markdown وTXT وDOCX، وكذلك ملفات DOC الثنائية الحقيقية باستخدام LibreOffice في تطبيق سطح المكتب.
 
@@ -54,7 +54,7 @@
 
 ### تحويل المستندات في v2.5.0
 
-يفصل إصدار التطوير v2.5.0 بين تنظيف النص وتحويل المستندات مع الحفاظ على البنية. يحافظ إعداد Agent-ready Markdown على تعليمات المستخدم ومقاطع التعليمات البرمجية والمسارات دون إعادة صياغتها أو إرسالها إلى خدمة ذكاء اصطناعي. يتعامل Web محليًا مع ملفات Markdown وTXT وDOCX بحجم يصل إلى 20 ميغابايت؛ أما DOC الثنائي القديم وOMML المدعوم والتنظيف الكامل فتظل في تطبيق سطح المكتب. لم يُنشر موقع Web بعد. راجع [مصفوفة التحويل](docs/DOCUMENT_CONVERSION.md) و[تعليمات تشغيل Web محليًا](web/README.md).
+يفصل الإصدار المستقر v2.5.0 بين تنظيف النص وتحويل المستندات مع الحفاظ على البنية. يحافظ إعداد Agent-ready Markdown على التعليمات ومقاطع التعليمات البرمجية والمسارات دون إعادة صياغتها أو إرسالها إلى خدمة ذكاء اصطناعي. تعالج مساحة Web ملفات Markdown وTXT وDOCX محليًا في المتصفح حتى 20 ميغابايت. [استخدمها عبر الإنترنت](https://sirizhao.github.io/CleanText-Studio/) أو راجع [تعليمات التشغيل المحلي](web/README.md). يظل DOC الثنائي وOMML المدعوم والتنظيف الكامل ضمن تطبيق سطح المكتب. راجع [مصفوفة التحويل](docs/DOCUMENT_CONVERSION.md).
 
 ## ✨المميزات
 
@@ -208,7 +208,7 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 
 ## تنزيل لـ Windows و macOS و Linux و macOS و Linux
 
-CleanText Studio السفن Windows حزم x64. استخدم [GitHub صفحة الإصدارات](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) كمصدر الحقيقة للمثبتات المنشورة، وملفات ZIP المحمولة، وملاحظات الإصدار، والمجاميع الاختبارية SHA256.
+يوفر CleanText Studio v2.5.0 حزم Windows x64 وmacOS arm64 وLinux x86_64. نزّل الملفات وراجع ملاحظات الإصدار ومجاميع SHA256 في [GitHub Release v2.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0).
 
 **[أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -219,7 +219,7 @@ CleanText Studio السفن Windows حزم x64. استخدم [GitHub صفحة ا
 | **SHA256SUMS.txt** | تحميل التحقق | قارن الحزمة التي تم تنزيلها قبل التثبيت. |
 - CleanText-Studio-v2.1.0-SBOM.cdx.json
 
-> الإصدار v2.5.0 مرشح تطوير محلي لم يُنشر بعد. تعرض صفحة إصدارات GitHub الملفات المنشورة حاليًا.
+> الإصدار v2.5.0 هو الإصدار المستقر الحالي. نزّل حزمة منصتك وتحقق منها باستخدام `SHA256SUMS.txt` في صفحة الإصدار.
 
 ### المثبت
 
@@ -439,7 +439,8 @@ src/cleantext_studio/
 - يظل Word OMML غير المدعوم مرئيًا وقابلاً للمراجعة، ولكن لا يتم تحويله بصمت إلى صيغة تم تخمينها.
 - لا يمكن لـ TXT أن يحمل جداول Word الأصلية أو المعادلات القابلة للتحرير.
 - Markdown مدعوم كمدخل؛ يقوم الإصدار الحالي بتصدير DOCX وTXT، وليس تنسيق إخراج Markdown منفصل.
-- لا يتم حاليًا نشر حزم macOS وLinux وAndroid وiOS.
+- يدعم التحويل بين Markdown وTXT وDOCX. يتطلب إدخال DOC الثنائي تطبيق سطح المكتب وLibreOffice محليًا؛ وتعالج Web ملفات Markdown وTXT وDOCX حتى 20 ميغابايت.
+- حزمة Windows x64 غير موقعة. ملف ZIP الخاص بـ macOS arm64 غير موقع وغير موثق من Apple؛ وقد يتطلب النظام تأكيدًا عند التشغيل الأول.
 
 ## الأسئلة الشائعة
 

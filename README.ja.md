@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **v2.5.0 開発候補 (未公開)** · [ローカル Web ワークスペースの実行手順](web/README.md) · [デスクトップ版をダウンロード](https://github.com/SiriZhao/CleanText-Studio/releases)
+> **CleanText Studio v2.5.0 正式版** · [Web ワークスペースをオンラインで利用](https://sirizhao.github.io/CleanText-Studio/) · [デスクトップ版をダウンロード](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · [ローカル実行手順](web/README.md)
 >
 > CleanText Studio は、人と AI Agent のためのオープンソース文書・Markdown ワークスペースです。テキストクリーニングでは書式の残りを取り除き、文書変換では Markdown、TXT、DOCX と、デスクトップ版の LibreOffice で変換する実際のバイナリ DOC の構造を保持します。
 
@@ -40,7 +40,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-ja.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **開発候補:** v2.5.0 (未公開) · **公開済みデスクトップ資産:** GitHub Releases · **Web:** ローカルビルド; Pages デプロイ待ち
+> **正式リリース:** v2.5.0 · **デスクトップ版ダウンロード:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · **Web ワークスペース:** [オンラインで利用](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio は、コピーしたページ、メモ、AI 支援の下書きを、有用な構造をフラットにすることなく編集可能なドキュメントに変換するのに役立ちます。プレゼンテーションの残留物をクリーンアップし、見出し、リスト、表、サポートされている数式を回復し、洗練された DOCX または UTF-8 TXT ファイルをエクスポートします。
 
@@ -52,7 +52,7 @@ CleanText Studio は、コピーしたページ、メモ、AI 支援の下書き
 
 ### v2.5.0 のドキュメント変換
 
-v2.5.0 開発候補では、テキストクリーニングと構造を保持するドキュメント変換を分けています。Agent-ready Markdown プリセットは、内容を書き換えたり AI サービスへ送信したりせず、指示、コードブロック、パスを保持します。ローカル Web ワークスペースは最大 20 MiB の Markdown、TXT、DOCX を処理します。バイナリ DOC、完全なクリーニング、対応する OMML はデスクトップ版の機能です。Web 版はまだ公開されていません。[変換表](docs/DOCUMENT_CONVERSION.md)と[ローカル Web の実行手順](web/README.md)をご覧ください。
+v2.5.0 正式版では、テキストクリーニングと構造を保持するドキュメント変換を分けています。Agent-ready Markdown プリセットは、内容を書き換えたり AI サービスへ送信したりせず、指示、コードブロック、パスを保持します。Web ワークスペースはブラウザー内で最大 20 MiB の Markdown、TXT、DOCX をローカル処理します。[オンライン版](https://sirizhao.github.io/CleanText-Studio/)または[ローカル実行手順](web/README.md)をご利用ください。バイナリ DOC、完全なクリーニング、対応する OMML はデスクトップ版の機能です。[変換表](docs/DOCUMENT_CONVERSION.md)をご覧ください。
 
 ## ✨ 特徴
 
@@ -206,7 +206,7 @@ AI 改良が使用される場合、選択されたプロバイダーは、ユ�
 
 ## Windows、macOS、Linux をダウンロード
 
-CleanText Studio には Windows / macOS / Linux パッケージが同梱されます。公開されたインストーラー、ポータブル ZIP ファイル、リリース ノート、SHA256 チェックサムの信頼できる情報源として、[GitHub リリース ページ](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) を使用してください。
+CleanText Studio v2.5.0 は Windows x64、macOS arm64、Linux x86_64 のパッケージを提供します。[v2.5.0 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) からダウンロードし、リリースノートと SHA256 チェックサムをご確認ください。
 
 **[最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -436,8 +436,8 @@ src/cleantext_studio/
 - DOCX インポートでは、サポートされている構造、結合されたセル、および OMML が保持されますが、元の Word レイアウト、埋め込みオブジェクト、ページ設定、またはスタイルをすべて保持することはできません。
 - サポートされていない Word OMML は表示および確認可能なままですが、暗黙的に推測された式に変換されることはありません。
 - TXT は、ネイティブの Word テーブルや編集可能な数式を保持できません。
-- Markdown は入力としてサポートされています。現在のリリースでは、個別の Markdown 出力形式ではなく、DOCX および TXT がエクスポートされます。
-- macOS、Linux、Android、iOS のパッケージは現在公開されていません。
+- Markdown、TXT、DOCX の相互変換に対応しています。バイナリ DOC の入力はデスクトップ版のみで、ローカルの LibreOffice が必要です。Web 版は最大 20 MiB の Markdown、TXT、DOCX ファイルに対応します。
+- Windows x64 パッケージは未署名です。macOS arm64 ZIP は未署名・未公証のため、初回起動時に OS の確認が必要な場合があります。
 
 ## よくある質問
 

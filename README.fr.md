@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **Candidat de développement v2.5.0 (non publié)** · [Lancer l’espace Web localement](web/README.md) · [Desktop downloads](https://github.com/SiriZhao/CleanText-Studio/releases)
+> **CleanText Studio v2.5.0, version stable** · [Utiliser Web en ligne](https://sirizhao.github.io/CleanText-Studio/) · [Télécharger les packages bureau](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · [Exécuter localement](web/README.md)
 >
 > CleanText Studio is an open-source Document & Markdown Studio for humans and AI agents. Text Cleaning removes presentation residue. Document Conversion preserves structure across Markdown, TXT, DOCX, and real binary DOC input through the desktop LibreOffice bridge.
 
@@ -40,7 +40,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-fr.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Candidat de développement :** v2.5.0 (non publié) · **Fichiers bureau publiés :** GitHub Releases · **Web :** compilation locale ; déploiement Pages en attente
+> **Publié :** v2.5.0 · **Téléchargements bureau :** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · **Espace Web :** [ouvrir en ligne](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio permet de transformer les pages copiées, les notes et les brouillons assistés par l'IA en documents modifiables sans aplatir leur structure utile. Il nettoie les résidus de présentation, récupère les titres, les listes, les tableaux et les expressions mathématiques prises en charge, puis exporte les fichiers DOCX ou UTF-8 TXT raffinés.
 
@@ -52,7 +52,7 @@ CleanText Studio permet de transformer les pages copiées, les notes et les brou
 
 ### Conversion de documents dans v2.5.0
 
-Le candidat v2.5.0 sépare le nettoyage du texte de la conversion qui préserve la structure. Le préréglage Agent-ready Markdown conserve les instructions, les blocs de code et les chemins sans réécrire le contenu ni l'envoyer à un service d'IA. L'espace Web local traite les fichiers Markdown, TXT et DOCX jusqu'à 20 Mio. La conversion des fichiers DOC binaires, le nettoyage complet et OMML pris en charge restent réservés à l'application de bureau. La version Web n'est pas encore publiée. Consultez la [matrice de conversion](docs/DOCUMENT_CONVERSION.md) et les [instructions pour lancer Web localement](web/README.md).
+La version stable v2.5.0 sépare le nettoyage du texte de la conversion qui préserve la structure. Le préréglage Agent-ready Markdown conserve les instructions, les blocs de code et les chemins sans réécrire le contenu ni l'envoyer à un service d'IA. L'espace Web traite localement dans le navigateur les fichiers Markdown, TXT et DOCX jusqu'à 20 Mio. [Utilisez-le en ligne](https://sirizhao.github.io/CleanText-Studio/) ou consultez les [instructions pour lancer Web localement](web/README.md). La conversion des fichiers DOC binaires, le nettoyage complet et OMML pris en charge restent réservés à l'application de bureau. Consultez la [matrice de conversion](docs/DOCUMENT_CONVERSION.md).
 
 ## ✨ Caractéristiques
 
@@ -206,7 +206,7 @@ Toutes les captures d'écran sont capturées à partir de la véritable applicat
 
 ## Télécharger pour Windows, macOS et Linux, macOS et Linux
 
-CleanText Studio expédie les packages Windows / macOS / Linux. Utilisez la [page des versions GitHub](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) comme source fiable pour les programmes d'installation publiés, les fichiers ZIP portables, les notes de version et les sommes de contrôle SHA256.
+CleanText Studio v2.5.0 propose des packages Windows x64, macOS arm64 et Linux x86_64. Retrouvez les téléchargements, les notes et les sommes SHA256 dans la [GitHub Release v2.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0).
 
 **[Dernière version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -436,8 +436,8 @@ Des rapports de bogues de haute qualité, une révision des traductions, des am�
 - L'importation DOCX préserve la structure prise en charge, les cellules fusionnées et OMML, mais elle ne peut pas conserver chaque mise en page, objet incorporé, paramètre de page ou style Word d'origine.
 - Word OMML non pris en charge reste visible et révisable, mais il n'est pas converti silencieusement en une formule devinée.
 - TXT ne peut pas contenir de tables Word natives ou d'équations modifiables.
-- Markdown est pris en charge en entrée ; la version actuelle exporte DOCX et TXT, et non un format de sortie Markdown distinct.
-- Les packages macOS, Linux, Android et iOS ne sont pas publiés actuellement.
+- La conversion entre Markdown, TXT et DOCX est prise en charge. Les fichiers DOC binaires sont réservés à l’application de bureau avec LibreOffice local ; la version Web traite des fichiers Markdown, TXT et DOCX jusqu’à 20 Mio.
+- Le package Windows x64 n’est pas signé. Le ZIP macOS arm64 n’est ni signé ni notarié ; le système peut demander une confirmation au premier lancement.
 
 ##FAQ
 

@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **v2.5.0 開發候選版（尚未發布）** · [本機執行 Web 工作區說明](web/README.md) · [下載桌面版](https://github.com/SiriZhao/CleanText-Studio/releases)
+> **CleanText Studio v2.5.0 正式版** · [線上使用 Web 工作區](https://sirizhao.github.io/CleanText-Studio/) · [下載桌面安裝套件](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · [本機執行說明](web/README.md)
 >
 > CleanText Studio 是為人類與 AI Agent 打造的開源文件與 Markdown 工作區。文字清理用於移除排版殘留，文件轉換用於保留 Markdown、TXT、DOCX，以及透過桌面版 LibreOffice 轉換的真實二進位 DOC 文件結構。
 
@@ -40,7 +40,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-zh-TW.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **開發候選版：** v2.5.0（尚未發布）· **已發布桌面檔案：** GitHub Releases · **Web：** 本機建置；Pages 部署待完成
+> **正式版本：** v2.5.0 · **桌面版下載：** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · **Web 工作區：** [線上使用](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio 有助於將複製的頁面、筆記和人工智慧輔助草稿轉換為可編輯文檔，而無需扁平化其有用結構。它會清理簡報殘留物，恢復標題、清單、表格和支援的數學表達式，然後匯出經過修飾的 DOCX 或 UTF-8 TXT 檔案。
 
@@ -52,7 +52,7 @@ CleanText Studio 有助於將複製的頁面、筆記和人工智慧輔助草稿
 
 ### v2.5.0 文件轉換
 
-v2.5.0 開發候選版將文字清理與保留結構的文件轉換分開。Agent-ready Markdown 預設保留指令、程式碼區塊和路徑，不改寫內容，也不會將內容傳送到 AI 服務。本機 Web 工作區處理最大 20 MiB 的 Markdown、TXT 和 DOCX 檔案。二進位 DOC、完整清理及支援的 OMML 仍為桌面版功能。Web 尚未發布。請參閱[轉換矩陣](docs/DOCUMENT_CONVERSION.md)和[本機執行 Web 說明](web/README.md)。
+v2.5.0 正式版將文字清理與保留結構的文件轉換分開。Agent-ready Markdown 預設保留指令、程式碼區塊和路徑，不改寫內容，也不會將內容傳送到 AI 服務。Web 工作區在瀏覽器本機處理最大 20 MiB 的 Markdown、TXT 和 DOCX 檔案，可[線上使用](https://sirizhao.github.io/CleanText-Studio/)或參閱[本機執行說明](web/README.md)。二進位 DOC、完整清理及支援的 OMML 仍為桌面版功能。請參閱[轉換矩陣](docs/DOCUMENT_CONVERSION.md)。
 
 ## ✨ 特點
 
@@ -206,7 +206,7 @@ OMML 在文字投影中保持可見，並標有警告，並且永遠不會
 
 ## 下載 Windows、macOS、Linux
 
-CleanText Studio 隨附 Windows / macOS / Linux 軟體包。使用 [GitHub 發佈頁面](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) 作為已發佈安裝程式、可移植 ZIP 檔案、發行說明和 SHA256 校驗和的真實來源。
+CleanText Studio v2.5.0 提供 Windows x64、macOS arm64 和 Linux x86_64 軟體包。請在 [v2.5.0 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) 下載檔案、查看發行說明並核對 SHA256 校驗和。
 
 **[最新版本](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -436,8 +436,8 @@ src/cleantext_studio/
 - DOCX 匯入保留受支援的結構、合併的儲存格和 OMML，但它無法保留每個原始 Word 佈局、嵌入物件、頁面設定或樣式。
 - 不受支援的 Word OMML 仍然可見且可審查，但它不會默默地轉換為猜測的公式。
 - TXT 無法攜帶本機 Word 表或可編輯方程式。
-- 支援 Markdown 作為輸入；目前版本匯出 DOCX 和 TXT，而不是單獨的 Markdown 輸出格式。
-- macOS、Linux、Android 和 iOS 軟體套件目前尚未發布。
+- 支援 Markdown、TXT 和 DOCX 格式互轉。二進位 DOC 輸入僅桌面版支援，且需要本機 LibreOffice；Web 端支援最大 20 MiB 的 Markdown、TXT 和 DOCX 檔案。
+- Windows x64 安裝套件未簽章。macOS arm64 ZIP 未簽章且未經公證，首次開啟時系統可能要求確認。
 
 ## 常見問題解答
 

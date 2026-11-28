@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **v2.5.0 विकास उम्मीदवार (अप्रकाशित)** · [स्थानीय Web कार्यक्षेत्र चलाने के निर्देश](web/README.md) · [डेस्कटॉप ऐप डाउनलोड करें](https://github.com/SiriZhao/CleanText-Studio/releases)
+> **CleanText Studio v2.5.0 स्थिर रिलीज़** · [Web कार्यक्षेत्र ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/) · [डेस्कटॉप पैकेज डाउनलोड करें](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · [स्थानीय रूप से चलाएँ](web/README.md)
 >
 > CleanText Studio लोगों और AI Agent के लिए खुला स्रोत दस्तावेज़ और Markdown कार्यक्षेत्र है। टेक्स्ट क्लीनिंग स्वरूपण के अवशेष हटाती है। दस्तावेज़ रूपांतरण Markdown, TXT, DOCX और डेस्कटॉप LibreOffice से बदली गई वास्तविक बाइनरी DOC फ़ाइलों की संरचना बनाए रखता है।
 
@@ -40,7 +40,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-hi.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **विकास उम्मीदवार:** v2.5.0 (अप्रकाशित) · **प्रकाशित डेस्कटॉप फ़ाइलें:** GitHub Releases · **Web:** स्थानीय बिल्ड; Pages परिनियोजन लंबित
+> **रिलीज़:** v2.5.0 · **डेस्कटॉप डाउनलोड:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · **Web कार्यक्षेत्र:** [ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio कॉपी किए गए पृष्ठों, नोट्स और AI-सहायता वाले ड्राफ्ट को उनकी उपयोगी संरचना को समतल किए बिना संपादन योग्य दस्तावेज़ों में बदलने में मदद करता है। यह प्रस्तुति अवशेषों को साफ करता है, शीर्षकों, सूचियों, तालिकाओं को पुनर्प्राप्त करता है और गणितीय अभिव्यक्तियों का समर्थन करता है, फिर पॉलिश की गई DOCX या UTF-8 TXT फ़ाइलों को निर्यात करता है।
 
@@ -52,7 +52,7 @@ CleanText Studio कॉपी किए गए पृष्ठों, नोट�
 
 ### v2.5.0 में दस्तावेज़ रूपांतरण
 
-v2.5.0 विकास उम्मीदवार टेक्स्ट क्लीनिंग और संरचना बनाए रखने वाले दस्तावेज़ रूपांतरण को अलग करता है। Agent-ready Markdown प्रीसेट निर्देशों, कोड ब्लॉक और पथों को बनाए रखता है, सामग्री को दोबारा नहीं लिखता और उसे AI सेवा पर नहीं भेजता। स्थानीय Web कार्यक्षेत्र 20 MiB तक Markdown, TXT और DOCX फ़ाइलें संसाधित करता है। बाइनरी DOC, पूर्ण क्लीनिंग और समर्थित OMML डेस्कटॉप ऐप की सुविधाएँ हैं। Web अभी प्रकाशित नहीं है। [रूपांतरण मैट्रिक्स](docs/DOCUMENT_CONVERSION.md) और [स्थानीय Web चलाने के निर्देश](web/README.md) देखें।
+स्थिर v2.5.0 रिलीज़ टेक्स्ट क्लीनिंग और संरचना बनाए रखने वाले दस्तावेज़ रूपांतरण को अलग करती है। Agent-ready Markdown प्रीसेट निर्देशों, कोड ब्लॉक और पथों को बनाए रखता है, सामग्री को दोबारा नहीं लिखता और उसे AI सेवा पर नहीं भेजता। Web कार्यक्षेत्र ब्राउज़र में 20 MiB तक Markdown, TXT और DOCX फ़ाइलें स्थानीय रूप से संसाधित करता है। [ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/) या [स्थानीय रूप से चलाने के निर्देश](web/README.md) देखें। बाइनरी DOC, पूर्ण क्लीनिंग और समर्थित OMML डेस्कटॉप ऐप की सुविधाएँ हैं। [रूपांतरण मैट्रिक्स](docs/DOCUMENT_CONVERSION.md) देखें।
 
 ## ✨ विशेषताएँ
 
@@ -206,7 +206,7 @@ OMML को टेक्स्ट प्रोजेक्शन में द�
 
 ## Windows, macOS और Linux के लिए डाउनलोड करें
 
-CleanText Studio जहाज Windows / macOS / Linux पैकेज। प्रकाशित इंस्टॉलरों, पोर्टेबल ज़िप फ़ाइलों, रिलीज़ नोट्स और SHA256 चेकसम के लिए सत्य के स्रोत के रूप में [GitHub रिलीज़ पृष्ठ](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) का उपयोग करें।
+CleanText Studio v2.5.0 Windows x64, macOS arm64 और Linux x86_64 पैकेज देता है। डाउनलोड, रिलीज़ नोट्स और SHA256 चेकसम [GitHub Release v2.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) पर देखें।
 
 **[नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -436,8 +436,8 @@ src/cleantext_studio/
 - DOCX आयात समर्थित संरचना, मर्ज किए गए सेल और OMML को संरक्षित करता है, लेकिन यह प्रत्येक मूल Word लेआउट, एम्बेडेड ऑब्जेक्ट, पेज सेटिंग या शैली को संरक्षित नहीं कर सकता है।
 - असमर्थित Word OMML दृश्यमान और समीक्षा योग्य रहता है, लेकिन इसे चुपचाप अनुमानित सूत्र में परिवर्तित नहीं किया जाता है।
 - TXT मूल Word तालिकाएँ या संपादन योग्य समीकरण नहीं ले जा सकता।
-- Markdown इनपुट के रूप में समर्थित है; वर्तमान रिलीज़ DOCX और TXT निर्यात करता है, एक अलग Markdown-आउटपुट प्रारूप नहीं।
-- macOS, Linux, Android और iOS पैकेज वर्तमान में प्रकाशित नहीं हैं।
+- Markdown, TXT और DOCX के बीच रूपांतरण समर्थित है। बाइनरी DOC केवल डेस्कटॉप पर स्थानीय LibreOffice के साथ समर्थित है; Web 20 MiB तक Markdown, TXT और DOCX फ़ाइलें संभालता है।
+- Windows x64 पैकेज हस्ताक्षरित नहीं है। macOS arm64 ZIP हस्ताक्षरित और notarized नहीं है; पहली बार खोलने पर OS पुष्टि माँग सकता है।
 
 ## अक्सर पूछे जाने वाले प्रश्न
 
