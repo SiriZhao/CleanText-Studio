@@ -85,6 +85,9 @@ jobs:
       - name: Create macOS icon
         if: runner.os == 'macOS'
         run: bash scripts/create_macos_icon.sh
+      - name: Install Inno Setup
+        if: runner.os == 'Windows'
+        run: choco install innosetup -y
       - name: Windows package build
         if: runner.os == 'Windows'
         shell: pwsh

@@ -3,3 +3,4 @@
 tests/fixtures/v1.6.0/*.md -whitespace
 tests/fixtures/v1.6.0/*.txt -whitespace
 tests/fixtures/v1.6.0/*.docx binary
+assets/licenses/*.txt text eol=lf

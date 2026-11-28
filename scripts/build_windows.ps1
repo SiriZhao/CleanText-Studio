@@ -77,6 +77,45 @@ if (-not $Iscc) {
 if ($Iscc) {
   $InnoProcess = Start-Process $Iscc -ArgumentList @("/DAppVersion=$Version", "/DReleaseDir=$Release", 'installer.iss') -Wait -PassThru -NoNewWindow -RedirectStandardOutput 'dist\logs\inno-setup.log' -RedirectStandardError 'dist\logs\inno-setup-error.log'
   if ($InnoProcess.ExitCode -ne 0) { throw 'Inno Setup build failed; see dist/logs/inno-setup-error.log.' }
+  $Installer = Join-Path $Release "CleanText-Studio-v$Version-Windows-x64-Setup.exe"
+  if (-not (Test-Path $Installer)) { throw 'Inno Setup did not produce the expected installer.' }
+  $SmokeRoot = Join-Path (Resolve-Path 'dist').Path ('installer-smoke-' + [guid]::NewGuid().ToString('N'))
+  $AppProcess = $null
+  try {
+    $InstallArgs = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR="' + $SmokeRoot + '"'
+    $InstallProcess = Start-Process $Installer -ArgumentList $InstallArgs -Wait -PassThru
+    if ($InstallProcess.ExitCode -ne 0) { throw "Installer exited with code $($InstallProcess.ExitCode)." }
+    $InstalledExecutable = Join-Path $SmokeRoot 'CleanText Studio.exe'
+    if (-not (Test-Path $InstalledExecutable)) { throw 'Installed application executable is missing.' }
+    $AppProcess = Start-Process $InstalledExecutable -PassThru
+    Start-Sleep -Seconds 5
+    if ($AppProcess.HasExited) { throw 'Installed application exited during smoke test.' }
+    Stop-Process -Id $AppProcess.Id
+    Wait-Process -Id $AppProcess.Id -ErrorAction SilentlyContinue
+    $Uninstaller = Join-Path $SmokeRoot 'unins000.exe'
+    if (-not (Test-Path $Uninstaller)) { throw 'Installed application uninstaller is missing.' }
+    $UninstallProcess = Start-Process $Uninstaller -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+    if ($UninstallProcess.ExitCode -ne 0) { throw "Uninstaller exited with code $($UninstallProcess.ExitCode)." }
+    if (Test-Path $SmokeRoot) { throw 'Uninstall left files in the installation directory.' }
+  } finally {
+    if ($AppProcess -and -not $AppProcess.HasExited) {
+      Stop-Process -Id $AppProcess.Id -Force -ErrorAction SilentlyContinue
+    }
+    if (Test-Path $SmokeRoot) {
+      $CleanupUninstaller = Join-Path $SmokeRoot 'unins000.exe'
+      if (Test-Path $CleanupUninstaller) {
+        $CleanupProcess = Start-Process $CleanupUninstaller -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+        if ($CleanupProcess.ExitCode -ne 0) { throw "Installer smoke-test cleanup exited with code $($CleanupProcess.ExitCode)." }
+      }
+      $DistRoot = [System.IO.Path]::GetFullPath((Resolve-Path 'dist').Path) + [System.IO.Path]::DirectorySeparatorChar
+      $SmokePath = [System.IO.Path]::GetFullPath($SmokeRoot)
+      if (-not $SmokePath.StartsWith($DistRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Refusing to remove an installer smoke-test path outside dist.'
+      }
+      Remove-Item -LiteralPath $SmokePath -Recurse -Force
+    }
+  }
+  'Installer, installed app, and uninstaller smoke tests passed.' | Set-Content 'dist\logs\installer-smoke-test.log'
 }
 $env:PYTHONIOENCODING = 'utf-8'
 $Sbom = "$Release\CleanText-Studio-v$Version-Windows-x64-SBOM.cdx.json"
