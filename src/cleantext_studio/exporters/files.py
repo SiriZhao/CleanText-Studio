@@ -8,6 +8,7 @@ from pathlib import Path
 from docx import Document
 from docx.document import Document as DocumentType
 from docx.enum.section import WD_ORIENT
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.opc.constants import RELATIONSHIP_TYPE
@@ -174,6 +175,23 @@ class DocxRenderer:
             paragraph = doc.add_paragraph()
             paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
             self._ast_inline(paragraph, [node])
+            return
+        if node.node_type == NodeType.CODE_BLOCK:
+            language = str(node.metadata.get("code_language", "")).strip()
+            style_name = f"Code: {language}" if language else "Code"
+            try:
+                code_style = doc.styles[style_name]
+            except KeyError:
+                code_style = doc.styles.add_style(style_name, WD_STYLE_TYPE.PARAGRAPH)
+                code_style.base_style = doc.styles["No Spacing"]
+                code_style.font.name = "Consolas"
+                code_style.font.size = Pt(10)
+            paragraph = doc.add_paragraph(style=code_style)
+            paragraph.paragraph_format.left_indent = Cm(0.5)
+            paragraph.paragraph_format.keep_together = True
+            run = paragraph.add_run(node.normalized_text)
+            run.font.name = "Consolas"
+            run.font.size = Pt(10)
             return
         block = node.metadata.get("legacy_block")
         if isinstance(block, TextBlock):

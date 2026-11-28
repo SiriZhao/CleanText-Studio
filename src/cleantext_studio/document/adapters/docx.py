@@ -17,6 +17,7 @@ from cleantext_studio.math.protector import MathProtector
 from cleantext_studio.models import MathBlockData, MathDisplayMode, MathFormat
 
 from ..ast import (
+    CodeBlockNode,
     DocumentNode,
     DocumentTree,
     HeadingNode,
@@ -113,6 +114,17 @@ class DocxSourceAdapter:
                 original_text=paragraph.text,
                 normalized_text=paragraph.text,
             )
+        if style.casefold() == "code" or style.casefold().startswith("code:"):
+            language = style.partition(":")[2].strip()
+            return CodeBlockNode(
+                NodeType.CODE_BLOCK,
+                children=children,
+                source_range=source_range,
+                source_format=self.source_format,
+                metadata={"code_language": language},
+                original_text=paragraph.text,
+                normalized_text=paragraph.text,
+            )
         return ParagraphNode(
             NodeType.PARAGRAPH,
             children=children,
@@ -150,13 +162,23 @@ class DocxSourceAdapter:
 
     @staticmethod
     def _xml_run(run: Any) -> list[DocumentNode]:
-        text = "".join(item.text or "" for item in run.findall(qn("w:t")))
+        text_parts: list[str] = []
+        for item in run:
+            if item.tag == qn("w:t"):
+                text_parts.append(item.text or "")
+            elif item.tag in {qn("w:br"), qn("w:cr")}:
+                text_parts.append("\n")
+            elif item.tag == qn("w:tab"):
+                text_parts.append("\t")
+        text = "".join(text_parts)
         if not text:
             return []
         run_properties = run.find(qn("w:rPr"))
+        bold = run_properties.find(qn("w:b")) if run_properties is not None else None
+        italic = run_properties.find(qn("w:i")) if run_properties is not None else None
         formatting = {
-            "bold": run_properties is not None and run_properties.find(qn("w:b")) is not None,
-            "italic": run_properties is not None and run_properties.find(qn("w:i")) is not None,
+            "bold": bold is not None and bold.get(qn("w:val"), "1").casefold() not in {"0", "false", "off"},
+            "italic": italic is not None and italic.get(qn("w:val"), "1").casefold() not in {"0", "false", "off"},
         }
         inline = DocxSourceAdapter._inline_nodes(text)
         for node in inline:

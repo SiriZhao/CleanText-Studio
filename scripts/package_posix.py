@@ -1,4 +1,4 @@
-"""Package and smoke-test macOS/Linux PyInstaller outputs for v2.1.0."""
+"""Package and smoke-test macOS/Linux PyInstaller outputs for the current release."""
 
 from __future__ import annotations
 
@@ -35,9 +35,57 @@ def _package_stage() -> Path:
 
 
 def _copy_legal(stage: Path) -> None:
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "build_runtime_licenses.py"),
+            "--output",
+            str(stage),
+        ],
+        check=True,
+        cwd=ROOT,
+    )
     shutil.copy2(ROOT / "README.md", stage / "README.md")
     shutil.copy2(ROOT / "LICENSE", stage / "LICENSE")
-    shutil.copy2(ROOT / "THIRD_PARTY_LICENSES.md", stage / "THIRD_PARTY_LICENSES.md")
+    python_license = Path(sys.base_prefix) / "LICENSE.txt"
+    if python_license.is_file():
+        shutil.copy2(python_license, stage / "PYTHON_LICENSE.txt")
+
+
+def _write_release_metadata(release: Path, platform_name: str, version: str) -> None:
+    sbom = release / f"CleanText-Studio-v{version}-{platform_name}-SBOM.cdx.json"
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "build_sbom.py"),
+            "--requirements",
+            str(ROOT / "requirements.lock"),
+            "--pyproject",
+            str(ROOT / "pyproject.toml"),
+            "--target",
+            platform_name.split("-", 1)[0].lower(),
+            "--version",
+            version,
+            "--output",
+            str(sbom),
+        ],
+        check=True,
+        cwd=ROOT,
+    )
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "build_provenance.py"),
+            "--target",
+            platform_name.split("-", 1)[0].lower(),
+            "--version",
+            version,
+            "--output",
+            str(release / f"CleanText-Studio-v{version}-{platform_name}-BUILD_MANIFEST.json"),
+        ],
+        check=True,
+        cwd=ROOT,
+    )
 
 
 def _smoke_executable(executable: Path) -> None:
@@ -60,6 +108,11 @@ def package_linux() -> Path:
     bundle = ROOT / "dist" / "CleanText Studio"
     if not (bundle / "CleanText Studio").exists():
         raise RuntimeError("Linux PyInstaller bundle is missing")
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "build_runtime_licenses.py"), "--output", str(bundle)],
+        check=True,
+        cwd=ROOT,
+    )
     stage = _package_stage() / f"CleanText-Studio-v{version}-Linux-x86_64"
     shutil.copytree(bundle, stage / "CleanText-Studio")
     _copy_legal(stage)
@@ -80,6 +133,7 @@ def package_linux() -> Path:
     with tarfile.open(archive, "w:gz") as tar:
         tar.add(stage, arcname=stage.name)
     _smoke_executable(bundle / "CleanText Studio")
+    _write_release_metadata(release, "Linux-x86_64", version)
     return archive
 
 
@@ -88,21 +142,36 @@ def package_macos() -> Path:
     app = ROOT / "dist" / "CleanText Studio.app"
     if not (app / "Contents" / "MacOS" / "CleanText Studio").exists():
         raise RuntimeError("macOS .app bundle is missing")
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "build_runtime_licenses.py"),
+            "--output",
+            str(app / "Contents" / "Resources"),
+        ],
+        check=True,
+        cwd=ROOT,
+    )
     machine = platform.machine().lower()
     arch = "arm64" if machine in {"arm64", "aarch64"} else "x86_64"
     release = ROOT / "dist" / "release" / f"v{version}"
     release.mkdir(parents=True, exist_ok=True)
-    archive = release / f"CleanText-Studio-v{version}-macOS-{arch}.zip"
+    platform_name = f"macOS-{arch}"
+    stage = _package_stage() / f"CleanText-Studio-v{version}-{platform_name}"
+    shutil.copytree(app, stage / "CleanText Studio.app")
+    _copy_legal(stage)
+    archive = release / f"CleanText-Studio-v{version}-{platform_name}.zip"
     if archive.exists():
         archive.unlink()
     ditto = shutil.which("ditto")
     if ditto is None:
         raise RuntimeError("ditto is required for macOS packaging")
     subprocess.run(
-        [ditto, "-c", "-k", "--sequesterRsrc", "--keepParent", str(app), str(archive)],
+        [ditto, "-c", "-k", "--sequesterRsrc", "--keepParent", str(stage), str(archive)],
         check=True,
     )
     _smoke_executable(app / "Contents" / "MacOS" / "CleanText Studio")
+    _write_release_metadata(release, platform_name, version)
     return archive
 
 

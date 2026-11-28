@@ -1,4 +1,13 @@
 /.venv/
+/.worktrees/
+web/node_modules/
+web/dist/
+web/.playwright-browsers/
+web/test-results/
+web/playwright-report/
+web/.tmp/
+web/web.SBOM.cdx.json
+/Copyright_Preparation/
 /.tmp/
 /build/
 /dist/*

@@ -4,6 +4,11 @@
 
 <h1 align="center">CleanText Studio</h1>
 
+> **v2.5.0 开发候选版（尚未发布）** · [Web 工作台本地运行说明](web/README.md) · [下载桌面版](https://github.com/SiriZhao/CleanText-Studio/releases)
+>
+> CleanText Studio 是面向人类与 AI Agent 的开源文档与 Markdown 工作台。文本清洗用于去除排版残留，文档转换用于保留 Markdown、TXT、DOCX 及通过桌面版 LibreOffice 转换的真实二进制 DOC 文档结构。
+
+
 <p align="center"><strong>将杂乱的人工智能生成和复制的文本转换为干净、结构化、专业的文档。</strong></p>
 
 <p align="center">
@@ -35,7 +40,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-zh-CN.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **当前源标签：** v2.1.0 · **发布的桌面平台：** Windows / macOS / Linux · **基本清理：** 本地优先
+> **开发候选版：** v2.5.0（尚未发布）· **已发布桌面文件：** GitHub Releases · **Web：** 本地构建；Pages 部署待完成
 
 CleanText Studio 有助于将复制的页面、笔记和人工智能辅助草稿转换为可编辑文档，而无需扁平化其有用结构。它会清理演示文稿残留物，恢复标题、列表、表格和支持的数学表达式，然后导出经过修饰的 DOCX 或 UTF-8 TXT 文件。
 
@@ -44,6 +49,10 @@ CleanText Studio 有助于将复制的页面、笔记和人工智能辅助草稿
 - **保持 DOCX 结构原生：** 通过规范树打开 Word 文档，保留合并的表格单元格，并在不将源扁平化回文本的情况下进行清理。
 - **保持本地控制：** 设备上的基本清理、预览和导出工作；可选的人工智能细化是由用户明确发起的。
 - **保持循环查看：** 在导出之前检查文本模式或预览模式。
+
+### v2.5.0 文档转换
+
+v2.5.0 开发候选版将文本清理与保留结构的文档转换分开。Agent-ready Markdown 预设保留指令、代码块和路径，不改写内容，也不将内容发送到 AI 服务。本地 Web 工作台处理最大 20 MiB 的 Markdown、TXT 和 DOCX 文件。二进制 DOC、完整清理及支持的 OMML 仍为桌面版功能。Web 尚未发布。请参阅[转换矩阵](docs/DOCUMENT_CONVERSION.md)和[本地运行 Web 说明](web/README.md)。
 
 ## ✨ 特点
 

@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 from cleantext_studio.document.normalizer import SafeUnicodeNormalizer
 from cleantext_studio.document.scripts import ScriptContext, is_sentence_complete, join_text
 from cleantext_studio.document.structure import HeadingDetector
-from cleantext_studio.document.tables import TableDetector, TableSourceType
+from cleantext_studio.document.tables import TableDetector, TableRegion, TableSourceType
 from cleantext_studio.math import (
     MathDetector,
     MathNormalizer,
@@ -69,6 +69,30 @@ def _html_to_text(text: str) -> str:
         for line in text.splitlines(keepends=True)
     ]
     return BeautifulSoup("".join(lines), "html.parser").get_text("\n").replace(marker, "<br>")
+
+
+def _convert_non_table_html(lines: list[str], regions: list[TableRegion]) -> list[str]:
+    """Convert inline HTML while keeping each detected table region lossless.
+
+    HTML parsing is intentionally scoped to non-table segments.  Feeding a
+    masked table through BeautifulSoup changes line boundaries and the old
+    restoration code then indexed from the beginning of the document.  The
+    result was duplicated headings and lost table rows whenever a table was
+    preceded by body text.  Region boundaries are now the source of truth.
+    """
+    starts = {int(region.start): region for region in regions}
+    output: list[str] = []
+    index = 0
+    while index < len(lines):
+        region = starts.get(index)
+        if region is not None:
+            output.extend(lines[index : int(region.end)])
+            index = int(region.end)
+            continue
+        next_start = min((start for start in starts if start > index), default=len(lines))
+        output.extend(_html_to_text("\n".join(lines[index:next_start])).split("\n"))
+        index = next_start
+    return output
 
 
 def _heading_type(markdown_level: int | None, line: str) -> TextBlockType:
@@ -169,22 +193,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
         if region.source_type == TableSourceType.HTML
     ]
     if html_regions:
-        masked_lines = [
-            f"CTSTABLEHTMLREGION{index}"
-            if any(region.start <= index < region.end for region in html_regions)
-            else line
-            for index, line in enumerate(source_lines)
-        ]
-        converted = _html_to_text("\n".join(masked_lines)).split("\n")
-        restored: list[str] = []
-        marker_index = 0
-        for line in converted:
-            if line.startswith("CTSTABLEHTMLREGION"):
-                restored.append(source_lines[marker_index])
-                marker_index += 1
-            else:
-                restored.append(line)
-        text = "\n".join(restored)
+        text = "\n".join(_convert_non_table_html(source_lines, html_regions))
     else:
         text = _html_to_text(normalized)
     # Scan explicit formula spans before Markdown, emoji, punctuation, table,
@@ -198,6 +207,8 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     direct_changes: list[CleaningChange] = []
     markdown_count = emoji_count = separator_count = heading_count = links_processed = 0
     in_code = False
+    code_block_id: int | None = None
+    code_language = ""
     raw_lines = text.split("\n")
     table_lines: dict[int, str] = {}
     for region in TableDetector().detect(raw_lines):
@@ -213,7 +224,15 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
         raw = raw_lines[position]
         line = raw.rstrip()
         if re.match(r"^\s*```", line):
-            in_code = not in_code
+            if in_code:
+                in_code = False
+                code_block_id = None
+                code_language = ""
+            else:
+                in_code = True
+                code_block_id = position
+                fence = re.match(r"^\s*```(?P<info>[^\s`]*)", line)
+                code_language = fence.group("info") if fence else ""
             markdown_count += len(line.strip())
             position += 1
             continue
@@ -222,12 +241,13 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                 TextBlock(
                     TextBlockType.CODE,
                     raw,
-                    line,
+                    raw,
                     position,
                     protected=True,
                     block_id=f"b{position}",
                     source_start=position,
                     source_end=position,
+                    metadata={"code_block_id": code_block_id, "code_language": code_language},
                 )
             )
             position += 1

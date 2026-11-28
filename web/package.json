@@ -1,0 +1,32 @@
+{
+  "name": "cleantext-studio-web",
+  "version": "2.5.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "tsc --noEmit && vite build && node scripts/package-notices.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "docx": "9.16.1",
+    "dompurify": "3.5.0",
+    "marked": "18.3.0",
+    "mammoth": "1.13.0",
+    "turndown": "7.2.5",
+    "turndown-plugin-gfm": "1.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.10.0",
+    "@types/turndown": "5.0.6",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

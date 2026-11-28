@@ -5,6 +5,7 @@ from __future__ import annotations
 from cleantext_studio.math.span_scanner import MathSourceNode
 from cleantext_studio.models import (
     CleanResult,
+    InlineRun,
     InlineRunType,
     MathBlockData,
     MathDisplayMode,
@@ -98,7 +99,31 @@ class DocumentParser:
         """
         children: list[DocumentNode] = []
         pending: ListNode | None = None
+        pending_code: CodeBlockNode | None = None
         for block in blocks:
+            if block.type == TextBlockType.CODE:
+                pending = None
+                code_block_id = block.metadata.get("code_block_id")
+                if pending_code is None or (
+                    code_block_id is not None
+                    and pending_code.metadata.get("code_block_id") != code_block_id
+                ):
+                    pending_code = CodeBlockNode(
+                        NodeType.CODE_BLOCK,
+                        metadata={
+                            "code_block_id": code_block_id,
+                            "code_language": block.metadata.get("code_language", ""),
+                        },
+                    )
+                    self._base(block, pending_code)
+                    children.append(pending_code)
+                else:
+                    pending_code.original_text += "\n" + block.original_text
+                    pending_code.normalized_text += "\n" + block.text
+                    pending_code.source_range = (pending_code.source_range[0], block.source_end)
+                continue
+
+            pending_code = None
             if not block.text:
                 continue
             is_list = block.type in {TextBlockType.LIST_ITEM, TextBlockType.ORDERED_LIST_ITEM}
@@ -166,7 +191,10 @@ class DocumentParser:
     @staticmethod
     def _runs(block: TextBlock) -> list[DocumentNode]:
         runs: list[DocumentNode] = []
-        for run in block.runs:
+        source_runs = block.runs
+        if block.type in {TextBlockType.LIST_ITEM, TextBlockType.ORDERED_LIST_ITEM}:
+            source_runs = DocumentParser._strip_list_marker(block)
+        for run in source_runs:
             if run.type == InlineRunType.INLINE_MATH and run.math is not None:
                 node_class = (
                     MathBlockNode
@@ -186,6 +214,29 @@ class DocumentParser:
             else:
                 runs.append(TextRunNode(NodeType.TEXT_RUN, original_text=run.text, normalized_text=run.text))
         return runs or [TextRunNode(NodeType.TEXT_RUN, original_text=block.text, normalized_text=block.text)]
+
+    @staticmethod
+    def _strip_list_marker(block: TextBlock) -> list[InlineRun]:
+        """Remove the source marker before AST renderers add semantic labels."""
+        marker = block.list_marker or ("•" if block.type == TextBlockType.LIST_ITEM else "")
+        if not marker:
+            return block.runs
+        output: list[InlineRun] = []
+        remaining = marker
+        for run in block.runs:
+            if remaining and run.type == InlineRunType.TEXT:
+                text = run.text
+                if text.startswith("• ") and marker != "•":
+                    text = text[2:]
+                    remaining = ""
+                elif text.startswith(remaining):
+                    text = text[len(remaining) :].lstrip()
+                    remaining = ""
+                if text:
+                    output.append(InlineRun(run.type, text, run.math))
+            else:
+                output.append(run)
+        return output or block.runs
 
     def _table(self, block: TextBlock) -> TableNode:
         assert block.table is not None

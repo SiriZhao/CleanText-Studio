@@ -1,5 +1,5 @@
 #ifndef AppVersion
-#define AppVersion "2.1.0"
+#define AppVersion "2.5.0"
 #endif
 #ifndef ReleaseDir
 #define ReleaseDir "dist\release"
@@ -18,9 +18,13 @@ SetupIconFile=assets\icon.ico
 Compression=lzma2
 SolidCompression=yes
 UninstallDisplayIcon={app}\CleanText Studio.exe
+LicenseFile=LICENSE
 [Tasks]
 Name: desktopicon; Description: "创建桌面快捷方式"; Flags: unchecked
 [Files]
+Source: "LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "README.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "docs\USER_GUIDE.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "dist\CleanText Studio\*"; DestDir: "{app}"; Flags: recursesubdirs
 [Icons]
 Name: "{group}\CleanText Studio"; Filename: "{app}\CleanText Studio.exe"

@@ -4,6 +4,11 @@
 
 <h1 align="center">CleanText Studio</h1>
 
+> **Candidat de développement v2.5.0 (non publié)** · [Lancer l’espace Web localement](web/README.md) · [Desktop downloads](https://github.com/SiriZhao/CleanText-Studio/releases)
+>
+> CleanText Studio is an open-source Document & Markdown Studio for humans and AI agents. Text Cleaning removes presentation residue. Document Conversion preserves structure across Markdown, TXT, DOCX, and real binary DOC input through the desktop LibreOffice bridge.
+
+
 <p align="center"><strong>Transformez le texte désordonné généré et copié par l'IA en documents propres, structurés et professionnels.</strong></p>
 
 <p align="center">
@@ -35,7 +40,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-fr.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Balise source actuelle :** v2.1.0 · **Plate-forme de bureau publiée :** Windows / macOS / Linux · **Nettoyage de base :** local d'abord
+> **Candidat de développement :** v2.5.0 (non publié) · **Fichiers bureau publiés :** GitHub Releases · **Web :** compilation locale ; déploiement Pages en attente
 
 CleanText Studio permet de transformer les pages copiées, les notes et les brouillons assistés par l'IA en documents modifiables sans aplatir leur structure utile. Il nettoie les résidus de présentation, récupère les titres, les listes, les tableaux et les expressions mathématiques prises en charge, puis exporte les fichiers DOCX ou UTF-8 TXT raffinés.
 
@@ -44,6 +49,10 @@ CleanText Studio permet de transformer les pages copiées, les notes et les brou
 - **Conserver la structure DOCX native :** ouvrez les documents Word via une arborescence canonique, conservez les cellules du tableau fusionnées et nettoyez sans aplatir la source en texte.
 - **Gardez le contrôle local :** nettoyage de base, aperçu et exportation du travail sur l'appareil ; Le raffinement facultatif de l’IA est explicitement initié par l’utilisateur.
 - **Gardez la révision au courant :** inspectez le mode Texte ou le mode Aperçu avant d'exporter.
+
+### Conversion de documents dans v2.5.0
+
+Le candidat v2.5.0 sépare le nettoyage du texte de la conversion qui préserve la structure. Le préréglage Agent-ready Markdown conserve les instructions, les blocs de code et les chemins sans réécrire le contenu ni l'envoyer à un service d'IA. L'espace Web local traite les fichiers Markdown, TXT et DOCX jusqu'à 20 Mio. La conversion des fichiers DOC binaires, le nettoyage complet et OMML pris en charge restent réservés à l'application de bureau. La version Web n'est pas encore publiée. Consultez la [matrice de conversion](docs/DOCUMENT_CONVERSION.md) et les [instructions pour lancer Web localement](web/README.md).
 
 ## ✨ Caractéristiques
 
@@ -208,7 +217,7 @@ CleanText Studio expédie les packages Windows / macOS / Linux. Utilisez la [pag
 | **SHA256SUMS.txt** | Télécharger la vérification | Comparez votre package téléchargé avant l'installation. |
 - CleanText-Studio-v2.1.0-SBOM.cdx.json
 
-> La balise source v2.1.0 est disponible. La page de version indique quels actifs de package sont actuellement publiés ; ce README ne crée intentionnellement pas de liens de téléchargement directs pour les versions préliminaires ou incomplètes.
+> v2.5.0 est un candidat de développement local, pas encore balisé ni publié. Consultez GitHub Releases pour connaître les fichiers actuellement publiés.
 
 ### Installateur
 

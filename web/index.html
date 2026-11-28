@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="CleanText Studio — a local-first document and Markdown studio for humans and AI agents.">
+    <title>CleanText Studio · Clean. Convert. Structure.</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark">CT</span><span>CleanText Studio</span></a>
+      <div class="top-actions">
+        <span class="version">v2.5.0</span>
+        <a href="https://github.com/SiriZhao/CleanText-Studio" target="_blank" rel="noreferrer">GitHub</a>
+        <button id="themeButton" class="icon-button" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+        <select id="language" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option></select>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="workspace-header">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">LOCAL DOCUMENT WORKSPACE</p>
+          <h1 data-i18n="title">Clean. Convert. Structure.</h1>
+          <p class="subtitle" data-i18n="subtitle">A private browser workspace for clean text and agent-ready Markdown.</p>
+        </div>
+        <div class="privacy-pill"><span class="status-dot"></span><span data-i18n="local">Files stay in your browser</span></div>
+      </section>
+
+      <nav class="mode-tabs" aria-label="Workspace mode">
+        <button class="mode-tab active" data-mode="clean" type="button" aria-pressed="true" data-i18n="cleanMode">Text Cleaning</button>
+        <button class="mode-tab" data-mode="convert" type="button" aria-pressed="false" data-i18n="convertMode">Document Conversion</button>
+      </nav>
+
+      <nav class="pane-tabs" aria-label="Document panes">
+        <button class="pane-tab active" data-pane="source" type="button" aria-pressed="true" data-i18n="source">SOURCE</button>
+        <button class="pane-tab" data-pane="result" type="button" aria-pressed="false" data-i18n="result">RESULT</button>
+      </nav>
+
+      <section class="control-strip">
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input id="fileInput" type="file" accept=".md,.markdown,.txt,.docx,.doc">
+          <span class="drop-icon">↥</span>
+          <span><strong data-i18n="dropTitle">Drop a document or choose a file</strong><small data-i18n="dropHint">Markdown · TXT · DOCX · DOC (desktop)</small></span>
+        </label>
+        <button id="pasteButton" class="secondary" type="button" data-i18n="paste">Paste</button>
+        <div class="control-group convert-only">
+          <label for="targetFormat" data-i18n="target">Target</label>
+          <select id="targetFormat"><option value="md">Markdown</option><option value="txt">TXT</option><option value="docx">DOCX</option></select>
+        </div>
+        <div class="control-group convert-only">
+          <label for="preset" data-i18n="preset">Preset</label>
+          <select id="preset"><option value="faithful" data-i18n="faithful">Faithful</option><option value="agent-ready" data-i18n="agent">Agent-ready Markdown</option><option value="smart" data-i18n="smart">Smart structure</option></select>
+        </div>
+        <button id="runButton" class="primary" type="button" data-i18n="cleanButton">Clean text</button>
+      </section>
+
+      <section class="diagnostics" id="diagnostics" aria-live="polite"><span class="diagnostic-icon">✓</span><span id="diagnosticText" data-i18n="ready">Ready for a local document.</span></section>
+
+      <section class="panes" id="panes" data-active-pane="source">
+        <article class="pane source-pane">
+          <div class="pane-head"><div><span class="pane-kicker" data-i18n="source">SOURCE</span><h2 id="sourceName" data-i18n="untitled">Untitled document</h2></div><span id="sourceMeta" class="meta">0 chars</span></div>
+          <textarea id="sourceText" spellcheck="false" data-i18n-placeholder="sourcePlaceholder" placeholder="Paste text or Markdown here…"></textarea>
+        </article>
+        <article class="pane result-pane">
+          <div class="pane-head"><div><span class="pane-kicker" data-i18n="result">RESULT</span><h2 data-i18n="preview">Rendered preview</h2></div><div class="result-actions"><button id="copyButton" class="secondary" type="button" data-i18n="copy">Copy</button><button id="downloadButton" class="secondary" type="button" data-i18n="download">Download</button></div></div>
+          <div class="result-tabs"><button class="result-tab active" data-result="preview" type="button" aria-pressed="true" data-i18n="rendered">Rendered</button><button class="result-tab" data-result="markdown" type="button" aria-pressed="false" data-i18n="markdownSource">Markdown source</button></div>
+          <div id="preview" class="preview" tabindex="0"><div class="empty-state"><span class="empty-icon">✦</span><p data-i18n="empty">Your converted document will appear here.</p></div></div>
+          <textarea id="resultText" class="result-source" spellcheck="false" readonly></textarea>
+        </article>
+      </section>
+
+      <section class="status-grid">
+        <div><span class="status-label" data-i18n="structure">STRUCTURE</span><strong id="structureStats">—</strong></div>
+        <div><span class="status-label" data-i18n="warnings">WARNINGS</span><strong id="warningStats">0</strong></div>
+        <div><span class="status-label" data-i18n="privacy">PRIVACY</span><strong data-i18n="localOnly">Local only</strong></div>
+        <div><span class="status-label" data-i18n="desktop">DESKTOP</span><a href="https://github.com/SiriZhao/CleanText-Studio/releases" target="_blank" rel="noreferrer" data-i18n="downloadDesktop">Download app</a></div>
+      </section>
+
+      <footer class="footer"><span>CleanText Studio v2.5.0 · MIT License</span><span><a href="https://github.com/SiriZhao/CleanText-Studio/blob/main/SECURITY.md" target="_blank" rel="noreferrer" data-i18n="security">Privacy & security</a></span></footer>
+    </main>
+    <script type="module" src="src/main.ts"></script>
+  </body>
+</html>

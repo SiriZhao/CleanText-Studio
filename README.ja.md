@@ -4,6 +4,11 @@
 
 <h1 align="center">CleanText Studio</h1>
 
+> **v2.5.0 開発候補 (未公開)** · [ローカル Web ワークスペースの実行手順](web/README.md) · [デスクトップ版をダウンロード](https://github.com/SiriZhao/CleanText-Studio/releases)
+>
+> CleanText Studio は、人と AI Agent のためのオープンソース文書・Markdown ワークスペースです。テキストクリーニングでは書式の残りを取り除き、文書変換では Markdown、TXT、DOCX と、デスクトップ版の LibreOffice で変換する実際のバイナリ DOC の構造を保持します。
+
+
 <p align="center"><strong>AI によって生成およびコピーされた乱雑なテキストを、きれいで構造化されたプロフェッショナルなドキュメントに変換します。</strong></p>
 
 <p align="center">
@@ -35,7 +40,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-ja.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **現在のソースタグ:** v2.1.0 · **公開されたデスクトッププラットフォーム:** Windows / macOS / Linux · **基本的なクリーンアップ:** local-first
+> **開発候補:** v2.5.0 (未公開) · **公開済みデスクトップ資産:** GitHub Releases · **Web:** ローカルビルド; Pages デプロイ待ち
 
 CleanText Studio は、コピーしたページ、メモ、AI 支援の下書きを、有用な構造をフラットにすることなく編集可能なドキュメントに変換するのに役立ちます。プレゼンテーションの残留物をクリーンアップし、見出し、リスト、表、サポートされている数式を回復し、洗練された DOCX または UTF-8 TXT ファイルをエクスポートします。
 
@@ -44,6 +49,10 @@ CleanText Studio は、コピーしたページ、メモ、AI 支援の下書き
 - **DOCX 構造をネイティブに維持します:** 正規ツリーを通じて Word ドキュメントを開き、結合されたテーブル セルを保持し、ソースをテキストに平坦化せずにクリーンアップします。
 - **制御をローカルに保つ:** 基本的なクリーンアップ、プレビュー、エクスポートはデバイス上で動作します。オプションの AI 改良は明示的にユーザーによって開始されます。
 - **常にレビューを続ける:** エクスポートする前にテキスト モードまたはプレビュー モードを検査します。
+
+### v2.5.0 のドキュメント変換
+
+v2.5.0 開発候補では、テキストクリーニングと構造を保持するドキュメント変換を分けています。Agent-ready Markdown プリセットは、内容を書き換えたり AI サービスへ送信したりせず、指示、コードブロック、パスを保持します。ローカル Web ワークスペースは最大 20 MiB の Markdown、TXT、DOCX を処理します。バイナリ DOC、完全なクリーニング、対応する OMML はデスクトップ版の機能です。Web 版はまだ公開されていません。[変換表](docs/DOCUMENT_CONVERSION.md)と[ローカル Web の実行手順](web/README.md)をご覧ください。
 
 ## ✨ 特徴
 

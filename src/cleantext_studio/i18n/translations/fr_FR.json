@@ -226,4 +226,22 @@
   "dialog.residual_line": "Ligne {line} ? {kind} ? {snippet}",
   "dialog.residual_title": "R?sidus de mise en forme possibles",
   "dialog.unsupported_file_type": "Type de fichier non pris en charge : {suffix}"
+,
+  "conversion.title": "Document Conversion",
+  "conversion.open": "Open document",
+  "conversion.target": "Target",
+  "conversion.preset": "Preset",
+  "conversion.markdown": "Markdown",
+  "conversion.txt": "TXT",
+  "conversion.docx": "DOCX",
+  "conversion.faithful": "Faithful",
+  "conversion.agent": "Agent-ready Markdown",
+  "conversion.smart": "Smart structure",
+  "conversion.convert": "Convert",
+  "conversion.save": "Save result",
+  "conversion.placeholder": "Paste text, Markdown, or open a document…",
+  "conversion.local": "Local conversion. No document content is sent to a service.",
+  "conversion.docx_loaded": "Loaded {name}. Native DOCX structure is retained for DOCX export.",
+  "conversion.doc_loaded": "Real binary DOC was converted locally through LibreOffice.",
+  "conversion.converted": "Converted locally."
 }

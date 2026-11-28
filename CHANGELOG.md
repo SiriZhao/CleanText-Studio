@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.5.0 - 2026-11-28
+
+### Added
+
+- Unified deterministic document conversion APIs for Markdown, TXT, DOCX, and real binary DOC input through a local LibreOffice bridge when installed.
+- Agent-ready Markdown presets and a browser-local Web workspace in `web/` for Markdown, TXT, and DOCX workflows.
+- Markdown rendering, download, copy, theme, language, and local-only privacy controls in the Web workspace.
+
+### Fixed
+
+- HTML table regions are restored from their detected source spans, preserving tables embedded after headings and prose without duplication or loss.
+- Ordered list markers are removed from semantic list item content before preview and Word renderers add numbering.
+
+### Compatibility
+
+- Complex merged tables exported to Markdown use standards-compliant HTML table fallback with a diagnostic warning.
+- Real `.doc` input is available when LibreOffice is installed locally. The Web workspace labels `.doc` as desktop-only.
+
 ## 2.1.0 - 2026-08-11
 
 ### Added

@@ -4,6 +4,11 @@
 
 <h1 align="center">CleanText Studio</h1>
 
+> **Candidato de desenvolvimento v2.5.0 (não publicado)** · [Instruções para executar a Web localmente](web/README.md) · [Desktop downloads](https://github.com/SiriZhao/CleanText-Studio/releases)
+>
+> CleanText Studio is an open-source Document & Markdown Studio for humans and AI agents. Text Cleaning removes presentation residue. Document Conversion preserves structure across Markdown, TXT, DOCX, and real binary DOC input through the desktop LibreOffice bridge.
+
+
 <p align="center"><strong>Transforme textos confusos gerados e copiados por IA em documentos limpos, estruturados e profissionais.</strong></p>
 
 <p align="center">
@@ -35,7 +40,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-pt-BR.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Tag de origem atual:** v2.1.0 · **Plataforma de desktop publicada:** Windows / macOS / Linux · **Limpeza básica:** primeiro local
+> **Candidato de desenvolvimento:** v2.5.0 (não publicado) · **Arquivos desktop publicados:** GitHub Releases · **Web:** build local; implantação no Pages pendente
 
 CleanText Studio ajuda a transformar páginas copiadas, notas e rascunhos assistidos por IA em documentos editáveis sem nivelar sua estrutura útil. Ele limpa resíduos de apresentação, recupera títulos, listas, tabelas e expressões matemáticas suportadas e, em seguida, exporta arquivos DOCX ou UTF-8 TXT polidos.
 
@@ -44,6 +49,10 @@ CleanText Studio ajuda a transformar páginas copiadas, notas e rascunhos assist
 - **Mantenha a estrutura DOCX nativa:** abra documentos Word por meio de uma árvore canônica, preserve as células da tabela mescladas e limpe sem nivelar a fonte de volta ao texto.
 - **Mantenha o controle local:** limpeza básica, visualização e exportação de trabalho no dispositivo; o refinamento opcional da IA ​​é explicitamente iniciado pelo usuário.
 - **Mantenha a revisão informada:** inspecione o modo de texto ou o modo de visualização antes de exportar.
+
+### Conversão de documentos no v2.5.0
+
+O candidato v2.5.0 separa a limpeza de texto da conversão que preserva a estrutura. O preset Agent-ready Markdown mantém instruções, blocos de código e caminhos sem reescrever o conteúdo nem enviá-lo a um serviço de IA. O espaço Web local processa arquivos Markdown, TXT e DOCX de até 20 MiB. A conversão de DOC binário, a limpeza completa e o OMML compatível continuam disponíveis no desktop. A versão Web ainda não foi publicada. Consulte a [matriz de conversão](docs/DOCUMENT_CONVERSION.md) e as [instruções para executar a Web localmente](web/README.md).
 
 ## ✨ Recursos
 

@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
 from cleantext_studio.about_dialog import AboutDialog
 from cleantext_studio.ai_dialogs import AIDiffDialog, ProviderDialog, SendConfirmationDialog
 from cleantext_studio.cleaners import clean_text
+from cleantext_studio.conversion_dialog import ConversionDialog
 from cleantext_studio.document.ast import DocumentNode, DocumentTree, NodeType
 from cleantext_studio.document.engine import SmartDocumentEngine
 from cleantext_studio.document.renderers import PreviewRenderer
@@ -213,6 +214,7 @@ class MainWindow(QMainWindow):
         self.settings_action = bar.addAction(self.tr("toolbar.settings"), self.show_settings)
         self.help_action = bar.addAction(self.tr("toolbar.help"), self.show_help)
         self.about_action = bar.addAction(self.tr("toolbar.about"), self.about)
+        self.conversion_action = bar.addAction(self.tr("conversion.title"), self.show_conversion)
 
     def _panel(self, title: str) -> tuple[QFrame, QVBoxLayout, QLabel]:
         panel = CardPanel()
@@ -1037,6 +1039,7 @@ class MainWindow(QMainWindow):
         self.settings_action.setText(self.tr("toolbar.settings"))
         self.help_action.setText(self.tr("toolbar.help"))
         self.about_action.setText(self.tr("toolbar.about"))
+        self.conversion_action.setText(self.tr("conversion.title"))
         for button, key in zip(self.source_buttons, ("action.new", "action.open", "action.paste", "action.sample", "action.clear"), strict=True):
             button.setText(self.tr(key))
         for button, key in zip((self.word_button, self.copy_button, self.txt_button, self.undo_button, self.restore_button, self.clear_result_button), ("action.export_word", "action.copy", "action.export_txt", "action.undo", "action.restore", "action.clear"), strict=True):
@@ -1212,6 +1215,9 @@ class MainWindow(QMainWindow):
 
     def show_help(self) -> None:
         HelpDialog(self.i18n, self).exec()
+
+    def show_conversion(self) -> None:
+        ConversionDialog(self, self.tr).exec()
 
     def about(self) -> None:
         AboutDialog(self.i18n, self).exec()

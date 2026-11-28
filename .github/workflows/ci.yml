@@ -3,6 +3,34 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  web:
+    name: Web and browser tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24.14.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run e2e
+      - run: npm sbom --sbom-format cyclonedx --omit=dev > web.SBOM.cdx.json
+      - run: node scripts/enrich-sbom.mjs web.SBOM.cdx.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: web-verification
+          path: |
+            web/web.SBOM.cdx.json
+            web/test-results/
   test:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
@@ -14,7 +42,7 @@ jobs:
             os: windows-latest
             python: "3.12"
           - name: macOS
-            os: macos-14
+            os: macos-15
             python: "3.12"
           - name: Linux
             os: ubuntu-latest
@@ -42,6 +70,8 @@ jobs:
       - run: python scripts/verify_cleaning_freeze.py
       - run: pytest --junitxml=test-results.xml --cov=cleantext_studio.cleaners --cov=cleantext_studio.math --cov=cleantext_studio.document --cov=cleantext_studio.importers --cov=cleantext_studio.exporters --cov=cleantext_studio.i18n --cov-report=term --cov-report=json:coverage.json --cov-fail-under=85
       - run: python scripts/check_package_coverage.py coverage.json
+      - name: Check conversion coverage
+        run: pytest -o addopts='' tests/integration/test_document_conversion_v250.py --cov=cleantext_studio.converters --cov-report=term --cov-fail-under=90
       - name: Verify DOCX structure export
         run: pytest -o addopts='' tests/integration/test_docx_structure_export.py tests/unit/tables/test_table_docx_renderer.py tests/integration/test_math_docx_export.py tests/unit/math/test_omml_converter.py
       - name: Secret pattern scan

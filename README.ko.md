@@ -4,6 +4,11 @@
 
 <h1 align="center">CleanText Studio</h1>
 
+> **v2.5.0 개발 후보 (미공개)** · [웹 작업 공간 로컬 실행 방법](web/README.md) · [데스크톱 앱 다운로드](https://github.com/SiriZhao/CleanText-Studio/releases)
+>
+> CleanText Studio는 사람과 AI Agent를 위한 오픈 소스 문서 및 Markdown 작업 공간입니다. 텍스트 정리는 서식 잔여물을 제거하고, 문서 변환은 Markdown, TXT, DOCX와 데스크톱 LibreOffice로 변환하는 실제 바이너리 DOC의 구조를 보존합니다.
+
+
 <p align="center"><strong>복잡한 AI 생성 및 복사된 텍스트를 깔끔하고 구조화된 전문 문서로 변환합니다.</strong></p>
 
 <p align="center">
@@ -35,7 +40,7 @@
   <img src="assets/screenshots/v2.1.0/locale-main-ko.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **현재 소스 태그:** v2.1.0 · **게시된 데스크톱 플랫폼:** Windows / macOS / Linux · **기본 정리:** 로컬 우선
+> **개발 후보:** v2.5.0 (미공개) · **공개된 데스크톱 파일:** GitHub Releases · **Web:** 로컬 빌드; Pages 배포 대기 중
 
 CleanText Studio은 유용한 구조를 단순화하지 않고도 복사된 페이지, 메모 및 AI 지원 초안을 편집 가능한 문서로 변환하는 데 도움이 됩니다. 프레젠테이션 잔여물을 정리하고 제목, 목록, 표 및 지원되는 수학 표현식을 복구한 다음 세련된 DOCX 또는 UTF-8 TXT 파일을 내보냅니다.
 
@@ -44,6 +49,10 @@ CleanText Studio은 유용한 구조를 단순화하지 않고도 복사된 페�
 - **DOCX 구조 기본 유지:** 표준 트리를 통해 Word 문서를 열고, 병합된 테이블 셀을 보존하고, 소스를 다시 텍스트로 평면화하지 않고 정리합니다.
 - **로컬 제어 유지:** 장치 내 기본 정리, 미리 보기 및 내보내기 작업; 선택적 AI 개선은 명시적으로 사용자가 시작합니다.
 - **루프에서 검토 유지:** 내보내기 전에 텍스트 모드 또는 미리보기 모드를 검사합니다.
+
+### v2.5.0 문서 변환
+
+v2.5.0 개발 후보는 텍스트 정리와 구조를 보존하는 문서 변환을 분리합니다. Agent-ready Markdown 프리셋은 내용을 다시 쓰거나 AI 서비스로 보내지 않고 지침, 코드 블록, 경로를 유지합니다. 로컬 Web 작업 공간은 최대 20 MiB의 Markdown, TXT, DOCX 파일을 처리합니다. 바이너리 DOC, 전체 정리, 지원되는 OMML은 데스크톱 기능입니다. Web은 아직 게시되지 않았습니다. [변환 표](docs/DOCUMENT_CONVERSION.md)와 [Web 로컬 실행 안내](web/README.md)를 참조하세요.
 
 ## ✨ 특징
 

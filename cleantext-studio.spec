@@ -27,11 +27,39 @@ if is_windows:
         VarFileInfo([VarStruct('Translation', [2052, 1200])])]
     )''', encoding='utf-8')
 
-datas = collect_data_files('emoji') + collect_data_files('keyring') + [('assets/icon.png', 'assets'), ('assets/icons/*.svg', 'assets/icons'), ('LICENSE', '.'), ('THIRD_PARTY_LICENSES.md', '.'), ('src/cleantext_studio/i18n/translations/*.json', 'cleantext_studio/i18n/translations'), ('src/cleantext_studio/llm/prompts/*.txt', 'cleantext_studio/llm/prompts')]
+datas = collect_data_files('emoji') + collect_data_files('keyring') + [('assets/icon.png', 'assets'), ('assets/icons/*.svg', 'assets/icons'), ('src/cleantext_studio/i18n/translations/*.json', 'cleantext_studio/i18n/translations'), ('src/cleantext_studio/llm/prompts/*.txt', 'cleantext_studio/llm/prompts')]
 hidden_imports = ['PySide6.QtSvg', 'openai', 'anthropic', 'certifi']
 if is_windows:
     hidden_imports.append('keyring.backends.Windows')
-a = Analysis(['src/cleantext_studio/main.py'], pathex=['src'], binaries=[], datas=datas, hiddenimports=hidden_imports, hookspath=[], runtime_hooks=[], excludes=[], noarchive=False)
+a = Analysis(['src/cleantext_studio/main.py'], pathex=['src'], binaries=[], datas=datas, hiddenimports=hidden_imports, hookspath=[], runtime_hooks=[], excludes=['PySide6.QtVirtualKeyboard', 'PySide6.QtVirtualKeyboard.Styles'], noarchive=False)
+GPL_ONLY_QT_MODULES = (
+    'qt6canvaspainter',
+    'qt6coap',
+    'qt6graphs',
+    'qt6grpc',
+    'qt6httpserver',
+    'qt6lottie',
+    'qt6mqtt',
+    'qt6networkauth',
+    'qt6networkauthorization',
+    'qt6qmlcompiler',
+    'qt6quick3d',
+    'qt6quick3dphysics',
+    'qt6quicktimeline',
+    'qt6virtualkeyboard',
+    'qt6waylandcompositor',
+    'qtvirtualkeyboard',
+    'virtualkeyboard',
+)
+
+def is_gpl_only_qt_asset(entry):
+    destination = entry[0].replace('\\', '/').casefold()
+    return any(module in destination for module in GPL_ONLY_QT_MODULES)
+
+a.binaries = [entry for entry in a.binaries if not is_gpl_only_qt_asset(entry)]
+a.datas = [entry for entry in a.datas if not is_gpl_only_qt_asset(entry)]
+if any(is_gpl_only_qt_asset(entry) for entry in [*a.binaries, *a.datas]):
+    raise SystemExit('Unlicensed GPL-only Qt module assets must not be packaged.')
 pyz = PYZ(a.pure)
 exe_options = dict(
     exclude_binaries=True,

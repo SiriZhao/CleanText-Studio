@@ -4,7 +4,12 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-<p align="center"><strong>Transform messy AI-generated and copied text into clean, structured, professional documents.</strong></p>
+> **v2.5.0 development candidate (unpublished)** · [Run the Web workspace locally](web/README.md) · [Desktop downloads](https://github.com/SiriZhao/CleanText-Studio/releases)
+>
+> CleanText Studio is an open-source Document & Markdown Studio for humans and AI agents. Text Cleaning removes presentation residue. Document Conversion preserves structure across Markdown, TXT, DOCX, and real binary DOC input through the desktop LibreOffice bridge.
+
+
+<p align="center"><strong>An open-source Document & Markdown Studio for humans and AI agents.</strong></p>
 
 <p align="center">
   A privacy-first, local-first AI text cleanup and document formatting application for Windows, macOS, and Linux.
@@ -46,9 +51,11 @@
   <img src="assets/screenshots/v2.1.0/locale-main-en.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Current source tag:** v2.1.0 · **Published desktop platform:** Windows / macOS / Linux · **Basic cleanup:** local-first
+> **Development candidate:** v2.5.0 (unpublished) · **Published desktop assets:** GitHub Releases · **Web:** local build; Pages deployment pending
 
 CleanText Studio helps turn copied pages, notes, and AI-assisted drafts into editable documents without flattening their useful structure. It cleans presentation residue, recovers headings, lists, tables, and supported mathematical expressions, then exports polished DOCX or UTF-8 TXT files.
+
+The v2.5.0 Document Conversion workspace keeps Markdown as a first-class format. It converts TXT, Markdown, and DOCX through the shared `DocumentTree`, offers an Agent-ready Markdown preset, and reports compatibility fallbacks. The static Web workspace is included in `web/` and processes Markdown, TXT, and DOCX locally in the browser. See [local Web setup](web/README.md). Real binary `.doc` conversion is desktop-only and uses a locally installed LibreOffice bridge.
 
 - **Keep structure:** recover headings, quotations, lists, tables, links, and paragraphs instead of treating the document as a character stream.
 - **Keep formulas editable:** detect supported LaTeX, import supported Word OMML, and emit native Word OMML equations.
@@ -225,7 +232,7 @@ CleanText Studio ships Windows / macOS / Linux packages. Use the [GitHub Release
 | **SHA256SUMS.txt** | Download verification | Compare your downloaded package before installation. |
 - CleanText-Studio-v2.1.0-SBOM.cdx.json
 
-> The v2.1.0 source tag is available. The release page states which package assets are currently published; this README intentionally does not fabricate direct download links for draft or incomplete releases.
+> v2.5.0 is a local development candidate and has not been tagged or published. GitHub Releases lists the currently published assets.
 
 ### Installer
 

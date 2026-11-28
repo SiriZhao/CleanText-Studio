@@ -226,4 +226,22 @@
   "dialog.residual_line": "? {line} ? ? {kind} ? {snippet}",
   "dialog.residual_title": "???????",
   "dialog.unsupported_file_type": "?????????{suffix}"
+,
+  "conversion.title": "文档转换",
+  "conversion.open": "打开文档",
+  "conversion.target": "目标格式",
+  "conversion.preset": "预设",
+  "conversion.markdown": "Markdown",
+  "conversion.txt": "TXT",
+  "conversion.docx": "DOCX",
+  "conversion.faithful": "忠实转换",
+  "conversion.agent": "Agent-ready Markdown",
+  "conversion.smart": "智能结构识别",
+  "conversion.convert": "转换",
+  "conversion.save": "保存结果",
+  "conversion.placeholder": "粘贴文本、Markdown 或打开文档…",
+  "conversion.local": "本地转换，文档内容不会发送到服务。",
+  "conversion.docx_loaded": "已加载 {name}。原生 DOCX 结构将用于 DOCX 导出。",
+  "conversion.doc_loaded": "真实 DOC 文件已通过本地 LibreOffice 转换。",
+  "conversion.converted": "已在本地完成转换。"
 }

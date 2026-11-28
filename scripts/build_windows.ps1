@@ -27,8 +27,12 @@ New-Item 'dist\logs' -ItemType Directory -Force | Out-Null
 Remove-Item build, 'dist\CleanText Studio' -Recurse -Force -ErrorAction SilentlyContinue
 $PyInstallerProcess = Start-Process $Python -ArgumentList @('-m', 'PyInstaller', '--clean', '-y', 'cleantext-studio.spec') -Wait -PassThru -NoNewWindow -RedirectStandardOutput 'dist\logs\pyinstaller.log' -RedirectStandardError 'dist\logs\pyinstaller-error.log'
 if ($PyInstallerProcess.ExitCode -ne 0) { throw 'PyInstaller build failed; see dist/logs/pyinstaller-error.log.' }
+$LicenseProcess = Start-Process $Python -ArgumentList @('scripts/build_runtime_licenses.py', '--output', 'dist\CleanText Studio') -Wait -PassThru -NoNewWindow -RedirectStandardOutput 'dist\logs\license-staging.log' -RedirectStandardError 'dist\logs\license-staging-error.log'
+if ($LicenseProcess.ExitCode -ne 0) { throw 'Runtime license staging failed; release is blocked.' }
 $Executable = 'dist\CleanText Studio\CleanText Studio.exe'
 if (-not (Test-Path $Executable)) { throw 'Packaged executable is missing.' }
+$GplQtAssets = Get-ChildItem 'dist\CleanText Studio' -Recurse -File | Where-Object { $_.FullName -match 'qt6(canvaspainter|coap|graphs|grpc|httpserver|lottie|mqtt|networkauth(orization)?|qmlcompiler|quick3d(physics)?|quicktimeline|virtualkeyboard|waylandcompositor)|qtvirtualkeyboard|virtualkeyboard' }
+if ($GplQtAssets) { throw 'GPL-only Qt module files were found in the desktop bundle.' }
 $Process = Start-Process $Executable -PassThru
 Start-Sleep -Seconds 5
 if ($Process.HasExited) { throw 'Packaged application exited during smoke test.' }
@@ -44,6 +48,8 @@ New-Item $Stage -ItemType Directory -Force | Out-Null
 Copy-Item 'dist\CleanText Studio' "$Stage\CleanText Studio" -Recurse
 Copy-Item LICENSE, README.md "$Stage"
 Copy-Item docs\USER_GUIDE.md "$Stage"
+$PythonLicense = & $Python -c "import sys; from pathlib import Path; print(Path(sys.base_prefix, 'LICENSE.txt'))"
+if (Test-Path $PythonLicense) { Copy-Item $PythonLicense "$Stage\PYTHON_LICENSE.txt" }
 $Zip = "$Release\CleanText-Studio-v$Version-Windows-x64-Portable.zip"
 Remove-Item $Zip -Force -ErrorAction SilentlyContinue
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -69,9 +75,11 @@ if ($Iscc) {
   if ($InnoProcess.ExitCode -ne 0) { throw 'Inno Setup build failed; see dist/logs/inno-setup-error.log.' }
 }
 $env:PYTHONIOENCODING = 'utf-8'
-$Sbom = "$Release\CleanText-Studio-v$Version-SBOM.cdx.json"
-& $Python scripts/build_sbom.py --requirements requirements.lock --pyproject pyproject.toml --output $Sbom
+$Sbom = "$Release\CleanText-Studio-v$Version-Windows-x64-SBOM.cdx.json"
+& $Python scripts/build_sbom.py --requirements requirements.lock --pyproject pyproject.toml --target windows --version $Version --output $Sbom
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Sbom)) { throw 'SBOM generation failed.' }
+& $Python scripts/build_provenance.py --target windows --version $Version --output "$Release\CleanText-Studio-v$Version-Windows-x64-BUILD_MANIFEST.json"
+if ($LASTEXITCODE -ne 0) { throw 'Build provenance generation failed.' }
 Get-ChildItem $Release -File | Where-Object Name -notin @('SHA256SUMS.txt', 'release-notes.md') | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content "$Release\SHA256SUMS.txt"
 Get-Content "$Release\SHA256SUMS.txt" | Set-Content 'dist\logs\checksum.log'
 Copy-Item release-notes.md "$Release\release-notes.md" -Force

@@ -2,9 +2,8 @@ name: Release
 on:
   push:
     tags: ["v*"]
-  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     name: ${{ matrix.name }}
@@ -16,8 +15,8 @@ jobs:
           - name: Windows
             os: windows-latest
             python: "3.12"
-          - name: macOS
-            os: macos-14
+          - name: macOS-arm64
+            os: macos-15
             python: "3.12"
           - name: Linux
             os: ubuntu-latest
@@ -26,6 +25,8 @@ jobs:
       QT_QPA_PLATFORM: offscreen
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with: {python-version: "${{ matrix.python }}", cache: pip}
       - name: Install Linux Qt runtime libraries
@@ -88,6 +89,8 @@ jobs:
           @("Portable.zip", "Setup.exe") | ForEach-Object {
             if (!(Test-Path "dist/release/v$version/CleanText-Studio-v$version-Windows-x64-$_")) { throw "Missing $_" }
           }
+          $gplQtAssets = Get-ChildItem 'dist/CleanText Studio' -Recurse -File | Where-Object { $_.FullName -match 'qt6(canvaspainter|coap|graphs|grpc|httpserver|lottie|mqtt|networkauth(orization)?|qmlcompiler|quick3d(physics)?|quicktimeline|virtualkeyboard|waylandcompositor)|qtvirtualkeyboard|virtualkeyboard' }
+          if ($gplQtAssets) { throw 'GPL-only Qt module files were found in the release bundle.' }
           $process = Start-Process 'dist/CleanText Studio/CleanText Studio.exe' -PassThru
           Start-Sleep -Seconds 5
           if ($process.HasExited) { throw "Packaged application exited unexpectedly" }
@@ -96,36 +99,104 @@ jobs:
         with:
           name: release-${{ matrix.name }}
           path: dist/release/v*/*
+  web:
+    name: Web browser workspace
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24.14.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Verify the release tag
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
+          test "v$(node -p "require('./web/package.json').version")" = "$RELEASE_TAG"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+      - run: npm ci
+        working-directory: web
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: web
+      - run: npm test
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: web
+      - run: npm run e2e
+        working-directory: web
+      - name: Build Web SBOM, source manifest, and offline archive
+        run: |
+          (cd web && npm sbom --sbom-format cyclonedx --omit=dev > dist/SBOM.cdx.json && node scripts/enrich-sbom.mjs dist/SBOM.cdx.json)
+          python scripts/build_provenance.py --target web --version "$(node -p "require('./web/package.json').version")" --output web/dist/BUILD_MANIFEST.json
+          python scripts/package_web.py --version "$(node -p "require('./web/package.json').version")"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-Web
+          path: dist/release/v*/*
   publish:
     name: Publish release assets
-    needs: build
+    needs: [build, web]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Download platform artifacts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p artifacts/windows artifacts/macos artifacts/linux
+          mkdir -p artifacts/windows artifacts/macos artifacts/linux artifacts/web
           gh run download "${{ github.run_id }}" -n release-Windows -D artifacts/windows
-          gh run download "${{ github.run_id }}" -n release-macOS -D artifacts/macos
+          gh run download "${{ github.run_id }}" -n release-macOS-arm64 -D artifacts/macos
           gh run download "${{ github.run_id }}" -n release-Linux -D artifacts/linux
+          gh run download "${{ github.run_id }}" -n release-Web -D artifacts/web
+      - name: Create an inspectable draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "A release already exists for $RELEASE_TAG"
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" --draft --verify-tag --title "CleanText Studio $RELEASE_TAG" --notes-file release-notes.md
       - name: Stage release assets and checksums
         run: |
           set -euo pipefail
-          version="$(python -c 'from pathlib import Path; text=Path("src/cleantext_studio/version.py").read_text(); print(text.split("=",1)[1].strip().strip(chr(34)))')"
           mkdir -p release-assets
-          find artifacts -type f ! -name SHA256SUMS.txt ! -name release-notes.md -exec cp -f {} release-assets/ \;
+          find artifacts -type f -exec cp -t release-assets -- {} +
           cd release-assets
-          for file in *; do
-            sha256sum "$file" > SHA256SUMS.txt.tmp
-            cat SHA256SUMS.txt.tmp >> SHA256SUMS.txt
-          done
-          rm -f SHA256SUMS.txt.tmp
+          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
           ls -la
-          echo "RELEASE_VERSION=${version}" >> "$GITHUB_ENV"
+      - name: Validate build provenance
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          manifests = sorted(Path("release-assets").glob("**/*BUILD_MANIFEST.json"))
+          if not manifests:
+              raise SystemExit("No build manifests were uploaded")
+          for path in manifests:
+              manifest = json.loads(path.read_text(encoding="utf-8"))
+              if manifest["commit"] != os.environ["EXPECTED_COMMIT"] or manifest["tag"] != os.environ["RELEASE_TAG"] or manifest["dirty"]:
+                  raise SystemExit(f"Build provenance does not match this release: {path}")
+          print(f"Verified {len(manifests)} build manifests for {os.environ['RELEASE_TAG']}")
+          PY
       - name: Upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "v${RELEASE_VERSION}" --clobber release-assets/*
+          RELEASE_TAG="${{ github.ref_name }}"
+          gh release upload "$RELEASE_TAG" release-assets/*
+          gh release edit "$RELEASE_TAG" --draft=false --latest
