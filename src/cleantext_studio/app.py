@@ -483,7 +483,7 @@ class MainWindow(QMainWindow):
         sidebar_layout = QVBoxLayout(sidebar)
         sidebar_layout.setContentsMargins(6, 6, 6, 6)
         self.sidebar_toggle = QToolButton()
-        self.sidebar_toggle.setText("\u2630")
+        self.sidebar_toggle.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_TitleBarMenuButton))
         self.sidebar_toggle.setCheckable(True)
         self.sidebar_toggle.setAccessibleName(self.tr("toolbar.collapse_settings"))
         sidebar_layout.addWidget(self.sidebar_toggle)
