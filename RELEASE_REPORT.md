@@ -1,7 +1,6 @@
 # CleanText Studio v2.5.0 Release Report
 
-**Release date:** 2026-11-29  
-**Status:** Released
+**Release date:** 2026-11-29 | **Status:** Released
 
 ## Publication
 
