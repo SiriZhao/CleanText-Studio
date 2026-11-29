@@ -80,6 +80,7 @@ DARK = DesignToken(
 
 def stylesheet(theme: Theme) -> str:
     token = DARK if theme == Theme.DARK else LIGHT
+    sidebar, selected = ("#141a1e", "#294b4b") if theme == Theme.DARK else ("#edf1f3", "#dceeed")
     primary_text = "#142322" if theme == Theme.DARK else "#ffffff"
     arrow = resource_path("assets", "icons", "chevron-down.svg").as_posix()
     check = resource_path("assets", "icons", "check.svg").as_posix()
@@ -110,10 +111,10 @@ def stylesheet(theme: Theme) -> str:
     QTableView::item, QTableWidget::item {{ background:{token.surface}; color:{token.text_primary}; }}
     QHeaderView::section {{ background:{token.surface_alt}; color:{token.text_primary}; border:1px solid {token.border}; padding:4px; }}
     QPlainTextEdit:focus, QLineEdit:focus, QComboBox:focus {{ border:1px solid {token.accent}; }}
-    QPushButton, QToolButton {{ min-height:{token.control_height_medium}px; padding:2px 12px; border:1px solid {token.border}; border-radius:{token.radius_medium}px; background:{token.surface}; }}
+    QPushButton, QToolButton {{ min-height:33px; padding:0 12px; border:1px solid {token.border}; border-radius:{token.radius_medium}px; background:{token.surface}; }}
     QPushButton:hover, QToolButton:hover {{ border-color:{token.border_hover}; background:{token.surface_alt}; }}
     QPushButton:pressed {{ background:{token.accent_pressed}; color:white; }} QPushButton:disabled {{ color:{token.text_disabled}; }}
-    QPushButton#primary {{ color:{primary_text}; background:{token.accent}; border:none; min-height:{token.control_height_large}px; font-weight:600; }} QPushButton#primary:hover {{ background:{token.accent_hover}; }}
+    QPushButton#primary {{ color:{primary_text}; background:{token.accent}; border:none; min-height:35px; font-weight:600; }} QPushButton#primary:hover {{ background:{token.accent_hover}; }} QPushButton#primary:disabled {{ color:{token.text_secondary}; background:{selected}; }}
     QPushButton#danger {{ color:{token.error}; }} QLabel#muted {{ color:{token.text_secondary}; background:transparent; }}
     QLabel, QCheckBox {{ background:transparent; }}
     QComboBox {{ min-height:{token.control_height_medium}px; border:1px solid {token.border}; border-radius:{token.radius_medium}px; padding:0 32px 0 10px; background:{token.surface}; }}
@@ -125,4 +126,59 @@ def stylesheet(theme: Theme) -> str:
     QToolTip {{ color:{token.text_primary}; background:{token.surface_alt}; border:1px solid {token.border}; border-radius:6px; padding:6px; }}
     QToolBar QToolButton {{ min-height:36px; padding:0 12px; font-size:13px; margin-left:6px; }} QToolButton::menu-indicator {{ image:none; width:0; }}
     QScrollBar:vertical {{ width:12px; background:transparent; }} QScrollBar::handle:vertical {{ min-height:30px; background:{token.border}; border-radius:6px; }} QScrollBar::handle:vertical:hover {{ background:{token.border_hover}; }} QScrollBar::add-line, QScrollBar::sub-line {{ height:0; }}
+    QFrame#aboutSurface {{ background:{token.surface}; border:1px solid {token.border}; border-radius:11px; }}
+    QFrame#aboutSection {{ border-top:1px solid {token.border}; }}
+    QFrame#appBar {{ background:{token.surface}; border-bottom:1px solid {token.border}; }}
+    QFrame#workspaceSidebar {{ background:{sidebar}; }}
+    QFrame#workspaceDivider {{ background:{token.border}; }}
+    QLabel#brandTitle {{ font-size:15px; font-weight:700; }}
+    QLabel#versionLabel {{ border-left:1px solid {token.border}; padding-left:9px; }}
+    QLabel#versionLabel, QLabel#paneMeta, QLabel#muted {{ font-size:12px; color:{token.text_secondary}; }}
+    QLabel#pageTitle {{ font-size:19px; font-weight:700; }}
+    QLabel#paneTitle {{ font-size:14px; font-weight:700; }}
+    QLabel#eyebrow {{ font-size:10px; font-weight:700; color:{token.text_secondary}; }}
+    QFrame#workspaceToolbar, QFrame#documentCard, QFrame#rulesPanel {{
+        background:{token.surface}; border:1px solid {token.border}; border-radius:11px;
+    }}
+    QFrame#rulesPanel {{ background:{token.surface_alt}; }}
+    QFrame#paneHead, QWidget#displayModeToolbar {{ border-style:solid; border-width:0; border-bottom:1px solid {token.border}; }}
+    QFrame#paneFooter, QFrame#ruleGroup {{ border-top:1px solid {token.border}; }}
+    QLabel#statusMeta, QStatusBar {{ font-size:11px; color:{token.text_secondary}; }}
+    QWidget#previewContent, QScrollArea#documentPreview {{ background:{token.surface}; }}
+    QScrollArea#settingsScrollView, QScrollArea#settingsScrollView::viewport, QWidget#settingsContent {{ background:{token.surface_alt}; }}
+    QLabel#previewTableHead {{ font-weight:700; background:{token.surface_alt}; }}
+    QPlainTextEdit#documentEditor {{ border:0; border-radius:0; padding:14px; }}
+    QPlainTextEdit#documentEditor:focus {{ border:0; }}
+    QToolButton#workspaceNavigation {{
+        min-height:37px; border:1px solid transparent; border-radius:8px;
+        padding:0 12px; background:transparent; color:{token.text_secondary}; font-weight:600;
+    }}
+    QToolButton#workspaceNavigation:hover {{ background:{token.surface}; color:{token.text_primary}; }}
+    QToolButton#workspaceNavigation:checked {{ background:{selected}; color:{token.accent}; border-color:transparent; }}
+    QToolButton#workspaceIcon {{
+        min-width:28px; max-width:28px; min-height:28px; max-height:28px;
+        border:1px solid transparent; border-radius:8px; padding:0;
+        color:{token.text_secondary}; background:transparent;
+    }}
+    QToolButton#workspaceIcon:hover, QToolButton#ruleDisclosure:hover {{ background:{token.surface}; }}
+    QToolButton#workspaceTool {{ border-radius:8px; min-height:33px; }}
+    QToolButton#workspaceTool:checked {{ border-color:{token.border}; }}
+    QToolButton#ruleDisclosure {{
+        min-height:27px; padding:0 3px; font-size:12px; font-weight:700;
+        border:1px solid transparent; background:transparent; text-align:left;
+    }}
+    QPushButton#workspaceTab {{
+        min-height:35px; padding:0; border:0; border-bottom:2px solid transparent;
+        border-radius:0; background:transparent; font-size:12px; color:{token.text_secondary};
+    }}
+    QPushButton#workspaceTab:hover {{ color:{token.text_primary}; }}
+    QPushButton#workspaceTab:checked {{ color:{token.accent}; border-bottom-color:{token.accent}; font-weight:600; }}
+    QToolButton:focus, QPushButton:focus {{ border-color:{token.accent}; }}
+    QToolButton#workspaceIcon:focus, QToolButton#workspaceNavigation:focus,
+    QToolButton#ruleDisclosure:focus {{ border-color:{token.accent}; }}
+    QLabel#ruleLabel, QLabel#ruleValue {{ font-size:12px; }}
+    QLabel#ruleValue {{ color:{token.text_secondary}; }}
+    QScrollBar::add-page, QScrollBar::sub-page {{ background:transparent; }}
+    QFrame#rulesPanel QComboBox {{ font-size:12px; min-height:28px; }}
+    QComboBox {{ min-height:33px; border-radius:8px; }}
     """

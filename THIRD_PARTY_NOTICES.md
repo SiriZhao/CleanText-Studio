@@ -12,3 +12,7 @@ One runtime package, `webencodings==0.5.1`, has declared `BSD` in its release
 metadata but includes no license text in the wheel or source archive. Desktop
 package generation stops until its exact license variant and text are
 confirmed and included.
+
+The workspace line icons are adapted from Lucide and Feather. See
+[`assets/icons/LUCIDE-LICENSE.txt`](assets/icons/LUCIDE-LICENSE.txt) for the
+distributed ISC and MIT notices.

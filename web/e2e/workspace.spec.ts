@@ -5,7 +5,7 @@ test("converts local instructions to Markdown and downloads DOCX", async ({ page
   const requests: string[] = [];
   page.on("request", (request) => requests.push(request.url()));
   await page.goto("./");
-  await page.getByRole("button", { name: "Document Conversion" }).click();
+  await page.getByRole("button", { name: "File conversion" }).click();
   await page.locator("#sourceText").fill(
     "1. Deployment steps\nUse C:\\Users\\Siri\\project\n中文内容与公式 $x^2 + y^2 = z^2$\n```powershell\nGet-ChildItem C:\\Users\\Siri\\project\n```",
   );
@@ -32,7 +32,7 @@ test("imports generated DOCX and renders untrusted Markdown without executing it
   const sample = await generateDocx("# Imported title\n\nA local paragraph.");
   const buffer = Buffer.from(await sample.blob.arrayBuffer());
   await page.goto("./");
-  await page.getByRole("button", { name: "Document Conversion" }).click();
+  await page.getByRole("button", { name: "File conversion" }).click();
   await page.locator("#fileInput").setInputFiles({
     name: "sample.docx",
     mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -88,4 +88,23 @@ test("persists the desktop sidebar and restores focus after About", async ({ pag
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(about).toBeFocused();
+});
+
+
+test("loads a real sample and follows system appearance changes", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("./");
+  await page.locator("#themePreference").selectOption("system");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Load example" }).click();
+  await expect(page.locator("#sourceText")).toHaveValue(/A clearer way to work/);
+  await page.getByRole("button", { name: "File conversion" }).click();
+  await expect(page.getByRole("heading", { name: "File conversion" })).toBeVisible();
+  await page.getByRole("button", { name: "Convert document" }).click();
+  await expect(page.locator("#preview table")).toBeVisible();
+  await page.locator("#language").selectOption("zh");
+  await expect(page.getByRole("button", { name: "关于与帮助" })).toBeVisible();
+  await expect(page.locator("#preview table")).toBeVisible();
 });

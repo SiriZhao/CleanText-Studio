@@ -27,7 +27,7 @@ if is_windows:
         VarFileInfo([VarStruct('Translation', [2052, 1200])])]
     )''', encoding='utf-8')
 
-datas = collect_data_files('emoji') + collect_data_files('keyring') + [('assets/icon.png', 'assets'), ('assets/icons/*.svg', 'assets/icons'), ('src/cleantext_studio/i18n/translations/*.json', 'cleantext_studio/i18n/translations'), ('src/cleantext_studio/llm/prompts/*.txt', 'cleantext_studio/llm/prompts')]
+datas = collect_data_files('emoji') + collect_data_files('keyring') + [('assets/icon.png', 'assets'), ('assets/icons/*.svg', 'assets/icons'), ('assets/icons/LUCIDE-LICENSE.txt', 'assets/icons'), ('LICENSE', '.'), ('src/cleantext_studio/i18n/translations/*.json', 'cleantext_studio/i18n/translations'), ('src/cleantext_studio/llm/prompts/*.txt', 'cleantext_studio/llm/prompts')]
 hidden_imports = ['PySide6.QtSvg', 'openai', 'anthropic', 'certifi']
 if is_windows:
     hidden_imports.append('keyring.backends.Windows')

@@ -8,31 +8,37 @@
     <title>CleanText Studio · Clean. Convert. Structure.</title>
   </head>
   <body>
+    <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v5h5M8 13h8M8 17h8"/></symbol>
+      <symbol id="i-convert" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    </svg>
     <header class="topbar">
-      <a class="brand" href="./"><img class="brand-logo" src="../assets/icon.png" alt=""><span>CleanText Studio</span></a>
+      <div class="brand"><a href="./"><img class="brand-logo" src="../assets/icon.png" alt=""><strong>CleanText Studio</strong></a><span class="version">v2.5.5</span></div>
       <div class="top-actions">
-        <span class="version">v2.5.5</span>
+        <span class="privacy-pill"><span class="status-dot"></span><span data-i18n="local">Files stay in your browser</span></span>
+        <label for="themePreference" class="appearance-label" data-i18n="appearance">Appearance</label>
         <select id="themePreference" aria-label="Appearance"><option value="system" data-i18n="themeSystem">System</option><option value="light" data-i18n="themeLight">Light</option><option value="dark" data-i18n="themeDark">Dark</option></select>
-        <select id="language" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option></select>
+        <select id="language" aria-label="Language"><option value="en">English</option><option value="zh">????</option></select>
       </div>
     </header>
 
     <div class="workspace-shell">
     <aside class="workspace-sidebar">
-      <button id="sidebarToggle" type="button" aria-expanded="true" aria-controls="workspaceNav" aria-label="Toggle sidebar">&#9707;</button>
-      <nav class="mode-tabs" id="workspaceNav" aria-label="Workspace mode">
-        <button class="mode-tab active" data-mode="clean" type="button" aria-pressed="true"><span aria-hidden="true" class="nav-glyph">&#9636;</span><span class="nav-label" data-i18n="cleanMode">Text Cleaning</span></button>
-        <button class="mode-tab" data-mode="convert" type="button" aria-pressed="false"><span aria-hidden="true" class="nav-glyph">&#8644;</span><span class="nav-label" data-i18n="convertMode">Document Conversion</span></button>
+      <div class="sidebar-head"><span class="eyebrow" data-i18n="workspace">Workspace</span><button id="sidebarToggle" type="button" aria-expanded="true" aria-controls="workspaceNav" aria-label="Toggle sidebar"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></button></div>
+      <nav id="workspaceNav" aria-label="Workspace mode">
+        <button class="mode-tab active" data-mode="clean" type="button" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span class="nav-label" data-i18n="cleanMode">Text cleanup</span></button>
+        <button class="mode-tab" data-mode="convert" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-convert"/></svg><span class="nav-label" data-i18n="convertMode">File conversion</span></button>
       </nav>
-
-      <button id="aboutOpen" type="button" ><span aria-hidden="true" class="nav-glyph">&#9432;</span><span class="nav-label" data-i18n="about">About &amp; help</span></button>
+      <div class="sidebar-bottom"><button id="aboutOpen" type="button"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span class="nav-label" data-i18n="about">About &amp; help</span></button></div>
     </aside>
     <main class="app-shell">
       <section class="workspace-header">
         <div>
-          <h1 data-i18n="title">Clean. Convert. Structure.</h1>
+          <div class="eyebrow"><span data-i18n="workspace">Workspace</span> / <span id="workspaceCrumb">Text cleanup</span></div>
+          <h1 id="workspaceTitle">Text cleanup</h1>
         </div>
-        <div class="privacy-pill"><span class="status-dot"></span><span data-i18n="local">Files stay in your browser</span></div>
       </section>
 
       <nav class="pane-tabs" aria-label="Document panes">
@@ -43,9 +49,9 @@
       <section class="control-strip">
         <label class="dropzone" id="dropzone" for="fileInput">
           <input id="fileInput" type="file" accept=".md,.markdown,.txt,.docx,.doc">
-          <span class="drop-icon">↥</span>
-          <span><strong data-i18n="dropTitle">Drop a document or choose a file</strong><small data-i18n="dropHint">Markdown · TXT · DOCX · DOC (desktop)</small></span>
+          <span data-i18n="dropTitle">Open file</span>
         </label>
+        <button id="sampleButton" class="secondary" type="button" data-i18n="sample">Load example</button>
         <button id="pasteButton" class="secondary" type="button" data-i18n="paste">Paste</button>
         <div class="control-group convert-only">
           <label for="targetFormat" data-i18n="target">Target</label>
@@ -58,33 +64,28 @@
         <button id="runButton" class="primary" type="button" data-i18n="cleanButton">Clean text</button>
       </section>
 
-      <section class="diagnostics" id="diagnostics" aria-live="polite"><span class="diagnostic-icon">✓</span><span id="diagnosticText" data-i18n="ready">Ready for a local document.</span></section>
-
       <section class="panes" id="panes" data-active-pane="source">
         <article class="pane source-pane">
-          <div class="pane-head"><div><span class="pane-kicker" data-i18n="source">SOURCE</span><h2 id="sourceName" data-i18n="untitled">Untitled document</h2></div><span id="sourceMeta" class="meta">0 chars</span></div>
+          <div class="pane-head"><div><span class="pane-kicker" data-i18n="source">SOURCE</span><h2 id="sourceName">Untitled document</h2></div><span class="meta" data-i18n="editable">Editable</span></div>
           <textarea id="sourceText" spellcheck="false" data-i18n-placeholder="sourcePlaceholder" placeholder="Paste text or Markdown here…"></textarea>
+          <div class="pane-footer"><span id="sourceFormat">TXT</span><span id="sourceMeta"></span></div>
         </article>
         <article class="pane result-pane">
           <div class="pane-head"><div><span class="pane-kicker" data-i18n="result">RESULT</span><h2 data-i18n="preview">Rendered preview</h2></div><div class="result-actions"><button id="copyButton" class="secondary" type="button" data-i18n="copy">Copy</button><button id="downloadButton" class="secondary" type="button" data-i18n="download">Download</button></div></div>
           <div class="result-tabs"><button class="result-tab active" data-result="preview" type="button" aria-pressed="true" data-i18n="rendered">Rendered</button><button class="result-tab" data-result="markdown" type="button" aria-pressed="false" data-i18n="markdownSource">Markdown source</button></div>
           <div id="preview" class="preview" tabindex="0"><div class="empty-state"><span class="empty-icon">✦</span><p data-i18n="empty">Your converted document will appear here.</p></div></div>
           <textarea id="resultText" class="result-source" spellcheck="false" readonly></textarea>
+          <div class="pane-footer"><span id="structureStats">—</span><span id="warningStats">0</span></div>
         </article>
       </section>
 
-      <section class="status-grid">
-        <div><span class="status-label" data-i18n="structure">STRUCTURE</span><strong id="structureStats">—</strong></div>
-        <div><span class="status-label" data-i18n="warnings">WARNINGS</span><strong id="warningStats">0</strong></div>
-      </section>
-
-      <footer class="footer"><span>CleanText Studio v2.5.5 · MIT License</span><span><a href="https://github.com/SiriZhao/CleanText-Studio/blob/main/SECURITY.md" target="_blank" rel="noreferrer" data-i18n="security">Privacy & security</a></span></footer>
+      <footer class="footer" id="diagnostics" aria-live="polite"><span class="status-dot"></span><span id="diagnosticText">Ready</span><a href="https://github.com/SiriZhao/CleanText-Studio/blob/main/SECURITY.md" target="_blank" rel="noreferrer" data-i18n="security">Privacy &amp; security</a></footer>
     </main>
     </div>
     <dialog id="aboutDialog" aria-labelledby="aboutTitle">
-      <h2 id="aboutTitle">CleanText Studio</h2>
+      <div class="about-brand"><img class="brand-logo" src="../assets/icon.png" alt=""><h2 id="aboutTitle">CleanText Studio</h2></div>
       <p data-i18n="subtitle"></p>
-      <p data-i18n="quickStart"></p>
+      <section><h3 data-i18n="quickStartTitle">Quick start</h3><p data-i18n="quickStart"></p></section>
       <p>SiriZhao &middot; MIT &middot; v2.5.5</p>
       <a href="https://github.com/SiriZhao/CleanText-Studio">GitHub</a>
       <a href="https://github.com/SiriZhao/CleanText-Studio/releases" data-i18n="downloadDesktop">Download app</a>

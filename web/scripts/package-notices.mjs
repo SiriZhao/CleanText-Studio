@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = join(root, "dist");
 const lock = JSON.parse(await readFile(join(root, "package-lock.json"), "utf8"));
-const notices = [];
+const iconLicense = await readFile(join(root, "..", "assets", "icons", "LUCIDE-LICENSE.txt"), "utf8");
+const notices = ["## Lucide interface icons\n\n" + iconLicense.trimEnd()];
 const inventory = [];
 
 for (const [location, locked] of Object.entries(lock.packages)) {
