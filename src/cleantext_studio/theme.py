@@ -90,6 +90,7 @@ def stylesheet(theme: Theme) -> str:
     QMainWindow, QDialog, QMessageBox {{ background-color:{token.background}; color:{token.text_primary}; }}
     QWidget {{ color:{token.text_primary}; }}
     QToolBar, QStatusBar, QSplitter#mainSplitter {{ background:{token.background}; border:0; }}
+    QSplitter#mainSplitter::handle {{ background:{token.background}; }}
     QStatusBar::item {{ border:0; }}
     QFrame#cardPanel {{ background:{token.surface}; border:1px solid {token.border}; border-radius:{token.radius_large}px; }}
     QWidget#displayModeToolbar {{ background:transparent; border:none; }}

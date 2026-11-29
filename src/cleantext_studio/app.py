@@ -419,6 +419,7 @@ class MainWindow(QMainWindow):
             self.clear_result_button,
         ) = result_buttons
         self.word_tip = QLabel(self.tr("result.word_tip"))
+        self.word_tip.setWordWrap(True)
         self.word_tip.setObjectName("muted")
         ov.addWidget(self.word_tip)
         self.ai_button = QPushButton(self.tr("action.ai"))
@@ -453,6 +454,7 @@ class MainWindow(QMainWindow):
         self.open_folder_button.hide()
         ov.addWidget(self.open_folder_button)
         self.result_meta = QLabel(self.tr("status.result_meta", count=0))
+        self.result_meta.setWordWrap(True)
         self.result_meta.setObjectName("muted")
         ov.addWidget(self.result_meta)
         self.splitter = QSplitter()
@@ -492,7 +494,7 @@ class MainWindow(QMainWindow):
         icons = QStyle.StandardPixmap
         for action, icon in (
             (self.cleanup_action, icons.SP_FileIcon),
-            (self.conversion_action, icons.SP_ArrowRight),
+            (self.conversion_action, icons.SP_DialogOpenButton),
             (self.navigation_ai_action, icons.SP_ComputerIcon),
             (self.settings_action, icons.SP_FileDialogDetailedView),
             (self.about_action, icons.SP_MessageBoxInformation),

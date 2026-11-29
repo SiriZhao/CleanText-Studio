@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.5 (unreleased)
+
+- Refresh the desktop and Web workspace with rounded panels, the project logo and collapsible navigation.
+- Add desktop quick-start guidance and Web About & help.
+- Persist desktop and Web appearance preferences with System, Light and Dark modes.
+- Retain browser-local Markdown, TXT and DOCX conversion. Legacy binary DOC conversion remains desktop-only and requires LibreOffice.
+
 ## 2.5.0 - 2026-11-28
 
 ### Added
