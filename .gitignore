@@ -46,6 +46,7 @@ htmlcov/
 /checks/
 /coverage/
 /coverage.json
+/test-results.xml
 docs/audits/*.xml
 assets/screenshots/_temporary/
 .idea/
