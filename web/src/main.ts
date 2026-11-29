@@ -30,9 +30,14 @@ const copy: Record<"en" | "zh", Record<string, string>> = {
     title: "Clean. Convert. Structure.",
     subtitle: "A private browser workspace for clean text and agent-ready Markdown.",
     local: "Files stay in your browser",
-    cleanMode: "Text Cleaning",
-    convertMode: "Document Conversion",
-    dropTitle: "Drop a document or choose a file",
+    cleanMode: "Text cleanup",
+    convertMode: "File conversion",
+    dropTitle: "Open file",
+    sample: "Load example",
+    workspace: "Workspace",
+    appearance: "Appearance",
+    editable: "Editable",
+    quickStartTitle: "Quick start",
     dropHint: "Markdown · TXT · DOCX · DOC (desktop)",
     paste: "Paste",
     target: "Target",
@@ -49,8 +54,8 @@ const copy: Record<"en" | "zh", Record<string, string>> = {
     preview: "Rendered preview",
     copy: "Copy",
     download: "Download",
-    rendered: "Rendered",
-    markdownSource: "Markdown source",
+    rendered: "Preview",
+    markdownSource: "Text",
     empty: "Your converted document will appear here.",
     structure: "STRUCTURE",
     warnings: "WARNINGS",
@@ -68,6 +73,12 @@ const copy: Record<"en" | "zh", Record<string, string>> = {
     docxOnly: "Legacy .doc files require the desktop app and LibreOffice.",
     cleanNotice: "Browser cleaning covers basic Markdown cleanup. The desktop app provides the complete structured cleaner.",
     toggleTheme: "Toggle theme",
+    about: "About & help",
+    quickStart: "Open or paste a document, choose a mode, then review and download the result.",
+    close: "Close",
+    themeSystem: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
   },
   zh: {
     eyebrow: "本地文档工作台",
@@ -76,8 +87,16 @@ const copy: Record<"en" | "zh", Record<string, string>> = {
     local: "文件只在浏览器本地处理",
     cleanMode: "文本清洗",
     convertMode: "文档转换",
-    dropTitle: "拖放文档或选择文件",
+    dropTitle: "打开文件",
     dropHint: "Markdown · TXT · DOCX · DOC（桌面版）",
+    sample: "加载示例",
+    workspace: "工作区",
+    appearance: "外观",
+    editable: "可编辑",
+    about: "关于与帮助",
+    quickStartTitle: "快速上手",
+    quickStart: "打开或粘贴文档，选择处理模式，再检查并下载结果。",
+    close: "关闭",
     paste: "粘贴",
     target: "目标格式",
     preset: "预设",
@@ -93,8 +112,8 @@ const copy: Record<"en" | "zh", Record<string, string>> = {
     preview: "渲染预览",
     copy: "复制",
     download: "下载",
-    rendered: "渲染视图",
-    markdownSource: "Markdown 源码",
+    rendered: "预览",
+    markdownSource: "文本",
     empty: "转换结果将在这里显示。",
     structure: "结构",
     warnings: "告警",
@@ -112,13 +131,16 @@ const copy: Record<"en" | "zh", Record<string, string>> = {
     docxOnly: "旧版 .doc 文件需要桌面版和 LibreOffice。",
     cleanNotice: "浏览器版提供基础 Markdown 清理。完整结构化清洗请使用桌面版。",
     toggleTheme: "切换主题",
+    themeSystem: "跟随系统",
+    themeLight: "浅色",
+    themeDark: "深色",
   },
 };
 
 const state: WorkspaceState = {
   mode: "clean",
   sourceFormat: "txt",
-  sourceName: "Untitled document",
+  sourceName: "",
   resultFormat: null,
   resultText: "",
   resultBlob: null,
@@ -161,13 +183,18 @@ function applyLanguage(): void {
   document.querySelectorAll<HTMLTextAreaElement>("[data-i18n-placeholder]").forEach((element) => {
     element.placeholder = translate(element.dataset.i18nPlaceholder ?? "");
   });
+  document.documentElement.lang = state.language === "zh" ? "zh-CN" : "en";
+  $("sourceName").textContent = state.sourceName || translate("untitled");
   runButton.textContent = state.mode === "clean" ? translate("cleanButton") : translate("convertButton");
+  const title = translate(state.mode === "convert" ? "convertMode" : "cleanMode");
+  $("workspaceTitle").textContent = title;
+  $("workspaceCrumb").textContent = title;
+  $("themePreference").setAttribute("aria-label", translate("appearance"));
 }
 
 function setDiagnostic(message: string, warning = false): void {
   diagnosticText.textContent = message;
   diagnostics.classList.toggle("warning", warning);
-  diagnostics.querySelector(".diagnostic-icon")!.textContent = warning ? "!" : "✓";
 }
 
 function makeWorker(): Worker {
@@ -244,6 +271,7 @@ async function importFile(file: File): Promise<void> {
   state.resultBlob = null;
   state.warnings = [];
   $("sourceName").textContent = file.name;
+  $("sourceFormat").textContent = (format ?? "txt").toUpperCase();
   $("sourceMeta").textContent = `${(file.size / 1024).toFixed(1)} KB`;
   if (format === "doc") {
     sourceText.value = "";
@@ -414,7 +442,7 @@ function downloadResult(): void {
   });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = `${state.sourceName.replace(/\.[^.]+$/, "")}-converted.${extension}`;
+  link.download = `${(state.sourceName || "document").replace(/\.[^.]+$/, "")}-converted.${extension}`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -464,7 +492,8 @@ $("pasteButton").addEventListener("click", async () => {
     state.sourceFormat = "txt";
     state.sourceName = "Pasted text";
     $("sourceName").textContent = state.sourceName;
-    $("sourceMeta").textContent = `${sourceText.value.length.toLocaleString()} chars`;
+    $("sourceMeta").textContent = `${sourceText.value.length.toLocaleString()} ${state.language === "zh" ? "字符" : "characters"}`;
+    $("sourceFormat").textContent = state.sourceFormat.toUpperCase();
     await renderInputPreview();
     setDiagnostic(translate("ready"));
   } catch {
@@ -472,6 +501,30 @@ $("pasteButton").addEventListener("click", async () => {
   }
 });
 
+$("sampleButton").addEventListener("click", () => {
+  sourceText.value = `# A clearer way to work
+
+Good documents make ideas easier to understand. Preserve the structure, remove distractions, and keep the meaning intact.
+
+## Project overview
+
+This sample shows a reading hierarchy for headings, paragraphs, tables, and formulas.
+
+| Stage | Focus | Status |
+| --- | --- | --- |
+| 01 | Review the source | Ready |
+| 02 | Refine the structure | Next |
+
+$$E = mc^2$$
+
+- Check the headings and lists.
+- Review the document before exporting.`;
+  state.sourceFormat = "md";
+  state.sourceName = "workspace-example.md";
+  $("sourceName").textContent = state.sourceName;
+  sourceText.dispatchEvent(new Event("input"));
+  sourceText.focus();
+});
 runButton.addEventListener("click", () => void run());
 copyButton.addEventListener("click", async () => {
   if (state.resultFormat === "docx") return;
@@ -483,11 +536,18 @@ copyButton.addEventListener("click", async () => {
   }
 });
 $("downloadButton").addEventListener("click", downloadResult);
-$("themeButton").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("cleantext-theme", next); } catch { /* Storage can be disabled. */ }
+const themePreference = $("themePreference") as HTMLSelectElement;
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(): void {
+  document.documentElement.dataset.theme = themePreference.value === "system"
+    ? (systemTheme.matches ? "dark" : "light")
+    : themePreference.value;
+}
+themePreference.addEventListener("change", () => {
+  applyTheme();
+  try { localStorage.setItem("cleantext-theme", themePreference.value); } catch { /* Storage can be disabled. */ }
 });
+systemTheme.addEventListener("change", applyTheme);
 languageSelector.addEventListener("change", () => {
   state.language = languageSelector.value === "zh" ? "zh" : "en";
   applyLanguage();
@@ -505,7 +565,8 @@ sourceText.addEventListener("input", () => {
   state.resultFormat = null;
   state.resultBlob = null;
   copyButton.disabled = true;
-  $("sourceMeta").textContent = `${sourceText.value.length.toLocaleString()} chars`;
+  $("sourceMeta").textContent = `${sourceText.value.length.toLocaleString()} ${state.language === "zh" ? "字符" : "characters"}`;
+  $("sourceFormat").textContent = state.sourceFormat.toUpperCase();
 });
 
 const dropzone = $("dropzone");
@@ -530,8 +591,44 @@ dropzone.addEventListener("drop", (event) => {
 
 try {
   const savedTheme = localStorage.getItem("cleantext-theme");
-  if (savedTheme === "dark" || savedTheme === "light") document.documentElement.dataset.theme = savedTheme;
+  if (savedTheme === "dark" || savedTheme === "light" || savedTheme === "system") themePreference.value = savedTheme;
 } catch { /* Storage can be disabled. */ }
+applyTheme();
 copyButton.disabled = true;
 applyLanguage();
-$("themeButton").setAttribute("aria-label", translate("toggleTheme"));
+
+const sidebarToggle = $("sidebarToggle");
+const compactWorkspace = matchMedia("(max-width: 760px)");
+let desktopSidebarExpanded = true;
+try { desktopSidebarExpanded = localStorage.getItem("cleantext-sidebar") !== "collapsed"; } catch { /* Storage is optional. */ }
+function setSidebar(expanded: boolean): void {
+  document.body.classList.toggle("sidebar-expanded", expanded);
+  sidebarToggle.setAttribute("aria-expanded", String(expanded));
+}
+function resetSidebar(): void { setSidebar(!compactWorkspace.matches && desktopSidebarExpanded); }
+compactWorkspace.addEventListener("change", resetSidebar);
+resetSidebar();
+sidebarToggle.addEventListener("click", () => {
+  const expanded = sidebarToggle.getAttribute("aria-expanded") !== "true";
+  setSidebar(expanded);
+  if (!compactWorkspace.matches) {
+    desktopSidebarExpanded = expanded;
+    try { localStorage.setItem("cleantext-sidebar", expanded ? "expanded" : "collapsed"); } catch { /* Storage is optional. */ }
+  }
+});
+for (const item of document.querySelectorAll<HTMLButtonElement>("#workspaceNav button, #aboutOpen")) {
+  item.addEventListener("click", () => { if (compactWorkspace.matches) setSidebar(false); });
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && compactWorkspace.matches && document.body.classList.contains("sidebar-expanded")) {
+    setSidebar(false);
+    sidebarToggle.focus();
+  }
+});
+const aboutOpen = $("aboutOpen");
+const aboutDialog = $<HTMLDialogElement>("aboutDialog");
+aboutOpen.addEventListener("click", () => {
+  aboutOpen.focus();
+  aboutDialog.showModal();
+});
+aboutDialog.addEventListener("close", () => aboutOpen.focus());

@@ -1,16 +1,24 @@
 from __future__ import annotations
 
 import html
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from contextlib import suppress
 from pathlib import Path
 from typing import cast
 
-from PySide6.QtCore import QSettings, Qt, QThread, Signal
-from PySide6.QtGui import QAction, QCloseEvent, QIcon, QKeySequence
+from PySide6.QtCore import QEvent, QObject, QSettings, QSize, Qt, QThread, QTimer, Signal
+from PySide6.QtGui import (
+    QAction,
+    QCloseEvent,
+    QDragEnterEvent,
+    QDropEvent,
+    QIcon,
+    QKeyEvent,
+    QKeySequence,
+    QResizeEvent,
+)
 from PySide6.QtWidgets import (
     QApplication,
-    QCheckBox,
     QComboBox,
     QDialog,
     QFileDialog,
@@ -28,12 +36,12 @@ from PySide6.QtWidgets import (
     QSplitter,
     QStackedWidget,
     QTableWidget,
-    QToolBar,
     QToolButton,
     QVBoxLayout,
     QWidget,
 )
 
+from cleantext_studio import __version__
 from cleantext_studio.about_dialog import AboutDialog
 from cleantext_studio.ai_dialogs import AIDiffDialog, ProviderDialog, SendConfirmationDialog
 from cleantext_studio.cleaners import clean_text
@@ -73,8 +81,18 @@ from cleantext_studio.models import (
 )
 from cleantext_studio.platform import open_path, resource_path, shortcut_sequence
 from cleantext_studio.system_theme import SystemThemeWatcher
-from cleantext_studio.theme import Theme, stylesheet
-from cleantext_studio.ui.card_panel import CardPanel
+from cleantext_studio.theme import DARK, LIGHT, Theme, stylesheet
+from cleantext_studio.ui.workspace import (
+    DocumentCard,
+    RuleCheck,
+    RuleGroup,
+    RuleSelect,
+    box,
+    icon_button,
+    label,
+    line_icon,
+    row,
+)
 
 
 def _iter_nodes(node: DocumentNode) -> Iterable[DocumentNode]:
@@ -82,17 +100,29 @@ def _iter_nodes(node: DocumentNode) -> Iterable[DocumentNode]:
     for child in node.children:
         yield from _iter_nodes(child)
 
-SAMPLE = """## 一、项目背景
+SAMPLE = """# A clearer way to work
 
----
+Good documents make ideas easier to understand. Preserve the structure, remove distractions, and keep the meaning intact.
 
-✅ 人工智能正在快速发展，
-并逐渐应用于教育、
-医疗和农业等领域。
+## Project overview
 
-- 提高效率
-- 降低成本
-- 改善体验"""
+This sample shows a reading hierarchy for headings, paragraphs, tables, and formulas.
+
+| Stage | Focus | Status |
+| --- | --- | --- |
+| 01 | Review the source | Ready |
+| 02 | Refine the structure | Next |
+
+$$E = mc^2$$
+
+- Check the headings and lists.
+- Review the document before exporting.
+
+> Clarity is a result of considered choices."""
+
+THEMES = (("theme.system", Theme.SYSTEM), ("theme.light", Theme.LIGHT), ("theme.dark", Theme.DARK))
+PRESETS = tuple((f"preset.{name}", name) for name in ("light", "standard", "deep", "markdown", "linebreak", "custom"))
+RESULT_VIEWS = (("workspace.text", "text"), ("workspace.preview", "preview"), ("result.structure", "structure"))
 
 
 class CleanWorker(QThread):
@@ -154,338 +184,593 @@ class MainWindow(QMainWindow):
         self.theme_watcher.start()
         self.setWindowTitle(self.tr("app.title"))
         self.resize(1440, 900)
-        self.setMinimumSize(1100, 700)
+        self.setMinimumSize(560, 480)
         icon = resource_path("assets", "icon.png")
         if icon.exists():
             self.setWindowIcon(QIcon(str(icon)))
-        self._global_toolbar()
         self._build_ui()
         self._shortcuts()
         QApplication.instance().setLayoutDirection(self.i18n.direction())  # type: ignore[union-attr]
         QApplication.instance().setFont(FontManager(locale=self.i18n.active).application_font())  # type: ignore[union-attr]
         self.apply_theme(self.theme_preference)
-        saved = self.settings_store.value("splitter_sizes")
+        saved = self.settings_store.value("workspace_document_sizes_v2")
         self.splitter.setSizes(
-            [int(x) for x in saved] if isinstance(saved, list) else [520, 290, 520]
+            [int(x) for x in saved] if isinstance(saved, list) else [470, 470, 240]
         )
         self.statusBar().showMessage(self.tr("status.ready"))
 
     def tr(self, key: str, /, **values: object) -> str:  # type: ignore[override]
         return self.i18n.tr(key, **values)
 
-    def _global_toolbar(self) -> None:
-        bar = QToolBar("global")
-        bar.setMovable(False)
-        self.addToolBar(bar)
-        self.brand_label = QLabel("  " + self.tr("brand.title") + "  ")
-        self.brand_label.setStyleSheet("font-size:16px;font-weight:600")
-        self.file_label = QLabel(self.tr("file.untitled"))
-        self.file_label.setObjectName("muted")
-        self.dirty_label = QLabel("")
-        bar.addWidget(self.brand_label)
-        bar.addSeparator()
-        bar.addWidget(self.file_label)
-        bar.addWidget(self.dirty_label)
-        spacer = QWidget()
-        spacer.setSizePolicy(
-            spacer.sizePolicy().Policy.Expanding, spacer.sizePolicy().Policy.Preferred
-        )
-        bar.addWidget(spacer)
-        self.theme_button = QToolButton()
-        self.theme_button.setText(self.tr("toolbar.theme"))
-        self.theme_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        menu = QMenu(self.theme_button)
-        self.theme_actions = {}
-        for theme, key in (
-            (Theme.SYSTEM, "theme.system"),
-            (Theme.LIGHT, "theme.light"),
-            (Theme.DARK, "theme.dark"),
-        ):
-            action = menu.addAction(self.tr(key))
-            action.setData(key)
-            action.setCheckable(True)
-            action.triggered.connect(
-                lambda checked=False, selected=theme: self.set_theme_preference(selected)
-            )
-            self.theme_actions[theme] = action
-        self.theme_button.setMenu(menu)
-        bar.addWidget(self.theme_button)
-        self.collapse_action = bar.addAction(self.tr("toolbar.collapse_settings"), self.toggle_settings_panel)
-        self.settings_action = bar.addAction(self.tr("toolbar.settings"), self.show_settings)
-        self.help_action = bar.addAction(self.tr("toolbar.help"), self.show_help)
-        self.about_action = bar.addAction(self.tr("toolbar.about"), self.about)
-        self.conversion_action = bar.addAction(self.tr("conversion.title"), self.show_conversion)
+    def _local_label(self, role: str, key: str) -> QLabel:
+        widget = label(role)
+        self._workspace_copy.append((widget.setText, key))
+        return widget
 
-    def _panel(self, title: str) -> tuple[QFrame, QVBoxLayout, QLabel]:
-        panel = CardPanel()
-        layout = panel.content_layout
-        heading = QLabel(title)
-        heading.setObjectName("panelTitle")
-        heading.setStyleSheet("font-size:16px;font-weight:600")
-        layout.addWidget(heading)
-        return panel, layout, heading
+    def _workspace_action(self, key: str, callback: Callable[[], None], *, tip: str | None = None, icon: str | None = None) -> QAction:
+        action = QAction(self)
+        action.triggered.connect(callback)
+        self._workspace_copy.append((lambda text: action.setText(text.replace("&", "&&")), key))
+        if tip:
+            self._workspace_copy.append((action.setToolTip, tip))
+        if icon:
+            self._workspace_icons.append((action, icon))
+        return action
 
-    def _buttons(
-        self,
-        layout: QVBoxLayout,
-        items: list[tuple[str, object, str]],
-        *,
-        columns: int | None = None,
-    ) -> list[QPushButton]:
-        rows: list[QHBoxLayout] = []
-        row = QHBoxLayout()
-        rows.append(row)
-        buttons = []
-        for index, (text, callback, tip) in enumerate(items):
-            if columns and index and index % columns == 0:
-                row = QHBoxLayout()
-                rows.append(row)
-            button = QPushButton(text)
+    def _tool(self, key: str, *, icon: str | None = None, menu: QMenu | None = None, callback: Callable[[], None] | None = None, text: bool = False) -> QToolButton:
+        button = icon_button()
+        if text:
+            button.setObjectName("workspaceTool")
+            button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+            self._workspace_copy.append((button.setText, key))
+        self._workspace_copy.extend(((button.setAccessibleName, key), (button.setToolTip, key)))
+        if icon:
+            self._workspace_icons.append((button, icon))
+        if menu is not None:
+            button.setMenu(menu)
+            button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        if callback is not None:
             button.clicked.connect(callback)
-            button.setToolTip(tip)
-            row.addWidget(button)
-            buttons.append(button)
-        for button_row in rows:
-            layout.addLayout(button_row)
-        return buttons
+        return button
+
+    def _app_bar(self) -> QFrame:
+        bar = QFrame()
+        bar.setObjectName("appBar")
+        bar.setFixedHeight(54)
+        layout = row(bar, (16, 0, 16, 0), 9)
+        logo = QLabel()
+        logo.setPixmap(self.windowIcon().pixmap(QSize(30, 30), self.devicePixelRatioF()))
+        layout.addWidget(logo)
+        layout.addWidget(self._local_label("brandTitle", "brand.title"))
+        self.version_label = label("versionLabel")
+        self.version_label.setText(f"v{__version__}")
+        layout.addWidget(self.version_label)
+        layout.addStretch()
+        self.local_dot = QLabel()
+        layout.addWidget(self.local_dot)
+        self.local_workspace = self._local_label("muted", "workspace.local")
+        layout.addWidget(self.local_workspace)
+        self.appearance_label = self._local_label("muted", "workspace.appearance")
+        layout.addWidget(self.appearance_label)
+        self.theme_selector = QComboBox()
+        self.theme_selector.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+        self.theme_selector.setMaximumWidth(170)
+        self._workspace_copy.append((self.theme_selector.setAccessibleName, "workspace.appearance"))
+        for key, value in THEMES:
+            self.theme_selector.addItem(self.tr(key), str(value))
+        self.theme_selector.currentIndexChanged.connect(
+            lambda: self.set_theme_preference(Theme(self.theme_selector.currentData()))
+        )
+        layout.addWidget(self.theme_selector)
+        return bar
 
     def _build_ui(self) -> None:
-        left, lv, self.source_heading = self._panel(self.tr("panel.source"))
-        self.source_buttons = self._buttons(
-            lv,
-            [
-                (self.tr("action.new"), self.new, self.tr("tip.new")),
-                (self.tr("action.open"), self.open, self.tr("tip.open")),
-                (self.tr("action.paste"), self.paste_source, self.tr("tip.paste")),
-                (self.tr("action.sample"), self.load_sample, self.tr("tip.sample")),
-                (self.tr("action.clear"), self.clear_source, self.tr("tip.clear")),
-            ],
-        )
-        self.source_buttons[-1].setObjectName("danger")
-        self.input = QPlainTextEdit()
-        self.input.setPlaceholderText(self.tr("placeholder.source"))
-        lv.addWidget(self.input)
-        self.source_meta = QLabel(self.tr("status.source_meta", count=0, paragraphs=0, encoding="UTF-8"))
-        self.source_meta.setObjectName("muted")
-        lv.addWidget(self.source_meta)
-        middle, mv, self.settings_heading = self._panel(self.tr("panel.settings"))
-        self.settings_panel = middle
+        self._workspace_copy: list[tuple[Callable[[str], None], str]] = []
+        self._workspace_icons: list[tuple[QAction | QToolButton, str]] = []
+        root = QWidget()
+        shell_layout = box(root, (0, 0, 0, 0), 0)
+        shell_layout.addWidget(self._app_bar())
+        self.workspace_shell = QWidget()
+        self.workspace_layout = row(self.workspace_shell, (0, 0, 0, 0), 0)
+        self._build_sidebar()
+        self.workspace_layout.addWidget(self.workspace_sidebar)
+        workspace = QWidget()
+        self.workspace_layout.addWidget(workspace, 1)
+        self.workspace_body = box(workspace, (12, 0, 12, 0), 0)
+        self.workspace_panel = workspace
+        self.workspace_body.addWidget(self._workspace_heading())
+        self.workspace_body.addWidget(self._processing_toolbar())
+        self.workspace_body.addSpacing(9)
+        self.workspace_body.addWidget(self._pane_selector())
+        self.splitter = QSplitter()
+        self.splitter.setObjectName("mainSplitter")
+        self.splitter.setHandleWidth(9)
+        self.source_card = self._source_card()
+        self.result_card = self._result_card()
+        self.settings_panel = self._rules_panel()
+        for card in (self.source_card, self.result_card, self.settings_panel):
+            self.splitter.addWidget(card)
+        self.splitter.setChildrenCollapsible(False)
+        for index in (0, 1):
+            self.splitter.setStretchFactor(index, 1)
+        self.workspace_body.addWidget(self.splitter, 1)
+        self.rules_overlay_on = False
+        self.statusBar().setSizeGripEnabled(False)
+        self.statusBar().setFixedHeight(30)
+        self.encoding_label = label("statusMeta")
+        self.statusBar().addPermanentWidget(self.encoding_label, 0)
+        self.statusBar().setContentsMargins(12, 0, 12, 0)
+        shell_layout.addWidget(self.workspace_shell, 1)
+        self.setCentralWidget(root)
+        self.input.textChanged.connect(self._source_changed)
+        self.output.textChanged.connect(self._result_changed)
+        self.preset.currentIndexChanged.connect(self._preset_changed)
+        self._set_result_actions(False)
+        self._language_changed(self.i18n.active)
+        self._render_sidebar()
+
+    def _build_sidebar(self) -> None:
+        sidebar = self.workspace_sidebar = QFrame(self.workspace_shell)
+        sidebar.setObjectName("workspaceSidebar")
+        layout = box(sidebar, (8, 12, 8, 12), 3)
+        header = QWidget()
+        header_row = row(header, (0, 0, 0, 0), 0)
+        self.side_label = self._local_label("eyebrow", "workspace.title")
+        self.side_label.setIndent(10)
+        header_row.addWidget(self.side_label, 1)
+        self.sidebar_toggle = icon_button()
+        self._workspace_icons.append((self.sidebar_toggle, "panel"))
+        self.sidebar_toggle.setCheckable(True)
+        header_row.addWidget(self.sidebar_toggle, alignment=Qt.AlignmentFlag.AlignHCenter)
+        layout.addWidget(header)
+        layout.addSpacing(5)
+        self.sidebar_buttons = []
+        self.cleanup_action = self._workspace_action("workspace.cleanup", self._focus_source, icon="file")
+        self.cleanup_action.setCheckable(True)
+        self.cleanup_action.setChecked(True)
+        self.conversion_action = self._workspace_action("workspace.conversion", self.show_conversion, icon="convert")
+        self.navigation_ai_action = self._workspace_action("workspace.refine", self.show_ai_workspace, icon="refine")
+        self.settings_action = self._workspace_action("toolbar.settings", self._open_settings, icon="rules")
+        self.about_action = self._workspace_action("workspace.about", self.about, icon="info")
+        for action in (self.cleanup_action, self.conversion_action, self.navigation_ai_action, self.settings_action, self.about_action):
+            if action is self.about_action:
+                layout.addStretch()
+                divider = QFrame()
+                divider.setObjectName("workspaceDivider")
+                divider.setFixedHeight(1)
+                layout.addWidget(divider)
+                layout.addSpacing(5)
+            button = icon_button()
+            button.setObjectName("workspaceNavigation")
+            button.setDefaultAction(action)
+            action.setCheckable(True)
+            button.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+            layout.addWidget(button)
+            self.sidebar_buttons.append(button)
+        self.desktop_sidebar_expanded = str(self.settings_store.value("workspace_sidebar", "true")).lower() == "true"
+        self.sidebar_compact = False
+        self.sidebar_toggle.setChecked(self.desktop_sidebar_expanded)
+        self.sidebar_toggle.toggled.connect(self._set_sidebar_expanded)
+
+    def _workspace_heading(self) -> QWidget:
+        header = QWidget()
+        header.setMinimumHeight(66)
+        layout = row(header, (3, 6, 3, 6), 12)
+        title = QWidget()
+        title_column = box(title, (0, 0, 0, 0), 3)
+        self.breadcrumb = self._local_label("eyebrow", "workspace.breadcrumb")
+        title_column.addWidget(self.breadcrumb)
+        title_column.addWidget(self._local_label("pageTitle", "workspace.cleanup"))
+        layout.addWidget(title, 1)
+        self.rules_toggle = self._tool("workspace.rules", icon="rules", callback=self.toggle_settings_panel, text=True)
+        self.rules_toggle.setCheckable(True)
+        self.rules_toggle.setChecked(True)
+        layout.addWidget(self.rules_toggle)
+        return header
+
+    def _processing_toolbar(self) -> QFrame:
+        toolbar = QFrame()
+        toolbar.setObjectName("workspaceToolbar")
+        layout = row(toolbar, (8, 8, 8, 8), 9)
+        sample = QPushButton()
+        self._workspace_copy.append((sample.setText, "workspace.example"))
+        sample.clicked.connect(self.load_sample)
+        layout.addWidget(sample)
+        self.preset_label = self._local_label("muted", "workspace.preset")
+        layout.addWidget(self.preset_label)
         self.preset = QComboBox()
-        for key, value in (("preset.light", "light"), ("preset.standard", "standard"), ("preset.deep", "deep"), ("preset.markdown", "markdown"), ("preset.linebreak", "linebreak"), ("preset.custom", "custom")):
+        self._workspace_copy.append((self.preset.setAccessibleName, "workspace.preset"))
+        for key, value in PRESETS:
             self.preset.addItem(self.tr(key), value)
         self.preset.setCurrentIndex(1)
-        self.preset_label = QLabel(self.tr("preset.label"))
-        mv.addWidget(self.preset_label)
-        mv.addWidget(self.preset)
-        rules = QWidget()
-        rules.setObjectName("settingsContent")
-        rv = QVBoxLayout(rules)
-        self.remove_markdown = QCheckBox(self.tr("option.remove_markdown"))
-        self.remove_markdown.setChecked(True)
-        self.remove_emoji = QCheckBox(self.tr("option.remove_emoji"))
-        self.remove_emoji.setChecked(True)
-        self.clean_instructional = QCheckBox(self.tr("option.instructional"))
-        self.clean_instructional.setChecked(False)
-        self.link_mode = QComboBox()
-        for key, value in (("link.text", LinkMode.TEXT_ONLY), ("link.url", LinkMode.TEXT_AND_URL), ("link.markdown", LinkMode.KEEP_MARKDOWN)):
-            self.link_mode.addItem(self.tr(key), value)
-        self.url_mode = QComboBox()
-        for key, value in (("url.keep", IndependentURLMode.PRESERVE), ("url.merge", IndependentURLMode.MERGE_PREVIOUS), ("url.delete", IndependentURLMode.DELETE_TUTORIAL)):
-            self.url_mode.addItem(self.tr(key), value)
-        self.paragraph_mode = QComboBox()
-        for key, value in (("paragraph.compact", ParagraphBreakMode.COMPACT), ("paragraph.smart", ParagraphBreakMode.SMART_SECTIONS), ("paragraph.preserve", ParagraphBreakMode.PRESERVE_ALL)):
-            self.paragraph_mode.addItem(self.tr(key), value)
-        self.paragraph_mode.setCurrentIndex(1)
-        self.list_mode = QComboBox()
-        for key, value in (("list.keep", ListMode.KEEP), ("list.remove", ListMode.REMOVE_MARKERS), ("list.natural", ListMode.NATURAL_PARAGRAPH)):
-            self.list_mode.addItem(self.tr(key), value)
-        self.detect_math = QCheckBox(self.tr("option.detect_math"))
-        self.detect_math.setChecked(True)
-        self.detect_math.setToolTip(self.tr("tip.detect_math"))
-        self.protect_math = QCheckBox(self.tr("option.protect_math"))
-        self.protect_math.setChecked(True)
-        self.protect_math.setToolTip(self.tr("tip.protect_math"))
-        self.normalize_math = QCheckBox(self.tr("option.normalize_math"))
-        self.normalize_math.setChecked(True)
-        self.normalize_math.setToolTip(self.tr("tip.normalize_math"))
-        self.repair_math = QCheckBox(self.tr("option.repair_math"))
-        self.repair_math.setChecked(True)
-        self.repair_math.setToolTip(self.tr("tip.repair_math"))
-        self.preserve_equation_numbers = QCheckBox(self.tr("option.equation_numbers"))
-        self.preserve_equation_numbers.setChecked(True)
-        self.word_math_omml = QCheckBox(self.tr("option.word_omml"))
-        self.word_math_omml.setChecked(True)
-        self.word_math_omml.setToolTip(self.tr("tip.word_omml"))
-        self.math_output_mode = QComboBox()
-        for key, value in (("math.preserve", MathOutputMode.PRESERVE), ("math.latex", MathOutputMode.LATEX), ("math.unicode", MathOutputMode.UNICODE)):
-            self.math_output_mode.addItem(self.tr(key), value)
-        self.math_output_mode.setToolTip(self.tr("tip.math_output"))
-        self.group_basic = QLabel(self.tr("group.basic"))
-        self.group_links = QLabel(self.tr("group.links"))
-        self.group_url = QLabel(self.tr("group.url"))
-        self.group_paragraph = QLabel(self.tr("group.paragraph"))
-        self.group_list = QLabel(self.tr("group.list"))
-        self.group_math = QLabel(self.tr("group.math"))
-        self.group_math_output = QLabel(self.tr("group.math_output"))
-        settings_widgets = (
-            self.group_basic,
-            self.remove_markdown,
-            self.remove_emoji,
-            self.clean_instructional,
-            self.group_links,
-            self.link_mode,
-            self.group_url,
-            self.url_mode,
-            self.group_paragraph,
-            self.paragraph_mode,
-            self.group_list,
-            self.list_mode,
-            self.group_math,
-            self.detect_math,
-            self.protect_math,
-            self.normalize_math,
-            self.repair_math,
-            self.preserve_equation_numbers,
-            self.word_math_omml,
-            self.group_math_output,
-            self.math_output_mode,
-        )
-        rules.setMinimumWidth(0)
-        for widget in settings_widgets:
-            widget.setMinimumWidth(0)
-            if isinstance(widget, QCheckBox):
-                widget.setSizePolicy(
-                    QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred
-                )
-            elif isinstance(widget, QComboBox):
-                widget.setSizePolicy(
-                    QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred
-                )
-            rv.addWidget(widget)
-        rv.addStretch()
-        scroll = QScrollArea()
-        scroll.setObjectName("settingsScrollView")
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.settings_scroll = scroll
-        scroll.setWidget(rules)
-        mv.addWidget(scroll)
-        self.rule_count = QLabel(self.tr("status.rules", count=8))
-        self.rule_count.setObjectName("ruleCount")
-        self.rule_count.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        mv.addWidget(self.rule_count)
-        self.clean_button = QPushButton(self.tr("action.clean"))
+        self.preset.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.preset.setMinimumContentsLength(16)
+        self.preset.setMaximumWidth(220)
+        layout.addWidget(self.preset)
+        layout.addStretch()
+        self.clean_button = QPushButton()
         self.clean_button.setObjectName("primary")
         self.clean_button.setEnabled(False)
         self.clean_button.clicked.connect(self.start_clean)
-        mv.addWidget(self.clean_button)
-        right, ov, self.result_heading = self._panel(self.tr("panel.result"))
-        mode_row = QHBoxLayout()
+        layout.addWidget(self.clean_button)
+        return toolbar
+
+    def _pane_selector(self) -> QWidget:
+        self.pane_selector = QWidget()
+        layout = row(self.pane_selector, (8, 0, 8, 5), 20)
+        self.pane_buttons = []
+        self.showing_result = False
+        for result, key in ((False, "workspace.source"), (True, "workspace.result")):
+            button = QPushButton()
+            button.setObjectName("workspaceTab")
+            button.setCheckable(True)
+            self._workspace_copy.append((button.setText, key))
+            button.clicked.connect(lambda _checked, selected=result: self._select_pane(selected))
+            layout.addWidget(button)
+            self.pane_buttons.append(button)
+        layout.addStretch()
+        self.pane_selector.hide()
+        return self.pane_selector
+
+    def _select_pane(self, result: bool) -> None:
+        self.showing_result = result
+        self.pane_buttons[0].setChecked(not result)
+        self.pane_buttons[1].setChecked(result)
+        self.source_card.setVisible(not self.sidebar_compact or not result)
+        self.result_card.setVisible(not self.sidebar_compact or result)
+
+    def _source_card(self) -> DocumentCard:
+        card = DocumentCard()
+        self._workspace_copy.append((card.eyebrow.setText, "workspace.source"))
+        self.file_label = card.heading
+        self.file_label.setMaximumHeight(42)
+        self.dirty_label = self._local_label("paneMeta", "workspace.editable")
+        card.header.addWidget(self.dirty_label)
+        menu = QMenu(card)
+        for key, handler in (("action.new", self.new), ("action.open", self.open), ("action.paste", self.paste_source), ("action.clear", self.clear_source)):
+            menu.addAction(self._workspace_action(key, handler))
+        card.header.addWidget(self._tool("workspace.source_actions", icon="more", menu=menu))
+        self.input = QPlainTextEdit()
+        self.input.setObjectName("documentEditor")
+        self.input.setAcceptDrops(False)
+        self.setAcceptDrops(True)
+        self._workspace_copy.extend(((self.input.setPlaceholderText, "placeholder.source"), (self.input.setAccessibleName, "panel.source")))
+        card.content.addWidget(self.input, 1)
+        self.source_format_label = label("statusMeta")
+        self.source_meta = label("statusMeta")
+        card.footer_row.addWidget(self.source_format_label)
+        card.footer_row.addStretch()
+        card.footer_row.addWidget(self.source_meta)
+        card.content.addWidget(card.footer)
+        return card
+
+    def _result_card(self) -> DocumentCard:
+        card = DocumentCard()
+        self._workspace_copy.extend(((card.eyebrow.setText, "workspace.result"), (card.heading.setText, "workspace.document_preview")))
+        exports = QMenu(card)
+        self.word_button = self._workspace_action("action.export_word", self.save_word, tip="tip.export_word")
+        self.txt_button = self._workspace_action("action.export_txt", self.save_txt)
+        exports.addAction(self.word_button)
+        exports.addAction(self.txt_button)
+        self.export_tool = self._tool("workspace.export", icon="download", menu=exports)
+        self.copy_button = self._tool("action.copy", icon="copy", callback=self.copy_result)
+        more = QMenu(card)
+        for key, handler in (("action.undo", self.undo_result), ("action.restore", self.restore_result), ("action.clear", self.clear_result), ("result.structure", self._show_structure)):
+            more.addAction(self._workspace_action(key, handler))
+        self.ai_button = self._workspace_action("action.ai", self.start_ai_optimization, tip="tip.ai")
+        more.addAction(self.ai_button)
+        self.open_folder_button = QAction(self)
+        self._workspace_copy.append((self.open_folder_button.setText, "action.open_folder"))
+        self.open_folder_button.setVisible(False)
+        more.addAction(self.open_folder_button)
+        for widget in (self.copy_button, self.export_tool, self._tool("workspace.result_actions", icon="more", menu=more)):
+            card.header.addWidget(widget)
         mode_container = QWidget()
         mode_container.setObjectName("displayModeToolbar")
-        mode_container.setLayout(mode_row)
-        self.result_mode_label = QLabel(self.tr("result.mode"))
-        mode_row.addWidget(self.result_mode_label)
-        self.result_mode = QComboBox()
-        self.result_mode.addItem(self.tr("result.text"), "text")
-        self.result_mode.addItem(self.tr("result.preview"), "preview")
-        self.result_mode.addItem(self.tr("result.structure"), "structure")
-        mode_row.addWidget(self.result_mode)
+        mode_row = row(mode_container, (16, 0, 16, 0), 20)
+        self.result_tabs = []
+        for index in (1, 0, 2):
+            button = QPushButton()
+            button.setObjectName("workspaceTab")
+            button.setCheckable(True)
+            self._workspace_copy.append((button.setText, RESULT_VIEWS[index][0]))
+            button.clicked.connect(lambda _checked, view=index: self._select_result_view(view))
+            if index == 2:
+                button.hide()
+            mode_row.addWidget(button)
+            self.result_tabs.append((button, index))
         mode_row.addStretch()
-        ov.addWidget(mode_container)
-        result_buttons = self._buttons(
-            ov,
-            [
-                (self.tr("action.export_word"), self.save_word, self.tr("tip.export_word")),
-                (self.tr("action.copy"), self.copy_result, self.tr("tip.copy")),
-                (self.tr("action.export_txt"), self.save_txt, "Ctrl+Shift+T"),
-                (self.tr("action.undo"), self.undo_result, "Ctrl+Z"),
-                (self.tr("action.restore"), self.restore_result, self.tr("action.restore")),
-                (self.tr("action.clear"), self.clear_result, self.tr("tip.clear")),
-            ],
-            columns=3,
-        )
-        (
-            self.word_button,
-            self.copy_button,
-            self.txt_button,
-            self.undo_button,
-            self.restore_button,
-            self.clear_result_button,
-        ) = result_buttons
-        self.word_tip = QLabel(self.tr("result.word_tip"))
-        self.word_tip.setObjectName("muted")
-        ov.addWidget(self.word_tip)
-        self.ai_button = QPushButton(self.tr("action.ai"))
-        self.ai_button.setToolTip(self.tr("tip.ai"))
-        self.ai_button.clicked.connect(self.start_ai_optimization)
-        ov.addWidget(self.ai_button)
+        card.content.addWidget(mode_container)
+        self.result_mode = QComboBox(card)
+        self.result_mode.hide()
+        for key, value in RESULT_VIEWS:
+            self.result_mode.addItem(self.tr(key), value)
         self.output = QPlainTextEdit()
-        self.output.setPlaceholderText(self.tr("placeholder.result"))
+        self.output.setObjectName("documentEditor")
+        self._workspace_copy.extend(((self.output.setPlaceholderText, "placeholder.result"), (self.output.setAccessibleName, "panel.result")))
         self.preview_container = QWidget()
         self.preview_container.setObjectName("previewContent")
-        self.preview_layout = QVBoxLayout(self.preview_container)
+        self.preview_layout = box(self.preview_container, (32, 24, 32, 18), 12)
+        self.preview_empty = self._local_label("muted", "placeholder.result")
+        self.preview_empty.setWordWrap(True)
+        self.preview_layout.addWidget(self.preview_empty)
         self.preview_layout.addStretch()
         self.preview = QScrollArea()
+        self.preview.setObjectName("documentPreview")
         self.preview.setWidgetResizable(True)
         self.preview.setWidget(self.preview_container)
         self.structure_output = QPlainTextEdit()
+        self.structure_output.setObjectName("documentEditor")
         self.structure_output.setReadOnly(True)
         self.result_stack = QStackedWidget()
-        self.result_stack.addWidget(self.output)
-        self.result_stack.addWidget(self.preview)
-        self.result_stack.addWidget(self.structure_output)
-        ov.addWidget(self.result_stack)
-        self.result_notice = QLabel(self.tr("status.not_cleaned"))
-        self.result_notice.setObjectName("muted")
-        self.result_notice.setWordWrap(True)
-        ov.addWidget(self.result_notice)
-        self.residual_button = QPushButton(self.tr("action.view_residuals"))
-        self.residual_button.clicked.connect(self.show_residuals)
+        for pane in (self.output, self.preview, self.structure_output):
+            self.result_stack.addWidget(pane)
+        self.result_mode.currentIndexChanged.connect(self._select_result_view)
+        self.result_mode.setCurrentIndex(1)
+        card.content.addWidget(self.result_stack, 1)
+        self.result_notice = label("statusMeta")
+        self.result_notice.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        card.footer_row.addWidget(self.result_notice, 1)
+        self.residual_button = self._tool("action.view_residuals", icon="info", callback=self.show_residuals)
+        self._workspace_copy.append((self.residual_button.setText, "action.view_residuals"))
         self.residual_button.hide()
-        ov.addWidget(self.residual_button)
-        self.open_folder_button = QPushButton(self.tr("action.open_folder"))
-        self.open_folder_button.hide()
-        ov.addWidget(self.open_folder_button)
-        self.result_meta = QLabel(self.tr("status.result_meta", count=0))
-        self.result_meta.setObjectName("muted")
-        ov.addWidget(self.result_meta)
-        self.splitter = QSplitter()
-        self.splitter.setObjectName("mainSplitter")
-        self.splitter.addWidget(left)
-        self.splitter.addWidget(middle)
-        self.splitter.addWidget(right)
-        self.splitter.setChildrenCollapsible(False)
-        self.splitter.setStretchFactor(0, 4)
-        self.splitter.setStretchFactor(1, 2)
-        self.splitter.setStretchFactor(2, 4)
-        left.setMinimumWidth(360)
-        middle.setMinimumWidth(270)
-        right.setMinimumWidth(360)
-        self.setCentralWidget(self.splitter)
-        self.input.textChanged.connect(self._source_changed)
-        self.output.textChanged.connect(self._result_changed)
-        self.result_mode.currentIndexChanged.connect(self.result_stack.setCurrentIndex)
-        self.preset.currentIndexChanged.connect(lambda _index: self._preset_changed())
-        for control in (
-            self.remove_markdown,
-            self.remove_emoji,
-            self.clean_instructional,
-            self.detect_math,
-            self.protect_math,
-            self.normalize_math,
-            self.repair_math,
-            self.preserve_equation_numbers,
-            self.word_math_omml,
-        ):
-            control.toggled.connect(self._customized)
-        self.paragraph_mode.currentIndexChanged.connect(self._customized)
-        self.list_mode.currentIndexChanged.connect(self._customized)
-        self.link_mode.currentIndexChanged.connect(self._customized)
-        self.url_mode.currentIndexChanged.connect(self._customized)
-        self.math_output_mode.currentIndexChanged.connect(self._customized)
-        self._set_result_actions(False)
+        card.footer_row.addWidget(self.residual_button)
+        self.result_meta = label("statusMeta")
+        card.footer_row.addWidget(self.result_meta)
+        card.content.addWidget(card.footer)
+        return card
+
+    def _select_result_view(self, index: int) -> None:
+        if self.result_mode.currentIndex() != index:
+            self.result_mode.setCurrentIndex(index)
+            return
+        self.result_stack.setCurrentIndex(index)
+        for button, view in self.result_tabs:
+            button.setChecked(view == index)
+            if view == 2:
+                button.setVisible(index == 2)
+
+    def _show_structure(self) -> None:
+        self._select_result_view(2)
+
+    def _rules_panel(self) -> QFrame:
+        panel = QFrame()
+        panel.setObjectName("rulesPanel")
+        panel.setMinimumWidth(210)
+        panel.setMaximumWidth(320)
+        layout = box(panel, (16, 16, 16, 12), 8)
+        header = QWidget()
+        heading = row(header, (0, 0, 0, 0), 4)
+        names = QWidget()
+        title_column = box(names, (0, 0, 0, 0), 4)
+        title_column.addWidget(self._local_label("eyebrow", "workspace.configuration"))
+        self.settings_heading = self._local_label("paneTitle", "workspace.processing_rules")
+        self.settings_heading.setWordWrap(True)
+        title_column.addWidget(self.settings_heading)
+        heading.addWidget(names, 1)
+        heading.addWidget(self._tool("dialog.close", icon="close", callback=self.toggle_settings_panel))
+        layout.addWidget(header)
+        rules = QWidget()
+        rules.setObjectName("settingsContent")
+        controls = box(rules, (0, 0, 4, 0), 0)
+        self.remove_markdown = RuleCheck()
+        self.remove_markdown.setText(self.tr("option.remove_markdown"))
+        self.remove_markdown.setChecked(True)
+        self.remove_emoji = RuleCheck()
+        self.remove_emoji.setText(self.tr("option.remove_emoji"))
+        self.remove_emoji.setChecked(True)
+        self.clean_instructional = RuleCheck()
+        self.clean_instructional.setText(self.tr("option.instructional"))
+        self.clean_instructional.setChecked(False)
+        choice: object
+        self.link_mode = RuleSelect()
+        for key, choice in (("link.text", LinkMode.TEXT_ONLY), ("link.url", LinkMode.TEXT_AND_URL), ("link.markdown", LinkMode.KEEP_MARKDOWN)):
+            self.link_mode.addItem(self.tr(key), choice)
+        self.url_mode = RuleSelect()
+        for key, choice in (("url.keep", IndependentURLMode.PRESERVE), ("url.merge", IndependentURLMode.MERGE_PREVIOUS), ("url.delete", IndependentURLMode.DELETE_TUTORIAL)):
+            self.url_mode.addItem(self.tr(key), choice)
+        self.paragraph_mode = RuleSelect()
+        for key, choice in (("paragraph.compact", ParagraphBreakMode.COMPACT), ("paragraph.smart", ParagraphBreakMode.SMART_SECTIONS), ("paragraph.preserve", ParagraphBreakMode.PRESERVE_ALL)):
+            self.paragraph_mode.addItem(self.tr(key), choice)
+        self.paragraph_mode.setCurrentIndex(1)
+        self.list_mode = RuleSelect()
+        for key, choice in (("list.keep", ListMode.KEEP), ("list.remove", ListMode.REMOVE_MARKERS), ("list.natural", ListMode.NATURAL_PARAGRAPH)):
+            self.list_mode.addItem(self.tr(key), choice)
+        self.detect_math = RuleCheck()
+        self.detect_math.setText(self.tr("option.detect_math"))
+        self.detect_math.setChecked(True)
+        self.detect_math.setToolTip(self.tr("tip.detect_math"))
+        self.protect_math = RuleCheck()
+        self.protect_math.setText(self.tr("option.protect_math"))
+        self.protect_math.setChecked(True)
+        self.protect_math.setToolTip(self.tr("tip.protect_math"))
+        self.normalize_math = RuleCheck()
+        self.normalize_math.setText(self.tr("option.normalize_math"))
+        self.normalize_math.setChecked(True)
+        self.normalize_math.setToolTip(self.tr("tip.normalize_math"))
+        self.repair_math = RuleCheck()
+        self.repair_math.setText(self.tr("option.repair_math"))
+        self.repair_math.setChecked(True)
+        self.repair_math.setToolTip(self.tr("tip.repair_math"))
+        self.preserve_equation_numbers = RuleCheck()
+        self.preserve_equation_numbers.setText(self.tr("option.equation_numbers"))
+        self.preserve_equation_numbers.setChecked(True)
+        self.word_math_omml = RuleCheck()
+        self.word_math_omml.setText(self.tr("option.word_omml"))
+        self.word_math_omml.setChecked(True)
+        self.word_math_omml.setToolTip(self.tr("tip.word_omml"))
+        self.math_output_mode = RuleSelect()
+        for key, choice in (("math.preserve", MathOutputMode.PRESERVE), ("math.latex", MathOutputMode.LATEX), ("math.unicode", MathOutputMode.UNICODE)):
+            self.math_output_mode.addItem(self.tr(key), choice)
+        self.math_output_mode.setToolTip(self.tr("tip.math_output"))
+        self._rule_values: list[tuple[QComboBox, QLabel]] = []
+        self.settings_scroll = QScrollArea()
+        groups = (
+            ("workspace.document_structure", True, (("group.list", self.list_mode), ("group.paragraph", self.paragraph_mode))),
+            ("workspace.cleanup", True, (self.remove_markdown, self.remove_emoji, self.clean_instructional)),
+            ("group.links", False, (("group.links", self.link_mode), ("group.url", self.url_mode))),
+            ("group.math", False, (self.detect_math, self.protect_math, self.normalize_math, self.repair_math, self.preserve_equation_numbers, self.word_math_omml, ("group.math_output", self.math_output_mode))),
+        )
+        for key, expanded, items in groups:
+            group = RuleGroup(expanded)
+            self._workspace_copy.extend(((group.toggle.setText, key), (group.toggle.setToolTip, key)))
+            for item in items:
+                if isinstance(item, tuple):
+                    name, combo = item
+                    title = self._local_label("ruleLabel", name)
+                    title.setWordWrap(True)
+                    title.setBuddy(combo)
+                    self._workspace_copy.append((combo.setAccessibleName, name))
+                    combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+                    combo.setMinimumContentsLength(0)
+                    combo.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+                    value = label("ruleValue")
+                    value.setWordWrap(True)
+                    value.setText(combo.currentText())
+                    self._rule_values.append((combo, value))
+                    combo.currentIndexChanged.connect(lambda _index, control=combo, display=value: self._show_rule_value(control, display))
+                    combo.currentIndexChanged.connect(self._customized)
+                    group.controls.addWidget(title)
+                    group.controls.addWidget(combo)
+                    group.controls.addWidget(value)
+                else:
+                    item.toggled.connect(self._customized)
+                    group.controls.addWidget(item.container)
+            controls.addWidget(group)
+        controls.addStretch()
+        self.settings_scroll.setObjectName("settingsScrollView")
+        self.settings_scroll.setWidgetResizable(True)
+        self.settings_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.settings_scroll.setWidget(rules)
+        self.settings_scroll.viewport().installEventFilter(self)
+        layout.addWidget(self.settings_scroll, 1)
+        return panel
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if hasattr(self, "settings_scroll") and watched is self.settings_scroll.viewport() and event.type() == QEvent.Type.Resize:
+            QTimer.singleShot(0, self, self._update_rule_values)
+        return super().eventFilter(watched, event)
+
+    def _update_rule_values(self) -> None:
+        for combo, value in self._rule_values:
+            self._show_rule_value(combo, value)
+
+    @staticmethod
+    def _show_rule_value(combo: QComboBox, value: QLabel) -> None:
+        text = combo.currentText()
+        combo.setToolTip(text)
+        value.setText(text)
+        value.setVisible(combo.fontMetrics().horizontalAdvance(text) > combo.width() - 52)
+
+    def _focus_source(self) -> None:
+        self.cleanup_action.setChecked(True)
+        if self.sidebar_compact:
+            self.sidebar_toggle.setChecked(False)
+            self._select_pane(False)
+        self.input.setFocus()
+
+    def _set_sidebar_expanded(self, expanded: bool) -> None:
+        if not self.sidebar_compact:
+            self.desktop_sidebar_expanded = expanded
+            self.settings_store.setValue("workspace_sidebar", expanded)
+        self._render_sidebar()
+
+    def _render_sidebar(self) -> None:
+        expanded = self.sidebar_toggle.isChecked()
+        style = (
+            Qt.ToolButtonStyle.ToolButtonTextBesideIcon if expanded
+            else Qt.ToolButtonStyle.ToolButtonIconOnly
+        )
+        key = "workspace.collapse" if expanded else "workspace.expand"
+        self.sidebar_toggle.setAccessibleName(self.tr(key))
+        self.sidebar_toggle.setToolTip(self.tr(key))
+        for button in self.sidebar_buttons:
+            button.setToolButtonStyle(style)
+            if action := button.defaultAction():
+                button.setAccessibleName(action.text().replace("&&", "&"))
+        self.side_label.setVisible(expanded)
+        self.workspace_sidebar.setFixedWidth((200 if self.width() > 1050 else 175) if expanded else 56)
+        self._place_sidebar()
+
+    def _place_sidebar(self) -> None:
+        sidebar = self.workspace_sidebar
+        layout = self.workspace_layout
+        if self.sidebar_compact:
+            layout.removeWidget(sidebar)
+            rtl = self.layoutDirection() == Qt.LayoutDirection.RightToLeft
+            layout.setContentsMargins(0 if rtl else 56, 0, 56 if rtl else 0, 0)
+            x = self.workspace_shell.width() - sidebar.width() if rtl else 0
+            sidebar.setGeometry(x, 0, sidebar.width(), self.workspace_shell.height())
+            sidebar.raise_()
+        elif layout.indexOf(sidebar) < 0:
+            layout.setContentsMargins(0, 0, 0, 0)
+            layout.insertWidget(0, sidebar)
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        compact = event.size().width() <= 760
+        if compact != self.sidebar_compact:
+            self.sidebar_compact = compact
+            self.sidebar_toggle.setChecked(False if compact else self.desktop_sidebar_expanded)
+            self.pane_selector.setVisible(compact)
+            self._select_pane(self.showing_result)
+            self._set_rules_visible(not compact)
+        if self.rules_overlay_on:
+            self._position_rules_overlay()
+        self._render_sidebar()
+        self._update_rule_values()
+        for widget in (self.version_label, self.local_dot, self.local_workspace, self.appearance_label, self.breadcrumb, self.preset_label):
+            widget.setVisible(not compact)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() == Qt.Key.Key_Escape:
+            if self.sidebar_compact and self.sidebar_toggle.isChecked():
+                self.sidebar_toggle.setChecked(False)
+                self.sidebar_toggle.setFocus()
+                return
+            if self.settings_panel.isVisible() and self.settings_panel.isAncestorOf(self.focusWidget()):
+                self._set_rules_visible(False)
+                self.rules_toggle.setFocus()
+                return
+        super().keyPressEvent(event)
+
+    def show_ai_workspace(self) -> None:
+        self._with_navigation(self.navigation_ai_action, self._ai_workspace)
+
+    def _ai_workspace(self) -> None:
+        dialog = QDialog(self)
+        dialog.setWindowTitle(self.tr("workspace.refine"))
+        layout = box(dialog, (20, 20, 20, 20), 12)
+        description = label("muted")
+        description.setText(self.tr("workspace.ai_privacy"))
+        description.setWordWrap(True)
+        layout.addWidget(description)
+        provider = QPushButton(self.tr("workspace.ai_provider"))
+        provider.clicked.connect(self.configure_provider)
+        layout.addWidget(provider)
+        run = QPushButton(self.tr("action.ai"))
+        run.setObjectName("primary")
+        run.setEnabled(bool(self.output.toPlainText()) or bool(self.ai_worker and self.ai_worker.isRunning()))
+        run.clicked.connect(dialog.accept)
+        layout.addWidget(run)
+        dialog.resize(420, 180)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.start_ai_optimization()
+
+    def _with_navigation(self, action: QAction, open_view: Callable[[], object]) -> None:
+        self.cleanup_action.setChecked(False)
+        action.setChecked(True)
+        if self.sidebar_compact:
+            self.sidebar_toggle.setChecked(False)
+        try:
+            open_view()
+        finally:
+            action.setChecked(False)
+            self.cleanup_action.setChecked(True)
+            for button in self.sidebar_buttons:
+                if button.defaultAction() is action:
+                    button.setFocus()
+                    break
 
     def _shortcuts(self) -> None:
         for sequence, callback in [
@@ -535,33 +820,48 @@ class MainWindow(QMainWindow):
         self.clean_button.setEnabled(
             bool(text.strip()) and not (self.worker and self.worker.isRunning())
         )
-        self.source_meta.setText(
-            self.tr(
-                "status.source_meta",
-                count=len(text),
-                paragraphs=len([line for line in text.splitlines() if line.strip()]),
-                encoding=self.session.encoding,
-            )
-        )
+        self._refresh_source_meta(text)
         if self.session.local_result_text:
             self.session.result_outdated = True
-            self.result_notice.setText(self.tr("status.outdated"))
+            self._set_result_notice("status.outdated")
+
+    def _refresh_source_meta(self, text: str) -> None:
+        self.source_meta.setText(self.tr("workspace.characters", count=len(text)))
+        source_format = self.session.source_format
+        self.source_format_label.setText(
+            self.tr("workspace.plain_text") if source_format in {None, "text", "txt"}
+            else str(source_format).upper()
+        )
+        self.encoding_label.setText(self.session.encoding)
+
+    def _set_result_notice(self, key: str, **values: object) -> None:
+        self._result_notice = (key, values)
+        text = self.tr(key, **values)
+        if key == "status.cleaned" and self.session.residual_warnings:
+            text += self.tr("status.residual_count", count=len(self.session.residual_warnings))
+        self.result_notice.setText(text)
+        self.result_notice.setToolTip(text)
 
     def _result_changed(self) -> None:
         text = self.output.toPlainText()
         self.session.edited_result_text = text
-        if self.session.local_result_text and text != self.session.local_result_text:
-            self.session.result_modified = True
-            self.result_notice.setText(self.tr("status.modified"))
+        if self.session.local_result_text:
+            self.session.result_modified = text != self.session.local_result_text
+            if self.session.result_modified:
+                self._set_result_notice("status.modified")
+                self._render_preview(None, edited_text=text)
+            elif isinstance(self.session.document_tree, DocumentTree):
+                self._render_preview(self.session.document_tree)
+                self._set_result_notice("status.outdated" if self.session.result_outdated else "status.ready")
         self.result_meta.setText(self.tr("status.result_meta", count=len(text)))
         self._set_result_actions(bool(text))
 
     def _set_result_actions(self, enabled: bool) -> None:
-        for button in (self.word_button, self.copy_button, self.txt_button):
+        for button in (self.word_button, self.copy_button, self.txt_button, self.export_tool):
             button.setEnabled(enabled)
 
     def _customized(self, *_: object) -> None:
-        if self.preset.currentData() != "custom":
+        if not getattr(self, "_applying_preset", False) and self.preset.currentData() != "custom":
             self.preset.blockSignals(True)
             self.preset.setCurrentIndex(self.preset.findData("custom"))
             self.preset.blockSignals(False)
@@ -570,12 +870,14 @@ class MainWindow(QMainWindow):
         name = cast(str, self.preset.currentData())
         if name == "custom":
             return
-        self.remove_markdown.setChecked(name != "linebreak")
-        self.remove_emoji.setChecked(name not in {"markdown", "linebreak"})
-        self.clean_instructional.setChecked(name == "deep")
-        self.paragraph_mode.setCurrentIndex(
-            2 if name == "light" else 0 if name == "deep" else 1
-        )
+        self._applying_preset = True
+        try:
+            self.remove_markdown.setChecked(name != "linebreak")
+            self.remove_emoji.setChecked(name not in {"markdown", "linebreak"})
+            self.clean_instructional.setChecked(name == "deep")
+            self.paragraph_mode.setCurrentIndex(2 if name == "light" else 0 if name == "deep" else 1)
+        finally:
+            self._applying_preset = False
 
     def start_clean(self) -> None:
         if not self.input.toPlainText().strip():
@@ -586,6 +888,7 @@ class MainWindow(QMainWindow):
             return
         self.session.processing_state = "processing"
         self.clean_button.setText(self.tr("action.cancel_clean"))
+        self.statusBar().showMessage(self.tr("action.cancel_clean"))
         self.clean_button.setEnabled(True)
         self.session.cleaning_options = self._options()
         source: str | SourceDocument | DocumentTree
@@ -617,22 +920,21 @@ class MainWindow(QMainWindow):
         self.structure_output.setPlainText(self._structure_report_text(result.structure_report))
         if tree is not None and any(node.node_type == NodeType.TABLE for node in tree.children):
             self.result_mode.setCurrentIndex(1)
-        self.clean_button.setText(self.tr("action.clean"))
-        self.clean_button.setEnabled(True)
+        self.clean_button.setText(self.tr("workspace.clean_text"))
+        self.clean_button.setEnabled(bool(self.input.toPlainText().strip()))
+        self.statusBar().showMessage(self.tr("status.ready"))
         self._set_result_actions(bool(result.text))
-        warning = self.tr("status.residual_count", count=len(result.residuals)) if result.residuals else ""
         self.residual_button.setVisible(bool(result.residuals))
-        self.result_notice.setText(
-            self.tr("status.cleaned", count=result.stats.removed_chars,
-                    merged=result.stats.merged_linebreaks) + warning
-        )
-        self.result_meta.setText(
-            self.tr("statistics.summary", markdown=result.stats.removed_markdown,
-                    ai=result.stats.removed_ai_patterns, blank=result.stats.removed_blank_lines,
-                    emoji=result.stats.removed_emoji, headings=result.stats.headings_detected,
-                    columns=result.stats.empty_table_columns_removed,
-                    elapsed=result.stats.elapsed_ms)
-        )
+        self._set_result_notice("status.cleaned", count=result.stats.removed_chars, merged=result.stats.merged_linebreaks)
+        self.result_meta.setText(self.tr("status.result_meta", count=len(result.text)))
+        self.result_meta.setToolTip(self.tr(
+            "statistics.summary", markdown=result.stats.removed_markdown,
+            ai=result.stats.removed_ai_patterns, blank=result.stats.removed_blank_lines,
+            emoji=result.stats.removed_emoji, headings=result.stats.headings_detected,
+            columns=result.stats.empty_table_columns_removed, elapsed=result.stats.elapsed_ms,
+        ))
+        if self.sidebar_compact:
+            self._select_pane(True)
 
     def show_residuals(self) -> None:
         if not self.session.residual_warnings:
@@ -648,23 +950,41 @@ class MainWindow(QMainWindow):
         )
         QMessageBox.warning(self, self.tr("dialog.residual_title"), details)
 
-    def _render_preview(self, tree: DocumentTree | None) -> None:
-        while self.preview_layout.count() > 1:
-            item = self.preview_layout.takeAt(0)
+    def _render_preview(self, tree: DocumentTree | None, *, edited_text: str = "") -> None:
+        self.preview_empty.setVisible(not edited_text and (tree is None or not tree.children))
+        while self.preview_layout.count() > 2:
+            item = self.preview_layout.takeAt(1)
             if item is not None:
                 widget = item.widget()
                 if widget is not None:
                     widget.deleteLater()
         if tree is None:
+            if edited_text:
+                edited = QLabel()
+                edited.setTextFormat(Qt.TextFormat.PlainText)
+                edited.setText(edited_text)
+                edited.setWordWrap(True)
+                edited.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+                self.preview_layout.insertWidget(self.preview_layout.count() - 1, edited)
             return
         renderer = PreviewRenderer()
         for node in tree.children:
             if node.node_type == NodeType.TABLE:
                 self._preview_table(node)
                 continue
-            label = QLabel(renderer.render(DocumentTree([node])))
+            rich = renderer.render(DocumentTree([node]))
+            if node.node_type == NodeType.HEADING:
+                level = getattr(node, "level", 1)
+                size = 22 if level == 1 else 15
+                rich = f'<span style="font-size:{size}px;font-weight:700">{rich.partition(">")[-1].rpartition("<")[0]}</span>'
+            if node.node_type == NodeType.PARAGRAPH:
+                rich = rich.replace("<p>", '<p style="line-height:160%">', 1)
+            if node.node_type == NodeType.QUOTE:
+                rich = rich.replace("<blockquote>", '<blockquote style="margin:8px 14px">', 1)
+            label = QLabel(rich)
             label.setWordWrap(True)
             label.setTextFormat(Qt.TextFormat.RichText)
+            label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             if node.node_type == NodeType.MATH_BLOCK:
                 label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 label.setObjectName("mathPreview")
@@ -681,38 +1001,46 @@ class MainWindow(QMainWindow):
         table = QTableWidget(len(rows), columns)
         table.setWordWrap(True)
         table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
-        table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         table.verticalHeader().hide()
-        header_labels: list[str] = [""] * columns
-        first_row = rows[0].children
-        for column, cell_node in enumerate(first_row):
-            if not bool(getattr(cell_node, "is_merge_anchor", True)):
-                continue
-            header_labels[column] = cell_node.normalized_text
-            for offset in range(1, int(getattr(cell_node, "col_span", 1))):
-                if column + offset < columns:
-                    header_labels[column + offset] = ""
-        table.setHorizontalHeaderLabels(header_labels)
+        table.setHorizontalHeaderLabels([cell.normalized_text for cell in rows[0].children])
+        table.horizontalHeader().hide()
+        table.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         renderer = PreviewRenderer()
-        for row_index, row in enumerate(rows):
-            for column, cell_node in enumerate(row.children):
+        for row_index, table_row in enumerate(rows):
+            for column, cell_node in enumerate(table_row.children):
                 if not bool(getattr(cell_node, "is_merge_anchor", True)):
                     continue
-                html = renderer.render(DocumentTree([cell_node]))
-                cell = QLabel(html)
+                markup = renderer.render(DocumentTree([cell_node]))
+                # A standalone QLabel needs cell content, not an orphan table tag.
+                body = markup.partition(">")[2].rpartition("<")[0]
+                cell = QLabel(body)
                 cell.setTextFormat(Qt.TextFormat.RichText)
                 cell.setWordWrap(True)
                 cell.setMargin(6)
+                cell.setAlignment(Qt.AlignmentFlag.AlignLeading | Qt.AlignmentFlag.AlignVCenter)
+                if cell_node.metadata.get("header"):
+                    cell.setObjectName("previewTableHead")
                 table.setCellWidget(row_index, column, cell)
                 row_span = max(1, int(getattr(cell_node, "row_span", 1)))
                 col_span = max(1, int(getattr(cell_node, "col_span", 1)))
                 if row_span > 1 or col_span > 1:
                     table.setSpan(row_index, column, row_span, col_span)
-        table.resizeRowsToContents()
-        table.setMinimumHeight(
-            min(420, 70 + sum(table.rowHeight(i) for i in range(table.rowCount())))
-        )
+        def fit_table() -> None:
+            for index in range(table.rowCount()):
+                heights = [
+                    widget.heightForWidth(sum(table.columnWidth(c) for c in range(col, min(columns, col + table.columnSpan(index, col)))) - 4) + 16
+                    for col in range(columns)
+                    if (widget := table.cellWidget(index, col)) is not None
+                    and table.rowSpan(index, col) == 1
+                ]
+                table.setRowHeight(index, max((30, *heights)))
+            table.setFixedHeight(min(420, 4 + sum(table.rowHeight(i) for i in range(table.rowCount()))))
+
+        table.horizontalHeader().sectionResized.connect(lambda *_: QTimer.singleShot(0, table, fit_table))
+        table.setFixedHeight(min(420, 4 + table.rowCount() * 32))
         self.preview_layout.insertWidget(self.preview_layout.count() - 1, table)
+        QTimer.singleShot(0, table, fit_table)
 
     @staticmethod
     def _runs_rich_text(runs: Sequence[object], fallback: str) -> str:
@@ -783,7 +1111,7 @@ class MainWindow(QMainWindow):
 
     def _failed(self, message: str) -> None:
         self.session.processing_state = "idle"
-        self.clean_button.setText(self.tr("action.clean"))
+        self.clean_button.setText(self.tr("workspace.clean_text"))
         QMessageBox.critical(self, self.tr("dialog.processing_failed"), message)
 
     def new(self) -> None:
@@ -801,6 +1129,11 @@ class MainWindow(QMainWindow):
         self.output.clear()
         self.session = DocumentSession()
         self.file_label.setText(self.tr("file.untitled"))
+        self._refresh_source_meta("")
+        self._set_result_notice("status.not_cleaned")
+        self.residual_button.hide()
+        self._render_preview(None)
+        self.structure_output.clear()
 
     def open(self) -> None:
         name, _ = QFileDialog.getOpenFileName(
@@ -810,20 +1143,38 @@ class MainWindow(QMainWindow):
             self.tr("dialog.open_filter"),
         )
         if name:
-            try:
-                source = import_source(Path(name))
-                self.session.source_text = source.text
-                self.session.source_tree = source.tree
-                self.session.source_tree_valid = source.tree is not None
-                self.session.source_format = source.source_format
-                self.session.source_encoding = source.encoding
-                self.session.source_revision += 1
-                self.session.current_file = Path(name)
-                self.session.encoding = source.encoding
-                self.file_label.setText(Path(name).name)
-                self.input.setPlainText(source.text)
-            except Exception as exc:
-                self._import_error(exc)
+            self._open_source(Path(name))
+
+    def _open_source(self, path: Path) -> None:
+        try:
+            source = import_source(path)
+        except Exception as exc:
+            self._import_error(exc)
+            return
+        self.session.source_text = source.text
+        self.session.source_tree = source.tree
+        self.session.source_tree_valid = source.tree is not None
+        self.session.source_format = source.source_format
+        self.session.source_encoding = source.encoding
+        self.session.source_revision += 1
+        self.session.current_file = path
+        self.session.encoding = source.encoding
+        self.file_label.setText(path.name)
+        self.input.setPlainText(source.text)
+        self.session.source_modified = False
+        self._refresh_source_meta(source.text)
+
+    def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+        urls = event.mimeData().urls()
+        if len(urls) == 1 and urls[0].isLocalFile():
+            event.acceptProposedAction()
+
+    def dropEvent(self, event: QDropEvent) -> None:
+        urls = event.mimeData().urls()
+        if len(urls) == 1 and urls[0].isLocalFile():
+            self._open_source(Path(urls[0].toLocalFile()))
+            self._select_pane(False)
+            event.acceptProposedAction()
 
     def _import_error(self, exc: Exception) -> None:
         code = getattr(exc, "code", None)
@@ -843,7 +1194,15 @@ class MainWindow(QMainWindow):
         self.input.paste()
 
     def load_sample(self) -> None:
+        self.session.current_file = None
+        self.session.source_tree = None
+        self.session.source_tree_valid = False
+        self.session.source_format = "markdown"
+        self.session.encoding = "UTF-8"
+        self.file_label.setText(self.tr("file.untitled"))
         self.input.setPlainText(SAMPLE)
+        self._refresh_source_meta(SAMPLE)
+        self._select_pane(False)
 
     def clear_source(self) -> None:
         self.input.clear()
@@ -934,11 +1293,11 @@ class MainWindow(QMainWindow):
                         Path(name),
                         math_export_mode=self.session.cleaning_options.math_export_mode,
                     )
-                self.result_notice.setText(self.tr("status.export_success", path=name))
-                self.open_folder_button.show()
+                self._set_result_notice("status.export_success", path=name)
+                self.open_folder_button.setVisible(True)
                 with suppress(RuntimeError):
-                    self.open_folder_button.clicked.disconnect()
-                    self.open_folder_button.clicked.connect(
+                    self.open_folder_button.triggered.disconnect()
+                    self.open_folder_button.triggered.connect(
                         lambda: open_path(Path(name).parent)
                     )
             except Exception as exc:
@@ -986,15 +1345,46 @@ class MainWindow(QMainWindow):
             self.apply_theme(theme)
 
     def toggle_settings_panel(self) -> None:
-        self.settings_panel.setVisible(not self.settings_panel.isVisible())
+        self._set_rules_visible(not self.settings_panel.isVisible())
+        self.rules_toggle.setFocus()
+
+    def _set_rules_visible(self, visible: bool) -> None:
+        if self.sidebar_compact and visible and not self.rules_overlay_on:
+            self.settings_panel.setParent(self.workspace_panel)
+            self.rules_overlay_on = True
+        elif not self.sidebar_compact and self.rules_overlay_on:
+            self.splitter.addWidget(self.settings_panel)
+            self.splitter.setSizes([470, 470, 240])
+            self.rules_overlay_on = False
+        self.settings_panel.setVisible(visible)
+        if visible and self.rules_overlay_on:
+            self._position_rules_overlay()
+        self.rules_toggle.setChecked(visible)
+
+    def _position_rules_overlay(self) -> None:
+        bounds = self.splitter.geometry()
+        width = min(285, bounds.width())
+        x = bounds.x() if self.layoutDirection() == Qt.LayoutDirection.RightToLeft else bounds.right() - width + 1
+        self.settings_panel.setGeometry(x, bounds.y(), width, bounds.height())
+        self.settings_panel.raise_()
 
     def apply_theme(self, theme: Theme) -> None:
         effective = self.theme_watcher.current() if theme == Theme.SYSTEM else theme
         app = cast(QApplication | None, QApplication.instance())
         if app:
             app.setStyleSheet(stylesheet(effective))
-        for value, action in self.theme_actions.items():
-            action.setChecked(value == self.theme_preference)
+        token = DARK if effective == Theme.DARK else LIGHT
+        for widget, name in self._workspace_icons:
+            widget.setIcon(line_icon(name, token.text_secondary, token.accent))
+        for button in self.sidebar_buttons:
+            button.setIconSize(QSize(17, 17))
+        self.local_dot.setPixmap(line_icon("dot", token.success).pixmap(7, 7))
+        self.theme_selector.blockSignals(True)
+        self.theme_selector.setCurrentIndex(self.theme_selector.findData(str(self.theme_preference)))
+        self.theme_selector.blockSignals(False)
+
+    def _open_settings(self) -> None:
+        self._with_navigation(self.settings_action, self.show_settings)
 
     def show_settings(self) -> None:
         dialog = QDialog(self)
@@ -1026,41 +1416,21 @@ class MainWindow(QMainWindow):
         QApplication.instance().setLayoutDirection(self.i18n.direction())  # type: ignore[union-attr]
         QApplication.instance().setFont(FontManager(locale=self.i18n.active).application_font())  # type: ignore[union-attr]
         self.setWindowTitle(self.tr("app.title"))
-        self.brand_label.setText("  " + self.tr("brand.title") + "  ")
+        for translate, key in self._workspace_copy:
+            translate(self.tr(key))
         if self.session.current_file is None:
             self.file_label.setText(self.tr("file.untitled"))
-        self.source_heading.setText(self.tr("panel.source"))
-        self.settings_heading.setText(self.tr("panel.settings"))
-        self.result_heading.setText(self.tr("panel.result"))
-        self.theme_button.setText(self.tr("toolbar.theme"))
-        for _theme, action in self.theme_actions.items():
-            action.setText(self.tr(cast(str, action.data())))
-        self.collapse_action.setText(self.tr("toolbar.collapse_settings"))
-        self.settings_action.setText(self.tr("toolbar.settings"))
-        self.help_action.setText(self.tr("toolbar.help"))
-        self.about_action.setText(self.tr("toolbar.about"))
-        self.conversion_action.setText(self.tr("conversion.title"))
-        for button, key in zip(self.source_buttons, ("action.new", "action.open", "action.paste", "action.sample", "action.clear"), strict=True):
-            button.setText(self.tr(key))
-        for button, key in zip((self.word_button, self.copy_button, self.txt_button, self.undo_button, self.restore_button, self.clear_result_button), ("action.export_word", "action.copy", "action.export_txt", "action.undo", "action.restore", "action.clear"), strict=True):
-            button.setText(self.tr(key))
-        self.ai_button.setText(self.tr("action.ai"))
-        self.clean_button.setText(self.tr("action.clean"))
-        self.input.setPlaceholderText(self.tr("placeholder.source"))
-        self.output.setPlaceholderText(self.tr("placeholder.result"))
-        self.preset_label.setText(self.tr("preset.label"))
-        self.group_basic.setText(self.tr("group.basic"))
-        self.group_links.setText(self.tr("group.links"))
-        self.group_url.setText(self.tr("group.url"))
-        self.group_paragraph.setText(self.tr("group.paragraph"))
-        self.group_list.setText(self.tr("group.list"))
-        self.group_math.setText(self.tr("group.math"))
-        self.group_math_output.setText(self.tr("group.math_output"))
-        self.result_mode_label.setText(self.tr("result.mode"))
+        self.clean_button.setText(self.tr("action.cancel_clean" if self.session.processing_state == "processing" else "workspace.clean_text"))
+        self._refresh_source_meta(self.input.toPlainText())
+        notice_key, notice_values = getattr(self, "_result_notice", ("status.not_cleaned", {}))
+        self._set_result_notice(notice_key, **notice_values)
+        self.result_meta.setText(self.tr("status.result_meta", count=len(self.output.toPlainText())))
+        self.statusBar().showMessage(self.tr("status.ready"))
         if self.session.structure_report:
-            self.structure_output.setPlainText(
-                self._structure_report_text(self.session.structure_report)
-            )
+            self.structure_output.setPlainText(self._structure_report_text(self.session.structure_report))
+        self._retranslate_combo(self.theme_selector, tuple((key, str(value)) for key, value in THEMES))
+        self._retranslate_combo(self.result_mode, RESULT_VIEWS)
+        self._retranslate_combo(self.preset, PRESETS)
         self.remove_markdown.setText(self.tr("option.remove_markdown"))
         self.remove_emoji.setText(self.tr("option.remove_emoji"))
         self.clean_instructional.setText(self.tr("option.instructional"))
@@ -1076,34 +1446,14 @@ class MainWindow(QMainWindow):
         self.repair_math.setToolTip(self.tr("tip.repair_math"))
         self.word_math_omml.setToolTip(self.tr("tip.word_omml"))
         self.math_output_mode.setToolTip(self.tr("tip.math_output"))
-        self.word_tip.setText(self.tr("result.word_tip"))
-        self.residual_button.setText(self.tr("action.view_residuals"))
-        self.open_folder_button.setText(self.tr("action.open_folder"))
-        self.source_meta.setText(
-            self.tr(
-                "status.source_meta",
-                count=len(self.input.toPlainText()),
-                paragraphs=len([line for line in self.input.toPlainText().splitlines() if line.strip()]),
-                encoding=self.session.encoding,
-            )
-        )
-        self.result_meta.setText(self.tr("status.result_meta", count=len(self.output.toPlainText())))
-        self.rule_count.setText(self.tr("status.rules", count=8))
-        self.statusBar().showMessage(self.tr("status.ready"))
-        self._retranslate_combo(
-            self.result_mode,
-            (
-                ("result.text", "text"),
-                ("result.preview", "preview"),
-                ("result.structure", "structure"),
-            ),
-        )
-        self._retranslate_combo(self.preset, (("preset.light", "light"), ("preset.standard", "standard"), ("preset.deep", "deep"), ("preset.markdown", "markdown"), ("preset.linebreak", "linebreak"), ("preset.custom", "custom")))
         self._retranslate_combo(self.paragraph_mode, (("paragraph.compact", ParagraphBreakMode.COMPACT), ("paragraph.smart", ParagraphBreakMode.SMART_SECTIONS), ("paragraph.preserve", ParagraphBreakMode.PRESERVE_ALL)))
         self._retranslate_combo(self.list_mode, (("list.keep", ListMode.KEEP), ("list.remove", ListMode.REMOVE_MARKERS), ("list.natural", ListMode.NATURAL_PARAGRAPH)))
         self._retranslate_combo(self.link_mode, (("link.text", LinkMode.TEXT_ONLY), ("link.url", LinkMode.TEXT_AND_URL), ("link.markdown", LinkMode.KEEP_MARKDOWN)))
         self._retranslate_combo(self.url_mode, (("url.keep", IndependentURLMode.PRESERVE), ("url.merge", IndependentURLMode.MERGE_PREVIOUS), ("url.delete", IndependentURLMode.DELETE_TUTORIAL)))
         self._retranslate_combo(self.math_output_mode, (("math.preserve", MathOutputMode.PRESERVE), ("math.latex", MathOutputMode.LATEX), ("math.unicode", MathOutputMode.UNICODE)))
+        self._render_sidebar()
+        if self.rules_overlay_on:
+            self._position_rules_overlay()
 
     def _retranslate_combo(self, combo: QComboBox, values: tuple[tuple[str, object], ...]) -> None:
         current = combo.currentData()
@@ -1113,6 +1463,10 @@ class MainWindow(QMainWindow):
             combo.addItem(self.tr(key), value)
         combo.setCurrentIndex(combo.findData(current))
         combo.blockSignals(False)
+        for control, value in self._rule_values:
+            if combo is control:
+                self._show_rule_value(control, value)
+                break
 
     def configure_provider(self) -> None:
         dialog = ProviderDialog(self)
@@ -1217,13 +1571,14 @@ class MainWindow(QMainWindow):
         HelpDialog(self.i18n, self).exec()
 
     def show_conversion(self) -> None:
-        ConversionDialog(self, self.tr).exec()
+        self._with_navigation(self.conversion_action, lambda: ConversionDialog(self, self.tr).exec())
 
     def about(self) -> None:
-        AboutDialog(self.i18n, self).exec()
+        self._with_navigation(self.about_action, lambda: AboutDialog(self.i18n, self).exec())
 
     def closeEvent(self, event: QCloseEvent) -> None:
-        self.settings_store.setValue("splitter_sizes", self.splitter.sizes())
+        if not self.sidebar_compact and self.settings_panel.isVisible():
+            self.settings_store.setValue("workspace_document_sizes_v2", self.splitter.sizes())
         self.theme_watcher.stop()
         self.credential_store.clear_session()
         if (

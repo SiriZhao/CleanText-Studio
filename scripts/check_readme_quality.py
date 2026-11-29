@@ -22,27 +22,27 @@ README_HEROES = {
     "README.ar.md": "locale-main-ar.png",
     "README.hi.md": "locale-main-hi.png",
 }
-VERSION = "v2.5.0"
-RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0"
+VERSION = "v2.5.5"
+RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5"
 LATEST = "https://github.com/SiriZhao/CleanText-Studio/releases/latest"
 ARTIFACTS = {
-    "CleanText-Studio-v2.5.0-Windows-x64-Setup.exe",
-    "CleanText-Studio-v2.5.0-Windows-x64-Portable.zip",
-    "CleanText-Studio-v2.5.0-macOS-arm64.zip",
-    "CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz",
-    "CleanText-Studio-v2.5.0-Web.zip",
+    "CleanText-Studio-v2.5.5-Windows-x64-Setup.exe",
+    "CleanText-Studio-v2.5.5-Windows-x64-Portable.zip",
+    "CleanText-Studio-v2.5.5-macOS-arm64.zip",
+    "CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz",
+    "CleanText-Studio-v2.5.5-Web.zip",
     "SHA256SUMS.txt",
-    "CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json",
-    "CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json",
-    "CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json",
-    "CleanText-Studio-v2.5.0-Web-SBOM.cdx.json",
+    "CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json",
+    "CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json",
+    "CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json",
+    "CleanText-Studio-v2.5.5-Web-SBOM.cdx.json",
 }
 REQUIRED_SHARED_IMAGES = {
-    "03-before-after-en.png",
-    "04-table-preview-en.png",
-    "05-formula-preview-en.png",
-    "06-word-export-en.png",
-    "07-settings-en.png",
+    "web-conversion.png",
+    "desktop-collapsed.png",
+    "web-dark.png",
+    "desktop-conversion.png",
+    "web-collapsed.png",
 }
 NAVIGATION = {
     "README.md",
@@ -71,7 +71,7 @@ FORBIDDEN = {
 }
 IMAGE_RE = re.compile(
     r"(?:!\[[^\]]+\]\(|<img[^>]+src=[\"'])"
-    r"(assets/screenshots/v2\.1\.0/[^\"')>\s]+\.png)"
+    r"(assets/screenshots/v2\.5\.5/[^\"')>\s]+\.png)"
 )
 MARKDOWN_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)")
 HTML_LINK_RE = re.compile(r"<a[^>]+href=[\"']([^\"']+)[\"']")

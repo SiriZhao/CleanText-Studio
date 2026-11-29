@@ -1,6 +1,6 @@
 {
   "name": "cleantext-studio-web",
-  "version": "2.5.0",
+  "version": "2.5.5",
   "license": "MIT",
   "private": true,
   "type": "module",

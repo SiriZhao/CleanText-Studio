@@ -212,3 +212,13 @@ jobs:
           RELEASE_TAG="${{ github.ref_name }}"
           gh release upload "$RELEASE_TAG" release-assets/*
           gh release edit "$RELEASE_TAG" --draft=false --latest
+  deploy-pages:
+    name: Deploy published Web workspace
+    needs: publish
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      release_tag: ${{ github.ref_name }}

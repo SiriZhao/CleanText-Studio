@@ -6,7 +6,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **الإصدار المستقر CleanText Studio v2.5.0** · [استخدم مساحة Web عبر الإنترنت](https://sirizhao.github.io/CleanText-Studio/) · [نزّل حزم سطح المكتب](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · [تعليمات التشغيل المحلي](web/README.md)
+> **الإصدار المستقر CleanText Studio v2.5.5** · [استخدم مساحة Web عبر الإنترنت](https://sirizhao.github.io/CleanText-Studio/) · [نزّل حزم سطح المكتب](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · [تعليمات التشغيل المحلي](web/README.md)
 >
 > CleanText Studio مساحة مفتوحة المصدر للمستندات وMarkdown صُممت للأشخاص ووكلاء الذكاء الاصطناعي. تزيل ميزة تنظيف النص آثار التنسيق، وتحافظ ميزة تحويل المستندات على البنية عبر Markdown وTXT وDOCX، وكذلك ملفات DOC الثنائية الحقيقية باستخدام LibreOffice في تطبيق سطح المكتب.
 
@@ -26,8 +26,8 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
-  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
-  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
+  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-000000" alt="macOS Apple Silicon">
+  <img src="https://img.shields.io/badge/Linux-x86_64-FCC624" alt="Linux x86_64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
@@ -39,8 +39,10 @@
 </p>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/locale-main-ar.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
+  <img src="assets/screenshots/v2.5.5/locale-main-ar.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
+
+تعرض مساحة العمل على سطح المكتب والويب محرر المصدر ومعاينة النتيجة جنبًا إلى جنب. يمكنك طي الشريط الجانبي لتوسيع مساحة المستند وفتح لوحة القواعد عند الحاجة. اختر مظهر **النظام** أو **الفاتح** أو **الداكن** من قائمة المظهر، وسيحفظ التطبيق اختيارك.
 
 > **علامة المصدر الحالية:** الإصدار 2.1.0 · **منصة سطح المكتب المنشورة:** Windows / macOS / Linux · **التنظيف الأساسي:** محلي أولاً
 
@@ -185,21 +187,21 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 ## لقطات الشاشة
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
-  <img src="assets/screenshots/v2.1.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
-  <img src="assets/screenshots/v2.1.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-light.png" alt="Browser workspace in Light appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-dark.png" alt="Desktop workspace in Dark appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-collapsed.png" alt="Browser workspace with collapsed navigation" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
-  <img src="assets/screenshots/v2.1.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
-  <img src="assets/screenshots/v2.1.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-collapsed.png" alt="Desktop preview and collapsed navigation with the rules inspector open" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-dark.png" alt="Browser workspace in Dark appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-conversion.png" alt="Desktop Markdown to DOCX conversion" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
-  <img src="assets/screenshots/v2.1.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
-  <img src="assets/screenshots/v2.1.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-about.png" alt="Desktop About and help" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-mobile.png" alt="Mobile browser workspace" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-about.png" alt="Browser About and help" width="48%">
 </div>
 
 يتم التقاط جميع لقطات الشاشة من تطبيق Qt الحقيقي مع محتوى عينة عام. لا تحتوي على مفتاح API أو مسار خاص أو نافذة متصفح أو نموذج بالحجم الطبيعي تم إنشاؤه.
@@ -208,7 +210,7 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 
 ## تنزيل لـ Windows و macOS و Linux
 
-يوفر CleanText Studio v2.5.0 حزم Windows x64 وmacOS arm64 وLinux x86_64. نزّل الملفات وراجع ملاحظات الإصدار ومجاميع SHA256 في [GitHub Release v2.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0).
+يوفر CleanText Studio v2.5.5 حزم Windows x64 وmacOS arm64 وLinux x86_64. نزّل الملفات وراجع ملاحظات الإصدار ومجاميع SHA256 في [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).
 
 **[أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -218,7 +220,7 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 | **الرمز البريدي المحمول** | مجلد قائم بذاته | قم بالاستخراج أولاً، ثم قم بتشغيل الملف القابل للتنفيذ؛ لا يوجد تثبيت منفصل لـ Python. |
 | **SHA256SUMS.txt** | تحميل التحقق | قارن الحزمة التي تم تنزيلها قبل التثبيت. |
 
-> الإصدار v2.5.0 هو الإصدار المستقر الرسمي. نزّل حزمة منصتك من GitHub Releases وتحقق منها باستخدام ملف SHA256SUMS.txt المرفق.
+> الإصدار v2.5.5 هو الإصدار المستقر الرسمي. نزّل حزمة منصتك من GitHub Releases وتحقق منها باستخدام ملف SHA256SUMS.txt المرفق.
 
 ### المثبت
 
@@ -229,21 +231,21 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 
 أسماء ملفات الإصدار المنشور:
 
-- `CleanText-Studio-v2.5.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.5.0-macOS-arm64.zip`
-- `CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz`
-- `CleanText-Studio-v2.5.0-Web.zip`
-- `CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-Web-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.5.5-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.5.5-macOS-arm64.zip`
+- `CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.5-Web.zip`
+- `CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Web-SBOM.cdx.json`
 - `SHA256SUMS.txt`
 
 ### التحقق من التنزيل
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.5.5-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -306,7 +308,7 @@ The table and supported formula remain structured in Preview and DOCX export.
 بالنسبة للصيغ، يحمي CleanText Studio العمليات الحسابية المدعومة بينما يتم تنظيف النثر المحيط. يعمل الإصدار 2.1.0 على تحسين التعبيرات المضمنة في النثر والقوائم وخلايا الجدول على وجه التحديد. يقوم انحدار ديناميكيات الرأي بتعيين 172 عقدة رياضية مصدر إلى 172 عقدة معاينة وDOCX بدون عقد مسقطة أو مكررة أو منقولة أو علامة فشل أو عقد خام LaTeX مدعومة.
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
+  <img src="assets/screenshots/v2.5.5/web-conversion.png" alt="Browser conversion result" width="72%">
 </div>
 
 ### سير عمل الجدول

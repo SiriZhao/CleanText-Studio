@@ -15,7 +15,7 @@ def test_sbom_package_license_records_expression_and_version() -> None:
     license_expression = package_license(component)
 
     assert license_expression.value == "LGPL-3.0-only"
-    assert __version__ == "2.5.0"
+    assert __version__ == "2.5.5"
 
 
 def test_sbom_rejects_dependency_version_drift() -> None:

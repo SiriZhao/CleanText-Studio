@@ -7,6 +7,7 @@ what creates a mixed-language window at runtime.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -22,6 +23,9 @@ def main() -> int:
     for code, catalog in catalogs.items():
         if any(not str(value).strip() for value in catalog.values()):
             raise SystemExit(f"empty translation in {code}")
+        damaged = [key for key, value in catalog.items() if re.search(r"\?{3,}|\ufffd", value)]
+        if damaged:
+            raise SystemExit(f"damaged translations in {code}: {sorted(damaged)}")
         missing_keys = keys - set(catalog)
         unknown = set(catalog) - keys
         if missing_keys or unknown:
