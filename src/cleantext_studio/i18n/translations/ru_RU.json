@@ -273,5 +273,6 @@
   "workspace.download": "Загрузки",
   "workspace.web": "Веб-приложение",
   "workspace.example": "Загрузить пример",
-  "workspace.preset": "Предустановка"
+  "workspace.preset": "Предустановка",
+  "workspace.clean_text": "Очистить"
 }

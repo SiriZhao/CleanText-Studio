@@ -247,8 +247,8 @@
   "workspace.breadcrumb": "مساحة العمل / تنظيف النص",
   "workspace.cleanup": "تنظيف النص",
   "workspace.conversion": "تحويل الملفات",
-  "workspace.refine": "تحسين بالذكاء الاصطناعي",
-  "workspace.about": "حول التطبيق والمساعدة",
+  "workspace.refine": "تحسين بالذكاء",
+  "workspace.about": "حول ومساعدة",
   "workspace.local": "مساحة عمل محلية",
   "workspace.appearance": "المظهر",
   "workspace.rules": "القواعد",
@@ -273,5 +273,6 @@
   "workspace.download": "التنزيلات",
   "workspace.web": "تطبيق الويب",
   "workspace.example": "تحميل مثال",
-  "workspace.preset": "إعداد مسبق"
+  "workspace.preset": "إعداد مسبق",
+  "workspace.clean_text": "تنظيف"
 }

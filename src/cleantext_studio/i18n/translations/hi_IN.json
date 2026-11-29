@@ -273,5 +273,6 @@
   "workspace.download": "डाउनलोड",
   "workspace.web": "वेब ऐप",
   "workspace.example": "उदाहरण लोड करें",
-  "workspace.preset": "प्रीसेट"
+  "workspace.preset": "प्रीसेट",
+  "workspace.clean_text": "साफ़ करें"
 }

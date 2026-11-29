@@ -920,7 +920,7 @@ class MainWindow(QMainWindow):
         self.structure_output.setPlainText(self._structure_report_text(result.structure_report))
         if tree is not None and any(node.node_type == NodeType.TABLE for node in tree.children):
             self.result_mode.setCurrentIndex(1)
-        self.clean_button.setText(self.tr("action.clean"))
+        self.clean_button.setText(self.tr("workspace.clean_text"))
         self.clean_button.setEnabled(bool(self.input.toPlainText().strip()))
         self.statusBar().showMessage(self.tr("status.ready"))
         self._set_result_actions(bool(result.text))
@@ -1111,7 +1111,7 @@ class MainWindow(QMainWindow):
 
     def _failed(self, message: str) -> None:
         self.session.processing_state = "idle"
-        self.clean_button.setText(self.tr("action.clean"))
+        self.clean_button.setText(self.tr("workspace.clean_text"))
         QMessageBox.critical(self, self.tr("dialog.processing_failed"), message)
 
     def new(self) -> None:
@@ -1420,7 +1420,7 @@ class MainWindow(QMainWindow):
             translate(self.tr(key))
         if self.session.current_file is None:
             self.file_label.setText(self.tr("file.untitled"))
-        self.clean_button.setText(self.tr("action.cancel_clean" if self.session.processing_state == "processing" else "action.clean"))
+        self.clean_button.setText(self.tr("action.cancel_clean" if self.session.processing_state == "processing" else "workspace.clean_text"))
         self._refresh_source_meta(self.input.toPlainText())
         notice_key, notice_values = getattr(self, "_result_notice", ("status.not_cleaned", {}))
         self._set_result_notice(notice_key, **notice_values)

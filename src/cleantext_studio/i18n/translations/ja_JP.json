@@ -273,5 +273,6 @@
   "workspace.download": "ダウンロード",
   "workspace.web": "Web 版",
   "workspace.example": "例を読み込む",
-  "workspace.preset": "プリセット"
+  "workspace.preset": "プリセット",
+  "workspace.clean_text": "クリーニング開始"
 }

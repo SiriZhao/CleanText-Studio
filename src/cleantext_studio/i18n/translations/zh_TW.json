@@ -273,5 +273,6 @@
   "workspace.download": "下載",
   "workspace.web": "網頁版",
   "workspace.example": "載入範例",
-  "workspace.preset": "預設"
+  "workspace.preset": "預設",
+  "workspace.clean_text": "開始清理"
 }

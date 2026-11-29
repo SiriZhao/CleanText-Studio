@@ -11,7 +11,7 @@
   "action.ai": "AI optimization",
   "action.cancel_clean": "Cancel cleaning",
   "action.cancelling": "Cancelling…",
-  "action.clean": "Clean text",
+  "action.clean": "Clean",
   "action.clear": "Clear",
   "action.copy": "Copy",
   "action.export_txt": "Export TXT",
@@ -273,5 +273,6 @@
   "workspace.download": "Downloads",
   "workspace.web": "Web app",
   "workspace.example": "Load example",
-  "workspace.preset": "Preset"
+  "workspace.preset": "Preset",
+  "workspace.clean_text": "Clean text"
 }

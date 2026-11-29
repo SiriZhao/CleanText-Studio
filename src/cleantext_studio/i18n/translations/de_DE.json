@@ -273,5 +273,6 @@
   "workspace.download": "Downloads",
   "workspace.web": "Web-App",
   "workspace.example": "Beispiel laden",
-  "workspace.preset": "Voreinstellung"
+  "workspace.preset": "Voreinstellung",
+  "workspace.clean_text": "Bereinigen"
 }

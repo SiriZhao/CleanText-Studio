@@ -273,5 +273,6 @@
   "workspace.download": "다운로드",
   "workspace.web": "웹 앱",
   "workspace.example": "예제 불러오기",
-  "workspace.preset": "프리셋"
+  "workspace.preset": "프리셋",
+  "workspace.clean_text": "정리 시작"
 }
