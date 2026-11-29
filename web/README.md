@@ -1,6 +1,6 @@
 # CleanText Studio Web
 
-**Use the v2.5.0 workspace online:** [CleanText Studio Web](https://sirizhao.github.io/CleanText-Studio/)
+**Open the Web workspace:** [CleanText Studio Web](https://sirizhao.github.io/CleanText-Studio/)
 
 The Vite app bundles its dependencies with the static site. Documents are
 processed in a Web Worker and are not uploaded. The browser supports Markdown,

@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v2.5.0 स्थिर रिलीज़** · [Web कार्यक्षेत्र ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/) · [डेस्कटॉप पैकेज डाउनलोड करें](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · [स्थानीय रूप से चलाएँ](web/README.md)
+> **CleanText Studio v2.5.5 स्थिर रिलीज़** · [Web कार्यक्षेत्र ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/) · [डेस्कटॉप पैकेज डाउनलोड करें](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · [स्थानीय रूप से चलाएँ](web/README.md)
 >
 > CleanText Studio लोगों और AI Agent के लिए खुला स्रोत दस्तावेज़ और Markdown कार्यक्षेत्र है। टेक्स्ट क्लीनिंग स्वरूपण के अवशेष हटाती है। दस्तावेज़ रूपांतरण Markdown, TXT, DOCX और डेस्कटॉप LibreOffice से बदली गई वास्तविक बाइनरी DOC फ़ाइलों की संरचना बनाए रखता है।
 
@@ -24,8 +24,8 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
-  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
-  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
+  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-000000" alt="macOS Apple Silicon">
+  <img src="https://img.shields.io/badge/Linux-x86_64-FCC624" alt="Linux x86_64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
@@ -37,10 +37,12 @@
 </p>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/locale-main-hi.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
+  <img src="assets/screenshots/v2.5.5/locale-main-hi.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **रिलीज़:** v2.5.0 · **डेस्कटॉप डाउनलोड:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · **Web कार्यक्षेत्र:** [ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/)
+डेस्कटॉप और वेब कार्यक्षेत्र में स्रोत संपादक और परिणाम का पूर्वावलोकन साथ दिखते हैं। दस्तावेज़ के लिए अधिक जगह चाहिए तो साइडबार समेटें और आवश्यकतानुसार नियम पैनल खोलें। रूप-रंग मेनू में **सिस्टम**, **हल्का** या **गहरा** चुनें। ऐप आपकी पसंद सहेजता है।
+
+> **रिलीज़:** v2.5.5 · **डेस्कटॉप डाउनलोड:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · **Web कार्यक्षेत्र:** [ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio कॉपी किए गए पृष्ठों, नोट्स और AI-सहायता वाले ड्राफ्ट को उनकी उपयोगी संरचना को समतल किए बिना संपादन योग्य दस्तावेज़ों में बदलने में मदद करता है। यह प्रस्तुति अवशेषों को साफ करता है, शीर्षकों, सूचियों, तालिकाओं को पुनर्प्राप्त करता है और गणितीय अभिव्यक्तियों का समर्थन करता है, फिर पॉलिश की गई DOCX या UTF-8 TXT फ़ाइलों को निर्यात करता है।
 
@@ -183,21 +185,21 @@ OMML को टेक्स्ट प्रोजेक्शन में द�
 ## स्क्रीनशॉट
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
-  <img src="assets/screenshots/v2.1.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
-  <img src="assets/screenshots/v2.1.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-light.png" alt="Browser workspace in Light appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-dark.png" alt="Desktop workspace in Dark appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-collapsed.png" alt="Browser workspace with collapsed navigation" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
-  <img src="assets/screenshots/v2.1.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
-  <img src="assets/screenshots/v2.1.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-collapsed.png" alt="Desktop preview and collapsed navigation with the rules inspector open" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-dark.png" alt="Browser workspace in Dark appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-conversion.png" alt="Desktop Markdown to DOCX conversion" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
-  <img src="assets/screenshots/v2.1.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
-  <img src="assets/screenshots/v2.1.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-about.png" alt="Desktop About and help" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-mobile.png" alt="Mobile browser workspace" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-about.png" alt="Browser About and help" width="48%">
 </div>
 
 सभी स्क्रीनशॉट सार्वजनिक नमूना सामग्री के साथ वास्तविक Qt एप्लिकेशन से कैप्चर किए गए हैं। उनमें कोई API कुंजी, निजी पथ, ब्राउज़र विंडो या जेनरेट किया गया मॉकअप नहीं है।
@@ -206,7 +208,7 @@ OMML को टेक्स्ट प्रोजेक्शन में द�
 
 ## Windows, macOS और Linux के लिए डाउनलोड करें
 
-CleanText Studio v2.5.0 Windows x64, macOS arm64 और Linux x86_64 पैकेज देता है। डाउनलोड, रिलीज़ नोट्स और SHA256 चेकसम [GitHub Release v2.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) पर देखें।
+CleanText Studio v2.5.5 Windows x64, macOS arm64 और Linux x86_64 पैकेज देता है। डाउनलोड, रिलीज़ नोट्स और SHA256 चेकसम [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) पर देखें।
 
 **[नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -216,7 +218,7 @@ CleanText Studio v2.5.0 Windows x64, macOS arm64 और Linux x86_64 पैक�
 | **पोर्टेबल ज़िप** | एक स्व-निहित फ़ोल्डर | पहले निकालें, फिर निष्पादन योग्य चलाएँ; कोई अलग Python इंस्टॉल नहीं। |
 | **SHA256SUMS.txt** | सत्यापन डाउनलोड करें | स्थापना से पहले अपने डाउनलोड किए गए पैकेज की तुलना करें। |
 
-> v2.5.0 आधिकारिक स्थिर रिलीज़ है। GitHub Releases से अपने प्लेटफ़ॉर्म का पैकेज डाउनलोड करें और शामिल SHA256SUMS.txt से उसकी जाँच करें।
+> v2.5.5 आधिकारिक स्थिर रिलीज़ है। GitHub Releases से अपने प्लेटफ़ॉर्म का पैकेज डाउनलोड करें और शामिल SHA256SUMS.txt से उसकी जाँच करें।
 
 ### इंस्टॉलर
 
@@ -227,21 +229,21 @@ CleanText Studio v2.5.0 Windows x64, macOS arm64 और Linux x86_64 पैक�
 
 प्रकाशित रिलीज़ फ़ाइल नाम:
 
-- `CleanText-Studio-v2.5.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.5.0-macOS-arm64.zip`
-- `CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz`
-- `CleanText-Studio-v2.5.0-Web.zip`
-- `CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-Web-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.5.5-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.5.5-macOS-arm64.zip`
+- `CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.5-Web.zip`
+- `CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Web-SBOM.cdx.json`
 - `SHA256SUMS.txt`
 
 ### डाउनलोड सत्यापित करें
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.5.5-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -304,7 +306,7 @@ Markdown टेबल संरचित टेबल ब्लॉक बन ज
 सूत्रों के लिए, CleanText Studio समर्थित गणित की सुरक्षा करता है जबकि आसपास के गद्य को साफ किया जाता है। v2.1.0 विशेष रूप से गद्य, सूचियों और तालिका कोशिकाओं में अंतर्निहित अभिव्यक्तियों में सुधार करता है। ओपिनियन-डायनामिक्स रिग्रेशन 172 स्रोत गणित नोड्स को 172 पूर्वावलोकन और DOCX नोड्स में मैप करता है, जिसमें कोई गिराए गए, डुप्लिकेट, स्थानांतरित, विफलता-मार्कर या समर्थित कच्चे-LaTeX नोड्स नहीं होते हैं।
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
+  <img src="assets/screenshots/v2.5.5/web-conversion.png" alt="Browser conversion result" width="72%">
 </div>
 
 ### टेबल वर्कफ़्लो

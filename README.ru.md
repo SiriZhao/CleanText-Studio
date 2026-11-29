@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v2.5.0, стабильный выпуск** · [Открыть Web-версию](https://sirizhao.github.io/CleanText-Studio/) · [Скачать настольные пакеты](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · [Локальный запуск](web/README.md)
+> **CleanText Studio v2.5.5, стабильный выпуск** · [Открыть Web-версию](https://sirizhao.github.io/CleanText-Studio/) · [Скачать настольные пакеты](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · [Локальный запуск](web/README.md)
 >
 > CleanText Studio — это открытая среда для работы с документами и Markdown для людей и ИИ-агентов. Очистка текста удаляет следы оформления, а преобразование сохраняет структуру Markdown, TXT, DOCX и настоящих двоичных файлов DOC, которые обрабатывает настольная версия через LibreOffice.
 
@@ -24,8 +24,8 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
-  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
-  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
+  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-000000" alt="macOS Apple Silicon">
+  <img src="https://img.shields.io/badge/Linux-x86_64-FCC624" alt="Linux x86_64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
@@ -37,10 +37,12 @@
 </p>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/locale-main-ru.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
+  <img src="assets/screenshots/v2.5.5/locale-main-ru.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **Выпуск:** v2.5.0 · **Загрузки для ПК:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · **Web-версия:** [открыть онлайн](https://sirizhao.github.io/CleanText-Studio/)
+В настольной и веб-версиях исходный текст и предпросмотр результата расположены рядом. Сверните боковую панель, чтобы освободить место для документа, и открывайте правила по мере необходимости. В меню оформления доступны **Системная**, **Светлая** и **Тёмная** темы. Выбор сохраняется.
+
+> **Выпуск:** v2.5.5 · **Загрузки для ПК:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · **Web-версия:** [открыть онлайн](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio помогает превращать скопированные страницы, заметки и черновики с помощью искусственного интеллекта в редактируемые документы, не выравнивая их полезную структуру. Он очищает остатки представления, восстанавливает заголовки, списки, таблицы и поддерживаемые математические выражения, а затем экспортирует исправленные файлы DOCX или UTF-8 TXT.
 
@@ -183,21 +185,21 @@ OMML остается видимым в текстовой проекции, п�
 ## Скриншоты
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
-  <img src="assets/screenshots/v2.1.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
-  <img src="assets/screenshots/v2.1.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-light.png" alt="Browser workspace in Light appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-dark.png" alt="Desktop workspace in Dark appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-collapsed.png" alt="Browser workspace with collapsed navigation" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
-  <img src="assets/screenshots/v2.1.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
-  <img src="assets/screenshots/v2.1.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-collapsed.png" alt="Desktop preview and collapsed navigation with the rules inspector open" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-dark.png" alt="Browser workspace in Dark appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-conversion.png" alt="Desktop Markdown to DOCX conversion" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
-  <img src="assets/screenshots/v2.1.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
-  <img src="assets/screenshots/v2.1.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-about.png" alt="Desktop About and help" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-mobile.png" alt="Mobile browser workspace" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-about.png" alt="Browser About and help" width="48%">
 </div>
 
 Все снимки экрана сделаны из реального приложения Qt с общедоступным примером содержимого. Они не содержат ключа API, личного пути, окна браузера или созданного макета.
@@ -206,7 +208,7 @@ OMML остается видимым в текстовой проекции, п�
 
 ## Скачать для Windows, macOS и Linux
 
-Выпуск CleanText Studio v2.5.0 включает пакеты Windows x64, macOS arm64 и Linux x86_64. Загрузки, примечания и контрольные суммы SHA256 доступны в [GitHub Release v2.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0).
+Выпуск CleanText Studio v2.5.5 включает пакеты Windows x64, macOS arm64 и Linux x86_64. Загрузки, примечания и контрольные суммы SHA256 доступны в [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).
 
 **[Последний выпуск](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -216,7 +218,7 @@ OMML остается видимым в текстовой проекции, п�
 | **Портативный ZIP** | Автономная папка | Сначала извлеките, а затем запустите исполняемый файл; нет отдельной установки Python. |
 | **SHA256SUMS.txt** | Скачать проверку | Сравните загруженный пакет перед установкой. |
 
-> v2.5.0 — официальный стабильный выпуск. Скачайте пакет для своей платформы из GitHub Releases и проверьте его по приложенному файлу SHA256SUMS.txt.
+> v2.5.5 — официальный стабильный выпуск. Скачайте пакет для своей платформы из GitHub Releases и проверьте его по приложенному файлу SHA256SUMS.txt.
 
 ### Установщик
 
@@ -227,21 +229,21 @@ OMML остается видимым в текстовой проекции, п�
 
 Имена файлов опубликованных релизов:
 
-- `CleanText-Studio-v2.5.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.5.0-macOS-arm64.zip`
-- `CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz`
-- `CleanText-Studio-v2.5.0-Web.zip`
-- `CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-Web-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.5.5-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.5.5-macOS-arm64.zip`
+- `CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.5-Web.zip`
+- `CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Web-SBOM.cdx.json`
 - `SHA256SUMS.txt`
 
 ### Проверьте загрузку
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.5.5-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -304,7 +306,7 @@ The table and supported formula remain structured in Preview and DOCX export.
 Для формул CleanText Studio защищает поддерживаемые математические выражения, в то время как окружающая их проза очищается. Версия 2.1.0 специально улучшает выражения, встроенные в текст, списки и ячейки таблиц. Регрессия динамики мнений сопоставляет 172 исходных математических узла со 172 узлами предварительного просмотра и DOCX без удаленных, дублированных, перемещенных узлов, узлов маркера отказа или поддерживаемых узлов raw-LaTeX.
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
+  <img src="assets/screenshots/v2.5.5/web-conversion.png" alt="Browser conversion result" width="72%">
 </div>
 
 ### Рабочий процесс таблицы

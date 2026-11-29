@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v2.5.0 正式版** · [在线使用 Web 工作台](https://sirizhao.github.io/CleanText-Studio/) · [下载桌面安装包](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · [本地运行说明](web/README.md)
+> **CleanText Studio v2.5.5 正式版** · [在线使用 Web 工作台](https://sirizhao.github.io/CleanText-Studio/) · [下载桌面安装包](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · [本地运行说明](web/README.md)
 >
 > CleanText Studio 是面向人类与 AI Agent 的开源文档与 Markdown 工作台。文本清洗用于去除排版残留，文档转换用于保留 Markdown、TXT、DOCX 及通过桌面版 LibreOffice 转换的真实二进制 DOC 文档结构。
 
@@ -24,8 +24,8 @@
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
-  <img src=\"https://img.shields.io/badge/macOS-Apple%20Silicon-000000\" alt=\"macOS Apple Silicon\">
-  <img src=\"https://img.shields.io/badge/Linux-x86_64-FCC624\" alt=\"Linux x86_64\">
+  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-000000" alt="macOS Apple Silicon">
+  <img src="https://img.shields.io/badge/Linux-x86_64-FCC624" alt="Linux x86_64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
 </p>
@@ -37,10 +37,12 @@
 </p>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/locale-main-zh-CN.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
+  <img src="assets/screenshots/v2.5.5/locale-main-zh-CN.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-> **正式版本：** v2.5.0 · **桌面版下载：** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) · **Web 工作台：** [在线使用](https://sirizhao.github.io/CleanText-Studio/)
+新版桌面端和 Web 工作台并列显示源文本与结果预览。可折叠侧栏以腾出编辑空间，按需打开规则检查器，并在外观菜单中选择 **跟随系统**、**浅色** 或 **深色**。应用会记住该选择。
+
+> **正式版本：** v2.5.5 · **桌面版下载：** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · **Web 工作台：** [在线使用](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio 有助于将复制的页面、笔记和人工智能辅助草稿转换为可编辑文档，而无需扁平化其有用结构。它会清理演示文稿残留物，恢复标题、列表、表格和支持的数学表达式，然后导出经过修饰的 DOCX 或 UTF-8 TXT 文件。
 
@@ -183,21 +185,21 @@ OMML 在文本投影中保持可见，并标有警告，并且永远不会
 ## 截图
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/01-main-light-en.png" alt="CleanText Studio light theme document preview" width="48%">
-  <img src="assets/screenshots/v2.1.0/02-main-dark-en.png" alt="CleanText Studio dark theme" width="48%">
-  <img src="assets/screenshots/v2.1.0/07-settings-en.png" alt="CleanText Studio cleaning settings" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-light.png" alt="Browser workspace in Light appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-dark.png" alt="Desktop workspace in Dark appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-collapsed.png" alt="Browser workspace with collapsed navigation" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/04-table-preview-en.png" alt="Structured table preview in CleanText Studio" width="48%">
-  <img src="assets/screenshots/v2.1.0/05-formula-preview-en.png" alt="Formula-aware preview with fractions, scripts, sums, and cases" width="48%">
-  <img src="assets/screenshots/v2.1.0/06-word-export-en.png" alt="Word export workflow in CleanText Studio" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-collapsed.png" alt="Desktop preview and collapsed navigation with the rules inspector open" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-dark.png" alt="Browser workspace in Dark appearance" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-conversion.png" alt="Desktop Markdown to DOCX conversion" width="48%">
 </div>
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/10-about-en.png" alt="About CleanText Studio dialog" width="48%">
-  <img src="assets/screenshots/v2.1.0/08-ai-config-en.png" alt="AI provider configuration with no API Key entered" width="48%">
-  <img src="assets/screenshots/v2.1.0/09-help-en.png" alt="Localized CleanText Studio help dialog" width="48%">
+  <img src="assets/screenshots/v2.5.5/desktop-about.png" alt="Desktop About and help" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-mobile.png" alt="Mobile browser workspace" width="48%">
+  <img src="assets/screenshots/v2.5.5/web-about.png" alt="Browser About and help" width="48%">
 </div>
 
 所有屏幕截图均来自真实的 Qt 应用程序，其中包含公共示例内容。它们不包含 API 密钥、私有路径、浏览器窗口或生成的模型。
@@ -206,7 +208,7 @@ OMML 在文本投影中保持可见，并标有警告，并且永远不会
 
 ## 下载 Windows、macOS、Linux
 
-CleanText Studio v2.5.0 提供 Windows x64、macOS arm64 和 Linux x86_64 软件包。请在 [v2.5.0 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.0) 下载文件、查看发行说明并核对 SHA256 校验和。
+CleanText Studio v2.5.5 提供 Windows x64、macOS arm64 和 Linux x86_64 软件包。请在 [v2.5.5 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) 下载文件、查看发行说明并核对 SHA256 校验和。
 
 **[最新版本](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 
@@ -216,7 +218,7 @@ CleanText Studio v2.5.0 提供 Windows x64、macOS arm64 和 Linux x86_64 软件
 | **便携式 ZIP** |一个独立的文件夹 |先解压，然后运行可执行文件；无需单独安装 Python。 |
 | **SHA256SUMS.txt** |下载验证|安装前比较您下载的软件包。 |
 
-> v2.5.0 为正式稳定版。请从 GitHub Release 下载对应平台的软件包，并使用其中的 SHA256SUMS.txt 校验。
+> v2.5.5 为正式稳定版。请从 GitHub Release 下载对应平台的软件包，并使用其中的 SHA256SUMS.txt 校验。
 
 ### 安装程序
 
@@ -227,21 +229,21 @@ CleanText Studio v2.5.0 提供 Windows x64、macOS arm64 和 Linux x86_64 软件
 
 已发布的版本文件名：
 
-- `CleanText-Studio-v2.5.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.5.0-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.5.0-macOS-arm64.zip`
-- `CleanText-Studio-v2.5.0-Linux-x86_64.tar.gz`
-- `CleanText-Studio-v2.5.0-Web.zip`
-- `CleanText-Studio-v2.5.0-Windows-x64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-macOS-arm64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-Linux-x86_64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.0-Web-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Windows-x64-Setup.exe`
+- `CleanText-Studio-v2.5.5-Windows-x64-Portable.zip`
+- `CleanText-Studio-v2.5.5-macOS-arm64.zip`
+- `CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz`
+- `CleanText-Studio-v2.5.5-Web.zip`
+- `CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json`
+- `CleanText-Studio-v2.5.5-Web-SBOM.cdx.json`
 - `SHA256SUMS.txt`
 
 ### 验证下载
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v2.5.5-Windows-x64-Setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -304,7 +306,7 @@ Markdown 表成为结构化表块。预览模式显示一个表格，DOCX 导出
 对于公式，CleanText Studio 会保护支持的数学，同时清理周围的散文。 v2.1.0 特别改进了嵌入散文、列表和表格单元格中的表达式。意见动态回归将 172 个源数学节点映射到 172 个预览和 DOCX 节点，没有删除、重复、移动、失败标记或受支持的原始 LaTeX 节点。
 
 <div align="center">
-  <img src="assets/screenshots/v2.1.0/03-before-after-en.png" alt="Before-and-after cleanup workflow in CleanText Studio" width="72%">
+  <img src="assets/screenshots/v2.5.5/web-conversion.png" alt="Browser conversion result" width="72%">
 </div>
 
 ### 表工作流程

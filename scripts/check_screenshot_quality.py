@@ -1,4 +1,4 @@
-"""Quality gate for the committed v2.1.0 README screenshot set."""
+"""Validate the current README screenshots and the retained v2.1.0 archive."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from PIL import Image, ImageStat
 
 ROOT = Path(__file__).parents[1]
 SCREENSHOTS = ROOT / "assets" / "screenshots" / "v2.1.0"
+CURRENT_SCREENSHOTS = ROOT / "assets" / "screenshots" / "v2.5.5"
 README_FILES = sorted(ROOT.glob("README*.md"))
 MIN_BYTES = 20_000
 MIN_WIDTH = 1_600
@@ -39,6 +40,19 @@ EXPECTED = {
     "locale-main-ar.png",
     "locale-main-hi.png",
 }
+CURRENT_SIZES = {
+    **{name: (1440, 900) for name in EXPECTED if name.startswith("locale-main-")},
+    "desktop-dark.png": (1440, 900),
+    "desktop-collapsed.png": (1440, 900),
+    "desktop-about.png": (520, 540),
+    "desktop-conversion.png": (1180, 760),
+    "web-light.png": (1440, 900),
+    "web-dark.png": (1440, 900),
+    "web-collapsed.png": (1440, 900),
+    "web-conversion.png": (1440, 900),
+    "web-about.png": (1440, 900),
+    "web-mobile.png": (390, 844),
+}
 IMAGE_RE = re.compile(r"assets/screenshots/([^\"')>\s]+\.png)")
 
 
@@ -59,19 +73,18 @@ def _image_metrics(path: Path) -> tuple[int, int, float, float, float]:
     return width, height, mean, deviation, nonwhite
 
 
-def main() -> int:
-    errors: list[str] = []
-    found = {path.name for path in SCREENSHOTS.glob("*.png")} if SCREENSHOTS.exists() else set()
-    missing = EXPECTED - found
-    unexpected = found - EXPECTED
-    if missing:
-        errors.append(f"missing screenshots: {sorted(missing)}")
-    if unexpected:
-        errors.append(f"unapproved v2.1.0 screenshots: {sorted(unexpected)}")
+def check_images(
+    directory: Path, sizes: dict[str, tuple[int, int]], errors: list[str]
+) -> None:
+    found = {path.name for path in directory.glob("*.png")}
+    if missing := sizes.keys() - found:
+        errors.append(f"missing {directory.name} screenshots: {sorted(missing)}")
+    if unexpected := found - sizes.keys():
+        errors.append(f"unapproved {directory.name} screenshots: {sorted(unexpected)}")
 
     hashes: dict[str, list[str]] = defaultdict(list)
-    for name in sorted(EXPECTED & found):
-        path = SCREENSHOTS / name
+    for name in sorted(sizes.keys() & found):
+        path = directory / name
         if path.stat().st_size < MIN_BYTES:
             errors.append(f"{name}: too small ({path.stat().st_size} bytes)")
         try:
@@ -79,7 +92,8 @@ def main() -> int:
         except (OSError, ValueError) as exc:
             errors.append(f"{name}: cannot decode PNG ({exc})")
             continue
-        if width < MIN_WIDTH or height < MIN_HEIGHT:
+        min_width, min_height = sizes[name]
+        if width < min_width or height < min_height:
             errors.append(f"{name}: insufficient dimensions ({width}x{height})")
         if mean < 8 or (mean > 252 and nonwhite < 0.002) or deviation < 2:
             errors.append(
@@ -93,24 +107,27 @@ def main() -> int:
         if len(names) > 1:
             errors.append(f"byte-identical screenshots: {sorted(names)}")
 
+
+def main() -> int:
+    errors: list[str] = []
+    check_images(SCREENSHOTS, dict.fromkeys(EXPECTED, (MIN_WIDTH, MIN_HEIGHT)), errors)
+    check_images(CURRENT_SCREENSHOTS, CURRENT_SIZES, errors)
     references: set[str] = set()
     for readme in README_FILES:
         text = readme.read_text(encoding="utf-8")
         for relative in IMAGE_RE.findall(text):
-            if relative.startswith(("v1.4", "v1.5", "archive/")):
+            if not relative.startswith(f"{CURRENT_SCREENSHOTS.name}/"):
                 errors.append(f"{readme.name}: stale screenshot path {relative}")
             references.add(Path(relative).name)
-    missing_references = references - found
-    if missing_references:
-        errors.append(f"README references missing screenshots: {sorted(missing_references)}")
-    unreferenced = found - references
-    if unreferenced:
-        errors.append(f"unreferenced v2.1.0 screenshots: {sorted(unreferenced)}")
+    if missing_references := references - CURRENT_SIZES.keys():
+        errors.append(f"README references unexpected screenshots: {sorted(missing_references)}")
+    if unreferenced := CURRENT_SIZES.keys() - references:
+        errors.append(f"unreferenced {CURRENT_SCREENSHOTS.name} screenshots: {sorted(unreferenced)}")
 
     if errors:
         raise SystemExit("Screenshot quality check failed:\n- " + "\n- ".join(errors))
     print(
-        f"Screenshot quality OK: {len(found)} decoded PNG files, "
+        f"Screenshot quality OK: {len(EXPECTED) + len(CURRENT_SIZES)} decoded PNG files, "
         f"{len(references)} README-referenced assets"
     )
     return 0
