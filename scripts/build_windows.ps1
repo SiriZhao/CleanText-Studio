@@ -1,5 +1,8 @@
-param([switch]$SkipChecks, [switch]$LocalCandidate)
+param([switch]$SkipChecks, [switch]$LocalCandidate, [switch]$SeparateCandidateOutput)
 $ErrorActionPreference = 'Stop'
+if ($SeparateCandidateOutput -and -not $LocalCandidate) {
+  throw 'SeparateCandidateOutput requires LocalCandidate.'
+}
 $Python = '.\.venv\Scripts\python.exe'
 if (-not (Test-Path $Python)) {
   if ($SkipChecks) {
@@ -43,7 +46,7 @@ if ($Process.HasExited) { throw 'Packaged application exited during smoke test.'
 Stop-Process -Id $Process.Id
 Wait-Process -Id $Process.Id -ErrorAction SilentlyContinue
 "Packaged application started and remained responsive for 5 seconds." | Set-Content 'dist\logs\smoke-test.log'
-$ReleaseRoot = if ($LocalCandidate) { 'dist\candidates' } else { 'dist\release' }
+$ReleaseRoot = if ($SeparateCandidateOutput) { 'dist\candidates' } else { 'dist\release' }
 $Release = Join-Path $ReleaseRoot "v$Version"
 if (Test-Path $Release) { Remove-Item $Release -Recurse -Force }
 New-Item $Release -ItemType Directory -Force | Out-Null
