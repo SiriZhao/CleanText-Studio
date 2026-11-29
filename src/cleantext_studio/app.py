@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import cast
 
 from PySide6.QtCore import QSettings, Qt, QThread, Signal
-from PySide6.QtGui import QAction, QCloseEvent, QIcon, QKeySequence
+from PySide6.QtGui import QAction, QCloseEvent, QIcon, QKeySequence, QResizeEvent
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
     QSizePolicy,
     QSplitter,
     QStackedWidget,
+    QStyle,
     QTableWidget,
     QToolBar,
     QToolButton,
@@ -154,7 +155,7 @@ class MainWindow(QMainWindow):
         self.theme_watcher.start()
         self.setWindowTitle(self.tr("app.title"))
         self.resize(1440, 900)
-        self.setMinimumSize(1100, 700)
+        self.setMinimumSize(760, 480)
         icon = resource_path("assets", "icon.png")
         if icon.exists():
             self.setWindowIcon(QIcon(str(icon)))
@@ -463,14 +464,16 @@ class MainWindow(QMainWindow):
         self.splitter.setStretchFactor(0, 4)
         self.splitter.setStretchFactor(1, 4)
         self.splitter.setStretchFactor(2, 2)
-        left.setMinimumWidth(360)
-        middle.setMinimumWidth(270)
-        right.setMinimumWidth(360)
+        left.setMinimumWidth(225)
+        middle.setMinimumWidth(220)
+        right.setMinimumWidth(225)
         shell = QWidget()
         shell_layout = QHBoxLayout(shell)
         shell_layout.setContentsMargins(8, 6, 8, 6)
         shell_layout.setSpacing(8)
-        sidebar = QFrame()
+        self.workspace_shell = shell
+        self.workspace_layout = shell_layout
+        sidebar = self.workspace_sidebar = QFrame(shell)
         sidebar.setObjectName("workspaceSidebar")
         sidebar_layout = QVBoxLayout(sidebar)
         sidebar_layout.setContentsMargins(6, 6, 6, 6)
@@ -480,16 +483,35 @@ class MainWindow(QMainWindow):
         self.sidebar_toggle.setAccessibleName(self.tr("toolbar.collapse_settings"))
         sidebar_layout.addWidget(self.sidebar_toggle)
         self.sidebar_buttons = []
-        for action in (self.conversion_action, self.settings_action, self.help_action, self.about_action):
+        self.cleanup_action = QAction(self.tr("panel.source"), self)
+        self.cleanup_action.triggered.connect(lambda: self.input.setFocus())
+        self.cleanup_action.setCheckable(True)
+        self.cleanup_action.setChecked(True)
+        self.navigation_ai_action = QAction(self.tr("action.ai"), self)
+        self.navigation_ai_action.triggered.connect(self.start_ai_optimization)
+        icons = QStyle.StandardPixmap
+        for action, icon in (
+            (self.cleanup_action, icons.SP_FileIcon),
+            (self.conversion_action, icons.SP_ArrowRight),
+            (self.navigation_ai_action, icons.SP_ComputerIcon),
+            (self.settings_action, icons.SP_FileDialogDetailedView),
+            (self.about_action, icons.SP_MessageBoxInformation),
+        ):
+            action.setIcon(self.style().standardIcon(icon))
             button = QToolButton()
             button.setDefaultAction(action)
-            if action is self.help_action:
+            button.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            if action is self.about_action:
                 sidebar_layout.addStretch()
             sidebar_layout.addWidget(button)
             self.sidebar_buttons.append(button)
+        self.desktop_sidebar_expanded = str(
+            self.settings_store.value("workspace_sidebar", "true")
+        ).lower() == "true"
+        self.sidebar_compact = False
+        self.sidebar_toggle.setChecked(self.desktop_sidebar_expanded)
         self.sidebar_toggle.toggled.connect(self._set_sidebar_expanded)
-        self.sidebar_toggle.setChecked(str(self.settings_store.value("workspace_sidebar", "true")).lower() == "true")
-        self._set_sidebar_expanded(self.sidebar_toggle.isChecked())
+        self._render_sidebar()
         shell_layout.addWidget(sidebar)
         shell_layout.addWidget(self.splitter, 1)
         self.setCentralWidget(shell)
@@ -517,9 +539,45 @@ class MainWindow(QMainWindow):
         self._set_result_actions(False)
 
     def _set_sidebar_expanded(self, expanded: bool) -> None:
-        self.settings_store.setValue("workspace_sidebar", expanded)
+        if not self.sidebar_compact:
+            self.desktop_sidebar_expanded = expanded
+            self.settings_store.setValue("workspace_sidebar", expanded)
+        self._render_sidebar()
+
+    def _render_sidebar(self) -> None:
+        expanded = self.sidebar_toggle.isChecked()
+        style = (
+            Qt.ToolButtonStyle.ToolButtonTextBesideIcon if expanded
+            else Qt.ToolButtonStyle.ToolButtonIconOnly
+        )
         for button in self.sidebar_buttons:
-            button.setVisible(expanded)
+            button.setToolButtonStyle(style)
+        self.workspace_sidebar.setFixedWidth(185 if expanded else 50)
+        self._place_sidebar()
+
+    def _place_sidebar(self) -> None:
+        sidebar = self.workspace_sidebar
+        layout = self.workspace_layout
+        if self.sidebar_compact:
+            layout.removeWidget(sidebar)
+            rtl = self.layoutDirection() == Qt.LayoutDirection.RightToLeft
+            layout.setContentsMargins(8 if rtl else 58, 6, 58 if rtl else 8, 6)
+            x = self.workspace_shell.width() - sidebar.width() - 8 if rtl else 8
+            sidebar.setGeometry(x, 6, sidebar.width(), self.workspace_shell.height() - 12)
+            sidebar.raise_()
+        elif layout.indexOf(sidebar) < 0:
+            layout.setContentsMargins(8, 6, 8, 6)
+            layout.insertWidget(0, sidebar)
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        if not hasattr(self, "workspace_sidebar"):
+            return
+        compact = event.size().width() < 1220
+        if compact != self.sidebar_compact:
+            self.sidebar_compact = compact
+            self.sidebar_toggle.setChecked(False if compact else self.desktop_sidebar_expanded)
+        self._place_sidebar()
 
     def _shortcuts(self) -> None:
         for sequence, callback in [
@@ -1063,6 +1121,9 @@ class MainWindow(QMainWindow):
         self.brand_label.setText("  " + self.tr("brand.title") + "  ")
         if self.session.current_file is None:
             self.file_label.setText(self.tr("file.untitled"))
+        self.cleanup_action.setText(self.tr("panel.source"))
+        self.navigation_ai_action.setText(self.tr("action.ai"))
+        self._place_sidebar()
         self.source_heading.setText(self.tr("panel.source"))
         self.settings_heading.setText(self.tr("panel.settings"))
         self.result_heading.setText(self.tr("panel.result"))

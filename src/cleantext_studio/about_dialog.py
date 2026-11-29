@@ -73,6 +73,9 @@ class AboutDialog(QDialog):
         self.explanation.setWordWrap(True)
         self.explanation.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         layout.addWidget(self.explanation)
+        self.quick_start = QLabel()
+        self.quick_start.setWordWrap(True)
+        layout.addWidget(self.quick_start)
         self.notice = QLabel()
         self.notice.setObjectName("muted")
         layout.addWidget(self.notice)
@@ -112,6 +115,9 @@ class AboutDialog(QDialog):
             model.description, model.local_processing, model.ai_processing,
             model.privacy, model.disclaimer,
         )))
+        self.quick_start.setText(
+            tr("help.quick_start.title") + "\n" + tr("help.quick_start.body")
+        )
         self.home.setText(tr("about.homepage"))
         self.license_button.setText(model.license_name)
         self.copy.setText(tr("about.copy_version"))
