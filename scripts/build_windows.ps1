@@ -43,7 +43,8 @@ if ($Process.HasExited) { throw 'Packaged application exited during smoke test.'
 Stop-Process -Id $Process.Id
 Wait-Process -Id $Process.Id -ErrorAction SilentlyContinue
 "Packaged application started and remained responsive for 5 seconds." | Set-Content 'dist\logs\smoke-test.log'
-$Release = "dist\release\v$Version"
+$ReleaseRoot = if ($LocalCandidate) { 'dist\candidates' } else { 'dist\release' }
+$Release = Join-Path $ReleaseRoot "v$Version"
 if (Test-Path $Release) { Remove-Item $Release -Recurse -Force }
 New-Item $Release -ItemType Directory -Force | Out-Null
 $Stage = "dist\portable"
