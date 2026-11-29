@@ -71,7 +71,7 @@ def test_existing_table_viewport_does_not_keep_the_previous_theme(qtbot: object)
     dark = table.viewport().grab().toImage().pixelColor(250, 170)
 
     assert light.name() == "#ffffff"
-    assert dark.name() == "#202330"
+    assert dark.name() == "#222b30"
     assert light.rgba() != dark.rgba()
 
 
@@ -91,4 +91,4 @@ def test_preview_content_paints_the_current_theme_surface(qtbot: object) -> None
     dark = main.preview_container.grab().toImage().pixelColor(6, 6)
 
     assert light.name() == "#ffffff"
-    assert dark.name() == "#202330"
+    assert dark.name() == "#222b30"

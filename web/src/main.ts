@@ -68,6 +68,12 @@ const copy: Record<"en" | "zh", Record<string, string>> = {
     docxOnly: "Legacy .doc files require the desktop app and LibreOffice.",
     cleanNotice: "Browser cleaning covers basic Markdown cleanup. The desktop app provides the complete structured cleaner.",
     toggleTheme: "Toggle theme",
+    about: "About & help",
+    quickStart: "Open or paste a document, choose a mode, then review and download the result.",
+    close: "Close",
+    themeSystem: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
   },
   zh: {
     eyebrow: "本地文档工作台",
@@ -112,6 +118,9 @@ const copy: Record<"en" | "zh", Record<string, string>> = {
     docxOnly: "旧版 .doc 文件需要桌面版和 LibreOffice。",
     cleanNotice: "浏览器版提供基础 Markdown 清理。完整结构化清洗请使用桌面版。",
     toggleTheme: "切换主题",
+    themeSystem: "跟随系统",
+    themeLight: "浅色",
+    themeDark: "深色",
   },
 };
 
@@ -161,6 +170,7 @@ function applyLanguage(): void {
   document.querySelectorAll<HTMLTextAreaElement>("[data-i18n-placeholder]").forEach((element) => {
     element.placeholder = translate(element.dataset.i18nPlaceholder ?? "");
   });
+  document.querySelector(".workspace-header h1")!.textContent = translate(state.mode === "clean" ? "cleanMode" : "convertMode");
   runButton.textContent = state.mode === "clean" ? translate("cleanButton") : translate("convertButton");
 }
 
@@ -483,11 +493,18 @@ copyButton.addEventListener("click", async () => {
   }
 });
 $("downloadButton").addEventListener("click", downloadResult);
-$("themeButton").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("cleantext-theme", next); } catch { /* Storage can be disabled. */ }
+const themePreference = $("themePreference") as HTMLSelectElement;
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(): void {
+  document.documentElement.dataset.theme = themePreference.value === "system"
+    ? (systemTheme.matches ? "dark" : "light")
+    : themePreference.value;
+}
+themePreference.addEventListener("change", () => {
+  applyTheme();
+  try { localStorage.setItem("cleantext-theme", themePreference.value); } catch { /* Storage can be disabled. */ }
 });
+systemTheme.addEventListener("change", applyTheme);
 languageSelector.addEventListener("change", () => {
   state.language = languageSelector.value === "zh" ? "zh" : "en";
   applyLanguage();
@@ -530,8 +547,29 @@ dropzone.addEventListener("drop", (event) => {
 
 try {
   const savedTheme = localStorage.getItem("cleantext-theme");
-  if (savedTheme === "dark" || savedTheme === "light") document.documentElement.dataset.theme = savedTheme;
+  if (savedTheme === "dark" || savedTheme === "light" || savedTheme === "system") themePreference.value = savedTheme;
 } catch { /* Storage can be disabled. */ }
+applyTheme();
 copyButton.disabled = true;
 applyLanguage();
-$("themeButton").setAttribute("aria-label", translate("toggleTheme"));
+
+const sidebarToggle = $("sidebarToggle");
+const compactWorkspace = matchMedia("(max-width: 760px)");
+let desktopSidebarExpanded = true;
+try { desktopSidebarExpanded = localStorage.getItem("cleantext-sidebar") !== "collapsed"; } catch { /* Storage is optional. */ }
+function setSidebar(expanded: boolean): void {
+  document.body.classList.toggle("sidebar-expanded", expanded);
+  sidebarToggle.setAttribute("aria-expanded", String(expanded));
+}
+function resetSidebar(): void { setSidebar(!compactWorkspace.matches && desktopSidebarExpanded); }
+compactWorkspace.addEventListener("change", resetSidebar);
+resetSidebar();
+sidebarToggle.addEventListener("click", () => {
+  const expanded = sidebarToggle.getAttribute("aria-expanded") !== "true";
+  setSidebar(expanded);
+  if (!compactWorkspace.matches) {
+    desktopSidebarExpanded = expanded;
+    try { localStorage.setItem("cleantext-sidebar", expanded ? "expanded" : "collapsed"); } catch { /* Storage is optional. */ }
+  }
+});
+$("aboutOpen").addEventListener("click", () => ($("aboutDialog") as HTMLDialogElement).showModal());

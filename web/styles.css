@@ -69,3 +69,73 @@ h1 { margin:8px 0 10px; font-size:40px; line-height:1.08; }
 .convert-only { display:none; }.mode-convert .convert-only { display:flex; }.mode-convert #runButton::after { content:""; }.mode-convert #runButton { }
 @media (max-width:900px) { .workspace-header { align-items:start; flex-direction:column; }.panes { grid-template-columns:1fr; }.pane { min-height:440px; }.pane-tabs { display:flex; gap:20px; border-bottom:1px solid var(--line); }.pane-tab { position:relative; border:0; background:transparent; color:var(--muted); padding:11px 0; cursor:pointer; }.pane-tab.active { color:var(--ink); }.pane-tab.active::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--accent); }.panes[data-active-pane="source"] .result-pane,.panes[data-active-pane="result"] .source-pane { display:none; }.status-grid { grid-template-columns:repeat(2,1fr); } }
 @media (max-width:560px) { h1 { font-size:30px; }.topbar { padding:0 16px; }.top-actions { gap:10px; }.top-actions>a,.version { display:none; }.app-shell { padding:28px 12px 18px; }.subtitle { font-size:15px; }.control-strip { align-items:stretch; }.dropzone { flex:1 1 100%; }.control-group { flex:1; justify-content:space-between; }.control-group select { flex:1; }.primary { flex:1; }.pane { min-height:calc(100svh - 300px); }.pane-head { padding:15px; }.result-actions .secondary { font-size:11px; padding:7px; }.preview,#sourceText,.result-source { padding:15px; }.footer { flex-direction:column; gap:8px; } }
+
+/* Shared workspace palette and compact proportions, based on the approved design. */
+:root { --bg:#f2f5f7; --surface:#fff; --surface-2:#f7f9fa; --ink:#23313a; --muted:#667984; --line:#dde5e9; --accent:#2d737c; --accent-ink:#fff; --ok:#31865b; --shadow:0 2px 8px rgba(30,54,61,.045); --radius:11px; }
+:root[data-theme="dark"] { --bg:#161c20; --surface:#222b30; --surface-2:#29343a; --ink:#e6eeed; --muted:#a8b7b8; --line:#39474d; --accent:#85d0c6; --accent-ink:#142322; --ok:#77ce9d; --shadow:0 2px 8px rgba(0,0,0,.12); }
+.topbar { height:54px; padding:0 16px; }
+.brand,.pane-head h2,.preview h1,.preview h2,.preview h3,.preview h4 { letter-spacing:0; }
+.app-shell { width:100%; max-width:none; padding:16px 16px 20px; }
+.workspace-header { align-items:center; margin-bottom:12px; }
+.workspace-header h1 { font-size:20px; margin:3px 0; }
+.workspace-header .eyebrow { font-size:10px; letter-spacing:0; }
+.subtitle { font-size:13px; }
+.mode-tabs { margin-bottom:10px; gap:20px; }
+.mode-tab { font-size:13px; padding:9px 0; }
+.control-strip { padding:8px; background:var(--surface); border:1px solid var(--line); border-radius:11px; box-shadow:var(--shadow); margin-bottom:8px; }
+.dropzone { padding:7px 10px; }
+.diagnostics { margin-bottom:8px; padding:8px 12px; }
+.panes { gap:9px; }
+.pane { min-height:540px; }
+.pane-head { padding:12px 16px; }
+.pane-kicker,.status-label { letter-spacing:0; }
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (max-width:900px) { .workspace-header { flex-direction:row; align-items:center; } }
+@media (max-width:560px) {
+  .app-shell { padding:12px 8px; }
+  .workspace-header h1 { font-size:18px; }
+  .subtitle,.privacy-pill { display:none; }
+  .control-strip { flex-wrap:wrap; }
+  .dropzone { flex:1 1 100%; }
+  .pane { min-height:calc(100svh - 320px); }
+}
+/* Workspace shell retains the conversion and editor controls of the existing app. */
+:root { --bg:#f2f5f7; --surface-2:#edf1f3; --ink:#23313a; --muted:#536670; --line:#dde5e9; --accent:#2d737c; --radius:11px; --shadow:0 2px 8px #1e363d0b; }
+:root[data-theme="dark"] { --bg:#161c20; --surface:#222b30; --surface-2:#29343a; --ink:#e6eeed; --muted:#a8b7b8; --line:#39474d; --accent:#85d0c6; --shadow:0 2px 8px #0002; }
+.topbar { height:54px; padding-inline:16px; }
+.brand-logo { width:30px; height:30px; }
+.workspace-shell { display:flex; min-height:calc(100dvh - 54px); }
+.workspace-sidebar { flex:0 0 48px; width:48px; padding:8px; background:var(--surface-2); display:flex; flex-direction:column; gap:8px; }
+.sidebar-expanded .workspace-sidebar { flex-basis:185px; width:185px; }
+.workspace-sidebar .mode-tabs { display:grid; gap:4px; border:0; margin:0; }
+.workspace-sidebar button { min-height:34px; background:var(--surface); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+.workspace-sidebar .mode-tab { font-size:13px; padding:6px; }
+.workspace-sidebar .mode-tab.active { color:var(--accent); }
+.workspace-sidebar .mode-tab.active::after { display:none; }
+#aboutOpen { margin-top:auto; }
+body:not(.sidebar-expanded) .workspace-sidebar .nav-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.sidebar-expanded .nav-glyph { margin-inline-end:6px; }
+.app-shell { min-width:0; flex:1; padding:12px; }
+.workspace-header { margin-bottom:9px; gap:10px; }
+.workspace-header h1 { font-size:20px; margin:4px 0; }
+.workspace-header .subtitle { display:none; }
+.control-strip { border:1px solid var(--line); border-radius:11px; background:var(--surface); padding:8px; margin-bottom:8px; }
+.diagnostics { margin-bottom:8px; padding:7px 10px; }
+.panes { gap:9px; }
+.pane-head { padding:10px 14px; flex-wrap:wrap; }
+:is(button,select,a):focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+#sourceText:focus-visible,.result-source:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+#aboutDialog { width:min(480px,calc(100vw - 32px)); background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:22px; }
+#aboutDialog a { color:var(--accent); text-decoration:underline; margin-inline-end:10px; }
+#aboutDialog form { margin-top:12px; }
+#aboutDialog::backdrop { background:#101b2280; }
+@media(max-width:760px) {
+  .top-actions { gap:6px; }
+  .top-actions>.version,.top-actions>a,.privacy-pill { display:none; }
+  .workspace-shell { position:relative; padding-inline-start:42px; }
+  .workspace-sidebar,.sidebar-expanded .workspace-sidebar { position:absolute; inset-block:0; inset-inline-start:0; z-index:2; width:42px; }
+  .sidebar-expanded .workspace-sidebar { width:170px; box-shadow:var(--shadow); }
+  .app-shell { padding:8px; }
+  .dropzone { min-width:0; width:100%; }
+  .control-group select { min-width:0; max-width:100%; }
+}

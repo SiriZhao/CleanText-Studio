@@ -3,21 +3,31 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="description" content="CleanText Studio — a local-first document and Markdown studio for humans and AI agents.">
     <title>CleanText Studio · Clean. Convert. Structure.</title>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="./"><span class="brand-mark">CT</span><span>CleanText Studio</span></a>
+      <a class="brand" href="./"><img class="brand-logo" src="../assets/icon.png" alt=""><span>CleanText Studio</span></a>
       <div class="top-actions">
         <span class="version">v2.5.0</span>
         <a href="https://github.com/SiriZhao/CleanText-Studio" target="_blank" rel="noreferrer">GitHub</a>
-        <button id="themeButton" class="icon-button" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+        <select id="themePreference" aria-label="Appearance"><option value="system" data-i18n="themeSystem">System</option><option value="light" data-i18n="themeLight">Light</option><option value="dark" data-i18n="themeDark">Dark</option></select>
         <select id="language" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option></select>
       </div>
     </header>
 
+    <div class="workspace-shell">
+    <aside class="workspace-sidebar">
+      <button id="sidebarToggle" type="button" aria-expanded="true" aria-controls="workspaceNav" aria-label="Toggle sidebar">&#9707;</button>
+      <nav class="mode-tabs" id="workspaceNav" aria-label="Workspace mode">
+        <button class="mode-tab active" data-mode="clean" type="button" aria-pressed="true"><span aria-hidden="true" class="nav-glyph">&#9636;</span><span class="nav-label" data-i18n="cleanMode">Text Cleaning</span></button>
+        <button class="mode-tab" data-mode="convert" type="button" aria-pressed="false"><span aria-hidden="true" class="nav-glyph">&#8644;</span><span class="nav-label" data-i18n="convertMode">Document Conversion</span></button>
+      </nav>
+
+      <button id="aboutOpen" type="button" ><span aria-hidden="true" class="nav-glyph">&#9432;</span><span class="nav-label" data-i18n="about">About &amp; help</span></button>
+    </aside>
     <main class="app-shell">
       <section class="workspace-header">
         <div>
@@ -27,11 +37,6 @@
         </div>
         <div class="privacy-pill"><span class="status-dot"></span><span data-i18n="local">Files stay in your browser</span></div>
       </section>
-
-      <nav class="mode-tabs" aria-label="Workspace mode">
-        <button class="mode-tab active" data-mode="clean" type="button" aria-pressed="true" data-i18n="cleanMode">Text Cleaning</button>
-        <button class="mode-tab" data-mode="convert" type="button" aria-pressed="false" data-i18n="convertMode">Document Conversion</button>
-      </nav>
 
       <nav class="pane-tabs" aria-label="Document panes">
         <button class="pane-tab active" data-pane="source" type="button" aria-pressed="true" data-i18n="source">SOURCE</button>
@@ -80,6 +85,16 @@
 
       <footer class="footer"><span>CleanText Studio v2.5.0 · MIT License</span><span><a href="https://github.com/SiriZhao/CleanText-Studio/blob/main/SECURITY.md" target="_blank" rel="noreferrer" data-i18n="security">Privacy & security</a></span></footer>
     </main>
+    </div>
+    <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">CleanText Studio</h2>
+      <p data-i18n="subtitle"></p>
+      <p data-i18n="quickStart"></p>
+      <p>SiriZhao ? MIT ? v2.5.0</p>
+      <a href="https://github.com/SiriZhao/CleanText-Studio">GitHub</a>
+      <a href="https://github.com/SiriZhao/CleanText-Studio/releases" data-i18n="downloadDesktop">Download app</a>
+      <form method="dialog"><button data-i18n="close">Close</button></form>
+    </dialog>
     <script type="module" src="src/main.ts"></script>
   </body>
 </html>

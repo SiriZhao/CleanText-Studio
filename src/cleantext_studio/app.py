@@ -164,9 +164,9 @@ class MainWindow(QMainWindow):
         QApplication.instance().setLayoutDirection(self.i18n.direction())  # type: ignore[union-attr]
         QApplication.instance().setFont(FontManager(locale=self.i18n.active).application_font())  # type: ignore[union-attr]
         self.apply_theme(self.theme_preference)
-        saved = self.settings_store.value("splitter_sizes")
+        saved = self.settings_store.value("workspace_splitter_sizes")
         self.splitter.setSizes(
-            [int(x) for x in saved] if isinstance(saved, list) else [520, 290, 520]
+            [int(x) for x in saved] if isinstance(saved, list) else [520, 520, 290]
         )
         self.statusBar().showMessage(self.tr("status.ready"))
 
@@ -182,6 +182,9 @@ class MainWindow(QMainWindow):
         self.file_label = QLabel(self.tr("file.untitled"))
         self.file_label.setObjectName("muted")
         self.dirty_label = QLabel("")
+        logo = QLabel()
+        logo.setPixmap(self.windowIcon().pixmap(28, 28))
+        bar.addWidget(logo)
         bar.addWidget(self.brand_label)
         bar.addSeparator()
         bar.addWidget(self.file_label)
@@ -454,16 +457,42 @@ class MainWindow(QMainWindow):
         self.splitter = QSplitter()
         self.splitter.setObjectName("mainSplitter")
         self.splitter.addWidget(left)
-        self.splitter.addWidget(middle)
         self.splitter.addWidget(right)
+        self.splitter.addWidget(middle)
         self.splitter.setChildrenCollapsible(False)
         self.splitter.setStretchFactor(0, 4)
-        self.splitter.setStretchFactor(1, 2)
-        self.splitter.setStretchFactor(2, 4)
+        self.splitter.setStretchFactor(1, 4)
+        self.splitter.setStretchFactor(2, 2)
         left.setMinimumWidth(360)
         middle.setMinimumWidth(270)
         right.setMinimumWidth(360)
-        self.setCentralWidget(self.splitter)
+        shell = QWidget()
+        shell_layout = QHBoxLayout(shell)
+        shell_layout.setContentsMargins(8, 6, 8, 6)
+        shell_layout.setSpacing(8)
+        sidebar = QFrame()
+        sidebar.setObjectName("workspaceSidebar")
+        sidebar_layout = QVBoxLayout(sidebar)
+        sidebar_layout.setContentsMargins(6, 6, 6, 6)
+        self.sidebar_toggle = QToolButton()
+        self.sidebar_toggle.setText("\u2630")
+        self.sidebar_toggle.setCheckable(True)
+        self.sidebar_toggle.setAccessibleName(self.tr("toolbar.collapse_settings"))
+        sidebar_layout.addWidget(self.sidebar_toggle)
+        self.sidebar_buttons = []
+        for action in (self.conversion_action, self.settings_action, self.help_action, self.about_action):
+            button = QToolButton()
+            button.setDefaultAction(action)
+            if action is self.help_action:
+                sidebar_layout.addStretch()
+            sidebar_layout.addWidget(button)
+            self.sidebar_buttons.append(button)
+        self.sidebar_toggle.toggled.connect(self._set_sidebar_expanded)
+        self.sidebar_toggle.setChecked(str(self.settings_store.value("workspace_sidebar", "true")).lower() == "true")
+        self._set_sidebar_expanded(self.sidebar_toggle.isChecked())
+        shell_layout.addWidget(sidebar)
+        shell_layout.addWidget(self.splitter, 1)
+        self.setCentralWidget(shell)
         self.input.textChanged.connect(self._source_changed)
         self.output.textChanged.connect(self._result_changed)
         self.result_mode.currentIndexChanged.connect(self.result_stack.setCurrentIndex)
@@ -486,6 +515,11 @@ class MainWindow(QMainWindow):
         self.url_mode.currentIndexChanged.connect(self._customized)
         self.math_output_mode.currentIndexChanged.connect(self._customized)
         self._set_result_actions(False)
+
+    def _set_sidebar_expanded(self, expanded: bool) -> None:
+        self.settings_store.setValue("workspace_sidebar", expanded)
+        for button in self.sidebar_buttons:
+            button.setVisible(expanded)
 
     def _shortcuts(self) -> None:
         for sequence, callback in [
@@ -1223,7 +1257,7 @@ class MainWindow(QMainWindow):
         AboutDialog(self.i18n, self).exec()
 
     def closeEvent(self, event: QCloseEvent) -> None:
-        self.settings_store.setValue("splitter_sizes", self.splitter.sizes())
+        self.settings_store.setValue("workspace_splitter_sizes", self.splitter.sizes())
         self.theme_watcher.stop()
         self.credential_store.clear_session()
         if (

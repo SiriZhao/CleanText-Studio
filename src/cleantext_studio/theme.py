@@ -43,43 +43,44 @@ class DesignToken:
 
 
 LIGHT = DesignToken(
-    "#f5f7fb",
+    "#f2f5f7",
     "#ffffff",
-    "#f0f3f9",
-    "#d9deea",
-    "#746be0",
-    "#202437",
-    "#687086",
+    "#f7f9fa",
+    "#dde5e9",
+    "#2d737c",
+    "#23313a",
+    "#667984",
     "#a2a8b7",
-    "#6257d5",
-    "#7469e2",
-    "#5147bc",
+    "#2d737c",
+    "#255f68",
+    "#204f56",
     "#3b9b70",
     "#c58a2a",
     "#c84b55",
-    "#ddd9ff",
+    "#cbe9e5",
 )
 DARK = DesignToken(
-    "#171923",
-    "#202330",
-    "#272b3a",
-    "#373c4e",
-    "#8379ea",
-    "#edf0f7",
-    "#aeb6ca",
+    "#161c20",
+    "#222b30",
+    "#29343a",
+    "#39474d",
+    "#85d0c6",
+    "#e6eeed",
+    "#a8b7b8",
     "#697083",
-    "#756be0",
-    "#887ef0",
-    "#6258c8",
+    "#85d0c6",
+    "#a5e4da",
+    "#69b6ad",
     "#58b98c",
     "#d5a34c",
     "#e06b75",
-    "#3e386d",
+    "#305c58",
 )
 
 
 def stylesheet(theme: Theme) -> str:
     token = DARK if theme == Theme.DARK else LIGHT
+    primary_text = "#142322" if theme == Theme.DARK else "#ffffff"
     arrow = resource_path("assets", "icons", "chevron-down.svg").as_posix()
     check = resource_path("assets", "icons", "check.svg").as_posix()
     return f"""
@@ -108,7 +109,7 @@ def stylesheet(theme: Theme) -> str:
     QPushButton, QToolButton {{ min-height:{token.control_height_medium}px; padding:2px 12px; border:1px solid {token.border}; border-radius:{token.radius_medium}px; background:{token.surface}; }}
     QPushButton:hover, QToolButton:hover {{ border-color:{token.border_hover}; background:{token.surface_alt}; }}
     QPushButton:pressed {{ background:{token.accent_pressed}; color:white; }} QPushButton:disabled {{ color:{token.text_disabled}; }}
-    QPushButton#primary {{ color:white; background:{token.accent}; border:none; min-height:{token.control_height_large}px; font-weight:600; }} QPushButton#primary:hover {{ background:{token.accent_hover}; }}
+    QPushButton#primary {{ color:{primary_text}; background:{token.accent}; border:none; min-height:{token.control_height_large}px; font-weight:600; }} QPushButton#primary:hover {{ background:{token.accent_hover}; }}
     QPushButton#danger {{ color:{token.error}; }} QLabel#muted {{ color:{token.text_secondary}; background:transparent; }}
     QLabel, QCheckBox {{ background:transparent; }}
     QComboBox {{ min-height:{token.control_height_medium}px; border:1px solid {token.border}; border-radius:{token.radius_medium}px; padding:0 32px 0 10px; background:{token.surface}; }}

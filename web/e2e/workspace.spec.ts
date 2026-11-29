@@ -61,7 +61,10 @@ test("imports generated DOCX and renders untrusted Markdown without executing it
 test("switches theme and keeps the workspace usable on a narrow viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
-  await page.locator("#themeButton").click();
+  await page.locator("#themePreference").selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("#themePreference")).toHaveValue("dark");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.locator("#sourceText").fill("# Local preview");
   await page.getByRole("button", { name: "Clean text" }).click();
@@ -70,4 +73,19 @@ test("switches theme and keeps the workspace usable on a narrow viewport", async
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
   );
   expect(horizontalOverflow).toBe(false);
+});
+
+test("persists the desktop sidebar and restores focus after About", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("./");
+  const sidebar = page.locator("#sidebarToggle");
+  await sidebar.click();
+  await expect(sidebar).toHaveAttribute("aria-expanded", "false");
+  await page.reload();
+  await expect(sidebar).toHaveAttribute("aria-expanded", "false");
+  const about = page.getByRole("button", { name: "About & help" });
+  await about.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(about).toBeFocused();
 });
