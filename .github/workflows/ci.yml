@@ -129,3 +129,16 @@ jobs:
           name: release-${{ matrix.name }}
           path: dist/release/v*/*
           if-no-files-found: warn
+  required-check:
+    name: test
+    if: always()
+    needs: [web, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require browser and platform jobs to pass
+        env:
+          BROWSER_RESULT: ${{ needs.web.result }}
+          PLATFORM_RESULT: ${{ needs.test.result }}
+        run: |
+          test "$BROWSER_RESULT" = success
+          test "$PLATFORM_RESULT" = success
