@@ -91,6 +91,9 @@ def stylesheet(theme: Theme) -> str:
     QWidget {{ color:{token.text_primary}; }}
     QToolBar, QStatusBar, QSplitter#mainSplitter {{ background:{token.background}; border:0; }}
     QSplitter#mainSplitter::handle {{ background:{token.background}; }}
+    QToolButton#workspaceNavigation {{ background:transparent; border:1px solid transparent; padding:4px; }}
+    QToolButton#workspaceNavigation:hover, QToolButton#workspaceNavigation:focus {{ border-color:{token.border}; background:{token.surface}; }}
+    QToolButton#workspaceNavigation:checked {{ border-color:{token.accent}; background:{token.surface}; }}
     QStatusBar::item {{ border:0; }}
     QFrame#cardPanel {{ background:{token.surface}; border:1px solid {token.border}; border-radius:{token.radius_large}px; }}
     QWidget#displayModeToolbar {{ background:transparent; border:none; }}

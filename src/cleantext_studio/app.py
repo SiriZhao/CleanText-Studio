@@ -215,10 +215,13 @@ class MainWindow(QMainWindow):
         self.theme_button.setMenu(menu)
         bar.addWidget(self.theme_button)
         self.collapse_action = bar.addAction(self.tr("toolbar.collapse_settings"), self.toggle_settings_panel)
-        self.settings_action = bar.addAction(self.tr("toolbar.settings"), self.show_settings)
+        self.settings_action = QAction(self.tr("toolbar.settings"), self)
+        self.settings_action.triggered.connect(self.show_settings)
         self.help_action = bar.addAction(self.tr("toolbar.help"), self.show_help)
-        self.about_action = bar.addAction(self.tr("toolbar.about"), self.about)
-        self.conversion_action = bar.addAction(self.tr("conversion.title"), self.show_conversion)
+        self.about_action = QAction(self.tr("toolbar.about"), self)
+        self.about_action.triggered.connect(self.about)
+        self.conversion_action = QAction(self.tr("conversion.title"), self)
+        self.conversion_action.triggered.connect(self.show_conversion)
 
     def _panel(self, title: str) -> tuple[QFrame, QVBoxLayout, QLabel]:
         panel = CardPanel()
@@ -486,7 +489,7 @@ class MainWindow(QMainWindow):
         sidebar_layout.addWidget(self.sidebar_toggle)
         self.sidebar_buttons = []
         self.cleanup_action = QAction(self.tr("panel.source"), self)
-        self.cleanup_action.triggered.connect(lambda: self.input.setFocus())
+        self.cleanup_action.triggered.connect(self._focus_source)
         self.cleanup_action.setCheckable(True)
         self.cleanup_action.setChecked(True)
         self.navigation_ai_action = QAction(self.tr("action.ai"), self)
@@ -501,7 +504,9 @@ class MainWindow(QMainWindow):
         ):
             action.setIcon(self.style().standardIcon(icon))
             button = QToolButton()
+            button.setObjectName("workspaceNavigation")
             button.setDefaultAction(action)
+            button.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
             button.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
             if action is self.about_action:
                 sidebar_layout.addStretch()
@@ -539,6 +544,10 @@ class MainWindow(QMainWindow):
         self.url_mode.currentIndexChanged.connect(self._customized)
         self.math_output_mode.currentIndexChanged.connect(self._customized)
         self._set_result_actions(False)
+
+    def _focus_source(self) -> None:
+        self.cleanup_action.setChecked(True)
+        self.input.setFocus()
 
     def _set_sidebar_expanded(self, expanded: bool) -> None:
         if not self.sidebar_compact:
