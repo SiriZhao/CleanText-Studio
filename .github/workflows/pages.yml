@@ -35,7 +35,9 @@ jobs:
       - name: Verify the published tag
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
+        shell: bash
         run: |
+          git fetch --force --no-tags origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
           test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
           test "v$(node -p "require('./web/package.json').version")" = "$RELEASE_TAG"
           test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"

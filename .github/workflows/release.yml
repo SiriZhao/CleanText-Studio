@@ -27,6 +27,14 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
+      - name: Restore and verify annotated release tag
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          git fetch --force --no-tags origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with: {python-version: "${{ matrix.python }}", cache: pip}
       - name: Install Linux Qt runtime libraries
@@ -37,11 +45,13 @@ jobs:
       - run: pip install -e ".[dev]" -c requirements.lock
       - name: Read package version
         id: package
+        shell: bash
         run: |
           version="$(python -c 'from cleantext_studio import __version__; print(__version__)')"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
       - name: Verify tag version
         if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
         run: |
           version="$(python -c 'from cleantext_studio import __version__; print(__version__)')"
           if [ "v${version}" != "${{ github.ref_name }}" ]; then
@@ -114,7 +124,9 @@ jobs:
       - name: Verify the release tag
         env:
           RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
         run: |
+          git fetch --force --no-tags origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
           test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
           test "v$(node -p "require('./web/package.json').version")" = "$RELEASE_TAG"
           test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
