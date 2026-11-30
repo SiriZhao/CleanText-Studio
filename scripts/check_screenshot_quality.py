@@ -7,13 +7,11 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-import yaml
 from PIL import Image, ImageStat
 
 ROOT = Path(__file__).parents[1]
 SCREENSHOTS = ROOT / "assets" / "screenshots" / "current"
 README_FILES = sorted(ROOT.glob("README*.md"))
-LOCALES = ROOT / "docs" / "readme" / "locales.yml"
 MIN_BYTES = 20_000
 IMAGE_RE = re.compile(r"assets/screenshots/([^\"')>\s]+\.png)")
 EXPECTED_SIZES = {
@@ -102,9 +100,9 @@ def main() -> int:
             errors.append(f"{readme.name}: hero screenshot must appear in product section")
     if unexpected := references - EXPECTED_SIZES.keys():
         errors.append(f"README references unknown screenshots: {sorted(unexpected)}")
-    locale_config = yaml.safe_load(LOCALES.read_text(encoding="utf-8"))
     required_references = {
-        item["hero"] for item in locale_config["languages"]
+        f"locale-main-{locale}.png"
+        for locale in ("en", "zh-CN", "zh-TW", "ja", "ko", "es", "fr", "de", "pt-BR", "ru", "ar", "hi")
     } | {
         "desktop-conversion.png",
         "web-conversion.png",
