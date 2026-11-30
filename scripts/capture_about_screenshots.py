@@ -10,7 +10,7 @@ from cleantext_studio.about_dialog import AboutDialog
 from cleantext_studio.i18n import I18nService
 from cleantext_studio.theme import Theme, stylesheet
 
-OUTPUT = Path("assets/screenshots/v1.5.0")
+OUTPUT = Path("dist/verification/about-screenshots")
 SHOTS = {"zh_CN": "about-zh-cn.png", "en_US": "about-en.png", "ja_JP": "about-ja.png", "es_ES": "about-es.png"}
 
 

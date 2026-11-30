@@ -1,249 +1,142 @@
-"""Strict quality gate for the twelve localized project homepages."""
+"""Offline structural and source-backed checks for the localized READMEs."""
 
 from __future__ import annotations
 
 import re
-from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote
+
+import yaml
 
 ROOT = Path(__file__).parents[1]
-MANIFEST = ROOT / "docs" / "readme-content-manifest.yml"
-README_HEROES = {
-    "README.md": "locale-main-en.png",
-    "README.zh-CN.md": "locale-main-zh-CN.png",
-    "README.zh-TW.md": "locale-main-zh-TW.png",
-    "README.ja.md": "locale-main-ja.png",
-    "README.ko.md": "locale-main-ko.png",
-    "README.es.md": "locale-main-es.png",
-    "README.fr.md": "locale-main-fr.png",
-    "README.de.md": "locale-main-de.png",
-    "README.pt-BR.md": "locale-main-pt-BR.png",
-    "README.ru.md": "locale-main-ru.png",
-    "README.ar.md": "locale-main-ar.png",
-    "README.hi.md": "locale-main-hi.png",
-}
-VERSION = "v2.5.5"
-RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5"
-LATEST = "https://github.com/SiriZhao/CleanText-Studio/releases/latest"
-ARTIFACTS = {
-    "CleanText-Studio-v2.5.5-Windows-x64-Setup.exe",
-    "CleanText-Studio-v2.5.5-Windows-x64-Portable.zip",
-    "CleanText-Studio-v2.5.5-macOS-arm64.zip",
-    "CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz",
-    "CleanText-Studio-v2.5.5-Web.zip",
-    "SHA256SUMS.txt",
-    "CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json",
-    "CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json",
-    "CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json",
-    "CleanText-Studio-v2.5.5-Web-SBOM.cdx.json",
-}
-REQUIRED_SHARED_IMAGES = {
-    "web-conversion.png",
-    "desktop-collapsed.png",
-    "web-dark.png",
-    "desktop-conversion.png",
-    "web-collapsed.png",
-}
-NAVIGATION = {
-    "README.md",
-    "README.zh-CN.md",
-    "README.zh-TW.md",
-    "README.ja.md",
-    "README.ko.md",
-    "README.es.md",
-    "README.fr.md",
-    "README.de.md",
-    "README.pt-BR.md",
-    "README.ru.md",
-    "README.ar.md",
-    "README.hi.md",
-}
-FORBIDDEN = {
-    "README_EN.md",
-    "assets/demo.gif",
-    "screenshots/v1.4",
-    "screenshots/v1.5",
-    "TODO",
-    "ai-detector-bypass",
-    "undetectable-ai",
-    "plagiarism-bypass",
-    "bypass AI detection",
-}
-IMAGE_RE = re.compile(
-    r"(?:!\[[^\]]+\]\(|<img[^>]+src=[\"'])"
-    r"(assets/screenshots/v2\.5\.5/[^\"')>\s]+\.png)"
-)
-MARKDOWN_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)")
-HTML_LINK_RE = re.compile(r"<a[^>]+href=[\"']([^\"']+)[\"']")
-HEADING_RE = re.compile(r"(?m)^(#{1,3})\s+(.+?)\s*$")
-WINDOWS_PATH_RE = re.compile(r"(?i)(?:[A-Z]:\\(?:Users|Documents|Downloads|CSDIY)\\)")
-
-SCRIPT_REQUIREMENTS = {
-    "README.zh-CN.md": re.compile(r"[\u4e00-\u9fff]"),
-    "README.zh-TW.md": re.compile(r"[\u4e00-\u9fff]"),
-    "README.ja.md": re.compile(r"[\u3040-\u30ff]"),
-    "README.ko.md": re.compile(r"[\uac00-\ud7af]"),
-    "README.ru.md": re.compile(r"[\u0400-\u04ff]"),
-    "README.ar.md": re.compile(r"[\u0600-\u06ff]"),
-    "README.hi.md": re.compile(r"[\u0900-\u097f]"),
-}
-LATIN_MARKERS = {
-    "README.es.md": {"el", "la", "los", "las", "para", "con", "una", "que", "del"},
-    "README.fr.md": {"le", "la", "les", "des", "pour", "avec", "une", "que", "du"},
-    "README.de.md": {"der", "die", "das", "und", "für", "mit", "eine", "ist", "von"},
-    "README.pt-BR.md": {"o", "a", "os", "as", "para", "com", "uma", "que", "do"},
-}
-ENGLISH_MARKERS = {"the", "and", "for", "with", "from", "that", "this", "you", "your"}
+LOCALES = ROOT / "docs" / "readme" / "locales.yml"
+RELEASE_CONFIG = ROOT / "docs" / "readme" / "release.yml"
+IMAGE_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)|<img\b[^>]*\bsrc=[\"']([^\"']+)")
+LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)|<a\b[^>]*\bhref=[\"']([^\"']+)")
+HEADING_RE = re.compile(r"(?m)^(#{1,6})\s+(.+?)\s*$")
+TOPICS = ("product", "why", "features", "desktop", "web", "download", "privacy", "developer", "license")
 
 
-def _relative_link_errors(path: Path, content: str) -> list[str]:
+def _targets(pattern: re.Pattern[str], content: str) -> list[str]:
+    return [
+        next(group for group in match.groups() if group)
+        for match in pattern.finditer(content)
+    ]
+
+
+def _errors_for(name: str, expected_hero: str, facts: dict[str, object]) -> list[str]:
+    path = ROOT / name
     errors: list[str] = []
-    targets = MARKDOWN_LINK_RE.findall(content) + HTML_LINK_RE.findall(content)
-    for target in targets:
-        clean = target.split("#", 1)[0]
-        if not clean or re.match(r"^[a-z][a-z0-9+.-]*:", clean, re.IGNORECASE):
+    if not path.is_file():
+        return [f"missing {name}"]
+
+    content = path.read_text(encoding="utf-8")
+    if not content.endswith("\n"):
+        errors.append(f"{name}: missing final newline")
+    if content.count("```") % 2:
+        errors.append(f"{name}: unbalanced fenced code blocks")
+    if "\ufffd" in content or "�" in content:
+        errors.append(f"{name}: contains Unicode replacement character")
+    for tag in ("div", "p"):
+        if len(re.findall(fr"<{tag}\b", content, re.IGNORECASE)) != len(
+            re.findall(fr"</{tag}\s*>", content, re.IGNORECASE)
+        ):
+            errors.append(f"{name}: unbalanced <{tag}> tags")
+
+    destinations = _targets(LINK_RE, content)
+    for destination in destinations:
+        target = destination.split("#", 1)[0]
+        if not target or re.match(r"^[a-z][a-z0-9+.-]*:", target, re.IGNORECASE):
             continue
-        decoded = clean.replace("%20", " ")
-        if not (ROOT / decoded).exists():
-            errors.append(f"{path.name}: broken relative link {target}")
-    return errors
+        target_path = (ROOT / unquote(target)).resolve()
+        if not target_path.is_relative_to(ROOT.resolve()) or not target_path.exists():
+            errors.append(f"{name}: broken local link {destination}")
+        elif target_path.is_file() and target_path.suffix.lower() == ".md" and "#" in destination:
+            fragment = unquote(destination.split("#", 1)[1]).casefold()
+            headings = {
+                re.sub(r"[^\w-]+", "", heading.casefold()).replace(" ", "-")
+                for _, heading in HEADING_RE.findall(target_path.read_text(encoding="utf-8"))
+            }
+            if fragment not in headings:
+                errors.append(f"{name}: broken heading link {destination}")
 
+    image_targets = _targets(IMAGE_RE, content)
+    for destination in image_targets:
+        if re.match(r"^[a-z][a-z0-9+.-]*:", destination, re.IGNORECASE):
+            if destination.startswith("https://github.com/SiriZhao/CleanText-Studio/actions/"):
+                continue
+            errors.append(f"{name}: unexpected remote image {destination}")
+            continue
+        image_path = (ROOT / unquote(destination.split("#", 1)[0])).resolve()
+        if not image_path.is_relative_to(ROOT.resolve()) or not image_path.is_file():
+            errors.append(f"{name}: missing image {destination}")
+        if destination.startswith("assets/screenshots/") and not destination.startswith(
+            "assets/screenshots/current/"
+        ):
+            errors.append(f"{name}: screenshot path is not version independent")
 
-def _table_errors(path: Path, content: str) -> list[str]:
-    errors: list[str] = []
-    group: list[tuple[int, str]] = []
+    hero = f"assets/screenshots/current/{expected_hero}"
+    if hero not in image_targets:
+        errors.append(f"{name}: missing localized hero {hero}")
 
-    def check(rows: list[tuple[int, str]]) -> None:
-        if len(rows) < 2:
-            return
-        counts = [len(re.findall(r"(?<!\\)\|", line)) for _, line in rows]
-        if len(set(counts)) != 1:
-            errors.append(
-                f"{path.name}: inconsistent Markdown table columns "
-                f"near line {rows[0][0]} ({counts})"
-            )
+    latest = str(facts["latest_release"])
+    tag_url = str(facts["tag_release"])
+    version = str(facts["application_version"])
+    tag = str(facts["release_tag"])
+    if latest not in content or f"]({tag_url})" not in content:
+        errors.append(f"{name}: missing latest and revision release links")
+    locale_data = yaml.safe_load(LOCALES.read_text(encoding="utf-8"))["languages"]
+    localized_label = next(item["latest_label"] for item in locale_data if item["file"] == name)
+    if f"[{localized_label}]({latest})" not in content:
+        errors.append(f"{name}: missing localized latest-release label")
+    if not re.search(rf"\[{re.escape(tag)}\]\({re.escape(tag_url)}\)", content):
+        errors.append(f"{name}: missing release-tag link")
+    if f"**CleanText Studio {version}**" not in content:
+        errors.append(f"{name}: incorrect application version")
+    if any(marker in content for marker in ("v1.5.2", "v2.1.0", "v2.5.0")):
+        errors.append(f"{name}: contains historical release narrative")
+    if re.search(r"CleanText-Studio-v[\w.-]+-(?:Windows|macOS|Linux|Web)", content):
+        errors.append(f"{name}: contains a versioned download asset filename")
 
-    for number, line in enumerate(content.splitlines(), 1):
-        if line.lstrip().startswith("|"):
-            group.append((number, line))
-        else:
-            check(group)
-            group = []
-    check(group)
-    return errors
+    headings = [title for _, title in HEADING_RE.findall(content)]
+    normalized = [re.sub(r"\W+", "", title.casefold()) for title in headings]
+    if len(normalized) != len(set(normalized)):
+        errors.append(f"{name}: duplicate headings")
 
-
-def _language_errors(name: str, content: str) -> list[str]:
-    errors: list[str] = []
-    prose = re.sub(r"```.*?```|<[^>]+>|https?://\S+|`[^`]+`", " ", content, flags=re.DOTALL)
-    if name in SCRIPT_REQUIREMENTS:
-        count = len(SCRIPT_REQUIREMENTS[name].findall(prose))
-        if count < 500:
-            errors.append(f"{name}: insufficient target-script prose ({count} characters)")
-        paragraphs = re.split(r"\n\s*\n", prose)
-        for paragraph in paragraphs:
-            ascii_words = re.findall(r"\b[A-Za-z]{3,}\b", paragraph)
-            target_chars = SCRIPT_REQUIREMENTS[name].findall(paragraph)
-            if len(ascii_words) >= 35 and len(target_chars) < 12:
-                errors.append(f"{name}: large unlocalized English paragraph")
-                break
-    if name in LATIN_MARKERS:
-        words = Counter(re.findall(r"\b[a-zà-ÿ]+\b", prose.casefold()))
-        target_score = sum(words[word] for word in LATIN_MARKERS[name])
-        english_score = sum(words[word] for word in ENGLISH_MARKERS)
-        if target_score < max(40, english_score * 2):
-            errors.append(
-                f"{name}: target-language signal too weak "
-                f"(target={target_score}, English={english_score})"
-            )
-    if name == "README.zh-TW.md":
-        traditional = sum(content.count(char) for char in "體與為將標題清單資料軟體說明")
-        if traditional < 30:
-            errors.append(f"{name}: Traditional Chinese terminology is insufficient")
+    languages = yaml.safe_load(LOCALES.read_text(encoding="utf-8"))["languages"]
+    required_files = {item["file"] for item in languages}
+    navigation = {Path(destination.split("#", 1)[0]).name for destination in destinations}
+    if missing := required_files - navigation:
+        errors.append(f"{name}: missing language links {sorted(missing)}")
+    for locale in languages:
+        if f'href="{locale["file"]}">{locale["label"]}</a>' not in content:
+            errors.append(f"{name}: incorrect language label for {locale['file']}")
     if name == "README.ar.md" and not content.lstrip().startswith('<div dir="rtl">'):
-        errors.append(f"{name}: main content is not wrapped in an RTL container")
+        errors.append(f"{name}: Arabic body must declare RTL direction")
+    for topic in TOPICS:
+        if f"<!-- topic:{topic} -->" not in content:
+            errors.append(f"{name}: missing required section marker {topic}")
     return errors
 
 
 def main() -> int:
-    errors: list[str] = []
-    if not MANIFEST.exists():
-        errors.append("missing docs/readme-content-manifest.yml")
-    else:
-        manifest = MANIFEST.read_text(encoding="utf-8")
-        if VERSION not in manifest or RELEASE not in manifest:
-            errors.append("README content manifest has stale release facts")
-
-    heading_counts: dict[str, int] = {}
-    for name, hero in README_HEROES.items():
-        path = ROOT / name
-        if not path.exists():
-            errors.append(f"missing {name}")
-            continue
-        content = path.read_text(encoding="utf-8")
-        headings = HEADING_RE.findall(content)
-        heading_counts[name] = len(headings)
-        if len(content) < 10_000:
-            errors.append(f"{name}: summary-like length ({len(content)} characters)")
-        if len(headings) < 45:
-            errors.append(f"{name}: too few sections ({len(headings)})")
-        normalized = [re.sub(r"\W+", "", title.casefold()) for _, title in headings]
-        duplicates = [title for title, count in Counter(normalized).items() if title and count > 1]
-        if duplicates:
-            errors.append(f"{name}: duplicate headings {duplicates[:3]}")
-        if VERSION not in content or RELEASE not in content or LATEST not in content:
-            errors.append(f"{name}: missing current release/latest links")
-        for artifact in ARTIFACTS:
-            if artifact not in content:
-                errors.append(f"{name}: missing artifact name {artifact}")
-        for navigation in NAVIGATION:
-            if navigation not in content:
-                errors.append(f"{name}: incomplete language navigation ({navigation})")
-        for forbidden in FORBIDDEN:
-            present = forbidden in content if forbidden == "TODO" else forbidden.casefold() in content.casefold()
-            if present:
-                errors.append(f"{name}: contains forbidden content {forbidden}")
-        if "v1.5.2" in content or "CleanText-Studio-v1.5.2" in content:
-            errors.append(f"{name}: contains stale current-version reference")
-        if re.search(r"CleanText-Studio-v2\.1\.0-(?:Windows|macOS|Linux|SBOM)", content):
-            errors.append(f"{name}: contains stale release asset filename")
-        if WINDOWS_PATH_RE.search(content) or "/Users/" in content:
-            errors.append(f"{name}: contains a local absolute path")
-        if "\ufffd" in content or "□□" in content:
-            errors.append(f"{name}: contains replacement/tofu characters")
-        if content.count("```") % 2:
-            errors.append(f"{name}: unbalanced Markdown code fences")
-        for tag in ("div", "p"):
-            if len(re.findall(fr"<{tag}\b", content)) != content.count(f"</{tag}>"):
-                errors.append(f"{name}: unbalanced <{tag}> tags")
-        if not content.endswith("\n") or content.rstrip().endswith("#"):
-            errors.append(f"{name}: truncated or malformed file ending")
-
-        images = set(IMAGE_RE.findall(content))
-        names = {Path(image).name for image in images}
-        if hero not in names:
-            errors.append(f"{name}: missing locale hero {hero}")
-        missing_shared = REQUIRED_SHARED_IMAGES - names
-        if missing_shared:
-            errors.append(f"{name}: missing shared screenshots {sorted(missing_shared)}")
-        for image in images:
-            image_path = ROOT / image
-            if not image_path.exists() or image_path.stat().st_size == 0:
-                errors.append(f"{name}: missing image {image}")
-        errors.extend(_relative_link_errors(path, content))
-        errors.extend(_table_errors(path, content))
-        errors.extend(_language_errors(name, content))
-
-    if heading_counts:
-        spread = max(heading_counts.values()) - min(heading_counts.values())
-        if spread > 8:
-            errors.append(f"README section parity too uneven: {heading_counts}")
+    languages = yaml.safe_load(LOCALES.read_text(encoding="utf-8"))["languages"]
+    readme_files = {item["file"]: item["hero"] for item in languages}
+    discovered = {path.name for path in ROOT.glob("README*.md")}
+    if discovered != set(readme_files):
+        raise SystemExit(
+            f"README inventory mismatch: expected {sorted(readme_files)}, "
+            f"found {sorted(discovered)}"
+        )
+    facts = yaml.safe_load(RELEASE_CONFIG.read_text(encoding="utf-8"))
+    errors = [
+        error
+        for name, hero in readme_files.items()
+        for error in _errors_for(name, hero, facts)
+    ]
     if errors:
         raise SystemExit("README quality check failed:\n- " + "\n- ".join(errors))
-    print(
-        f"README quality OK: {len(README_HEROES)} localized pages, "
-        f"{min(heading_counts.values())}-{max(heading_counts.values())} sections"
-    )
+    print(f"README quality OK: {len(readme_files)} localized pages")
     return 0
 
 

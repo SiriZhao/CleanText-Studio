@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CleanText Studio — Local-first document cleanup</title>
-  <meta name="description" content="Privacy-first, local-first text cleanup and document formatting app with structured DOCX/TXT export.">
+  <title>CleanText Studio — Document and Markdown workspace</title>
+  <meta name="description" content="An open-source document and Markdown workspace for people and AI agents, with local text cleanup and document conversion.">
   <style>
     :root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; }
     body { margin: 0; background: #171923; color: #edf0f7; line-height: 1.55; }
@@ -15,20 +15,23 @@
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0; }
     a { color: #d1ccff; } .button { background: #756be0; color: white; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; }
     img { width: 100%; border-radius: 16px; border: 1px solid #373c4e; }
+    .languages { display: flex; flex-wrap: wrap; gap: 12px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
     .card { background: #202330; border: 1px solid #373c4e; border-radius: 14px; padding: 18px; }
     footer { color: #aeb6ca; margin-top: 52px; }
   </style>
 </head>
 <body><main>
-  <p class="accent">Privacy-first · local-first · Windows</p>
+  <p class="accent">Local document processing · Desktop and Web</p>
   <h1>CleanText Studio</h1>
-  <p class="lead">Transform copied and AI-assisted text into clean, structured, professional DOCX or TXT documents—without moving normal cleanup and export off your machine.</p>
-  <div class="actions"><a class="button" href="https://github.com/SiriZhao/CleanText-Studio/releases">Download for Windows</a><a href="https://github.com/SiriZhao/CleanText-Studio">View source on GitHub</a></div>
-  <img src="https://raw.githubusercontent.com/SiriZhao/CleanText-Studio/main/assets/screenshots/v1.5.2/01-main-light.png" alt="CleanText Studio main window">
-  <h2>What it preserves</h2>
-  <section class="grid"><div class="card"><strong>Structure</strong><br>Headings, lists, links, paragraphs, and tables.</div><div class="card"><strong>Export</strong><br>Structured DOCX and UTF-8 TXT output.</div><div class="card"><strong>Equations</strong><br>Supported formulas can become editable Word equations.</div><div class="card"><strong>Privacy</strong><br>Normal cleanup is local; AI refinement is optional and user-configured.</div></section>
+  <p class="lead">Clean copied text and convert Markdown, TXT, and Word documents while keeping useful structure available for review and export.</p>
+  <div class="actions"><a class="button" href="https://sirizhao.github.io/CleanText-Studio/">Open the Web workspace</a><a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Download desktop apps</a><a href="https://github.com/SiriZhao/CleanText-Studio">View source on GitHub</a></div>
+  <img src="../assets/screenshots/current/locale-main-en.png" alt="CleanText Studio desktop workspace">
+  <h2>What it supports</h2>
+  <section class="grid"><div class="card"><strong>Structure</strong><br>Headings, lists, links, tables, and supported merged cells.</div><div class="card"><strong>Conversion</strong><br>Markdown, TXT, and DOCX input and output.</div><div class="card"><strong>Equations</strong><br>Supported formulas can become editable Word equations on desktop.</div><div class="card"><strong>Local handling</strong><br>Normal cleanup and conversion are local. Optional desktop AI sends selected text only after confirmation.</div></section>
+  <h2>Languages</h2>
+  <nav class="languages"><a href="../README.md">English</a><a href="../README.zh-CN.md">简体中文</a><a href="../README.zh-TW.md">繁體中文</a><a href="../README.ja.md">日本語</a><a href="../README.ko.md">한국어</a><a href="../README.es.md">Español</a><a href="../README.fr.md">Français</a><a href="../README.de.md">Deutsch</a><a href="../README.pt-BR.md">Português (Brasil)</a><a href="../README.ru.md">Русский</a><a href="../README.ar.md">العربية</a><a href="../README.hi.md">हिन्दी</a></nav>
   <h2>Open-source workflow</h2>
-  <p>Review the result before export, report reproducible edge cases, and contribute focused tests, translations, documentation, or packaging improvements.</p>
-  <footer>MIT License · <a href="https://github.com/SiriZhao/CleanText-Studio/discussions">Discussions</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/blob/main/README.md">Documentation</a></footer>
+  <p>Review the result before export, report reproducible edge cases, and contribute focused tests, translations, documentation, or packaging improvements. The Web workspace runs locally in the browser; binary DOC conversion and optional AI refinement are desktop capabilities.</p>
+  <footer>MIT License · <a href="https://github.com/SiriZhao/CleanText-Studio/blob/main/README.md">Documentation</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/USER_GUIDE.md">User guide</a></footer>
 </main></body></html>

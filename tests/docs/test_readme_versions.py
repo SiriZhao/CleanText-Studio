@@ -1,33 +1,26 @@
-"""Current documentation must identify only the current public release."""
-
-from __future__ import annotations
+"""Version-independent README references follow the maintenance manifests."""
 
 from pathlib import Path
 
-HEROES = {
-    "README.md": "locale-main-en.png",
-    "README.zh-CN.md": "locale-main-zh-CN.png",
-    "README.zh-TW.md": "locale-main-zh-TW.png",
-    "README.ja.md": "locale-main-ja.png",
-    "README.ko.md": "locale-main-ko.png",
-    "README.es.md": "locale-main-es.png",
-    "README.fr.md": "locale-main-fr.png",
-    "README.de.md": "locale-main-de.png",
-    "README.pt-BR.md": "locale-main-pt-BR.png",
-    "README.ru.md": "locale-main-ru.png",
-    "README.ar.md": "locale-main-ar.png",
-    "README.hi.md": "locale-main-hi.png",
-}
+import yaml
 
 
-def test_readmes_reference_current_release_assets() -> None:
+def test_readmes_use_version_independent_screenshots_and_current_release() -> None:
     root = Path(__file__).parents[2]
-    for name, hero in HEROES.items():
-        path = root / name
-        content = path.read_text(encoding="utf-8")
-        assert "releases/tag/v2.5.5" in content, path.name
-        assert "assets/screenshots/v2.5.5/" in content, path.name
-        assert f"assets/screenshots/v2.5.5/{hero}" in content, path.name
-        assert "assets/screenshots/v1.5.2/" not in content, path.name
-        assert "assets/screenshots/v1.5.0/" not in content, path.name
-        assert "assets/screenshots/v1.4" not in content, path.name
+    locales = yaml.safe_load(
+        (root / "docs/readme/locales.yml").read_text(encoding="utf-8")
+    )["languages"]
+    release = yaml.safe_load(
+        (root / "docs/readme/release.yml").read_text(encoding="utf-8")
+    )
+    for locale in locales:
+        content = (root / locale["file"]).read_text(encoding="utf-8")
+        assert f"assets/screenshots/current/{locale['hero']}" in content
+        for other in locales:
+            assert f'href="{other["file"]}">{other["label"]}</a>' in content
+        assert release["latest_release"] in content
+        assert f"({release['tag_release']})" in content
+        assert "assets/screenshots/v2.5.5/" not in content
+        assert f"**CleanText Studio {release['application_version']}**" in content
+    assert release["release_tag"].endswith(f"-r{release['release_revision']}")
+    assert len(set(release["assets"].values())) == len(release["assets"])

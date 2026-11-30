@@ -1,0 +1,49 @@
+languages:
+- file: README.md
+  label: English
+  hero: locale-main-en.png
+  latest_label: Latest release
+- file: README.zh-CN.md
+  label: 简体中文
+  hero: locale-main-zh-CN.png
+  latest_label: 最新发行版
+- file: README.zh-TW.md
+  label: 繁體中文
+  hero: locale-main-zh-TW.png
+  latest_label: 最新發行版
+- file: README.ja.md
+  label: 日本語
+  hero: locale-main-ja.png
+  latest_label: 最新リリース
+- file: README.ko.md
+  label: 한국어
+  hero: locale-main-ko.png
+  latest_label: 최신 릴리스
+- file: README.es.md
+  label: Español
+  hero: locale-main-es.png
+  latest_label: Última versión
+- file: README.fr.md
+  label: Français
+  hero: locale-main-fr.png
+  latest_label: Dernière version
+- file: README.de.md
+  label: Deutsch
+  hero: locale-main-de.png
+  latest_label: Neueste Version
+- file: README.pt-BR.md
+  label: Português (Brasil)
+  hero: locale-main-pt-BR.png
+  latest_label: Versão mais recente
+- file: README.ru.md
+  label: Русский
+  hero: locale-main-ru.png
+  latest_label: Последний выпуск
+- file: README.ar.md
+  label: العربية
+  hero: locale-main-ar.png
+  latest_label: أحدث إصدار
+- file: README.hi.md
+  label: हिंदी
+  hero: locale-main-hi.png
+  latest_label: नवीनतम रिलीज़
