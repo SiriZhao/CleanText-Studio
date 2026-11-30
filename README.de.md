@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v2.5.5 – stabile Version** · [Web-Arbeitsbereich online öffnen](https://sirizhao.github.io/CleanText-Studio/) · [Desktop-Pakete herunterladen](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · [Lokal starten](web/README.md)
+> **CleanText Studio v2.5.5 – stabile Version** · [Web-Arbeitsbereich online öffnen](https://sirizhao.github.io/CleanText-Studio/) · [Desktop-Pakete herunterladen](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Lokal starten](web/README.md)
 >
 > CleanText Studio is an open-source Document & Markdown Studio for humans and AI agents. Text Cleaning removes presentation residue. Document Conversion preserves structure across Markdown, TXT, DOCX, and real binary DOC input through the desktop LibreOffice bridge.
 
@@ -40,9 +40,9 @@
   <img src="assets/screenshots/v2.5.5/locale-main-de.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-Die Desktop- und Web-Arbeitsbereiche zeigen den Quelltexteditor und die Ergebnisvorschau nebeneinander. Klappen Sie die Seitenleiste ein, um Platz für das Dokument zu schaffen, und öffnen Sie bei Bedarf die Regeln. Unter Darstellung stehen **System**, **Hell** und **Dunkel** zur Wahl. Die Einstellung wird gespeichert.
+In der Desktop-App wechseln Sie über die Seitenleiste zwischen Textbereinigung und Konvertierung, ohne Dokumente oder Ergebnisse zu verlieren. Anzeigesprache und Design folgen standardmäßig dem System; Ihre manuelle Auswahl wird gespeichert. Die Webversion bietet dieselben 12 Sprachen und exportiert UTF-8-TXT, Word-DOCX oder strukturiertes Markdown. Dateien werden im Browser verarbeitet. Word-spezifische Objekte können vereinfacht werden; Formeln bleiben als Text erhalten.
 
-> **Veröffentlicht:** v2.5.5 · **Desktop-Downloads:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · **Web-Arbeitsbereich:** [online öffnen](https://sirizhao.github.io/CleanText-Studio/)
+>  [v2.5.5 ? Urspr?nglicher Build](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).**Veröffentlicht:** v2.5.5 · **Desktop-Downloads:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Web-Arbeitsbereich:** [online öffnen](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio hilft dabei, kopierte Seiten, Notizen und KI-gestützte Entwürfe in bearbeitbare Dokumente umzuwandeln, ohne ihre nützliche Struktur zu verflachen. Es bereinigt Präsentationsreste, stellt Überschriften, Listen, Tabellen und unterstützte mathematische Ausdrücke wieder her und exportiert dann polierte DOCX- oder UTF-8 TXT-Dateien.
 
@@ -208,7 +208,7 @@ Alle Screenshots stammen von der echten Qt-Anwendung mit öffentlichen Beispieli
 
 ## Herunterladen für Windows, macOS und Linux
 
-CleanText Studio v2.5.5 bietet Pakete für Windows x64, macOS arm64 und Linux x86_64. Downloads, Versionshinweise und SHA256-Prüfsummen finden Sie im [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).
+CleanText Studio v2.5.5 bietet Pakete für Windows x64, macOS arm64 und Linux x86_64. Downloads, Versionshinweise und SHA256-Prüfsummen finden Sie im [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/latest).
 
 **[Neueste Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 

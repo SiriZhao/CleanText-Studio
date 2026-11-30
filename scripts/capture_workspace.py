@@ -12,9 +12,14 @@ from PySide6.QtWidgets import QApplication, QDialog
 
 from cleantext_studio.about_dialog import AboutDialog
 from cleantext_studio.app import MainWindow
-from cleantext_studio.conversion_dialog import ConversionDialog
 from cleantext_studio.converters import ConversionFormat
 from cleantext_studio.theme import Theme
+
+LOCALE_SUFFIXES = {
+    "zh_CN": "zh-CN", "zh_TW": "zh-TW", "en_US": "en", "ja_JP": "ja",
+    "ko_KR": "ko", "es_ES": "es", "fr_FR": "fr", "de_DE": "de",
+    "pt_BR": "pt-BR", "ru_RU": "ru", "ar": "ar", "hi_IN": "hi",
+}
 
 
 def main() -> None:
@@ -22,6 +27,7 @@ def main() -> None:
     parser.add_argument("destination", type=Path)
     parser.add_argument("--locale", default="en_US")
     parser.add_argument("--main-only", action="store_true")
+    parser.add_argument("--all-locales", action="store_true")
     args = parser.parse_args()
     args.destination.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.destination) as settings:
@@ -52,6 +58,11 @@ def main() -> None:
             print(f"{name}: {widget.width()} 脳 {widget.height()}, DPR {widget.devicePixelRatioF():g}", flush=True)
 
         capture("desktop-light")
+        if args.all_locales:
+            for locale, suffix in LOCALE_SUFFIXES.items():
+                window.i18n.set_language(locale)
+                capture(f"locale-main-{suffix}")
+            window.i18n.set_language(args.locale)
         if args.main_only:
             window.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
             window.close()
@@ -68,15 +79,21 @@ def main() -> None:
         about.show()
         capture("desktop-about", about)
         about.close()
-        conversion = ConversionDialog(window, window.tr)
-        conversion.source.setPlainText(window.input.toPlainText())
-        conversion.source_format = ConversionFormat.MARKDOWN
+        window.show_conversion()
+        conversion = window.conversion_page
+        sample_file = Path(settings) / "workspace-example.md"
+        sample_file.write_text(window.input.toPlainText(), encoding="utf-8")
+        conversion.load_path(sample_file)
         conversion.target.setCurrentIndex(conversion.target.findData(ConversionFormat.DOCX))
         conversion.convert()
         assert conversion.conversion_result and conversion.conversion_result.tree
-        conversion.show()
-        capture("desktop-conversion", conversion)
-        conversion.close()
+        capture("desktop-conversion")
+        window.show_settings()
+        window.settings_tabs.setCurrentIndex(0)
+        capture("desktop-settings-language")
+        window.settings_tabs.setCurrentIndex(1)
+        capture("desktop-settings-theme")
+        window._show_cleanup_workspace()
         window.resize(720, 680)
         capture("desktop-narrow")
         window.sidebar_toggle.click()

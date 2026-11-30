@@ -2,15 +2,18 @@ import { Marked, marked, type Token } from "marked";
 import { htmlToMarkdown, sanitizeDocumentHtml } from "./document-html";
 import {
   cleanText,
+  cleanMarkdown,
   type ConversionMode,
   type ConversionRequest,
   type ConversionResponse,
   type SourceFormat,
   type TargetFormat,
 } from "./conversion";
+import { applyTheme, readTheme, type ThemePreference } from "./appearance";
+import { getPreference, languagePreference, languages, matchLocale, savePreference, translate as localized } from "./i18n";
 import "../styles.css";
 
-type WorkspaceMode = "clean" | "convert";
+type WorkspaceMode = "clean" | "convert" | "settings";
 
 interface WorkspaceState {
   mode: WorkspaceMode;
@@ -21,121 +24,8 @@ interface WorkspaceState {
   resultBlob: Blob | null;
   warnings: string[];
   requestId: number;
-  language: "en" | "zh";
+  cleanedMarkdown: string | null;
 }
-
-const copy: Record<"en" | "zh", Record<string, string>> = {
-  en: {
-    eyebrow: "LOCAL DOCUMENT WORKSPACE",
-    title: "Clean. Convert. Structure.",
-    subtitle: "A private browser workspace for clean text and agent-ready Markdown.",
-    local: "Files stay in your browser",
-    cleanMode: "Text cleanup",
-    convertMode: "File conversion",
-    dropTitle: "Open file",
-    sample: "Load example",
-    workspace: "Workspace",
-    appearance: "Appearance",
-    editable: "Editable",
-    quickStartTitle: "Quick start",
-    dropHint: "Markdown · TXT · DOCX · DOC (desktop)",
-    paste: "Paste",
-    target: "Target",
-    preset: "Preset",
-    faithful: "Faithful",
-    agent: "Agent-ready Markdown",
-    smart: "Smart structure",
-    cleanButton: "Clean text",
-    convertButton: "Convert document",
-    ready: "Ready for a local document.",
-    source: "SOURCE",
-    result: "RESULT",
-    untitled: "Untitled document",
-    preview: "Rendered preview",
-    copy: "Copy",
-    download: "Download",
-    rendered: "Preview",
-    markdownSource: "Text",
-    empty: "Your converted document will appear here.",
-    structure: "STRUCTURE",
-    warnings: "WARNINGS",
-    privacy: "PRIVACY",
-    localOnly: "Local only",
-    desktop: "DESKTOP",
-    downloadDesktop: "Download app",
-    security: "Privacy & security",
-    sourcePlaceholder: "Paste text or Markdown here…",
-    loading: "Reading this document locally…",
-    docxReady: "DOCX ready. Preview shows the source structure.",
-    emptyInput: "Add a document before running a conversion.",
-    tooLarge: "This browser workspace supports files up to 20 MB.",
-    copied: "Copied to clipboard.",
-    docxOnly: "Legacy .doc files require the desktop app and LibreOffice.",
-    cleanNotice: "Browser cleaning covers basic Markdown cleanup. The desktop app provides the complete structured cleaner.",
-    toggleTheme: "Toggle theme",
-    about: "About & help",
-    quickStart: "Open or paste a document, choose a mode, then review and download the result.",
-    close: "Close",
-    themeSystem: "System",
-    themeLight: "Light",
-    themeDark: "Dark",
-  },
-  zh: {
-    eyebrow: "本地文档工作台",
-    title: "清洗 · 转换 · 结构化",
-    subtitle: "面向人类与 AI Agent 的隐私优先浏览器文档工具。",
-    local: "文件只在浏览器本地处理",
-    cleanMode: "文本清洗",
-    convertMode: "文档转换",
-    dropTitle: "打开文件",
-    dropHint: "Markdown · TXT · DOCX · DOC（桌面版）",
-    sample: "加载示例",
-    workspace: "工作区",
-    appearance: "外观",
-    editable: "可编辑",
-    about: "关于与帮助",
-    quickStartTitle: "快速上手",
-    quickStart: "打开或粘贴文档，选择处理模式，再检查并下载结果。",
-    close: "关闭",
-    paste: "粘贴",
-    target: "目标格式",
-    preset: "预设",
-    faithful: "忠实转换",
-    agent: "Agent-ready Markdown",
-    smart: "智能结构识别",
-    cleanButton: "清洗文本",
-    convertButton: "转换文档",
-    ready: "等待本地文档。",
-    source: "源内容",
-    result: "结果",
-    untitled: "未命名文档",
-    preview: "渲染预览",
-    copy: "复制",
-    download: "下载",
-    rendered: "预览",
-    markdownSource: "文本",
-    empty: "转换结果将在这里显示。",
-    structure: "结构",
-    warnings: "告警",
-    privacy: "隐私",
-    localOnly: "仅本地处理",
-    desktop: "桌面版",
-    downloadDesktop: "下载客户端",
-    security: "隐私与安全",
-    sourcePlaceholder: "在此粘贴文本或 Markdown…",
-    loading: "正在本地读取文档…",
-    docxReady: "DOCX 已生成。预览显示源文档结构。",
-    emptyInput: "请先添加文档再开始转换。",
-    tooLarge: "浏览器工作台支持最大 20 MB 的文件。",
-    copied: "已复制到剪贴板。",
-    docxOnly: "旧版 .doc 文件需要桌面版和 LibreOffice。",
-    cleanNotice: "浏览器版提供基础 Markdown 清理。完整结构化清洗请使用桌面版。",
-    toggleTheme: "切换主题",
-    themeSystem: "跟随系统",
-    themeLight: "浅色",
-    themeDark: "深色",
-  },
-};
 
 const state: WorkspaceState = {
   mode: "clean",
@@ -146,9 +36,15 @@ const state: WorkspaceState = {
   resultBlob: null,
   warnings: [],
   requestId: 0,
-  language: "en",
+  cleanedMarkdown: null,
 };
 
+let preference = languagePreference(getPreference("cleantext-language"));
+let activeLocale = preference === "system" ? matchLocale(navigator.languages) : preference;
+let currentDiagnostic = { key: "ready", warning: false, values: {} as Record<string, string> };
+let sourceRevision = 0;
+let busy = false;
+let importWarning = "";
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 const $ = <T extends HTMLElement>(id: string): T => {
   const element = document.getElementById(id);
@@ -163,6 +59,8 @@ const diagnosticText = $("diagnosticText");
 const diagnostics = $("diagnostics");
 const runButton = $("runButton") as HTMLButtonElement;
 const copyButton = $("copyButton") as HTMLButtonElement;
+const downloadButton = $<HTMLButtonElement>("downloadButton");
+const exportFormats = $("exportFormats");
 const fileInput = $("fileInput") as HTMLInputElement;
 const languageSelector = $("language") as HTMLSelectElement;
 const markedParser = new Marked({ gfm: true, breaks: false, async: false });
@@ -173,7 +71,7 @@ let pendingReject: ((error: Error) => void) | undefined;
 let timeoutId = 0;
 
 function translate(key: string): string {
-  return copy[state.language][key] ?? copy.en[key] ?? key;
+  return localized(activeLocale, key);
 }
 
 function applyLanguage(): void {
@@ -183,18 +81,33 @@ function applyLanguage(): void {
   document.querySelectorAll<HTMLTextAreaElement>("[data-i18n-placeholder]").forEach((element) => {
     element.placeholder = translate(element.dataset.i18nPlaceholder ?? "");
   });
-  document.documentElement.lang = state.language === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach((element) => {
+    element.setAttribute("aria-label", translate(element.dataset.i18nAria!));
+  });
+  document.querySelectorAll<HTMLElement>("#workspaceNav button, #aboutOpen").forEach((button) => {
+    button.title = button.textContent?.trim() ?? "";
+  });
+  document.documentElement.lang = activeLocale.replace("_", "-");
+  document.documentElement.dir = activeLocale === "ar" ? "rtl" : "ltr";
   $("sourceName").textContent = state.sourceName || translate("untitled");
   runButton.textContent = state.mode === "clean" ? translate("cleanButton") : translate("convertButton");
-  const title = translate(state.mode === "convert" ? "convertMode" : "cleanMode");
+  const title = translate({ clean: "cleanMode", convert: "convertMode", settings: "settings" }[state.mode]);
   $("workspaceTitle").textContent = title;
   $("workspaceCrumb").textContent = title;
-  $("themePreference").setAttribute("aria-label", translate("appearance"));
+  updateSourceMeta();
+  updateStats(state.cleanedMarkdown ?? state.resultText, state.warnings);
+  renderDiagnostic();
+  setSidebar(document.body.classList.contains("sidebar-expanded"));
 }
 
-function setDiagnostic(message: string, warning = false): void {
-  diagnosticText.textContent = message;
-  diagnostics.classList.toggle("warning", warning);
+function renderDiagnostic(): void {
+  diagnosticText.textContent = localized(activeLocale, currentDiagnostic.key, currentDiagnostic.values);
+  diagnostics.classList.toggle("warning", currentDiagnostic.warning);
+}
+
+function setDiagnostic(key: string, warning = false, values: Record<string, string> = {}): void {
+  currentDiagnostic = { key, warning, values };
+  renderDiagnostic();
 }
 
 function makeWorker(): Worker {
@@ -211,7 +124,7 @@ function makeWorker(): Worker {
     window.clearTimeout(timeoutId);
     current.terminate();
     worker = undefined;
-    pendingReject?.(new Error("The local conversion worker stopped unexpectedly."));
+    pendingReject?.(new Error("readFailed"));
     pendingResolve = undefined;
     pendingReject = undefined;
   };
@@ -219,12 +132,7 @@ function makeWorker(): Worker {
 }
 
 function runInWorker(request: Omit<ConversionRequest, "id">): Promise<ConversionResponse> {
-  if (worker) {
-    worker.terminate();
-    worker = undefined;
-    pendingResolve = undefined;
-    pendingReject = undefined;
-  }
+  if (worker) return Promise.reject(new Error("readFailed"));
   const id = ++state.requestId;
   const current = makeWorker();
   worker = current;
@@ -234,7 +142,7 @@ function runInWorker(request: Omit<ConversionRequest, "id">): Promise<Conversion
     timeoutId = window.setTimeout(() => {
       current.terminate();
       worker = undefined;
-      pendingReject?.(new Error("Local conversion timed out. Try a smaller document."));
+      pendingReject?.(new Error("readFailed"));
       pendingResolve = undefined;
       pendingReject = undefined;
     }, 45_000);
@@ -250,60 +158,54 @@ function formatForFile(name: string): SourceFormat {
   if (extension === "txt") return "txt";
   if (extension === "docx") return "docx";
   if (extension === "doc") return "doc";
-  throw new Error("Choose a Markdown, TXT, or DOCX file.");
-}
-
-async function readTextFile(file: File): Promise<string> {
-  const bytes = await file.arrayBuffer();
-  try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-  } catch {
-    setDiagnostic("This file is not valid UTF-8. It was decoded with replacement characters.", true);
-    return new TextDecoder("utf-8").decode(bytes);
-  }
+  throw new Error("readFailed");
 }
 
 async function importFile(file: File): Promise<void> {
-  if (file.size > MAX_FILE_BYTES) throw new Error(translate("tooLarge"));
+  if (busy) return;
+  if (file.size > MAX_FILE_BYTES) { setDiagnostic("tooLarge", true); return; }
   const format = formatForFile(file.name);
-  state.sourceName = file.name;
-  state.resultFormat = null;
-  state.resultBlob = null;
-  state.warnings = [];
-  $("sourceName").textContent = file.name;
-  $("sourceFormat").textContent = (format ?? "txt").toUpperCase();
-  $("sourceMeta").textContent = `${(file.size / 1024).toFixed(1)} KB`;
-  if (format === "doc") {
-    sourceText.value = "";
-    state.sourceFormat = format;
-    updateStats("", []);
-    setDiagnostic(translate("docxOnly"), true);
-    return;
-  }
-  if (format === "docx") {
-    setDiagnostic(translate("loading"));
+  if (format === "doc") { setDiagnostic("docxOnly", true); return; }
+  const revision = sourceRevision;
+  setBusy(true);
+  setDiagnostic("loading");
+  try {
     const bytes = await file.arrayBuffer();
-    const imported = await runInWorker({
-      action: "import",
-      sourceFormat: "docx",
-      targetFormat: "md",
-      mode: "faithful",
-      bytes,
-    });
-    if (!imported.ok || imported.html === undefined) {
-      throw new Error(imported.error ?? "The DOCX body could not be read.");
+    let text: string;
+    let warning = "";
+    let warningMessages: string[] = [];
+    if (format === "docx") {
+      const imported = await runInWorker({
+        action: "import", sourceFormat: "docx", targetFormat: "md", mode: "faithful", bytes,
+      });
+      if (!imported.ok || imported.html === undefined) throw new Error("readFailed");
+      const converted = htmlToMarkdown(imported.html);
+      text = converted.markdown;
+      warning = "importWarning";
+      warningMessages = [...imported.warnings, ...converted.warnings];
+    } else {
+      try {
+        text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      } catch {
+        text = new TextDecoder().decode(bytes);
+        warning = "encodingWarning";
+        warningMessages = [warning];
+      }
     }
-    const converted = htmlToMarkdown(imported.html);
-    state.sourceFormat = "md";
-    sourceText.value = converted.markdown;
-    state.warnings = [...imported.warnings, ...converted.warnings];
-  } else {
-    state.sourceFormat = format;
-    sourceText.value = await readTextFile(file);
+    if (revision !== sourceRevision) return;
+    sourceText.value = text;
+    state.sourceFormat = format === "docx" ? "md" : format;
+    state.sourceName = file.name;
+    resetResult();
+    $("sourceName").textContent = file.name;
+    updateSourceMeta(format);
+    importWarning = warning;
+    state.warnings = warningMessages;
+    updateStats("", warningMessages);
+    setDiagnostic(warning || "ready", Boolean(warning));
+  } finally {
+    setBusy(false);
   }
-  await renderInputPreview();
-  updateStats(state.sourceFormat === "md" ? sourceText.value : "", state.warnings);
-  setDiagnostic(state.warnings.join(" ") || translate("ready"), state.warnings.length > 0);
 }
 
 function structureStats(markdown: string): { headings: number; lists: number; tables: number } {
@@ -334,12 +236,15 @@ function structureStats(markdown: string): { headings: number; lists: number; ta
 
 function updateStats(markdown: string, warnings: string[]): void {
   const stats = structureStats(markdown);
-  $("structureStats").textContent = `${stats.headings} headings · ${stats.lists} list items · ${stats.tables} tables`;
-  $("warningStats").textContent = String(warnings.length);
+  const number = new Intl.NumberFormat(document.documentElement.lang);
+  $("structureStats").textContent = localized(activeLocale, "stats", {
+    h: number.format(stats.headings), l: number.format(stats.lists), t: number.format(stats.tables),
+  });
+  $("warningStats").textContent = localized(activeLocale, "warnings", { n: number.format(warnings.length) });
 }
 
-async function renderMarkdown(markdown: string): Promise<void> {
-  const html = await markedParser.parse(markdown);
+function renderMarkdown(markdown: string): void {
+  const html = markedParser.parse(markdown, { async: false });
   const safeHtml = sanitizeDocumentHtml(html);
   const detached = document.createElement("div");
   detached.innerHTML = safeHtml;
@@ -350,35 +255,29 @@ async function renderMarkdown(markdown: string): Promise<void> {
   preview.replaceChildren(...detached.childNodes);
 }
 
-async function renderInputPreview(): Promise<void> {
-  const value = sourceText.value;
-  if (state.sourceFormat === "txt") {
-    const plain = document.createElement("pre");
-    plain.className = "plain-text-preview";
-    plain.textContent = value;
-    preview.replaceChildren(plain);
-  } else {
-    await renderMarkdown(value);
-  }
+function updateSourceMeta(format?: SourceFormat): void {
+  $("sourceMeta").textContent = localized(activeLocale, "characters", {
+    count: new Intl.NumberFormat(document.documentElement.lang).format(sourceText.value.length),
+  });
+  if (format) $("sourceFormat").textContent = format.toUpperCase();
 }
 
-async function showResult(text: string, format: TargetFormat, warnings: string[], blob: Blob | null = null): Promise<void> {
+function showResult(text: string, format: TargetFormat, warnings: string[], blob: Blob | null = null): void {
   state.resultText = text;
   state.resultFormat = format;
   state.resultBlob = blob;
   state.warnings = warnings;
   resultText.value = text;
-  copyButton.disabled = format === "docx";
-  copyButton.title = format === "docx" ? "Copy is available for text formats." : "";
-  if (format === "txt") {
+  if (format === "txt" && state.cleanedMarkdown === null) {
     const plain = document.createElement("pre");
     plain.className = "plain-text-preview";
     plain.textContent = text;
     preview.replaceChildren(plain);
   } else {
-    await renderMarkdown(format === "docx" ? sourceText.value : text);
+    renderMarkdown(state.cleanedMarkdown ?? text);
   }
-  updateStats(format === "docx" ? sourceText.value : text, warnings);
+  updateStats(state.cleanedMarkdown ?? text, warnings);
+  updateActions();
   setActivePane("result");
 }
 
@@ -389,22 +288,23 @@ function currentMode(): ConversionMode {
 }
 
 async function run(): Promise<void> {
+  if (busy) return;
   const source = sourceText.value;
   if (!source.trim()) {
-    setDiagnostic(translate("emptyInput"), true);
+    setDiagnostic("emptyInput", true);
     return;
   }
-  runButton.disabled = true;
-  setDiagnostic(translate("loading"));
+  const revision = sourceRevision;
+  const warnings = importWarning ? [importWarning] : [];
+  setBusy(true);
+  closeExportMenu();
+  setDiagnostic("loading");
   try {
-    const warnings = [...state.warnings];
     if (state.mode === "clean") {
-      if (/\$\$?[\s\S]+?\$\$?/.test(source)) {
-        warnings.push("Browser cleaning does not parse or render LaTeX or OMML formulas.");
-      }
+      state.cleanedMarkdown = cleanMarkdown(source);
       const cleaned = cleanText(source);
-      await showResult(cleaned, "txt", warnings);
-      setDiagnostic(`${translate("cleanNotice")} ${warnings.join(" ")}`.trim(), true);
+      showResult(cleaned, "txt", warnings);
+      setDiagnostic(importWarning || "ready", Boolean(importWarning));
       return;
     }
 
@@ -416,42 +316,108 @@ async function run(): Promise<void> {
       mode: currentMode(),
       text: source,
     });
-    if (!converted.ok) throw new Error(converted.error ?? "The document could not be converted.");
+    if (revision !== sourceRevision) return;
+    if (!converted.ok) throw new Error("readFailed");
+    state.cleanedMarkdown = null;
     const allWarnings = [...warnings, ...converted.warnings];
     if (target === "docx") {
-      if (!converted.blob) throw new Error("DOCX output was not generated.");
-      await showResult(source, "docx", allWarnings, converted.blob);
-      setDiagnostic(`${translate("docxReady")} ${allWarnings.join(" ")}`.trim(), allWarnings.length > 0);
+      if (!converted.blob) throw new Error("readFailed");
+      showResult(source, "docx", allWarnings, converted.blob);
+      setDiagnostic("docxReady", allWarnings.length > 0);
     } else {
       const output = converted.text ?? "";
-      await showResult(output, target, allWarnings);
-      setDiagnostic(allWarnings.join(" ") || translate("ready"), allWarnings.length > 0);
+      showResult(output, target, allWarnings);
+      setDiagnostic(allWarnings.length ? "conversionWarning" : "ready", allWarnings.length > 0);
     }
-  } catch (error) {
-    setDiagnostic(error instanceof Error ? error.message : String(error), true);
+  } catch {
+    setDiagnostic("readFailed", true);
   } finally {
-    runButton.disabled = false;
+    setBusy(false);
   }
 }
 
-function downloadResult(): void {
-  if (!state.resultFormat) return;
-  const extension = state.resultFormat;
-  const blob = state.resultBlob ?? new Blob([state.resultText], {
-    type: extension === "md" ? "text/markdown;charset=utf-8" : "text/plain;charset=utf-8",
-  });
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = `${(state.sourceName || "document").replace(/\.[^.]+$/, "")}-converted.${extension}`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+function updateActions(): void {
+  const available = Boolean(state.resultBlob || state.resultText.trim() || state.cleanedMarkdown?.trim());
+  downloadButton.disabled = busy || !available;
+  copyButton.disabled = busy || state.resultFormat === "docx" || !state.resultText.trim();
+}
+
+function setBusy(value: boolean): void {
+  busy = value;
+  runButton.disabled = value;
+  updateActions();
+}
+
+function resetResult(): void {
+  sourceRevision += 1;
+  state.resultFormat = null;
+  state.resultBlob = null;
+  state.resultText = "";
+  state.cleanedMarkdown = null;
+  state.warnings = [];
+  resultText.value = "";
+  preview.replaceChildren();
+  const empty = document.createElement("p");
+  empty.dataset.i18n = "empty";
+  empty.className = "empty-state";
+  empty.textContent = translate("empty");
+  preview.append(empty);
+  updateActions();
+  closeExportMenu();
+  updateStats("", []);
+}
+
+function closeExportMenu(restoreFocus = false): void {
+  exportFormats.hidden = true;
+  downloadButton.setAttribute("aria-expanded", "false");
+  if (restoreFocus) downloadButton.focus();
+}
+
+async function downloadResult(extension: TargetFormat): Promise<void> {
+  if (downloadButton.disabled) return;
+  const revision = sourceRevision;
+  const name = (state.sourceName || "document").replace(/\.[^.]+$/, "");
+  closeExportMenu(true);
+  setBusy(true);
+  try {
+    let blob = state.resultBlob;
+    if (extension === "docx" && !blob && state.cleanedMarkdown !== null) {
+      const converted = await runInWorker({
+        action: "convert", sourceFormat: "md", targetFormat: "docx",
+        mode: "faithful", text: state.cleanedMarkdown,
+      });
+      if (!converted.ok || !converted.blob) throw new Error("exportFailed");
+      blob = converted.blob;
+    } else if (extension !== "docx") {
+      const markdown = state.cleanedMarkdown ?? state.resultText;
+      blob = new Blob([extension === "md" ? markdown : state.resultText], {
+        type: extension === "md" ? "text/markdown;charset=utf-8" : "text/plain;charset=utf-8",
+      });
+    }
+    if (!blob) throw new Error("exportFailed");
+    if (revision !== sourceRevision) return;
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.download = `${name}-${state.cleanedMarkdown === null ? "converted" : "cleaned"}.${extension}`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setDiagnostic("downloaded", false, { format: extension.toUpperCase() });
+  } catch {
+    setDiagnostic("exportFailed", true);
+  } finally {
+    setBusy(false);
+    if (document.activeElement === document.body && !downloadButton.disabled) downloadButton.focus();
+  }
 }
 
 function setMode(mode: WorkspaceMode): void {
   state.mode = mode;
   document.body.classList.toggle("mode-convert", mode === "convert");
+  $("workbench").hidden = mode === "settings";
+  $("settingsPanel").hidden = mode !== "settings";
   document.querySelectorAll<HTMLButtonElement>(".mode-tab").forEach((tab) => {
     const active = tab.dataset.mode === mode;
     tab.classList.toggle("active", active);
@@ -461,7 +427,7 @@ function setMode(mode: WorkspaceMode): void {
 }
 
 function setResultTab(tab: HTMLButtonElement): void {
-  document.querySelectorAll<HTMLButtonElement>(".result-tab").forEach((button) => {
+  document.querySelectorAll<HTMLButtonElement>(".result-tab[data-result]").forEach((button) => {
     const active = button === tab;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
@@ -481,23 +447,21 @@ function setActivePane(pane: "source" | "result"): void {
 
 fileInput.addEventListener("change", () => {
   const file = fileInput.files?.[0];
-  if (file) void importFile(file).catch((error: unknown) => {
-    setDiagnostic(error instanceof Error ? error.message : String(error), true);
-  });
+  fileInput.value = "";
+  if (file) void importFile(file).catch(() => setDiagnostic("readFailed", true));
 });
 
 $("pasteButton").addEventListener("click", async () => {
   try {
     sourceText.value = await navigator.clipboard.readText();
     state.sourceFormat = "txt";
-    state.sourceName = "Pasted text";
-    $("sourceName").textContent = state.sourceName;
-    $("sourceMeta").textContent = `${sourceText.value.length.toLocaleString()} ${state.language === "zh" ? "字符" : "characters"}`;
-    $("sourceFormat").textContent = state.sourceFormat.toUpperCase();
-    await renderInputPreview();
-    setDiagnostic(translate("ready"));
+    state.sourceName = "";
+    $("sourceName").textContent = translate("untitled");
+    sourceText.dispatchEvent(new Event("input"));
+    setActivePane("source");
+    sourceText.focus();
   } catch {
-    setDiagnostic("Clipboard access was denied. Paste directly into the source pane.", true);
+    setDiagnostic("clipboardFailed", true);
   }
 });
 
@@ -523,6 +487,7 @@ $$E = mc^2$$
   state.sourceName = "workspace-example.md";
   $("sourceName").textContent = state.sourceName;
   sourceText.dispatchEvent(new Event("input"));
+  setActivePane("source");
   sourceText.focus();
 });
 runButton.addEventListener("click", () => void run());
@@ -530,44 +495,77 @@ copyButton.addEventListener("click", async () => {
   if (state.resultFormat === "docx") return;
   try {
     await navigator.clipboard.writeText(state.resultText);
-    setDiagnostic(translate("copied"));
+    setDiagnostic("copied");
   } catch {
-    setDiagnostic("Clipboard access was denied.", true);
+    setDiagnostic("clipboardFailed", true);
   }
 });
-$("downloadButton").addEventListener("click", downloadResult);
-const themePreference = $("themePreference") as HTMLSelectElement;
-const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-function applyTheme(): void {
-  document.documentElement.dataset.theme = themePreference.value === "system"
-    ? (systemTheme.matches ? "dark" : "light")
-    : themePreference.value;
+$("downloadButton").addEventListener("click", () => {
+  if (state.cleanedMarkdown === null && state.resultFormat) {
+    void downloadResult(state.resultFormat);
+  } else if (exportFormats.hidden) {
+    exportFormats.hidden = false;
+    downloadButton.setAttribute("aria-expanded", "true");
+    exportFormats.querySelector("button")?.focus();
+  } else closeExportMenu();
+});
+for (const button of exportFormats.querySelectorAll("button")) {
+  button.addEventListener("click", () => void downloadResult(button.dataset.export as TargetFormat));
 }
+document.addEventListener("click", (event) => {
+  if (event.target instanceof Node && !exportFormats.contains(event.target) && !downloadButton.contains(event.target)) closeExportMenu();
+});
+const themePreference = $("themePreference") as HTMLSelectElement;
+themePreference.value = readTheme();
 themePreference.addEventListener("change", () => {
-  applyTheme();
-  try { localStorage.setItem("cleantext-theme", themePreference.value); } catch { /* Storage can be disabled. */ }
+  applyTheme(themePreference.value as ThemePreference);
+  savePreference("cleantext-theme", themePreference.value);
 });
-systemTheme.addEventListener("change", applyTheme);
-languageSelector.addEventListener("change", () => {
-  state.language = languageSelector.value === "zh" ? "zh" : "en";
+for (const [code, name] of Object.entries(languages)) {
+  const option = new Option(name, code);
+  option.lang = code.replace("_", "-");
+  option.dir = code === "ar" ? "rtl" : "ltr";
+  languageSelector.add(option);
+}
+languageSelector.value = preference;
+function refreshLocale(): void {
+  activeLocale = preference === "system" ? matchLocale(navigator.languages) : preference;
   applyLanguage();
+}
+languageSelector.addEventListener("change", () => {
+  preference = languagePreference(languageSelector.value);
+  savePreference("cleantext-language", preference);
+  refreshLocale();
 });
+window.addEventListener("languagechange", refreshLocale);
 document.querySelectorAll<HTMLButtonElement>(".mode-tab").forEach((tab) => {
-  tab.addEventListener("click", () => setMode(tab.dataset.mode === "convert" ? "convert" : "clean"));
+  tab.addEventListener("click", () => setMode(tab.dataset.mode as WorkspaceMode));
 });
-document.querySelectorAll<HTMLButtonElement>(".result-tab").forEach((tab) => {
+for (const pane of ["language", "theme"]) {
+  $(`${pane}Tab`).addEventListener("click", () => {
+    for (const name of ["language", "theme"]) {
+      const active = name === pane;
+      $(`${name}Panel`).hidden = !active;
+      $(`${name}Tab`).classList.toggle("active", active);
+      $(`${name}Tab`).setAttribute("aria-pressed", String(active));
+    }
+  });
+}
+document.querySelectorAll<HTMLButtonElement>(".result-tab[data-result]").forEach((tab) => {
   tab.addEventListener("click", () => setResultTab(tab));
 });
 document.querySelectorAll<HTMLButtonElement>(".pane-tab").forEach((tab) => {
   tab.addEventListener("click", () => setActivePane(tab.dataset.pane === "result" ? "result" : "source"));
 });
 sourceText.addEventListener("input", () => {
-  state.resultFormat = null;
-  state.resultBlob = null;
-  copyButton.disabled = true;
-  $("sourceMeta").textContent = `${sourceText.value.length.toLocaleString()} ${state.language === "zh" ? "字符" : "characters"}`;
-  $("sourceFormat").textContent = state.sourceFormat.toUpperCase();
+  resetResult();
+  importWarning = "";
+  updateSourceMeta(state.sourceFormat);
+  setDiagnostic("ready");
 });
+for (const control of [$("targetFormat"), $("preset")]) {
+  control.addEventListener("change", () => { resetResult(); setDiagnostic("ready"); });
+}
 
 const dropzone = $("dropzone");
 for (const eventName of ["dragenter", "dragover"] as const) {
@@ -584,18 +582,8 @@ for (const eventName of ["dragleave", "drop"] as const) {
 }
 dropzone.addEventListener("drop", (event) => {
   const file = (event as DragEvent).dataTransfer?.files[0];
-  if (file) void importFile(file).catch((error: unknown) => {
-    setDiagnostic(error instanceof Error ? error.message : String(error), true);
-  });
+  if (file) void importFile(file).catch(() => setDiagnostic("readFailed", true));
 });
-
-try {
-  const savedTheme = localStorage.getItem("cleantext-theme");
-  if (savedTheme === "dark" || savedTheme === "light" || savedTheme === "system") themePreference.value = savedTheme;
-} catch { /* Storage can be disabled. */ }
-applyTheme();
-copyButton.disabled = true;
-applyLanguage();
 
 const sidebarToggle = $("sidebarToggle");
 const compactWorkspace = matchMedia("(max-width: 760px)");
@@ -604,6 +592,8 @@ try { desktopSidebarExpanded = localStorage.getItem("cleantext-sidebar") !== "co
 function setSidebar(expanded: boolean): void {
   document.body.classList.toggle("sidebar-expanded", expanded);
   sidebarToggle.setAttribute("aria-expanded", String(expanded));
+  sidebarToggle.title = translate(expanded ? "collapse" : "expand");
+  sidebarToggle.setAttribute("aria-label", sidebarToggle.title);
 }
 function resetSidebar(): void { setSidebar(!compactWorkspace.matches && desktopSidebarExpanded); }
 compactWorkspace.addEventListener("change", resetSidebar);
@@ -620,6 +610,11 @@ for (const item of document.querySelectorAll<HTMLButtonElement>("#workspaceNav b
   item.addEventListener("click", () => { if (compactWorkspace.matches) setSidebar(false); });
 }
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !exportFormats.hidden) {
+    event.preventDefault();
+    closeExportMenu(true);
+    return;
+  }
   if (event.key === "Escape" && compactWorkspace.matches && document.body.classList.contains("sidebar-expanded")) {
     setSidebar(false);
     sidebarToggle.focus();
@@ -632,3 +627,5 @@ aboutOpen.addEventListener("click", () => {
   aboutDialog.showModal();
 });
 aboutDialog.addEventListener("close", () => aboutOpen.focus());
+$("aboutClose").addEventListener("click", () => aboutDialog.close());
+applyLanguage();

@@ -29,6 +29,24 @@ LANGUAGES: tuple[Language, ...] = (
     Language("ru_RU", "Русский"), Language("ar", "العربية", True), Language("hi_IN", "हिन्दी"),
 )
 
+
+def match_locale(preferences: list[str], supported: tuple[str, ...]) -> str:
+    lookup = {code.lower(): code for code in supported}
+    for tag in preferences:
+        normalized = tag.replace("-", "_").lower()
+        if normalized in lookup:
+            return lookup[normalized]
+        language, *parts = normalized.split("_")
+        if language == "zh":
+            traditional = "hant" in parts or ("hans" not in parts and bool(
+                {"hk", "mo", "tw"}.intersection(parts)
+            ))
+            return "zh_TW" if traditional else "zh_CN"
+        for code in supported:
+            if code.lower().split("_", 1)[0] == language:
+                return code
+    return "en_US"
+
  # Backwards-compatible source for v1.4 catalogs.  v1.5 writes these keys to
  # every static catalog and no longer uses per-key runtime inheritance.
 RUNTIME_LABELS: dict[str, dict[str, str]] = {
@@ -94,7 +112,8 @@ class I18nManager(QObject):
         super().__init__()
         self.settings = settings or QSettings("CleanText Studio", "CleanText Studio")
         self._catalogs = self._load_catalogs()
-        self._preference = str(self.settings.value("language", "system"))
+        preference = str(self.settings.value("language", "system"))
+        self._preference = preference if preference in self._catalogs else "system"
         self._active = self.resolve(self._preference)
 
     @property
@@ -116,22 +135,8 @@ class I18nManager(QObject):
     def resolve(self, code: str) -> str:
         if code != "system" and code in self._catalogs:
             return code
-        system = QLocale.system().name()
-        if system in self._catalogs:
-            return system
-        aliases = {
-            "zh_SG": "zh_CN",
-            "zh_MY": "zh_CN",
-            "zh_HK": "zh_TW",
-            "zh_MO": "zh_TW",
-            "en_GB": "en_US",
-            "en_AU": "en_US",
-            "pt_PT": "pt_BR",
-        }
-        if system in aliases:
-            return aliases[system]
-        prefix = system.split("_", 1)[0]
-        return next((item for item in self._catalogs if item.split("_", 1)[0] == prefix), "en_US")
+        system = QLocale.system()
+        return match_locale([*system.uiLanguages(), system.name()], tuple(self._catalogs))
 
     def set_language(self, code: str) -> None:
         if code not in {item.code for item in LANGUAGES}:

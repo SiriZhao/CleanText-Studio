@@ -11,7 +11,7 @@ if (!url || !output) throw new Error("Usage: node capture-workspace.cjs <built-a
   await fs.mkdir(output, { recursive: true });
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: "en-US" });
     const screenshot = (name) => page.screenshot({ path: path.join(output, `${name}.png`) });
     if (prototype) {
       await page.goto(pathToFileURL(path.resolve(prototype)).href);
@@ -34,20 +34,30 @@ if (!url || !output) throw new Error("Usage: node capture-workspace.cjs <built-a
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(url);
-    await page.locator("#themePreference").selectOption("light");
+    const mode = (name) => page.locator(`[data-mode="${name}"]`).click();
+    const setTheme = async (name) => {
+      await mode("settings");
+      await page.locator("#themeTab").click();
+      await page.locator("#themePreference").selectOption(name);
+    };
+    await setTheme("light");
+    await mode("clean");
     await page.getByRole("button", { name: "Load example" }).click();
-    await page.getByRole("button", { name: "File conversion" }).click();
     await page.locator("#runButton").click();
     await page.locator("#preview table").waitFor();
     await screenshot("web-light");
-    await page.locator("#themePreference").selectOption("dark");
+    await page.locator("#downloadButton").click();
+    await screenshot("web-export");
+    await page.keyboard.press("Escape");
+    await setTheme("dark");
+    await mode("clean");
     await screenshot("web-dark");
     await page.locator("#sidebarToggle").click();
     await screenshot("web-collapsed");
     await page.locator("#aboutOpen").click();
     await screenshot("web-about");
     await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: "File conversion" }).click();
+    await mode("convert");
     await page.locator("#targetFormat").selectOption("docx");
     await page.locator("#runButton").click();
     await page.getByText("DOCX ready.", { exact: false }).waitFor();
@@ -56,7 +66,7 @@ if (!url || !output) throw new Error("Usage: node capture-workspace.cjs <built-a
       await page.setViewportSize({ width, height });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     }
-    await page.getByRole("button", { name: "Text cleanup" }).click();
+    await mode("clean");
     await page.locator('.pane-tab[data-pane="source"]').click();
     await screenshot("web-mobile");
     assert.deepEqual(errors, []);

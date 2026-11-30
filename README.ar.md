@@ -6,7 +6,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **الإصدار المستقر CleanText Studio v2.5.5** · [استخدم مساحة Web عبر الإنترنت](https://sirizhao.github.io/CleanText-Studio/) · [نزّل حزم سطح المكتب](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · [تعليمات التشغيل المحلي](web/README.md)
+> **الإصدار المستقر CleanText Studio v2.5.5** · [استخدم مساحة Web عبر الإنترنت](https://sirizhao.github.io/CleanText-Studio/) · [نزّل حزم سطح المكتب](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [تعليمات التشغيل المحلي](web/README.md)
 >
 > CleanText Studio مساحة مفتوحة المصدر للمستندات وMarkdown صُممت للأشخاص ووكلاء الذكاء الاصطناعي. تزيل ميزة تنظيف النص آثار التنسيق، وتحافظ ميزة تحويل المستندات على البنية عبر Markdown وTXT وDOCX، وكذلك ملفات DOC الثنائية الحقيقية باستخدام LibreOffice في تطبيق سطح المكتب.
 
@@ -42,9 +42,9 @@
   <img src="assets/screenshots/v2.5.5/locale-main-ar.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-تعرض مساحة العمل على سطح المكتب والويب محرر المصدر ومعاينة النتيجة جنبًا إلى جنب. يمكنك طي الشريط الجانبي لتوسيع مساحة المستند وفتح لوحة القواعد عند الحاجة. اختر مظهر **النظام** أو **الفاتح** أو **الداكن** من قائمة المظهر، وسيحفظ التطبيق اختيارك.
+في تطبيق سطح المكتب، يمكنك التبديل من الشريط الجانبي بين تنظيف النص وتحويل الملفات مع الاحتفاظ بالمستندات والنتائج. تتبع لغة الواجهة والسمة إعدادات النظام افتراضيًا، ويُحفظ اختيارك اليدوي. يدعم إصدار الويب اللغات الاثنتي عشرة نفسها ويصدّر TXT بترميز UTF-8 أو Word DOCX أو Markdown منظّمًا. تُعالَج الملفات داخل المتصفح. قد تُبسَّط عناصر Word الخاصة، وتبقى الصيغ نصًا.
 
-> **علامة المصدر الحالية:** الإصدار 2.1.0 · **منصة سطح المكتب المنشورة:** Windows / macOS / Linux · **التنظيف الأساسي:** محلي أولاً
+>  [v2.5.5 ? ?????? ??????](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).**علامة المصدر الحالية:** الإصدار 2.1.0 · **منصة سطح المكتب المنشورة:** Windows / macOS / Linux · **التنظيف الأساسي:** محلي أولاً
 
 يساعد CleanText Studio في تحويل الصفحات المنسوخة والملاحظات والمسودات المدعومة بالذكاء الاصطناعي إلى مستندات قابلة للتحرير دون تسطيح بنيتها المفيدة. فهو ينظف بقايا العرض التقديمي، ويستعيد العناوين، والقوائم، والجداول، والتعبيرات الرياضية المدعومة، ثم يصدر ملفات DOCX أو UTF-8 TXT المصقولة.
 
@@ -210,7 +210,7 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 
 ## تنزيل لـ Windows و macOS و Linux
 
-يوفر CleanText Studio v2.5.5 حزم Windows x64 وmacOS arm64 وLinux x86_64. نزّل الملفات وراجع ملاحظات الإصدار ومجاميع SHA256 في [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).
+يوفر CleanText Studio v2.5.5 حزم Windows x64 وmacOS arm64 وLinux x86_64. نزّل الملفات وراجع ملاحظات الإصدار ومجاميع SHA256 في [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/latest).
 
 **[أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 

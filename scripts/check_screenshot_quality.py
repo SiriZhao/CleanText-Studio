@@ -46,11 +46,14 @@ CURRENT_SIZES = {
     "desktop-collapsed.png": (1440, 900),
     "desktop-about.png": (520, 540),
     "desktop-conversion.png": (1180, 760),
+    "desktop-settings-language.png": (1440, 900),
+    "desktop-settings-theme.png": (1440, 900),
     "web-light.png": (1440, 900),
     "web-dark.png": (1440, 900),
     "web-collapsed.png": (1440, 900),
     "web-conversion.png": (1440, 900),
     "web-about.png": (1440, 900),
+    "web-export.png": (1440, 900),
     "web-mobile.png": (390, 844),
 }
 IMAGE_RE = re.compile(r"assets/screenshots/([^\"')>\s]+\.png)")

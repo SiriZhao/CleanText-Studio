@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
+import re
 import subprocess
 import sys
 from datetime import UTC, datetime
@@ -29,7 +31,10 @@ def main() -> None:
     args = parser.parse_args()
     commit = git("rev-parse", "HEAD")
     dirty = bool(git("status", "--porcelain"))
-    tag = f"v{args.version}"
+    base_tag = f"v{args.version}"
+    tag = os.environ.get("CLEANTEXT_RELEASE_TAG", base_tag)
+    if not re.fullmatch(rf"{re.escape(base_tag)}(?:-r[1-9][0-9]*)?", tag):
+        raise SystemExit("Release tag does not match the software version.")
     if not args.local_candidate:
         if dirty or git("cat-file", "-t", f"refs/tags/{tag}") != "tag":
             raise SystemExit("Formal build provenance requires a clean worktree and annotated tag.")

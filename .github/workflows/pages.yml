@@ -27,6 +27,7 @@ jobs:
     if: inputs.release_tag != '' || github.event.release.prerelease == false
     env:
       RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
+      CLEANTEXT_RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -47,11 +48,15 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Verify the published tag
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git fetch --force --no-tags origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
           test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
-          test "v$(node -p "require('./web/package.json').version")" = "$RELEASE_TAG"
+          version="$(node -p "require('./web/package.json').version")"
+          [[ "$RELEASE_TAG" == "v${version}" || "$RELEASE_TAG" == "v${version}"-r* && "${RELEASE_TAG##*-r}" =~ ^[1-9][0-9]*$ ]]
           test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+          test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" = false
       - run: npm ci
         working-directory: web
       - run: npm run build

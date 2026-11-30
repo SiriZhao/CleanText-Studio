@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v2.5.5 स्थिर रिलीज़** · [Web कार्यक्षेत्र ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/) · [डेस्कटॉप पैकेज डाउनलोड करें](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · [स्थानीय रूप से चलाएँ](web/README.md)
+> **CleanText Studio v2.5.5 स्थिर रिलीज़** · [Web कार्यक्षेत्र ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/) · [डेस्कटॉप पैकेज डाउनलोड करें](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [स्थानीय रूप से चलाएँ](web/README.md)
 >
 > CleanText Studio लोगों और AI Agent के लिए खुला स्रोत दस्तावेज़ और Markdown कार्यक्षेत्र है। टेक्स्ट क्लीनिंग स्वरूपण के अवशेष हटाती है। दस्तावेज़ रूपांतरण Markdown, TXT, DOCX और डेस्कटॉप LibreOffice से बदली गई वास्तविक बाइनरी DOC फ़ाइलों की संरचना बनाए रखता है।
 
@@ -40,9 +40,9 @@
   <img src="assets/screenshots/v2.5.5/locale-main-hi.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-डेस्कटॉप और वेब कार्यक्षेत्र में स्रोत संपादक और परिणाम का पूर्वावलोकन साथ दिखते हैं। दस्तावेज़ के लिए अधिक जगह चाहिए तो साइडबार समेटें और आवश्यकतानुसार नियम पैनल खोलें। रूप-रंग मेनू में **सिस्टम**, **हल्का** या **गहरा** चुनें। ऐप आपकी पसंद सहेजता है।
+डेस्कटॉप ऐप में साइडबार से टेक्स्ट की सफ़ाई और फ़ाइल रूपांतरण के बीच जाएँ; दस्तावेज़ और नतीजे बने रहते हैं। इंटरफ़ेस की भाषा और थीम डिफ़ॉल्ट रूप से सिस्टम के अनुसार रहती हैं और आपकी पसंद सहेजी जाती है। वेब संस्करण वही 12 भाषाएँ देता है और UTF-8 TXT, Word DOCX या संरचित Markdown डाउनलोड करता है। फ़ाइलें ब्राउज़र में रहती हैं। Word के कुछ ऑब्जेक्ट सरल हो सकते हैं और सूत्र टेक्स्ट के रूप में रहते हैं।
 
-> **रिलीज़:** v2.5.5 · **डेस्कटॉप डाउनलोड:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · **Web कार्यक्षेत्र:** [ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/)
+>  [v2.5.5 ? ??? ?????](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).**रिलीज़:** v2.5.5 · **डेस्कटॉप डाउनलोड:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Web कार्यक्षेत्र:** [ऑनलाइन खोलें](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio कॉपी किए गए पृष्ठों, नोट्स और AI-सहायता वाले ड्राफ्ट को उनकी उपयोगी संरचना को समतल किए बिना संपादन योग्य दस्तावेज़ों में बदलने में मदद करता है। यह प्रस्तुति अवशेषों को साफ करता है, शीर्षकों, सूचियों, तालिकाओं को पुनर्प्राप्त करता है और गणितीय अभिव्यक्तियों का समर्थन करता है, फिर पॉलिश की गई DOCX या UTF-8 TXT फ़ाइलों को निर्यात करता है।
 
@@ -208,7 +208,7 @@ OMML को टेक्स्ट प्रोजेक्शन में द�
 
 ## Windows, macOS और Linux के लिए डाउनलोड करें
 
-CleanText Studio v2.5.5 Windows x64, macOS arm64 और Linux x86_64 पैकेज देता है। डाउनलोड, रिलीज़ नोट्स और SHA256 चेकसम [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) पर देखें।
+CleanText Studio v2.5.5 Windows x64, macOS arm64 और Linux x86_64 पैकेज देता है। डाउनलोड, रिलीज़ नोट्स और SHA256 चेकसम [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/latest) पर देखें।
 
 **[नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 

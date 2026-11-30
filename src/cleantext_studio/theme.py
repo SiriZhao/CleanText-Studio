@@ -128,12 +128,9 @@ def stylesheet(theme: Theme) -> str:
     QScrollBar:vertical {{ width:12px; background:transparent; }} QScrollBar::handle:vertical {{ min-height:30px; background:{token.border}; border-radius:6px; }} QScrollBar::handle:vertical:hover {{ background:{token.border_hover}; }} QScrollBar::add-line, QScrollBar::sub-line {{ height:0; }}
     QFrame#aboutSurface {{ background:{token.surface}; border:1px solid {token.border}; border-radius:11px; }}
     QFrame#aboutSection {{ border-top:1px solid {token.border}; }}
-    QFrame#appBar {{ background:{token.surface}; border-bottom:1px solid {token.border}; }}
     QFrame#workspaceSidebar {{ background:{sidebar}; }}
     QFrame#workspaceDivider {{ background:{token.border}; }}
-    QLabel#brandTitle {{ font-size:15px; font-weight:700; }}
-    QLabel#versionLabel {{ border-left:1px solid {token.border}; padding-left:9px; }}
-    QLabel#versionLabel, QLabel#paneMeta, QLabel#muted {{ font-size:12px; color:{token.text_secondary}; }}
+    QLabel#paneMeta, QLabel#muted {{ font-size:12px; color:{token.text_secondary}; }}
     QLabel#pageTitle {{ font-size:19px; font-weight:700; }}
     QLabel#paneTitle {{ font-size:14px; font-weight:700; }}
     QLabel#eyebrow {{ font-size:10px; font-weight:700; color:{token.text_secondary}; }}
@@ -149,6 +146,16 @@ def stylesheet(theme: Theme) -> str:
     QLabel#previewTableHead {{ font-weight:700; background:{token.surface_alt}; }}
     QPlainTextEdit#documentEditor {{ border:0; border-radius:0; padding:14px; }}
     QPlainTextEdit#documentEditor:focus {{ border:0; }}
+    QTextBrowser#documentEditor {{ border:0; border-radius:0; background:{token.surface}; padding:12px; }}
+    QTabWidget#workspaceTabs::pane, QTabWidget#settingsTabs::pane {{
+        border:0; border-top:1px solid {token.border}; background:{token.surface};
+    }}
+    QTabWidget#settingsTabs {{ background:{token.surface}; }}
+    QTabBar::tab {{ background:{token.surface}; color:{token.text_secondary};
+        padding:8px 14px; border-bottom:2px solid transparent; }}
+    QTabBar::tab:selected {{ color:{token.accent}; border-bottom-color:{token.accent}; font-weight:600; }}
+    QTabBar::tab:hover {{ color:{token.text_primary}; }}
+    QTabBar::tab:disabled {{ color:{token.text_disabled}; }}
     QToolButton#workspaceNavigation {{
         min-height:37px; border:1px solid transparent; border-radius:8px;
         padding:0 12px; background:transparent; color:{token.text_secondary}; font-weight:600;
