@@ -2,8 +2,6 @@
 
 from pathlib import Path
 
-import yaml
-
 REQUIRED_TOPICS = {
     "product",
     "why",
@@ -19,12 +17,23 @@ REQUIRED_TOPICS = {
 
 def test_readme_topic_parity() -> None:
     root = Path(__file__).parents[2]
-    locales = yaml.safe_load(
-        (root / "docs/readme/locales.yml").read_text(encoding="utf-8")
-    )["languages"]
-    assert len(locales) == 12
-    for locale in locales:
-        content = (root / locale["file"]).read_text(encoding="utf-8").casefold()
-        assert "<!-- topic:product -->" in content, locale["file"]
+    readme_files = (
+        "README.md",
+        "README.zh-CN.md",
+        "README.zh-TW.md",
+        "README.ja.md",
+        "README.ko.md",
+        "README.es.md",
+        "README.fr.md",
+        "README.de.md",
+        "README.pt-BR.md",
+        "README.ru.md",
+        "README.ar.md",
+        "README.hi.md",
+    )
+    assert len(readme_files) == 12
+    for name in readme_files:
+        content = (root / name).read_text(encoding="utf-8").casefold()
+        assert "<!-- topic:product -->" in content, name
         for topic in REQUIRED_TOPICS - {"product"}:
-            assert f"<!-- topic:{topic} -->" in content, (locale["file"], topic)
+            assert f"<!-- topic:{topic} -->" in content, (name, topic)
