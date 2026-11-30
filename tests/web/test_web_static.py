@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).parents[2] / "web"
@@ -22,7 +23,11 @@ def test_web_workspace_is_self_contained_and_has_core_surfaces() -> None:
     for name in ("stripMarkdown", "textToMarkdown"):
         assert name in conversion
     assert "navigator.clipboard" in script
-    assert "Files stay in your browser" in html
+    locales = json.loads((ROOT / "src" / "web-locales.json").read_text(encoding="utf-8"))
+    about = html.split('<dialog id="aboutDialog"', 1)[1].split("</dialog>", 1)[0]
+    assert 'class="topbar"' not in html
+    assert 'data-i18n="webLimits"' in about
+    assert any("processed in this browser without uploading" in entry for entry in locales["en_US"])
     assert "new Worker" in script and "DecompressionStream" not in script
     assert '"docx": "9.16.1"' in package
     assert '"test": "vitest run"' in package
