@@ -6,8 +6,6 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
-import yaml
-
 ROOT = Path(__file__).parents[1]
 LOCALES = ROOT / "docs" / "readme" / "locales.yml"
 RELEASE_CONFIG = ROOT / "docs" / "readme" / "release.yml"
@@ -15,6 +13,30 @@ IMAGE_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)|<img\b[^>]*\bsrc=[\"']([^\"']+)")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)|<a\b[^>]*\bhref=[\"']([^\"']+)")
 HEADING_RE = re.compile(r"(?m)^(#{1,6})\s+(.+?)\s*$")
 TOPICS = ("product", "why", "features", "desktop", "web", "download", "privacy", "developer", "license")
+
+
+def _yaml_scalar(path: Path, key: str) -> str:
+    match = re.search(rf"(?m)^{re.escape(key)}:\s*(.+?)\s*$", path.read_text(encoding="utf-8"))
+    if not match:
+        raise ValueError(f"missing {key} in {path.relative_to(ROOT)}")
+    return match.group(1)
+
+
+def _languages() -> list[dict[str, str]]:
+    content = LOCALES.read_text(encoding="utf-8")
+    entries = re.findall(
+        r"(?ms)^- file: (README[^\n]+)\n"
+        r"  label: ([^\n]+)\n"
+        r"  hero: ([^\n]+)\n"
+        r"  latest_label: ([^\n]+)",
+        content,
+    )
+    if len(entries) != 12:
+        raise ValueError(f"expected 12 language entries in {LOCALES.relative_to(ROOT)}")
+    return [
+        {"file": name, "label": label, "hero": hero, "latest_label": latest}
+        for name, label, hero, latest in entries
+    ]
 
 
 def _targets(pattern: re.Pattern[str], content: str) -> list[str]:
@@ -79,13 +101,13 @@ def _errors_for(name: str, expected_hero: str, facts: dict[str, object]) -> list
     if hero not in image_targets:
         errors.append(f"{name}: missing localized hero {hero}")
 
-    latest = str(facts["latest_release"])
-    tag_url = str(facts["tag_release"])
-    version = str(facts["application_version"])
-    tag = str(facts["release_tag"])
+    latest = facts["latest_release"]
+    tag_url = facts["tag_release"]
+    version = facts["application_version"]
+    tag = facts["release_tag"]
     if latest not in content or f"]({tag_url})" not in content:
         errors.append(f"{name}: missing latest and revision release links")
-    locale_data = yaml.safe_load(LOCALES.read_text(encoding="utf-8"))["languages"]
+    locale_data = _languages()
     localized_label = next(item["latest_label"] for item in locale_data if item["file"] == name)
     if f"[{localized_label}]({latest})" not in content:
         errors.append(f"{name}: missing localized latest-release label")
@@ -103,7 +125,7 @@ def _errors_for(name: str, expected_hero: str, facts: dict[str, object]) -> list
     if len(normalized) != len(set(normalized)):
         errors.append(f"{name}: duplicate headings")
 
-    languages = yaml.safe_load(LOCALES.read_text(encoding="utf-8"))["languages"]
+    languages = _languages()
     required_files = {item["file"] for item in languages}
     navigation = {Path(destination.split("#", 1)[0]).name for destination in destinations}
     if missing := required_files - navigation:
@@ -120,7 +142,7 @@ def _errors_for(name: str, expected_hero: str, facts: dict[str, object]) -> list
 
 
 def main() -> int:
-    languages = yaml.safe_load(LOCALES.read_text(encoding="utf-8"))["languages"]
+    languages = _languages()
     readme_files = {item["file"]: item["hero"] for item in languages}
     discovered = {path.name for path in ROOT.glob("README*.md")}
     if discovered != set(readme_files):
@@ -128,7 +150,10 @@ def main() -> int:
             f"README inventory mismatch: expected {sorted(readme_files)}, "
             f"found {sorted(discovered)}"
         )
-    facts = yaml.safe_load(RELEASE_CONFIG.read_text(encoding="utf-8"))
+    facts = {
+        key: _yaml_scalar(RELEASE_CONFIG, key)
+        for key in ("latest_release", "tag_release", "application_version", "release_tag")
+    }
     errors = [
         error
         for name, hero in readme_files.items()
