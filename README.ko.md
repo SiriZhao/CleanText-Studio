@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v2.5.5 정식 릴리스** · [Web 작업 공간 온라인 사용](https://sirizhao.github.io/CleanText-Studio/) · [데스크톱 패키지 다운로드](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · [로컬 실행 안내](web/README.md)
+> **CleanText Studio v2.5.5 정식 릴리스** · [Web 작업 공간 온라인 사용](https://sirizhao.github.io/CleanText-Studio/) · [데스크톱 패키지 다운로드](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [로컬 실행 안내](web/README.md)
 >
 > CleanText Studio는 사람과 AI Agent를 위한 오픈 소스 문서 및 Markdown 작업 공간입니다. 텍스트 정리는 서식 잔여물을 제거하고, 문서 변환은 Markdown, TXT, DOCX와 데스크톱 LibreOffice로 변환하는 실제 바이너리 DOC의 구조를 보존합니다.
 
@@ -40,9 +40,9 @@
   <img src="assets/screenshots/v2.5.5/locale-main-ko.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-데스크톱과 웹 작업 공간에는 원본 편집기와 결과 미리보기가 나란히 표시됩니다. 사이드바를 접어 편집 영역을 넓히고 필요한 경우 규칙 패널을 열 수 있습니다. 모양 메뉴에서는 **시스템 설정 따르기**, **라이트**, **다크** 중 하나를 선택할 수 있으며 설정은 저장됩니다.
+데스크톱에서는 사이드바에서 텍스트 정리와 형식 변환을 전환해도 문서와 결과가 유지됩니다. 설정에서 인터페이스 언어와 테마를 변경할 수 있으며 기본값은 시스템 설정이고 직접 선택한 값은 저장됩니다. 웹 버전은 같은 12개 언어를 지원하며 UTF-8 TXT, Word DOCX 또는 구조화된 Markdown으로 내려받을 수 있습니다. 파일은 브라우저에서 처리됩니다. Word 전용 개체는 단순화될 수 있으며 수식은 텍스트로 유지됩니다.
 
-> **출시 버전:** v2.5.5 · **데스크톱 다운로드:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · **Web 작업 공간:** [온라인 사용](https://sirizhao.github.io/CleanText-Studio/)
+>  [v2.5.5 ? ?? ??](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).**출시 버전:** v2.5.5 · **데스크톱 다운로드:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Web 작업 공간:** [온라인 사용](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio은 유용한 구조를 단순화하지 않고도 복사된 페이지, 메모 및 AI 지원 초안을 편집 가능한 문서로 변환하는 데 도움이 됩니다. 프레젠테이션 잔여물을 정리하고 제목, 목록, 표 및 지원되는 수학 표현식을 복구한 다음 세련된 DOCX 또는 UTF-8 TXT 파일을 내보냅니다.
 
@@ -208,7 +208,7 @@ AI 개선을 사용하면 선택한 공급자는 사용자가 시작한 요청�
 
 ## Windows, macOS, Linux용 다운로드
 
-CleanText Studio v2.5.5은 Windows x64, macOS arm64, Linux x86_64 패키지를 제공합니다. 다운로드, 릴리스 노트 및 SHA256 체크섬은 [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5)에서 확인하세요.
+CleanText Studio v2.5.5은 Windows x64, macOS arm64, Linux x86_64 패키지를 제공합니다. 다운로드, 릴리스 노트 및 SHA256 체크섬은 [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/latest)에서 확인하세요.
 
 **[최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 

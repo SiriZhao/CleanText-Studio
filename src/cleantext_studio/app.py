@@ -20,10 +20,8 @@ from PySide6.QtGui import (
 from PySide6.QtWidgets import (
     QApplication,
     QComboBox,
-    QDialog,
     QFileDialog,
     QFrame,
-    QHBoxLayout,
     QHeaderView,
     QLabel,
     QMainWindow,
@@ -36,16 +34,15 @@ from PySide6.QtWidgets import (
     QSplitter,
     QStackedWidget,
     QTableWidget,
+    QTabWidget,
     QToolButton,
-    QVBoxLayout,
     QWidget,
 )
 
-from cleantext_studio import __version__
 from cleantext_studio.about_dialog import AboutDialog
 from cleantext_studio.ai_dialogs import AIDiffDialog, ProviderDialog, SendConfirmationDialog
 from cleantext_studio.cleaners import clean_text
-from cleantext_studio.conversion_dialog import ConversionDialog
+from cleantext_studio.conversion_dialog import ConversionPage
 from cleantext_studio.document.ast import DocumentNode, DocumentTree, NodeType
 from cleantext_studio.document.engine import SmartDocumentEngine
 from cleantext_studio.document.renderers import PreviewRenderer
@@ -178,7 +175,12 @@ class MainWindow(QMainWindow):
         self.settings_store = QSettings("CleanText Studio", "CleanText Studio")
         self.i18n = I18nService(self.settings_store)
         self.i18n.language_changed.connect(self._language_changed)
-        self.theme_preference = Theme(str(self.settings_store.value("theme", Theme.SYSTEM.value)))
+        try:
+            self.theme_preference = Theme(
+                str(self.settings_store.value("theme", Theme.SYSTEM.value))
+            )
+        except ValueError:
+            self.theme_preference = Theme.SYSTEM
         self.theme_watcher = SystemThemeWatcher()
         self.theme_watcher.changed.connect(self._system_theme_changed)
         self.theme_watcher.start()
@@ -233,49 +235,20 @@ class MainWindow(QMainWindow):
             button.clicked.connect(callback)
         return button
 
-    def _app_bar(self) -> QFrame:
-        bar = QFrame()
-        bar.setObjectName("appBar")
-        bar.setFixedHeight(54)
-        layout = row(bar, (16, 0, 16, 0), 9)
-        logo = QLabel()
-        logo.setPixmap(self.windowIcon().pixmap(QSize(30, 30), self.devicePixelRatioF()))
-        layout.addWidget(logo)
-        layout.addWidget(self._local_label("brandTitle", "brand.title"))
-        self.version_label = label("versionLabel")
-        self.version_label.setText(f"v{__version__}")
-        layout.addWidget(self.version_label)
-        layout.addStretch()
-        self.local_dot = QLabel()
-        layout.addWidget(self.local_dot)
-        self.local_workspace = self._local_label("muted", "workspace.local")
-        layout.addWidget(self.local_workspace)
-        self.appearance_label = self._local_label("muted", "workspace.appearance")
-        layout.addWidget(self.appearance_label)
-        self.theme_selector = QComboBox()
-        self.theme_selector.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
-        self.theme_selector.setMaximumWidth(170)
-        self._workspace_copy.append((self.theme_selector.setAccessibleName, "workspace.appearance"))
-        for key, value in THEMES:
-            self.theme_selector.addItem(self.tr(key), str(value))
-        self.theme_selector.currentIndexChanged.connect(
-            lambda: self.set_theme_preference(Theme(self.theme_selector.currentData()))
-        )
-        layout.addWidget(self.theme_selector)
-        return bar
-
     def _build_ui(self) -> None:
         self._workspace_copy: list[tuple[Callable[[str], None], str]] = []
         self._workspace_icons: list[tuple[QAction | QToolButton, str]] = []
         root = QWidget()
         shell_layout = box(root, (0, 0, 0, 0), 0)
-        shell_layout.addWidget(self._app_bar())
         self.workspace_shell = QWidget()
         self.workspace_layout = row(self.workspace_shell, (0, 0, 0, 0), 0)
         self._build_sidebar()
         self.workspace_layout.addWidget(self.workspace_sidebar)
+        self.workspace_pages = QStackedWidget()
+        self.workspace_layout.addWidget(self.workspace_pages, 1)
         workspace = QWidget()
-        self.workspace_layout.addWidget(workspace, 1)
+        self.cleanup_workspace = workspace
+        self.workspace_pages.addWidget(workspace)
         self.workspace_body = box(workspace, (12, 0, 12, 0), 0)
         self.workspace_panel = workspace
         self.workspace_body.addWidget(self._workspace_heading())
@@ -302,8 +275,16 @@ class MainWindow(QMainWindow):
         self.statusBar().setContentsMargins(12, 0, 12, 0)
         shell_layout.addWidget(self.workspace_shell, 1)
         self.setCentralWidget(root)
+        self.conversion_page = ConversionPage(self, self.tr)
+        self.workspace_pages.addWidget(self.conversion_page)
+        self.ai_page = self._ai_workspace()
+        self.workspace_pages.addWidget(self.ai_page)
+        self.settings_page = self._settings_workspace()
+        self.workspace_pages.addWidget(self.settings_page)
+        self._show_workspace(self.cleanup_workspace, self.cleanup_action)
         self.input.textChanged.connect(self._source_changed)
         self.output.textChanged.connect(self._result_changed)
+        self.output.textChanged.connect(self._update_ai_workspace)
         self.preset.currentIndexChanged.connect(self._preset_changed)
         self._set_result_actions(False)
         self._language_changed(self.i18n.active)
@@ -325,7 +306,9 @@ class MainWindow(QMainWindow):
         layout.addWidget(header)
         layout.addSpacing(5)
         self.sidebar_buttons = []
-        self.cleanup_action = self._workspace_action("workspace.cleanup", self._focus_source, icon="file")
+        self.cleanup_action = self._workspace_action(
+            "workspace.cleanup", self._show_cleanup_workspace, icon="file"
+        )
         self.cleanup_action.setCheckable(True)
         self.cleanup_action.setChecked(True)
         self.conversion_action = self._workspace_action("workspace.conversion", self.show_conversion, icon="convert")
@@ -343,7 +326,7 @@ class MainWindow(QMainWindow):
             button = icon_button()
             button.setObjectName("workspaceNavigation")
             button.setDefaultAction(action)
-            action.setCheckable(True)
+            action.setCheckable(action is not self.about_action)
             button.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
             layout.addWidget(button)
             self.sidebar_buttons.append(button)
@@ -663,11 +646,24 @@ class MainWindow(QMainWindow):
         value.setVisible(combo.fontMetrics().horizontalAdvance(text) > combo.width() - 52)
 
     def _focus_source(self) -> None:
-        self.cleanup_action.setChecked(True)
-        if self.sidebar_compact:
-            self.sidebar_toggle.setChecked(False)
-            self._select_pane(False)
+        self._show_workspace(self.cleanup_workspace, self.cleanup_action)
+        self._select_pane(False)
         self.input.setFocus()
+
+    def _show_cleanup_workspace(self) -> None:
+        self._show_workspace(self.cleanup_workspace, self.cleanup_action)
+
+    def _show_workspace(self, page: QWidget, action: QAction) -> None:
+        self.workspace_pages.setCurrentWidget(page)
+        for candidate in (
+            self.cleanup_action,
+            self.conversion_action,
+            self.navigation_ai_action,
+            self.settings_action,
+        ):
+            candidate.setChecked(candidate is action)
+        if self.sidebar_compact and self.sidebar_toggle.isChecked():
+            self.sidebar_toggle.setChecked(False)
 
     def _set_sidebar_expanded(self, expanded: bool) -> None:
         if not self.sidebar_compact:
@@ -719,8 +715,9 @@ class MainWindow(QMainWindow):
             self._position_rules_overlay()
         self._render_sidebar()
         self._update_rule_values()
-        for widget in (self.version_label, self.local_dot, self.local_workspace, self.appearance_label, self.breadcrumb, self.preset_label):
-            widget.setVisible(not compact)
+        self.breadcrumb.setVisible(not compact)
+        if hasattr(self, "conversion_page"):
+            self.conversion_page.reflow_toolbar()
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
         if event.key() == Qt.Key.Key_Escape:
@@ -735,42 +732,43 @@ class MainWindow(QMainWindow):
         super().keyPressEvent(event)
 
     def show_ai_workspace(self) -> None:
-        self._with_navigation(self.navigation_ai_action, self._ai_workspace)
+        self._show_workspace(self.ai_page, self.navigation_ai_action)
 
-    def _ai_workspace(self) -> None:
-        dialog = QDialog(self)
-        dialog.setWindowTitle(self.tr("workspace.refine"))
-        layout = box(dialog, (20, 20, 20, 20), 12)
-        description = label("muted")
-        description.setText(self.tr("workspace.ai_privacy"))
-        description.setWordWrap(True)
-        layout.addWidget(description)
-        provider = QPushButton(self.tr("workspace.ai_provider"))
-        provider.clicked.connect(self.configure_provider)
-        layout.addWidget(provider)
-        run = QPushButton(self.tr("action.ai"))
-        run.setObjectName("primary")
-        run.setEnabled(bool(self.output.toPlainText()) or bool(self.ai_worker and self.ai_worker.isRunning()))
-        run.clicked.connect(dialog.accept)
-        layout.addWidget(run)
-        dialog.resize(420, 180)
-        if dialog.exec() == QDialog.DialogCode.Accepted:
-            self.start_ai_optimization()
+    def _ai_workspace(self) -> QWidget:
+        page = QWidget()
+        layout = box(page, (12, 0, 12, 0), 12)
+        heading = QWidget()
+        heading_layout = row(heading, (3, 6, 3, 6), 12)
+        self.ai_heading = self._local_label("pageTitle", "workspace.refine")
+        heading_layout.addWidget(self.ai_heading, 1)
+        layout.addWidget(heading)
 
-    def _with_navigation(self, action: QAction, open_view: Callable[[], object]) -> None:
-        self.cleanup_action.setChecked(False)
-        action.setChecked(True)
-        if self.sidebar_compact:
-            self.sidebar_toggle.setChecked(False)
-        try:
-            open_view()
-        finally:
-            action.setChecked(False)
-            self.cleanup_action.setChecked(True)
-            for button in self.sidebar_buttons:
-                if button.defaultAction() is action:
-                    button.setFocus()
-                    break
+        content = QFrame()
+        content.setObjectName("documentCard")
+        content_layout = box(content, (20, 20, 20, 20), 12)
+        self.ai_description = self._local_label("muted", "workspace.ai_privacy")
+        self.ai_description.setWordWrap(True)
+        content_layout.addWidget(self.ai_description)
+        self.ai_configure_button = QPushButton()
+        self._workspace_copy.append(
+            (self.ai_configure_button.setText, "workspace.ai_provider")
+        )
+        self.ai_configure_button.clicked.connect(self.configure_provider)
+        content_layout.addWidget(self.ai_configure_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        self.ai_run_button = QPushButton()
+        self.ai_run_button.setObjectName("primary")
+        self._workspace_copy.append((self.ai_run_button.setText, "action.ai"))
+        self.ai_run_button.clicked.connect(self.start_ai_optimization)
+        content_layout.addWidget(self.ai_run_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        content_layout.addStretch()
+        layout.addWidget(content, 1)
+        self._update_ai_workspace()
+        return page
+
+    def _update_ai_workspace(self, *_: object) -> None:
+        if hasattr(self, "ai_run_button"):
+            running = bool(self.ai_worker and self.ai_worker.isRunning())
+            self.ai_run_button.setEnabled(bool(self.output.toPlainText()) and not running)
 
     def _shortcuts(self) -> None:
         for sequence, callback in [
@@ -1378,38 +1376,68 @@ class MainWindow(QMainWindow):
             widget.setIcon(line_icon(name, token.text_secondary, token.accent))
         for button in self.sidebar_buttons:
             button.setIconSize(QSize(17, 17))
-        self.local_dot.setPixmap(line_icon("dot", token.success).pixmap(7, 7))
         self.theme_selector.blockSignals(True)
         self.theme_selector.setCurrentIndex(self.theme_selector.findData(str(self.theme_preference)))
         self.theme_selector.blockSignals(False)
 
     def _open_settings(self) -> None:
-        self._with_navigation(self.settings_action, self.show_settings)
+        self.show_settings()
 
     def show_settings(self) -> None:
-        dialog = QDialog(self)
-        dialog.setWindowTitle(self.tr("settings.title"))
-        layout = QVBoxLayout(dialog)
-        layout.addWidget(QLabel(self.tr("settings.language_region")))
-        layout.addWidget(QLabel(self.tr("settings.interface_language")))
-        selector = QComboBox(dialog)
+        self._show_workspace(self.settings_page, self.settings_action)
+
+    def _settings_workspace(self) -> QWidget:
+        page = QWidget()
+        layout = box(page, (12, 0, 12, 0), 12)
+        heading = QWidget()
+        heading_layout = row(heading, (3, 6, 3, 6), 12)
+        self.settings_heading = self._local_label("pageTitle", "settings.title")
+        heading_layout.addWidget(self.settings_heading, 1)
+        layout.addWidget(heading)
+        self.settings_tabs = QTabWidget()
+        self.settings_tabs.setObjectName("settingsTabs")
+
+        language_page = QWidget()
+        language_layout = box(language_page, (20, 20, 20, 20), 10)
+        self.language_heading = self._local_label("paneTitle", "settings.interface_language")
+        language_layout.addWidget(self.language_heading)
+        self.language_selector = QComboBox()
         for language in self.i18n.languages():
-            label = self.tr("settings.follow_system") if language.code == "system" else language.native_name
-            selector.addItem(label, language.code)
-        selector.setCurrentIndex(selector.findData(self.i18n.preference))
-        layout.addWidget(selector)
-        buttons = QHBoxLayout()
-        buttons.addStretch()
-        cancel = QPushButton(self.tr("dialog.cancel"))
-        save = QPushButton(self.tr("dialog.save"))
-        save.setObjectName("primary")
-        cancel.clicked.connect(dialog.reject)
-        save.clicked.connect(dialog.accept)
-        buttons.addWidget(cancel)
-        buttons.addWidget(save)
-        layout.addLayout(buttons)
-        if dialog.exec() == QDialog.DialogCode.Accepted:
-            self.i18n.set_language(cast(str, selector.currentData()))
+            text = (
+                self.tr("settings.follow_system")
+                if language.code == "system"
+                else language.native_name
+            )
+            self.language_selector.addItem(text, language.code)
+        self.language_selector.setCurrentIndex(
+            self.language_selector.findData(self.i18n.preference)
+        )
+        self.language_selector.setMaximumWidth(360)
+        self.language_selector.currentIndexChanged.connect(
+            lambda: self.i18n.set_language(str(self.language_selector.currentData()))
+        )
+        language_layout.addWidget(self.language_selector)
+        language_layout.addStretch()
+
+        theme_page = QWidget()
+        theme_layout = box(theme_page, (20, 20, 20, 20), 10)
+        self.theme_heading = self._local_label("paneTitle", "settings.theme")
+        theme_layout.addWidget(self.theme_heading)
+        self.theme_selector = QComboBox()
+        self.theme_selector.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+        self.theme_selector.setMaximumWidth(360)
+        for key, value in THEMES:
+            self.theme_selector.addItem(self.tr(key), str(value))
+        self.theme_selector.currentIndexChanged.connect(
+            lambda: self.set_theme_preference(Theme(self.theme_selector.currentData()))
+        )
+        theme_layout.addWidget(self.theme_selector)
+        theme_layout.addStretch()
+
+        self.settings_tabs.addTab(language_page, self.tr("settings.interface_language"))
+        self.settings_tabs.addTab(theme_page, self.tr("settings.theme"))
+        layout.addWidget(self.settings_tabs, 1)
+        return page
 
     def _language_changed(self, _code: str) -> None:
         """Refresh the visible shell without touching session or cleaning options."""
@@ -1429,6 +1457,23 @@ class MainWindow(QMainWindow):
         if self.session.structure_report:
             self.structure_output.setPlainText(self._structure_report_text(self.session.structure_report))
         self._retranslate_combo(self.theme_selector, tuple((key, str(value)) for key, value in THEMES))
+        language_preference = self.i18n.preference
+        self.language_selector.blockSignals(True)
+        self.language_selector.clear()
+        for language in self.i18n.languages():
+            text = (
+                self.tr("settings.follow_system")
+                if language.code == "system"
+                else language.native_name
+            )
+            self.language_selector.addItem(text, language.code)
+        self.language_selector.setCurrentIndex(
+            self.language_selector.findData(language_preference)
+        )
+        self.language_selector.blockSignals(False)
+        self.settings_tabs.setTabText(0, self.tr("settings.interface_language"))
+        self.settings_tabs.setTabText(1, self.tr("settings.theme"))
+        self.conversion_page.retranslate()
         self._retranslate_combo(self.result_mode, RESULT_VIEWS)
         self._retranslate_combo(self.preset, PRESETS)
         self.remove_markdown.setText(self.tr("option.remove_markdown"))
@@ -1548,7 +1593,9 @@ class MainWindow(QMainWindow):
         self.ai_worker = AIWorker(provider, redacted.text, dialog.selected_mode())
         self.ai_worker.completed.connect(self._ai_completed)
         self.ai_worker.failed.connect(self._ai_failed)
+        self.ai_worker.finished.connect(self._update_ai_workspace)
         self.ai_worker.start()
+        self._update_ai_workspace()
 
     def _ai_completed(self, response: OptimizationResponse) -> None:
         self.ai_button.setText(self.tr("action.ai"))
@@ -1571,10 +1618,10 @@ class MainWindow(QMainWindow):
         HelpDialog(self.i18n, self).exec()
 
     def show_conversion(self) -> None:
-        self._with_navigation(self.conversion_action, lambda: ConversionDialog(self, self.tr).exec())
+        self._show_workspace(self.conversion_page, self.conversion_action)
 
     def about(self) -> None:
-        self._with_navigation(self.about_action, lambda: AboutDialog(self.i18n, self).exec())
+        AboutDialog(self.i18n, self).exec()
 
     def closeEvent(self, event: QCloseEvent) -> None:
         if not self.sidebar_compact and self.settings_panel.isVisible():

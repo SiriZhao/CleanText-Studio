@@ -1,0 +1,18 @@
+export type ThemePreference = "system" | "light" | "dark";
+
+export function readTheme(): ThemePreference {
+  try {
+    const value = localStorage.getItem("cleantext-theme");
+    if (value === "light" || value === "dark") return value;
+  } catch { /* Storage is optional. */ }
+  return "system";
+}
+
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+export function applyTheme(preference: ThemePreference): void {
+  document.documentElement.dataset.theme = preference === "system"
+    ? (systemTheme.matches ? "dark" : "light") : preference;
+}
+
+applyTheme(readTheme());
+systemTheme.addEventListener("change", () => applyTheme(readTheme()));

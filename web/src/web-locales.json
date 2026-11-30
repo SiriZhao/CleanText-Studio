@@ -1,0 +1,134 @@
+{
+  "en_US": [
+    "Open file", "Ready", "Your result will appear here.", "Privacy & security", "Paste text or Markdown here…",
+    "Processing on this device…", "DOCX ready. Preview shows the source structure.", "Add a document first.", "Choose a file no larger than 20 MB.",
+    "Quick start", "Open or paste a document, clean or convert it, then review and download the result.",
+    "A private browser workspace for text cleanup and document conversion.",
+    "Files are processed in this browser without uploading. The Web app has no AI refinement or guaranteed offline access. DOCX import can simplify Word-specific objects and layout; export preserves formulas as text rather than native Word equations.",
+    "Legacy binary .doc files require the desktop app and LibreOffice.", "Download desktop app", "Download", "Download started: {format}.", "Could not export this result.",
+    "Clipboard access was denied. Use your browser’s copy or paste command.", "Could not read or convert the document. Choose a valid Markdown, TXT, or DOCX file.", "Invalid UTF-8 characters were replaced.",
+    "Browser DOCX import may simplify document structure or Word-specific objects.", "Some structures may have been simplified. Review the result before using it.",
+    "Headings: {h} · List items: {l} · Tables: {t}", "Warnings: {n}"
+  ],
+  "zh_CN": [
+    "打开文件", "就绪", "处理结果将在这里显示。", "隐私与安全", "在此粘贴文本或 Markdown…",
+    "正在本机处理…", "DOCX 已生成。预览展示的是源文档结构。", "请先添加文档。", "请选择不超过 20 MB 的文件。",
+    "快速上手", "打开或粘贴文档，完成清理或转换后，检查并下载结果。",
+    "在浏览器中清理文本、转换文档，保护文件隐私。",
+    "文件只在浏览器中处理，不会上传。网页版不提供 AI 润色，也不保证离线可用。导入 DOCX 时，Word 专用对象和排版可能简化；导出时，公式保留为文本，而非 Word 原生公式。",
+    "打开旧式二进制 .doc 文件需要桌面版和 LibreOffice。", "下载桌面版", "下载", "已发起下载：{format}。", "无法导出此结果。",
+    "无法访问剪贴板。请使用浏览器的复制或粘贴命令。", "无法读取或转换文档。请选择有效的 Markdown、TXT 或 DOCX 文件。", "已替换无效的 UTF-8 字符。",
+    "浏览器导入 DOCX 时，文档结构或 Word 专用对象可能简化。", "部分结构可能已简化，使用前请检查结果。",
+    "标题：{h} · 列表项：{l} · 表格：{t}", "警告：{n}"
+  ],
+  "zh_TW": [
+    "開啟檔案", "就緒", "處理結果會顯示在這裡。", "隱私與安全", "在此貼上文字或 Markdown…",
+    "正在本機處理…", "DOCX 已產生。預覽顯示來源文件的結構。", "請先加入文件。", "請選擇不超過 20 MB 的檔案。",
+    "快速上手", "開啟或貼上文件，清理或轉換後，檢查並下載結果。",
+    "在瀏覽器中清理文字、轉換文件，保護檔案隱私。",
+    "檔案只在瀏覽器中處理，不會上傳。網頁版不提供 AI 潤飾，也不保證可離線使用。匯入 DOCX 時，Word 專用物件與版面可能簡化；匯出時，公式會保留為文字，而非 Word 原生方程式。",
+    "舊式二進位 .doc 檔案需要桌面版與 LibreOffice。", "下載桌面版", "下載", "已啟動下載：{format}。", "無法匯出此結果。",
+    "無法存取剪貼簿。請使用瀏覽器的複製或貼上指令。", "無法讀取或轉換文件。請選擇有效的 Markdown、TXT 或 DOCX 檔案。", "已取代無效的 UTF-8 字元。",
+    "瀏覽器匯入 DOCX 時，文件結構或 Word 專用物件可能簡化。", "部分結構可能已簡化，請先檢查結果。",
+    "標題：{h} · 清單項目：{l} · 表格：{t}", "警告：{n}"
+  ],
+  "ja_JP": [
+    "ファイルを開く", "準備完了", "処理結果がここに表示されます。", "プライバシーとセキュリティ", "テキストまたは Markdown を貼り付け…",
+    "端末上で処理中…", "DOCX を作成しました。プレビューには元の文書構造が表示されます。", "先に文書を追加してください。", "20 MB 以下のファイルを選択してください。",
+    "クイックスタート", "文書を開くか貼り付け、整形または変換してから、結果を確認してダウンロードします。",
+    "ブラウザー内でテキストの整形と文書の変換ができます。",
+    "ファイルはブラウザー内で処理され、アップロードされません。Web 版では AI による推敲は利用できず、オフライン動作は保証されません。DOCX の読み込み時に Word 固有の要素やレイアウトが簡略化される場合があります。書き出し時には数式を Word の数式オブジェクトではなく文字列で保持します。",
+    "旧形式のバイナリ .doc ファイルにはデスクトップ版と LibreOffice が必要です。", "デスクトップ版をダウンロード", "ダウンロード", "{format} のダウンロードを開始しました。", "結果を書き出せませんでした。",
+    "クリップボードにアクセスできません。ブラウザーのコピーまたは貼り付け操作をお使いください。", "文書を読み込めないか、変換できませんでした。有効な Markdown、TXT、または DOCX を選択してください。", "無効な UTF-8 文字を置換しました。",
+    "DOCX の読み込み時に、文書構造や Word 固有の要素が簡略化される場合があります。", "一部の構造が簡略化された可能性があります。使用前に結果をご確認ください。",
+    "見出し：{h} · リスト項目：{l} · 表：{t}", "警告：{n}"
+  ],
+  "ko_KR": [
+    "파일 열기", "준비됨", "처리 결과가 여기에 표시됩니다.", "개인정보 및 보안", "텍스트 또는 Markdown을 붙여넣으세요…",
+    "기기에서 처리 중…", "DOCX가 생성되었습니다. 미리보기는 원본 문서의 구조를 표시합니다.", "먼저 문서를 추가하세요.", "20 MB 이하의 파일을 선택하세요.",
+    "빠른 시작", "문서를 열거나 붙여넣고 정리 또는 변환한 다음, 결과를 확인하고 다운로드하세요.",
+    "브라우저에서 안전하게 텍스트를 정리하고 문서를 변환할 수 있습니다.",
+    "파일은 브라우저에서 처리되며 업로드되지 않습니다. 웹 버전은 AI 다듬기를 지원하지 않으며 오프라인 동작을 보장하지 않습니다. DOCX를 가져올 때 Word 전용 개체와 레이아웃이 단순화될 수 있습니다. 내보낼 때 수식은 Word 수식 개체 대신 텍스트로 보존됩니다.",
+    "이전 바이너리 .doc 파일을 열려면 데스크톱 앱과 LibreOffice가 필요합니다.", "데스크톱 앱 다운로드", "다운로드", "{format} 다운로드를 시작했습니다.", "결과를 내보낼 수 없습니다.",
+    "클립보드에 접근할 수 없습니다. 브라우저의 복사 또는 붙여넣기 기능을 사용하세요.", "문서를 읽거나 변환할 수 없습니다. 올바른 Markdown, TXT 또는 DOCX를 선택하세요.", "잘못된 UTF-8 문자를 대체했습니다.",
+    "DOCX를 가져올 때 문서 구조나 Word 전용 개체가 단순화될 수 있습니다.", "일부 구조가 단순화되었을 수 있습니다. 사용하기 전에 결과를 확인하세요.",
+    "제목: {h} · 목록 항목: {l} · 표: {t}", "경고: {n}"
+  ],
+  "es_ES": [
+    "Abrir archivo", "Listo", "El resultado aparecerá aquí.", "Privacidad y seguridad", "Pega texto o Markdown aquí…",
+    "Procesando en este dispositivo…", "DOCX listo. La vista previa muestra la estructura del documento original.", "Añade un documento primero.", "Selecciona un archivo de 20 MB como máximo.",
+    "Inicio rápido", "Abre o pega un documento, límpialo o conviértelo y, después, revisa y descarga el resultado.",
+    "Un espacio privado en el navegador para limpiar texto y convertir documentos.",
+    "Los archivos se procesan en el navegador y no se suben a ningún servidor. La versión web no ofrece revisión con IA ni garantiza el uso sin conexión. Al importar DOCX se pueden simplificar el diseño y los objetos propios de Word. Al exportar, las fórmulas se guardan como texto, no como ecuaciones de Word.",
+    "Los archivos binarios .doc antiguos requieren la aplicación de escritorio y LibreOffice.", "Descargar la aplicación de escritorio", "Descargar", "Descarga iniciada: {format}.", "No se pudo exportar el resultado.",
+    "No se pudo acceder al portapapeles. Usa los comandos de copiar o pegar del navegador.", "No se pudo leer o convertir el documento. Selecciona un archivo Markdown, TXT o DOCX válido.", "Se reemplazaron los caracteres UTF-8 no válidos.",
+    "La importación DOCX puede simplificar la estructura del documento o los objetos propios de Word.", "Es posible que se hayan simplificado algunas estructuras. Revisa el resultado antes de usarlo.",
+    "Encabezados: {h} · Elementos de lista: {l} · Tablas: {t}", "Avisos: {n}"
+  ],
+  "fr_FR": [
+    "Ouvrir un fichier", "Prêt", "Le résultat s’affichera ici.", "Confidentialité et sécurité", "Collez du texte ou du Markdown ici…",
+    "Traitement sur cet appareil…", "Le fichier DOCX est prêt. L’aperçu montre la structure du document source.", "Ajoutez d’abord un document.", "Choisissez un fichier de 20 Mo maximum.",
+    "Prise en main", "Ouvrez ou collez un document, nettoyez-le ou convertissez-le, puis vérifiez et téléchargez le résultat.",
+    "Un espace de travail privé pour nettoyer du texte et convertir des documents dans le navigateur.",
+    "Les fichiers sont traités dans le navigateur sans être envoyés à un serveur. La version web ne propose pas de révision par IA et ne garantit pas l’accès hors connexion. L’importation DOCX peut simplifier les objets et la mise en page propres à Word. À l’exportation, les formules restent du texte plutôt que des équations Word.",
+    "Les anciens fichiers binaires .doc nécessitent l’application de bureau et LibreOffice.", "Télécharger l’application de bureau", "Télécharger", "Téléchargement lancé : {format}.", "Impossible d’exporter le résultat.",
+    "Accès au presse-papiers refusé. Utilisez les commandes de copie ou de collage du navigateur.", "Impossible de lire ou de convertir le document. Choisissez un fichier Markdown, TXT ou DOCX valide.", "Les caractères UTF-8 non valides ont été remplacés.",
+    "L’importation DOCX peut simplifier la structure du document ou les objets propres à Word.", "Certaines structures ont pu être simplifiées. Vérifiez le résultat avant de l’utiliser.",
+    "Titres : {h} · Éléments de liste : {l} · Tableaux : {t}", "Avertissements : {n}"
+  ],
+  "de_DE": [
+    "Datei öffnen", "Bereit", "Das Ergebnis wird hier angezeigt.", "Datenschutz und Sicherheit", "Text oder Markdown hier einfügen…",
+    "Wird auf diesem Gerät verarbeitet…", "DOCX-Datei erstellt. Die Vorschau zeigt die Struktur des Quelldokuments.", "Fügen Sie zuerst ein Dokument hinzu.", "Wählen Sie eine Datei mit höchstens 20 MB.",
+    "Erste Schritte", "Öffnen oder fügen Sie ein Dokument ein. Nach der Bereinigung oder Konvertierung können Sie das Ergebnis prüfen und herunterladen.",
+    "Ein privater Arbeitsbereich zur Textbereinigung und Dokumentkonvertierung im Browser.",
+    "Dateien werden im Browser verarbeitet, nicht hochgeladen. Die Webversion bietet keine KI-Überarbeitung und keinen garantierten Offlinezugriff. Beim DOCX-Import können Word-spezifische Objekte und Layouts vereinfacht werden. Beim Export bleiben Formeln als Text statt als native Word-Gleichungen erhalten.",
+    "Für alte binäre .doc-Dateien benötigen Sie die Desktop-App und LibreOffice.", "Desktop-App herunterladen", "Herunterladen", "Download gestartet: {format}.", "Das Ergebnis konnte nicht exportiert werden.",
+    "Kein Zugriff auf die Zwischenablage. Verwenden Sie die Kopier- oder Einfügefunktion des Browsers.", "Das Dokument konnte nicht gelesen oder konvertiert werden. Wählen Sie eine gültige Markdown-, TXT- oder DOCX-Datei.", "Ungültige UTF-8-Zeichen wurden ersetzt.",
+    "Der DOCX-Import kann die Dokumentstruktur oder Word-spezifische Objekte vereinfachen.", "Einige Strukturen wurden möglicherweise vereinfacht. Prüfen Sie das Ergebnis vor der Verwendung.",
+    "Überschriften: {h} · Listeneinträge: {l} · Tabellen: {t}", "Warnungen: {n}"
+  ],
+  "pt_BR": [
+    "Abrir arquivo", "Pronto", "O resultado aparecerá aqui.", "Privacidade e segurança", "Cole texto ou Markdown aqui…",
+    "Processando neste dispositivo…", "DOCX pronto. A prévia mostra a estrutura do documento original.", "Adicione um documento primeiro.", "Selecione um arquivo de até 20 MB.",
+    "Guia rápido", "Abra ou cole um documento, limpe ou converta e, depois, confira e baixe o resultado.",
+    "Um espaço privado no navegador para limpar textos e converter documentos.",
+    "Os arquivos são processados no navegador, sem envio a servidores. A versão web não oferece revisão por IA nem garante o uso offline. A importação DOCX pode simplificar objetos e layouts específicos do Word. Na exportação, as fórmulas são mantidas como texto, não como equações nativas do Word.",
+    "Arquivos binários .doc antigos exigem o aplicativo para desktop e o LibreOffice.", "Baixar aplicativo para desktop", "Baixar", "Download iniciado: {format}.", "Não foi possível exportar o resultado.",
+    "Não foi possível acessar a área de transferência. Use os comandos de copiar ou colar do navegador.", "Não foi possível ler ou converter o documento. Selecione um arquivo Markdown, TXT ou DOCX válido.", "Caracteres UTF-8 inválidos foram substituídos.",
+    "A importação DOCX pode simplificar a estrutura ou os objetos específicos do Word.", "Algumas estruturas podem ter sido simplificadas. Confira o resultado antes de usá-lo.",
+    "Títulos: {h} · Itens de lista: {l} · Tabelas: {t}", "Avisos: {n}"
+  ],
+  "ru_RU": [
+    "Открыть файл", "Готово", "Здесь появится результат.", "Конфиденциальность и безопасность", "Вставьте текст или Markdown…",
+    "Обработка на устройстве…", "DOCX готов. В предпросмотре показана структура исходного документа.", "Сначала добавьте документ.", "Выберите файл размером не более 20 МБ.",
+    "Быстрый старт", "Откройте или вставьте документ, очистите или преобразуйте его, затем проверьте и скачайте результат.",
+    "Локальная очистка текста и преобразование документов в браузере.",
+    "Файлы обрабатываются в браузере и не отправляются на сервер. Веб-версия не поддерживает доработку с помощью ИИ и не гарантирует работу без сети. При импорте DOCX объекты Word и оформление могут упрощаться. При экспорте формулы сохраняются как текст, а не как уравнения Word.",
+    "Для старых двоичных файлов .doc нужны настольное приложение и LibreOffice.", "Скачать настольное приложение", "Скачать", "Началось скачивание: {format}.", "Не удалось экспортировать результат.",
+    "Нет доступа к буферу обмена. Используйте команды копирования или вставки в браузере.", "Не удалось прочитать или преобразовать документ. Выберите действительный файл Markdown, TXT или DOCX.", "Недопустимые символы UTF-8 заменены.",
+    "При импорте DOCX структура документа или объекты Word могут упрощаться.", "Некоторые элементы структуры могли быть упрощены. Проверьте результат перед использованием.",
+    "Заголовки: {h} · Элементы списков: {l} · Таблицы: {t}", "Предупреждения: {n}"
+  ],
+  "ar": [
+    "فتح ملف", "جاهز", "ستظهر النتيجة هنا.", "الخصوصية والأمان", "ألصق نصًا أو Markdown هنا…",
+    "تجري المعالجة على هذا الجهاز…", "ملف DOCX جاهز. تعرض المعاينة بنية المستند الأصلي.", "أضف مستندًا أولًا.", "اختر ملفًا لا يتجاوز 20 ميغابايت.",
+    "البدء السريع", "افتح مستندًا أو ألصقه، ثم نظّفه أو حوّله، وراجع النتيجة قبل تنزيلها.",
+    "مساحة عمل خاصة لتنظيف النصوص وتحويل المستندات في المتصفح.",
+    "تُعالَج الملفات في المتصفح ولا تُرفع إلى خادم. لا يدعم إصدار الويب التنقيح بالذكاء الاصطناعي ولا يضمن العمل بلا اتصال. قد يُبسَّط تنسيق Word وعناصره عند استيراد DOCX. عند التصدير، تُحفَظ الصيغ كنص لا كمعادلات Word أصلية.",
+    "تتطلب ملفات ‎.doc الثنائية القديمة تطبيق سطح المكتب وLibreOffice.", "تنزيل تطبيق سطح المكتب", "تنزيل", "بدأ تنزيل {format}.", "تعذّر تصدير النتيجة.",
+    "تعذّر الوصول إلى الحافظة. استخدم أمر النسخ أو اللصق في المتصفح.", "تعذّرت قراءة المستند أو تحويله. اختر ملف Markdown أو TXT أو DOCX صالحًا.", "استُبدلت محارف UTF-8 غير الصالحة.",
+    "قد يؤدي استيراد DOCX إلى تبسيط بنية المستند أو بعض عناصر Word.", "ربما بُسّطت بعض البنى. راجع النتيجة قبل استخدامها.",
+    "العناوين: {h} · عناصر القوائم: {l} · الجداول: {t}", "التحذيرات: {n}"
+  ],
+  "hi_IN": [
+    "फ़ाइल खोलें", "तैयार", "नतीजा यहाँ दिखाई देगा।", "गोपनीयता और सुरक्षा", "यहाँ टेक्स्ट या Markdown चिपकाएँ…",
+    "इस डिवाइस पर प्रोसेस हो रहा है…", "DOCX तैयार है। पूर्वावलोकन में मूल दस्तावेज़ की संरचना दिखाई गई है।", "पहले कोई दस्तावेज़ जोड़ें।", "अधिकतम 20 MB की फ़ाइल चुनें।",
+    "शुरू करें", "दस्तावेज़ खोलें या चिपकाएँ। उसकी सफ़ाई या रूपांतरण के बाद नतीजा जाँचें और डाउनलोड करें।",
+    "ब्राउज़र में टेक्स्ट साफ़ करने और दस्तावेज़ बदलने के लिए निजी कार्यक्षेत्र।",
+    "फ़ाइलें ब्राउज़र में ही प्रोसेस होती हैं; उन्हें अपलोड नहीं किया जाता। वेब संस्करण में AI से संपादन उपलब्ध नहीं है और ऑफ़लाइन उपयोग की गारंटी नहीं है। DOCX आयात करते समय Word के कुछ ऑब्जेक्ट और लेआउट सरल हो सकते हैं। निर्यात में सूत्र Word के मूल समीकरणों के बजाय टेक्स्ट के रूप में रखे जाते हैं।",
+    "पुरानी बाइनरी .doc फ़ाइलों के लिए डेस्कटॉप ऐप और LibreOffice चाहिए।", "डेस्कटॉप ऐप डाउनलोड करें", "डाउनलोड", "{format} डाउनलोड शुरू हुआ।", "नतीजा निर्यात नहीं हो सका।",
+    "क्लिपबोर्ड का ऐक्सेस नहीं मिला। ब्राउज़र का कॉपी या पेस्ट कमांड इस्तेमाल करें।", "दस्तावेज़ पढ़ा या बदला नहीं जा सका। मान्य Markdown, TXT या DOCX फ़ाइल चुनें।", "अमान्य UTF-8 वर्ण बदल दिए गए हैं।",
+    "DOCX आयात में दस्तावेज़ की संरचना या Word के कुछ ऑब्जेक्ट सरल हो सकते हैं।", "कुछ संरचनाएँ सरल की गई हो सकती हैं। इस्तेमाल करने से पहले नतीजा जाँचें।",
+    "शीर्षक: {h} · सूची आइटम: {l} · टेबल: {t}", "चेतावनियाँ: {n}"
+  ]
+}

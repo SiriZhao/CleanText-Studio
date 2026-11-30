@@ -4,7 +4,7 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v2.5.5 正式版** · [線上使用 Web 工作區](https://sirizhao.github.io/CleanText-Studio/) · [下載桌面安裝套件](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · [本機執行說明](web/README.md)
+> **CleanText Studio v2.5.5 正式版** · [線上使用 Web 工作區](https://sirizhao.github.io/CleanText-Studio/) · [下載桌面安裝套件](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [本機執行說明](web/README.md)
 >
 > CleanText Studio 是為人類與 AI Agent 打造的開源文件與 Markdown 工作區。文字清理用於移除排版殘留，文件轉換用於保留 Markdown、TXT、DOCX，以及透過桌面版 LibreOffice 轉換的真實二進位 DOC 文件結構。
 
@@ -40,9 +40,9 @@
   <img src="assets/screenshots/v2.5.5/locale-main-zh-TW.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
 </div>
 
-新版桌面端與網頁工作區並列顯示來源文字與結果預覽。可收合側欄以騰出編輯空間、視需要開啟規則檢查器，並在外觀選單中選擇 **跟隨系統**、**淺色** 或 **深色**。應用程式會記住此選擇。
+桌面版可從側欄切換文字清理和格式轉換，並保留目前的文件與結果。可在「設定」調整介面語言與主題，兩者預設跟隨系統，也會保留手動選擇。網頁版支援與桌面版相同的 12 種介面語言，可下載 UTF-8 TXT、Word DOCX 或結構化 Markdown。檔案只在瀏覽器內處理；Word 專用物件可能簡化，公式會以文字保留。
 
-> **正式版本：** v2.5.5 · **桌面版下載：** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) · **Web 工作區：** [線上使用](https://sirizhao.github.io/CleanText-Studio/)
+>  [v2.5.5 ? ????](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).**正式版本：** v2.5.5 · **桌面版下載：** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Web 工作區：** [線上使用](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio 有助於將複製的頁面、筆記和人工智慧輔助草稿轉換為可編輯文檔，而無需扁平化其有用結構。它會清理簡報殘留物，恢復標題、清單、表格和支援的數學表達式，然後匯出經過修飾的 DOCX 或 UTF-8 TXT 檔案。
 
@@ -208,7 +208,7 @@ OMML 在文字投影中保持可見，並標有警告，並且永遠不會
 
 ## 下載 Windows、macOS、Linux
 
-CleanText Studio v2.5.5 提供 Windows x64、macOS arm64 和 Linux x86_64 軟體包。請在 [v2.5.5 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5) 下載檔案、查看發行說明並核對 SHA256 校驗和。
+CleanText Studio v2.5.5 提供 Windows x64、macOS arm64 和 Linux x86_64 軟體包。請在 [v2.5.5 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) 下載檔案、查看發行說明並核對 SHA256 校驗和。
 
 **[最新版本](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
 

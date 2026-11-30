@@ -130,6 +130,23 @@ export function cleanText(text: string): string {
     .trim();
 }
 
+/** Clean structural noise without flattening headings, lists, tables or code. */
+export function cleanMarkdown(text: string): string {
+  const source = text.replace(/\r\n?/g, "\n");
+  let cursor = 0;
+  let retained = 0;
+  let result = "";
+  for (const token of marked.lexer(source)) {
+    const start = source.indexOf(token.raw, cursor);
+    if (start < 0) continue;
+    cursor = start + token.raw.length;
+    if (token.type !== "hr") continue;
+    result += source.slice(retained, start);
+    retained = cursor;
+  }
+  return (result + source.slice(retained)).trimEnd();
+}
+
 export async function handleConversion(request: ConversionRequest): Promise<ConversionResponse> {
   const warnings: string[] = [];
   try {

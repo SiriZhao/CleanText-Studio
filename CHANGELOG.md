@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.5, revision 1
+
+- Embed format conversion, AI refinement, and settings in the desktop workbench without discarding document state.
+- Remove the redundant brand header and default the interface language and theme to system preferences on both platforms.
+- Use the desktop terminology catalog in the Web app and support all 12 desktop interface languages, including Arabic RTL.
+- Export browser cleanup results as UTF-8 TXT, structured Markdown, or DOCX. Clarify browser limitations and link to desktop downloads in About & help.
+
 ## 2.5.5 - 2026-11-29
 
 - Rebuild the desktop and Web workspaces with a shared visual system, compact actions, collapsible navigation, and separate Source and Result cards.
