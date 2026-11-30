@@ -44,6 +44,6 @@ languages:
   hero: locale-main-ar.png
   latest_label: أحدث إصدار
 - file: README.hi.md
-  label: हिंदी
+  label: हिन्दी
   hero: locale-main-hi.png
   latest_label: नवीनतम रिलीज़

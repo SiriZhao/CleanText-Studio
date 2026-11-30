@@ -59,5 +59,11 @@ def test_readmes_use_version_independent_screenshots_and_current_release() -> No
         assert f"({tag_url})" in content
         assert "assets/screenshots/v2.5.5/" not in content
         assert f"**CleanText Studio {version}**" in content
+        assert len(content.splitlines()) >= 180
+        for marker in (
+            "toc", "getting-started", "scenarios", "conversion", "examples",
+            "architecture", "faq", "contribute", "limitations",
+        ):
+            assert f"<!-- topic:{marker} -->" in content, (name, marker)
 
     assert release_tag.endswith(f"-r{revision}")

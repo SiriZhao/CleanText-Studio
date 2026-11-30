@@ -12,6 +12,15 @@ REQUIRED_TOPICS = {
     "privacy",
     "developer",
     "license",
+    "toc",
+    "getting-started",
+    "scenarios",
+    "conversion",
+    "examples",
+    "architecture",
+    "faq",
+    "contribute",
+    "limitations",
 }
 
 
