@@ -1,0 +1,26 @@
+release_tag: v2.5.5-r1
+application_version: 2.5.5
+release_revision: 1
+repository: https://github.com/SiriZhao/CleanText-Studio
+latest_release: https://github.com/SiriZhao/CleanText-Studio/releases/latest
+tag_release: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5-r1
+web_workspace: https://sirizhao.github.io/CleanText-Studio/
+screenshots: assets/screenshots/current
+platforms:
+  - Windows x64
+  - macOS Apple Silicon
+  - Linux x86_64
+  - Web
+web_file_limit_mib: 20
+interface_languages: 12
+assets:
+  windows_setup: CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe
+  windows_portable: CleanText-Studio-v2.5.5-r1-Windows-x64-Portable.zip
+  macos_arm64: CleanText-Studio-v2.5.5-r1-macOS-arm64.zip
+  linux_x86_64: CleanText-Studio-v2.5.5-r1-Linux-x86_64.tar.gz
+  web: CleanText-Studio-v2.5.5-r1-Web.zip
+  checksums: SHA256SUMS.txt
+  windows_sbom: CleanText-Studio-v2.5.5-r1-Windows-x64-SBOM.cdx.json
+  macos_sbom: CleanText-Studio-v2.5.5-r1-macOS-arm64-SBOM.cdx.json
+  linux_sbom: CleanText-Studio-v2.5.5-r1-Linux-x86_64-SBOM.cdx.json
+  web_sbom: CleanText-Studio-v2.5.5-r1-Web-SBOM.cdx.json

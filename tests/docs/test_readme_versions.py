@@ -1,33 +1,63 @@
-"""Current documentation must identify only the current public release."""
+"""README release facts and screenshot references stay current and in sync."""
 
-from __future__ import annotations
-
+import re
 from pathlib import Path
 
-HEROES = {
-    "README.md": "locale-main-en.png",
-    "README.zh-CN.md": "locale-main-zh-CN.png",
-    "README.zh-TW.md": "locale-main-zh-TW.png",
-    "README.ja.md": "locale-main-ja.png",
-    "README.ko.md": "locale-main-ko.png",
-    "README.es.md": "locale-main-es.png",
-    "README.fr.md": "locale-main-fr.png",
-    "README.de.md": "locale-main-de.png",
-    "README.pt-BR.md": "locale-main-pt-BR.png",
-    "README.ru.md": "locale-main-ru.png",
-    "README.ar.md": "locale-main-ar.png",
-    "README.hi.md": "locale-main-hi.png",
-}
+ROOT = Path(__file__).parents[2]
+README_FILES = (
+    "README.md",
+    "README.zh-CN.md",
+    "README.zh-TW.md",
+    "README.ja.md",
+    "README.ko.md",
+    "README.es.md",
+    "README.fr.md",
+    "README.de.md",
+    "README.pt-BR.md",
+    "README.ru.md",
+    "README.ar.md",
+    "README.hi.md",
+)
 
 
-def test_readmes_reference_current_release_assets() -> None:
-    root = Path(__file__).parents[2]
-    for name, hero in HEROES.items():
-        path = root / name
-        content = path.read_text(encoding="utf-8")
-        assert "releases/tag/v2.5.5" in content, path.name
-        assert "assets/screenshots/v2.5.5/" in content, path.name
-        assert f"assets/screenshots/v2.5.5/{hero}" in content, path.name
-        assert "assets/screenshots/v1.5.2/" not in content, path.name
-        assert "assets/screenshots/v1.5.0/" not in content, path.name
-        assert "assets/screenshots/v1.4" not in content, path.name
+def _scalar(config: str, key: str) -> str:
+    match = re.search(rf"(?m)^{re.escape(key)}:\s*(.+?)\s*$", config)
+    assert match, f"missing {key} in release.yml"
+    return match.group(1)
+
+
+def _language_entries(config: str) -> list[tuple[str, str, str]]:
+    entries = re.findall(
+        r"(?ms)^- file: (README[^\n]+)\n"
+        r"  label: ([^\n]+)\n"
+        r"  hero: ([^\n]+)\n"
+        r"  latest_label: [^\n]+",
+        config,
+    )
+    assert len(entries) == 12
+    return entries
+
+
+def test_readmes_use_version_independent_screenshots_and_current_release() -> None:
+    locale_config = (ROOT / "docs/readme/locales.yml").read_text(encoding="utf-8")
+    release_config = (ROOT / "docs/readme/release.yml").read_text(encoding="utf-8")
+    locales = _language_entries(locale_config)
+    latest = _scalar(release_config, "latest_release")
+    tag_url = _scalar(release_config, "tag_release")
+    version = _scalar(release_config, "application_version")
+    release_tag = _scalar(release_config, "release_tag")
+    revision = _scalar(release_config, "release_revision")
+    assert len(README_FILES) == len(locales) == 12
+
+    for name in README_FILES:
+        content = (ROOT / name).read_text(encoding="utf-8")
+        locale = next(item for item in locales if item[0] == name)
+        assert f"assets/screenshots/current/{locale[2]}" in content
+        for other_name, label, _hero in locales:
+            assert f'href="{other_name}">{label}</a>' in content
+        assert latest in content
+        assert f"({tag_url})" in content
+        assert "assets/screenshots/v2.5.5/" not in content
+        assert f"**CleanText Studio {version}**" in content
+
+    assert release_tag.endswith(f"-r{revision}")
