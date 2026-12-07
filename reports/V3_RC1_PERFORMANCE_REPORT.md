@@ -2,7 +2,7 @@
 
 Review date: 2026-12-07
 
-> The latest no-AI Windows WebView2 task measurement uses executable SHA-256 b569ddca83fed5ba7b37d4490afe6de5e8b8388589beeed1d3f853a5650768fc and is recorded in reports/evidence/v3-rc1-validation-20261207-r33/native-non-ai/.
+> The latest no-AI Windows WebView2 task measurement uses executable SHA-256 b569ddca83fed5ba7b37d4490afe6de5e8b8388589beeed1d3f853a5650768fc and is recorded in reports/evidence/v3-rc1-validation-20261207-r34/.
 
 ## Measurement setup
 
@@ -93,8 +93,27 @@ The candidate source profile records `clean_text`, table consolidation, table ce
 
 ## Limits
 
-The r21 1 MB cleaning point and the r33 current-binary non-inference UI flows are measured on their respective executable hashes. Display-scale coverage, sustained memory growth, inference latency on the current executable, and installer-linked performance remain open. Neither native run loaded a model. A model download attempt on an earlier current-candidate executable reported a network failure. Earlier targeted Qwen timings do not establish model quality or inference behavior on the r33 executable. The combined Python GUI test process still requires resolution. Chromium passed 19 current browser end-to-end tests, while Firefox and WebKit execution remain open.
+The r21 1 MB cleaning point and the r34 current-binary non-inference UI flows are measured on their respective executable hashes. Display-scale coverage, sustained memory growth, inference latency on the current executable, and installer-linked performance remain open. Neither native run loaded a model. A model download attempt on an earlier current-candidate executable reported a network failure. Earlier targeted Qwen timings do not establish model quality or inference behavior on the current executable. The grouped Python GUI process still exits after assertions, while the isolated module runner passed 40/40 in r35. Chromium passed 19 current browser end-to-end tests, while Firefox and WebKit execution remain open.
 
 ## 2026-12-07 r33 native task measurement
 
 The current Release no-bundle executable was version 3.0.0-rc.1, size 15,536,640 bytes, SHA-256 b569ddca83fed5ba7b37d4490afe6de5e8b8388589beeed1d3f853a5650768fc. In a serial isolated WebView2 run, startup was 964 ms, structured cleanup and rendering was 2,327 ms, AI Writing divider resize was 1,266 ms, and Prompt Studio preview, save, and reopen was 4,022 ms. These are single end-to-end observations. No model was loaded. Clipboard copy and paste failed, with native clipboard preflight also failing outside the application. The raw acceptance record is reports/evidence/v3-rc1-validation-20261207-r33/native-non-ai/native-non-ai-acceptance.json.
+
+## 2026-12-07 r34 Release measurements
+
+The current Release executable retained SHA-256 `b569ddca83fed5ba7b37d4490afe6de5e8b8388589beeed1d3f853a5650768fc`. A fresh isolated WebView2 profile completed a cleaning-only run with five repeats at each size. Startup was 716.8 ms in one observation. The cleanup P50 and highest of five samples were as follows.
+
+| Input bytes | Cleanup P50 | Highest sample | Editor paste event to next frame P50 | Output hashes |
+|---:|---:|---:|---:|---|
+| 918 | 13.5 ms | 1,091.4 ms | 7.3 ms | Stable across 5 runs |
+| 10,710 | 48.8 ms | 59.2 ms | 5.3 ms | Stable across 5 runs |
+| 108,936 | 439.7 ms | 499.6 ms | 7.1 ms | Stable across 5 runs |
+| 1,117,818 | 4,914.6 ms | 5,283.7 ms | 25.8 ms | Stable across 5 runs |
+
+The 918-byte group contains one cold outlier. These five-run measurements do not establish a performance change against the earlier executable because the earlier sample used a different executable hash. Chromium CPU sampling ran during synthetic paste-event insertion. The samples did not isolate a dominant application function or capture the Python sidecar's CPU. The run did not measure memory or model-loaded work. Raw data and the summary are `reports/evidence/v3-rc1-validation-20261207-r34/performance/cleaning-only-rerun-20261207/candidate-native-application.json` and `performance-summary-cleaning-only-r34.json`.
+
+The measurement helper exited 0 in cleaning-only mode. Current-binary model loading and inference were not run because no local GGUF model was found. No source performance optimization was made during this takeover. Existing source-level comparisons and their output-parity results remain in the earlier sections of this report.
+
+## 2026-12-07 r35 review
+
+No product source or performance code changed in r35, so the r34 Release run remains the latest current-binary performance measurement. It provides one startup observation and five cleanup samples for each of four input sizes. It did not measure memory, model-loaded inference, or a matched performance baseline. No performance improvement is claimed from this series.

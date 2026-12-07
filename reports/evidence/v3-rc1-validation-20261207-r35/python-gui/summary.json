@@ -1,0 +1,229 @@
+{
+  "created_at": "2026-12-07T13:39:15.734311+00:00",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "interpreter": "E:\\CSDIY\\Vibe Coding Project\\CleanText-Studio\\.worktrees\\v3.0.0-product-experience\\.venv\\Scripts\\python.exe",
+  "status": "PASS",
+  "module_count": 24,
+  "failed_module_count": 0,
+  "counts": {
+    "passed": 40
+  },
+  "modules": [
+    {
+      "module": "tests/gui/i18n/test_about_dialog_proper_nouns.py",
+      "exit_code": 0,
+      "duration_seconds": 9.645,
+      "counts": {
+        "passed": 2
+      },
+      "log": "i18n__test_about_dialog_proper_nouns.py.log"
+    },
+    {
+      "module": "tests/gui/i18n/test_conversion_labels.py",
+      "exit_code": 0,
+      "duration_seconds": 9.664,
+      "counts": {
+        "passed": 1
+      },
+      "log": "i18n__test_conversion_labels.py.log"
+    },
+    {
+      "module": "tests/gui/i18n/test_translated_enum_model.py",
+      "exit_code": 0,
+      "duration_seconds": 9.357,
+      "counts": {
+        "passed": 2
+      },
+      "log": "i18n__test_translated_enum_model.py.log"
+    },
+    {
+      "module": "tests/gui/test_ai_ui.py",
+      "exit_code": 0,
+      "duration_seconds": 9.464,
+      "counts": {
+        "passed": 2
+      },
+      "log": "test_ai_ui.py.log"
+    },
+    {
+      "module": "tests/gui/test_cleaning_controls.py",
+      "exit_code": 0,
+      "duration_seconds": 9.768,
+      "counts": {
+        "passed": 1
+      },
+      "log": "test_cleaning_controls.py.log"
+    },
+    {
+      "module": "tests/gui/test_math_settings.py",
+      "exit_code": 0,
+      "duration_seconds": 10.77,
+      "counts": {
+        "passed": 2
+      },
+      "log": "test_math_settings.py.log"
+    },
+    {
+      "module": "tests/gui/test_product_refinement.py",
+      "exit_code": 0,
+      "duration_seconds": 10.427,
+      "counts": {
+        "passed": 2
+      },
+      "log": "test_product_refinement.py.log"
+    },
+    {
+      "module": "tests/gui/test_provider_dialog_v111.py",
+      "exit_code": 0,
+      "duration_seconds": 9.708,
+      "counts": {
+        "passed": 3
+      },
+      "log": "test_provider_dialog_v111.py.log"
+    },
+    {
+      "module": "tests/gui/test_residual_warning_panel.py",
+      "exit_code": 0,
+      "duration_seconds": 9.954,
+      "counts": {
+        "passed": 1
+      },
+      "log": "test_residual_warning_panel.py.log"
+    },
+    {
+      "module": "tests/gui/test_result_mode_switch.py",
+      "exit_code": 0,
+      "duration_seconds": 10.338,
+      "counts": {
+        "passed": 1
+      },
+      "log": "test_result_mode_switch.py.log"
+    },
+    {
+      "module": "tests/gui/test_table_preview.py",
+      "exit_code": 0,
+      "duration_seconds": 9.518,
+      "counts": {
+        "passed": 1
+      },
+      "log": "test_table_preview.py.log"
+    },
+    {
+      "module": "tests/gui/test_v101_layout.py",
+      "exit_code": 0,
+      "duration_seconds": 11.627,
+      "counts": {
+        "passed": 2
+      },
+      "log": "test_v101_layout.py.log"
+    },
+    {
+      "module": "tests/gui/test_window.py",
+      "exit_code": 0,
+      "duration_seconds": 10.188,
+      "counts": {
+        "passed": 1
+      },
+      "log": "test_window.py.log"
+    },
+    {
+      "module": "tests/gui/test_word_export_summary.py",
+      "exit_code": 0,
+      "duration_seconds": 8.724,
+      "counts": {
+        "passed": 2
+      },
+      "log": "test_word_export_summary.py.log"
+    },
+    {
+      "module": "tests/gui/test_workspace_shell.py",
+      "exit_code": 0,
+      "duration_seconds": 10.57,
+      "counts": {
+        "passed": 2
+      },
+      "log": "test_workspace_shell.py.log"
+    },
+    {
+      "module": "tests/gui/theme/test_dialog_theme_rendering.py",
+      "exit_code": 0,
+      "duration_seconds": 15.831,
+      "counts": {
+        "passed": 3
+      },
+      "log": "theme__test_dialog_theme_rendering.py.log"
+    },
+    {
+      "module": "tests/gui/theme/test_display_mode_transparent.py",
+      "exit_code": 0,
+      "duration_seconds": 9.068,
+      "counts": {
+        "passed": 1
+      },
+      "log": "theme__test_display_mode_transparent.py.log"
+    },
+    {
+      "module": "tests/gui/theme/test_light_dark_background_consistency.py",
+      "exit_code": 0,
+      "duration_seconds": 9.098,
+      "counts": {
+        "passed": 1
+      },
+      "log": "theme__test_light_dark_background_consistency.py.log"
+    },
+    {
+      "module": "tests/gui/theme/test_no_horizontal_settings_scrollbar.py",
+      "exit_code": 0,
+      "duration_seconds": 9.673,
+      "counts": {
+        "passed": 1
+      },
+      "log": "theme__test_no_horizontal_settings_scrollbar.py.log"
+    },
+    {
+      "module": "tests/gui/theme/test_no_opaque_child_backgrounds.py",
+      "exit_code": 0,
+      "duration_seconds": 9.51,
+      "counts": {
+        "passed": 1
+      },
+      "log": "theme__test_no_opaque_child_backgrounds.py.log"
+    },
+    {
+      "module": "tests/gui/theme/test_settings_children_transparent.py",
+      "exit_code": 0,
+      "duration_seconds": 8.977,
+      "counts": {
+        "passed": 1
+      },
+      "log": "theme__test_settings_children_transparent.py.log"
+    },
+    {
+      "module": "tests/gui/theme/test_status_labels_transparent.py",
+      "exit_code": 0,
+      "duration_seconds": 9.141,
+      "counts": {
+        "passed": 1
+      },
+      "log": "theme__test_status_labels_transparent.py.log"
+    },
+    {
+      "module": "tests/gui/theme/test_system_theme_switch.py",
+      "exit_code": 0,
+      "duration_seconds": 12.684,
+      "counts": {
+        "passed": 3
+      },
+      "log": "theme__test_system_theme_switch.py.log"
+    },
+    {
+      "module": "tests/gui/theme/test_transparent_surfaces.py",
+      "exit_code": 0,
+      "duration_seconds": 10.465,
+      "counts": {
+        "passed": 3
+      },
+      "log": "theme__test_transparent_surfaces.py.log"
+    }
+  ]
+}
