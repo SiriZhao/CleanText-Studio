@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-07",
+  "command": "npm run tauri:build -- --no-bundle",
+  "exit_code": 0,
+  "executable": "web/src-tauri/target/release/cleantext-studio.exe",
+  "version": "3.0.0-rc.1",
+  "size_bytes": 15536640,
+  "sha256": "b569ddca83fed5ba7b37d4490afe6de5e8b8388589beeed1d3f853a5650768fc",
+  "bundle": "none",
+  "status": "PASS"
+}
