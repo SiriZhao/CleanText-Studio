@@ -1,6 +1,6 @@
 # CleanText Studio v3.0.0 candidate gates
 
-Status: `CANDIDATE`. No formal tag or Stable Release has been created.
+Status: `CANDIDATE_LOCAL`. No candidate branch, formal tag, or Stable Release has been created remotely.
 
 ## Locally verified
 
@@ -54,6 +54,12 @@ The full Python collection errors included an incompatible `pydantic_core` exten
 - The repository default branch is protected `main`, currently at `f9820cbb6d8d304ec05a658f6f0d46932f60c7a6`, with the required `test` check.
 - The connected GitHub account has repository admin and push permissions.
 - No `codex/v3.0.0-final` branch, matching v3.0.0 pull request, `v3.0.0` tag, or `v3.0.0` release exists. No Actions run is associated with the candidate branch.
+
+## Candidate push attempts on 2026-12-09
+
+- The candidate clone initially had its `origin` set to the local recovery bundle. That push was rejected by Git as a bundle update and did not change remote state. The candidate clone's local `origin` is now the GitHub repository URL.
+- Two non-forced GitHub push attempts through the elevated command path timed out in automatic permission review before Git ran. A default-sandbox retry could not connect to `github.com:443` through the configured local proxy. No remote ref was created or changed.
+- The local candidate branch and verified recovery bundle remain available for a later authorized push. The candidate source commit is `5713ca8`, with subsequent local commits limited to release-gate evidence updates.
 
 ## Candidate implementation evidence
 
