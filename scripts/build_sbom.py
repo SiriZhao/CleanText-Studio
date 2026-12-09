@@ -21,6 +21,8 @@ from cyclonedx_py._internal import PropertyName, PropertyValue
 from cyclonedx_py._internal.requirements import RequirementsBB
 from packaging.requirements import Requirement
 
+from cleantext_studio import __version__
+
 
 def normalize_name(name: str) -> str:
     """Normalize a Python package name for lock-to-component lookup."""
@@ -216,7 +218,7 @@ def main() -> int:
     parser.add_argument("--pyproject", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--target", choices=("windows", "macos", "linux"), default="windows")
-    parser.add_argument("--version", default="2.5.0")
+    parser.add_argument("--version", default=__version__)
     args = parser.parse_args()
 
     try:

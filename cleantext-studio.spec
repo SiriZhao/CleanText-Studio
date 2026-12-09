@@ -31,6 +31,14 @@ datas = collect_data_files('emoji') + collect_data_files('keyring') + [('assets/
 hidden_imports = ['PySide6.QtSvg', 'openai', 'anthropic', 'certifi']
 if is_windows:
     hidden_imports.append('keyring.backends.Windows')
+datas += [
+    ('assets/design-system/tokens.json', 'assets/design-system'),
+    ('assets/sponsors/config.json', 'assets/sponsors'),
+]
+for extension in ('png', 'jpg', 'jpeg', 'webp'):
+    if list(Path('assets/sponsors').glob(f'*.{extension}')):
+        datas.append((f'assets/sponsors/*.{extension}', 'assets/sponsors'))
+
 a = Analysis(['src/cleantext_studio/main.py'], pathex=['src'], binaries=[], datas=datas, hiddenimports=hidden_imports, hookspath=[], runtime_hooks=[], excludes=['PySide6.QtVirtualKeyboard', 'PySide6.QtVirtualKeyboard.Styles'], noarchive=False)
 GPL_ONLY_QT_MODULES = (
     'qt6canvaspainter',

@@ -7,6 +7,7 @@ class ProviderType(StrEnum):
     OPENAI = "openai"
     DEEPSEEK = "deepseek"
     ANTHROPIC = "anthropic"
+    GEMINI = "gemini"
     OPENAI_COMPATIBLE = "openai_compatible"
     LOCAL = "local"
 

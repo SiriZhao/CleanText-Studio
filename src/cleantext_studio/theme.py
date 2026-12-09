@@ -2,7 +2,13 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from cleantext_studio.platform import resource_path
-from cleantext_studio.ui.theme.tokens import CONTROL_HEIGHT, RADIUS, SPACING
+from cleantext_studio.ui.theme.tokens import (
+    CONTROL_HEIGHT,
+    RADIUS,
+    SPACING,
+    THEME_COLORS,
+    TYPOGRAPHY,
+)
 
 
 class Theme(StrEnum):
@@ -14,6 +20,7 @@ class Theme(StrEnum):
 @dataclass(slots=True, frozen=True)
 class DesignToken:
     background: str
+    sidebar: str
     surface: str
     surface_alt: str
     border: str
@@ -27,7 +34,13 @@ class DesignToken:
     success: str
     warning: str
     error: str
+    info: str
     selection: str
+    focus: str
+    shadow: str
+    accent_ink: str
+    font_ui: str
+    font_mono: str
     xs: int = SPACING.spacing_xs
     sm: int = SPACING.spacing_sm
     md: int = SPACING.spacing_md
@@ -42,46 +55,25 @@ class DesignToken:
     control_height_large: int = CONTROL_HEIGHT.control_large
 
 
-LIGHT = DesignToken(
-    "#f2f5f7",
-    "#ffffff",
-    "#f7f9fa",
-    "#dde5e9",
-    "#2d737c",
-    "#23313a",
-    "#667984",
-    "#a2a8b7",
-    "#2d737c",
-    "#255f68",
-    "#204f56",
-    "#3b9b70",
-    "#c58a2a",
-    "#c84b55",
-    "#cbe9e5",
-)
-DARK = DesignToken(
-    "#161c20",
-    "#222b30",
-    "#29343a",
-    "#39474d",
-    "#85d0c6",
-    "#e6eeed",
-    "#a8b7b8",
-    "#697083",
-    "#85d0c6",
-    "#a5e4da",
-    "#69b6ad",
-    "#58b98c",
-    "#d5a34c",
-    "#e06b75",
-    "#305c58",
-)
+def _theme_tokens(colors: dict[str, str]) -> DesignToken:
+    return DesignToken(
+        background=colors["background"], sidebar=colors["sidebar"], surface=colors["surface"],
+        surface_alt=colors["surface_alt"], border=colors["border"], border_hover=colors["border_hover"],
+        text_primary=colors["text_primary"], text_secondary=colors["text_secondary"], text_disabled=colors["text_disabled"],
+        accent=colors["accent"], accent_hover=colors["accent_hover"], accent_pressed=colors["accent_pressed"],
+        success=colors["success"], warning=colors["warning"], error=colors["error"], info=colors["info"],
+        selection=colors["selection"], focus=colors["focus"], shadow=colors["shadow"], accent_ink=colors["accent_ink"],
+        font_ui=TYPOGRAPHY["ui"], font_mono=TYPOGRAPHY["mono"],
+    )
+
+
+LIGHT = _theme_tokens(THEME_COLORS["light"])
+DARK = _theme_tokens(THEME_COLORS["dark"])
 
 
 def stylesheet(theme: Theme) -> str:
     token = DARK if theme == Theme.DARK else LIGHT
-    sidebar, selected = ("#141a1e", "#294b4b") if theme == Theme.DARK else ("#edf1f3", "#dceeed")
-    primary_text = "#142322" if theme == Theme.DARK else "#ffffff"
+    sidebar, selected, primary_text = token.sidebar, token.selection, token.accent_ink
     arrow = resource_path("assets", "icons", "chevron-down.svg").as_posix()
     check = resource_path("assets", "icons", "check.svg").as_posix()
     return f"""
@@ -89,7 +81,7 @@ def stylesheet(theme: Theme) -> str:
        QWidget transparency rule makes QDialog transparent on Windows because
        QDialog inherits QWidget. */
     QMainWindow, QDialog, QMessageBox {{ background-color:{token.background}; color:{token.text_primary}; }}
-    QWidget {{ color:{token.text_primary}; }}
+    QWidget {{ color:{token.text_primary}; font-family:{token.font_ui}; }}
     QToolBar, QStatusBar, QSplitter#mainSplitter {{ background:{token.background}; border:0; }}
     QSplitter#mainSplitter::handle {{ background:{token.background}; }}
     QToolButton#workspaceNavigation {{ background:transparent; border:1px solid transparent; padding:4px; }}
@@ -168,6 +160,9 @@ def stylesheet(theme: Theme) -> str:
         color:{token.text_secondary}; background:transparent;
     }}
     QToolButton#workspaceIcon:hover, QToolButton#ruleDisclosure:hover {{ background:{token.surface}; }}
+    QToolButton#workspaceIcon[updateAvailable="true"] {{
+        border-color:{token.accent}; color:{token.accent}; background:{token.selection};
+    }}
     QToolButton#workspaceTool {{ border-radius:8px; min-height:33px; }}
     QToolButton#workspaceTool:checked {{ border-color:{token.border}; }}
     QToolButton#ruleDisclosure {{

@@ -4,9 +4,11 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v2.5.5 정식 릴리스** · [Web 작업 공간 온라인 사용](https://sirizhao.github.io/CleanText-Studio/) · [데스크톱 패키지 다운로드](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [로컬 실행 안내](web/README.md)
+> **CleanText Studio v3.0.0 미공개 소스 후보 · 플랫폼 검증 대기 중** · [Web 작업 공간 온라인 사용](https://sirizhao.github.io/CleanText-Studio/) · [공개된 데스크톱 다운로드](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [로컬 실행 안내](web/README.md)
 >
 > CleanText Studio는 사람과 AI Agent를 위한 오픈 소스 문서 및 Markdown 작업 공간입니다. 텍스트 정리는 서식 잔여물을 제거하고, 문서 변환은 Markdown, TXT, DOCX와 데스크톱 LibreOffice로 변환하는 실제 바이너리 DOC의 구조를 보존합니다.
+>
+> 현재 트리는 공개되지 않은 v3.0.0 소스 후보입니다. Windows, macOS, Linux 및 Web 플랫폼 빌드와 설치 검증은 대기 중입니다.
 
 
 <p align="center"><strong>복잡한 AI 생성 및 복사된 텍스트를 깔끔하고 구조화된 전문 문서로 변환합니다.</strong></p>
@@ -20,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
@@ -36,13 +38,9 @@
   <a href="#contributing">기여</a>
 </p>
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/locale-main-ko.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
-</div>
-
 데스크톱에서는 사이드바에서 텍스트 정리와 형식 변환을 전환해도 문서와 결과가 유지됩니다. 설정에서 인터페이스 언어와 테마를 변경할 수 있으며 기본값은 시스템 설정이고 직접 선택한 값은 저장됩니다. 웹 버전은 같은 12개 언어를 지원하며 UTF-8 TXT, Word DOCX 또는 구조화된 Markdown으로 내려받을 수 있습니다. 파일은 브라우저에서 처리됩니다. Word 전용 개체는 단순화될 수 있으며 수식은 텍스트로 유지됩니다.
 
->  [v2.5.5 ? ?? ??](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).**출시 버전:** v2.5.5 · **데스크톱 다운로드:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Web 작업 공간:** [온라인 사용](https://sirizhao.github.io/CleanText-Studio/)
+> **소스 상태:** v3.0.0은 미공개 소스 후보이며 플랫폼 검증이 대기 중입니다. **공개된 다운로드:** [GitHub 최신 Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Web 작업 공간:** [온라인 사용](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio은 유용한 구조를 단순화하지 않고도 복사된 페이지, 메모 및 AI 지원 초안을 편집 가능한 문서로 변환하는 데 도움이 됩니다. 프레젠테이션 잔여물을 정리하고 제목, 목록, 표 및 지원되는 수학 표현식을 복구한 다음 세련된 DOCX 또는 UTF-8 TXT 파일을 내보냅니다.
 
@@ -184,68 +182,27 @@ AI 개선을 사용하면 선택한 공급자는 사용자가 시작한 요청�
 
 ## 스크린샷
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/web-light.png" alt="Browser workspace in Light appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/desktop-dark.png" alt="Desktop workspace in Dark appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-collapsed.png" alt="Browser workspace with collapsed navigation" width="48%">
-</div>
+다음 후보 이미지는 v3.0.0 소스 트리를 보여 줍니다. 플랫폼 검증은 대기 중입니다.
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/desktop-collapsed.png" alt="Desktop preview and collapsed navigation with the rules inspector open" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-dark.png" alt="Browser workspace in Dark appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/desktop-conversion.png" alt="Desktop Markdown to DOCX conversion" width="48%">
-</div>
-
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/desktop-about.png" alt="Desktop About and help" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-mobile.png" alt="Mobile browser workspace" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-about.png" alt="Browser About and help" width="48%">
-</div>
-
-모든 스크린샷은 공개 샘플 콘텐츠가 포함된 실제 Qt 애플리케이션에서 캡처됩니다. 여기에는 API 키, 개인 경로, 브라우저 창 또는 생성된 모형이 포함되어 있지 않습니다.
+<p align="center">
+  <img src="assets/screenshots/v3.0.0/cleanup-light.png" alt="CleanText Studio v3.0.0 후보 버전의 밝은 테마 텍스트 정리 작업 공간" width="48%">
+  <img src="assets/screenshots/v3.0.0/ai-writing-dark.png" alt="CleanText Studio v3.0.0 후보 버전의 어두운 테마 AI 글쓰기 작업 공간" width="48%">
+</p>
 
 <a id="download"></a>
 
-## Windows, macOS, Linux용 다운로드
+## Windows, macOS, Linux 및 Web 다운로드
 
-CleanText Studio v2.5.5은 Windows x64, macOS arm64, Linux x86_64 패키지를 제공합니다. 다운로드, 릴리스 노트 및 SHA256 체크섬은 [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/latest)에서 확인하세요.
+현재 v3.0.0 트리는 미공개 소스 후보입니다. 플랫폼 빌드와 설치 검증은 대기 중입니다. 공개된 패키지는 [GitHub 최신 Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)를 사용하세요.
 
-**[최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
+| 플랫폼 | v3.0.0 후보 빌드 산출물 |
+| --- | --- |
+| Windows x64 | Inno Setup 설치 프로그램, `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` |
+| macOS arm64 | DMG 디스크 이미지, `CleanText-Studio-v3.0.0-macOS-arm64.dmg` |
+| Linux x86_64 (Ubuntu 24.04) | Debian 패키지, `CleanText-Studio-v3.0.0-Linux-x86_64.deb` |
+| Web | 오프라인 Web ZIP, `CleanText-Studio-v3.0.0-Web.zip` |
 
-| 패키지 | | 메모 |
-| --- | --- | --- |
-| **Windows 설치 프로그램** | 일상적인 사용 | 사용자별 설치, 시작 메뉴 항목 및 제거 지원. |
-| **휴대용 ZIP** | 자체 포함된 폴더 | 먼저 압축을 푼 다음 실행 파일을 실행하세요. 별도의 Python을 설치하지 않습니다. |
-| **SHA256SUMS.txt** | 다운로드 확인 | 설치하기 전에 다운로드한 패키지를 비교하십시오. |
-
-> v2.5.5은 공식 안정 버전입니다. GitHub Release에서 플랫폼에 맞는 패키지를 다운로드하고 포함된 SHA256SUMS.txt로 확인하세요.
-
-### 설치 프로그램
-
-일반적인 Windows 통합, 시작 메뉴 항목 및 Windows을 통한 제거를 원할 경우 설치 프로그램을 선택하십시오.
-
-### 휴대용 버전자체 폴더를 원할 경우 휴대용 ZIP을 선택하세요. 쓰기 가능한 위치에 압축을 풀고 추출된 파일을 함께 보관하세요.
-
-
-출판된 릴리스 파일 이름:
-
-- `CleanText-Studio-v2.5.5-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.5.5-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.5.5-macOS-arm64.zip`
-- `CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz`
-- `CleanText-Studio-v2.5.5-Web.zip`
-- `CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-Web-SBOM.cdx.json`
-- `SHA256SUMS.txt`
-
-### 다운로드 확인
-
-```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-Windows-x64-Setup.exe -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt
-```
+후보 파일명은 계획된 형식만 나타내며 공개된 파일을 뜻하지 않습니다. 공개된 다운로드는 [GitHub 최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)에서 확인하세요. 이 후보가 공개되기 전까지 v3.0.0 전용 다운로드 링크는 없습니다.
 
 ## 빠른 시작
 
@@ -304,10 +261,6 @@ The table and supported formula remain structured in Preview and DOCX export.
 Markdown 테이블은 구조화된 테이블 블록이 됩니다. 미리보기 모드는 테이블을 표시하고 DOCX 내보내기는 헤더 행과 내용 인식 너비가 있는 기본 Word 테이블을 작성합니다.
 
 수식의 경우 CleanText Studio은 주변 산문을 정리하는 동안 지원되는 수학을 보호합니다. v2.1.0은 특히 산문, 목록 및 표 셀에 포함된 표현을 개선합니다. 의견 역학 회귀는 172개의 소스 수학 노드를 삭제, 복제, 이동, 실패 표시 또는 지원되는 원시 LaTeX 노드 없이 172개의 미리 보기 및 DOCX 노드에 매핑합니다.
-
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/web-conversion.png" alt="Browser conversion result" width="72%">
-</div>
 
 ### 테이블 워크플로
 

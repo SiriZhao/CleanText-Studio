@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from enum import StrEnum
 
@@ -50,18 +51,41 @@ class MathSpanScanner:
     _environment_start = re.compile(
         r"\\begin\{(equation\*?|align\*?|aligned|cases|matrix|pmatrix|bmatrix)\}"
     )
+    _candidate = re.compile(r"[$\\\x60]")
+    _currency_unit = re.compile(r"\$/[\u4e00-\u9fffA-Za-z]")
+    _currency_prefix = re.compile(r"\$\s*\d+(?:[.,]\d+)?")
 
     def scan(self, text: str, *, offset: int = 0) -> list[MathSourceNode]:
-        spans: list[MathSourceNode] = []
+        return [
+            self._node(text, start, end, delimiter, kind, offset, unclosed)
+            for start, end, delimiter, kind, unclosed in self._boundaries(text)
+        ]
+
+    def ranges(self, text: str) -> Iterator[tuple[int, int]]:
+        """Yield protected half-open ranges without parsing their contents."""
+        for start, end, *_ in self._boundaries(text):
+            yield start, end
+
+    def _boundaries(self, text: str) -> Iterator[tuple[int, int, str, str, bool]]:
         index = 0
         fenced = False
         while index < len(text):
+            candidate = self._candidate.search(text, index)
+            if candidate is None:
+                break
+            index = candidate.start()
             if self._at_fence(text, index):
                 fenced = not fenced
                 index = self._line_end(text, index)
                 continue
             if fenced:
-                index += 1
+                if text[index] != "\x60":
+                    next_backtick = text.find("\x60", index + 1)
+                    if next_backtick < 0:
+                        break
+                    index = next_backtick
+                else:
+                    index += 1
                 continue
             if self._escaped(text, index):
                 index += 1
@@ -70,11 +94,9 @@ class MathSpanScanner:
             if match:
                 end_token = f"\\end{{{match.group(1)}}}"
                 end = self._find_token(text, match.end(), end_token)
-                spans.append(
-                    self._node(text, index, len(text) if end < 0 else end + len(end_token),
-                               "environment", "block", offset, end < 0)
-                )
-                index = spans[-1].source_end - offset
+                stop = len(text) if end < 0 else end + len(end_token)
+                yield index, stop, "environment", "block", end < 0
+                index = stop
                 continue
             opening: str | None = None
             closing: str | None = None
@@ -96,9 +118,8 @@ class MathSpanScanner:
                 continue
             end = self._find_token(text, index + len(opening), closing)
             stop = len(text) if end < 0 else end + len(closing)
-            spans.append(self._node(text, index, stop, delimiter, kind, offset, end < 0))
+            yield index, stop, delimiter, kind, end < 0
             index = stop
-        return spans
 
     def _node(
         self,
@@ -162,20 +183,20 @@ class MathSpanScanner:
             cursor -= 1
         return slashes % 2 == 1
 
-    @staticmethod
-    def _currency_start(text: str, index: int) -> bool:
+    @classmethod
+    def _currency_start(cls, text: str, index: int) -> bool:
         """Reject currency prefixes without rejecting closed numeric math.
 
         ``$0$`` is intentional math, while ``$199`` and prices such as
         ``$0.15/百万token`` are prose. The check is deliberately local so a
         later price marker cannot be mistaken for the closing math delimiter.
         """
-        if re.match(r"\$/[\u4e00-\u9fffA-Za-z]", text[index:]):
+        if cls._currency_unit.match(text, index):
             return True
-        match = re.match(r"\$\s*\d+(?:[.,]\d+)?", text[index:])
+        match = cls._currency_prefix.match(text, index)
         if match is None:
             return False
-        end = index + match.end()
+        end = match.end()
         if end < len(text) and text[end] == "$":
             return False
         line_end = text.find("\n", end)
@@ -199,12 +220,10 @@ class MathSpanScanner:
         )
 
     def _find_token(self, text: str, start: int, token: str) -> int:
-        cursor = start
-        while cursor <= len(text) - len(token):
-            if text.startswith(token, cursor) and not self._escaped(text, cursor):
-                return cursor
-            cursor += 1
-        return -1
+        cursor = text.find(token, start)
+        while cursor >= 0 and self._escaped(text, cursor):
+            cursor = text.find(token, cursor + 1)
+        return cursor
 
     @staticmethod
     def _at_fence(text: str, index: int) -> bool:

@@ -4,9 +4,11 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v2.5.5 stable release** · [Use the Web workspace](https://sirizhao.github.io/CleanText-Studio/) · [Download desktop builds](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Run locally](web/README.md)
+> **CleanText Studio v3.0.0 unreleased source candidate · platform verification pending** · [Use the Web workspace](https://sirizhao.github.io/CleanText-Studio/) · [Published desktop downloads](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Run locally](web/README.md)
 >
 > CleanText Studio is an open-source Document & Markdown Studio for humans and AI agents. Text Cleaning removes presentation residue. Document Conversion preserves structure across Markdown, TXT, DOCX, and real binary DOC input through the desktop LibreOffice bridge.
+>
+> The current tree is an unreleased v3.0.0 source candidate. Windows, macOS, Linux, and Web platform builds and installation verification remain pending.
 
 
 <p align="center"><strong>An open-source Document & Markdown Studio for humans and AI agents.</strong></p>
@@ -31,7 +33,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
@@ -47,13 +49,9 @@
   <a href="#contributing">Contribute</a>
 </p>
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/locale-main-en.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
-</div>
-
 On desktop, switch between cleanup and file conversion from the sidebar without losing your current documents. Under **Settings**, change **Interface language** and **Theme**. Both follow the system by default and remember your choices. The Web workspace supports the same 12 interface languages and downloads cleanup results as UTF-8 TXT, Word DOCX, or structured Markdown. Files stay in the browser. Web DOCX conversion may simplify Word-specific objects and preserves formulas as text.
 
->  [v2.5.5 ? Original build](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).**Released:** v2.5.5 · **Desktop downloads:** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Web workspace:** [open online](https://sirizhao.github.io/CleanText-Studio/)
+> **Source status:** v3.0.0 is an unreleased source candidate and platform verification is pending. **Published downloads:** [latest GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Web workspace:** [open online](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio helps turn copied pages, notes, and AI-assisted drafts into editable documents without flattening their useful structure. It cleans presentation residue, recovers headings, lists, tables, and supported mathematical expressions, then exports polished DOCX or UTF-8 TXT files.
 
@@ -197,90 +195,27 @@ When AI refinement is used, the selected provider receives only the material req
 
 ## Screenshots
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/web-light.png" alt="Browser workspace in Light appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/desktop-dark.png" alt="Desktop workspace in Dark appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-collapsed.png" alt="Browser workspace with collapsed navigation" width="48%">
-</div>
+These candidate images show the v3.0.0 source tree. Platform verification is pending.
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/desktop-collapsed.png" alt="Desktop preview and collapsed navigation with the rules inspector open" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-dark.png" alt="Browser workspace in Dark appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/desktop-conversion.png" alt="Desktop Markdown to DOCX conversion" width="48%">
-<img src="assets/screenshots/v2.5.5/desktop-settings-language.png" alt="desktop settings language" width="45%">
-<img src="assets/screenshots/v2.5.5/desktop-settings-theme.png" alt="desktop settings theme" width="45%">
-<img src="assets/screenshots/v2.5.5/web-export.png" alt="web export" width="45%">
-</div>
-
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/desktop-about.png" alt="Desktop About and help" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-mobile.png" alt="Mobile browser workspace" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-about.png" alt="Browser About and help" width="48%">
-</div>
-
-All screenshots are captured from the real Qt application with public sample content. They contain no API key, private path, browser window, or generated mockup.
+<p align="center">
+  <img src="assets/screenshots/v3.0.0/cleanup-light.png" alt="CleanText Studio v3.0.0 候选版浅色文本清理工作区" width="48%">
+  <img src="assets/screenshots/v3.0.0/ai-writing-dark.png" alt="CleanText Studio v3.0.0 候选版深色 AI 写作工作区" width="48%">
+</p>
 
 <a id="download"></a>
 
-## Download for Windows, macOS, and Linux
+## Download for Windows, macOS, Linux, and Web
 
-CleanText Studio v2.5.5 ships Windows x64, macOS arm64, and Linux x86_64 packages. Use the [v2.5.5 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) for downloads, release notes, and SHA256 checksums.
+The current v3.0.0 tree is an unreleased source candidate. Platform builds and installation verification are pending. The published download entry remains [the latest GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest).
 
-**[Latest release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
+| Platform | Planned v3.0.0 candidate artifact |
+| --- | --- |
+| Windows x64 | Inno Setup installer, `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` |
+| macOS arm64 | DMG disk image, `CleanText-Studio-v3.0.0-macOS-arm64.dmg` |
+| Linux x86_64 (Ubuntu 24.04) | Debian package, `CleanText-Studio-v3.0.0-Linux-x86_64.deb` |
+| Web | Offline Web archive, `CleanText-Studio-v3.0.0-Web.zip` |
 
-| Package | Best for | Notes |
-| --- | --- | --- |
-| **Windows Installer** | Everyday use | Per-user install, Start-menu entry, and uninstall support. |
-| **Portable ZIP** | A self-contained folder | Extract first, then run the executable; no separate Python install. |
-| **macOS ZIP** | Apple Silicon | Extract and open `CleanText Studio.app`; unsigned build. |
-| **Linux tar.gz** | Standalone folder | Extract and run `CleanText-Studio.sh`. |
-| **SHA256SUMS.txt** | Download verification | Compare your downloaded package before installation. |
-
-> v2.5.5 is the official stable release. Download the package for your platform and verify it with the included SHA256SUMS.txt.
-
-### Installer
-
-Choose the installer when you want normal Windows integration, a Start-menu entry, and uninstallation through Windows.
-
-### Portable version
-
-Choose the portable ZIP when you want a self-contained folder. Extract it to a writable location and keep the extracted files together.
-
-### macOS (Apple Silicon)
-
-Download `CleanText-Studio-v2.5.5-macOS-arm64.zip`, extract it, and open
-`CleanText Studio.app`. This is an unsigned build. macOS may show a
-Gatekeeper warning on first launch; do not disable system security.
-
-### Linux (x86_64)
-
-Download `CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz` and extract it:
-
-```bash
-tar -xzf CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz
-./CleanText-Studio-v2.5.5-Linux-x86_64/CleanText-Studio.sh
-```
-
-
-Published release filenames:
-
-- `CleanText-Studio-v2.5.5-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.5.5-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.5.5-macOS-arm64.zip`
-- `CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz`
-- `CleanText-Studio-v2.5.5-Web.zip`
-- `CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-Web-SBOM.cdx.json`
-- `SHA256SUMS.txt`
-
-### Verify a download
-
-```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-Windows-x64-Setup.exe -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt
-```
+The candidate filenames are planning formats. They do not identify published assets. Use [the latest GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) for published downloads. There is no dedicated v3.0.0 download URL while this candidate remains unpublished.
 
 ## Quick start
 
@@ -339,10 +274,6 @@ The table and supported formula remain structured in Preview and DOCX export.
 Markdown tables become structured table blocks. Preview mode displays a table, and DOCX export writes a native Word table with a header row and content-aware widths.
 
 For formulas, CleanText Studio protects supported math while surrounding prose is cleaned. v2.1.0 specifically improves expressions embedded in prose, lists, and table cells. The opinion-dynamics regression maps 172 source math nodes to 172 Preview and DOCX nodes with no dropped, duplicated, moved, failure-marker, or supported raw-LaTeX nodes.
-
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/web-conversion.png" alt="Browser conversion result" width="72%">
-</div>
 
 ### Table workflow
 
@@ -426,7 +357,9 @@ Use Python 3.12 and the development extras. All platform tooling is exercised by
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\ruff check .
 .\.venv\Scripts\mypy src/cleantext_studio
-.\.venv\Scripts\python -m pytest -q
+.\.venv\Scripts\python -m pytest -q --ignore=tests/gui
+$guiRun = Get-Date -Format "yyyyMMdd-HHmmss"
+.\.venv\Scripts\python scripts/run_gui_tests_isolated.py --output-dir ".tmp\gui-tests-$guiRun"
 .\.venv\Scripts\python scripts/check_translations.py
 .\.venv\Scripts\python scripts/audit_user_visible_strings.py
 .\.venv\Scripts\pip-audit -r requirements.lock
@@ -439,7 +372,8 @@ $env:PYTHONPATH = "src"
 ```bash
 PYTHONPATH=src .venv/bin/ruff check .
 PYTHONPATH=src .venv/bin/mypy src
-QT_QPA_PLATFORM=offscreen PYTHONPATH=src .venv/bin/pytest -q
+QT_QPA_PLATFORM=offscreen PYTHONPATH=src .venv/bin/pytest -q --ignore=tests/gui
+QT_QPA_PLATFORM=offscreen PYTHONPATH=src .venv/bin/python scripts/run_gui_tests_isolated.py --output-dir ".tmp/gui-tests-$(date +%Y%m%d-%H%M%S)"
 .venv/bin/python scripts/check_translations.py
 .venv/bin/python scripts/audit_user_visible_strings.py
 .venv/bin/pip-audit -r requirements.lock
@@ -535,6 +469,14 @@ Use the language and theme controls in the desktop UI. Runtime switching retains
 ### How can I contribute?
 
 **How can I report an issue?** Use the issue templates and include a minimal, non-sensitive sample plus the expected result.
+
+## Support the project
+
+CleanText Studio is free and open source. If it saves you time at work or while learning, support is entirely optional and does not unlock or restrict any feature.
+
+- [Star the project on GitHub](https://github.com/SiriZhao/CleanText-Studio)
+- [WeChat Pay QR code](assets/sponsors/wechat-pay.jpg)
+- [Alipay QR code](assets/sponsors/alipay.jpg)
 
 ## Contributing
 

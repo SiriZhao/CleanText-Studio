@@ -15,7 +15,9 @@ class MutableThemeReader:
         return self.theme
 
 
-def test_system_theme_switch_restyles_open_and_future_dialogs(qtbot: object) -> None:
+def test_system_theme_switch_restyles_open_and_future_dialogs(
+    qtbot: object, isolated_main_window_environment: object
+) -> None:
     app = QApplication.instance()
     assert isinstance(app, QApplication)
     reader = MutableThemeReader(Theme.LIGHT)
@@ -75,7 +77,9 @@ def test_existing_table_viewport_does_not_keep_the_previous_theme(qtbot: object)
     assert light.rgba() != dark.rgba()
 
 
-def test_preview_content_paints_the_current_theme_surface(qtbot: object) -> None:
+def test_preview_content_paints_the_current_theme_surface(
+    qtbot: object, isolated_main_window_environment: object
+) -> None:
     app = QApplication.instance()
     assert isinstance(app, QApplication)
     main = MainWindow()

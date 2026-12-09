@@ -11,7 +11,7 @@ from PIL import Image, ImageStat
 
 ROOT = Path(__file__).parents[1]
 SCREENSHOTS = ROOT / "assets" / "screenshots" / "v2.1.0"
-CURRENT_SCREENSHOTS = ROOT / "assets" / "screenshots" / "v2.5.5"
+CURRENT_SCREENSHOTS = ROOT / "assets" / "screenshots" / "v3.0.0"
 README_FILES = sorted(ROOT.glob("README*.md"))
 MIN_BYTES = 20_000
 MIN_WIDTH = 1_600
@@ -41,20 +41,8 @@ EXPECTED = {
     "locale-main-hi.png",
 }
 CURRENT_SIZES = {
-    **{name: (1440, 900) for name in EXPECTED if name.startswith("locale-main-")},
-    "desktop-dark.png": (1440, 900),
-    "desktop-collapsed.png": (1440, 900),
-    "desktop-about.png": (520, 540),
-    "desktop-conversion.png": (1180, 760),
-    "desktop-settings-language.png": (1440, 900),
-    "desktop-settings-theme.png": (1440, 900),
-    "web-light.png": (1440, 900),
-    "web-dark.png": (1440, 900),
-    "web-collapsed.png": (1440, 900),
-    "web-conversion.png": (1440, 900),
-    "web-about.png": (1440, 900),
-    "web-export.png": (1440, 900),
-    "web-mobile.png": (390, 844),
+    "cleanup-light.png": (1440, 900),
+    "ai-writing-dark.png": (1440, 900),
 }
 IMAGE_RE = re.compile(r"assets/screenshots/([^\"')>\s]+\.png)")
 

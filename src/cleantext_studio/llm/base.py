@@ -34,7 +34,17 @@ class LLMProvider(ABC):
     ) -> OptimizationResponse: ...
 
     def stream_optimization(self, text: str, mode: OptimizationMode) -> Iterator[str]:
-        yield self.optimize_document(text, mode).model_dump_json()
+        raise NotImplementedError("This provider does not implement streamed optimization.")
+
+    def generate_text(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None = None,
+        temperature: float | None = None,
+    ) -> Iterator[str]:
+        raise NotImplementedError("This provider does not implement text generation.")
 
     def estimate_request_size(self, text: str, target_size: int = 12_000) -> RequestEstimate:
         import re

@@ -1,0 +1,3716 @@
+{
+  "zh_TW": {
+    "sections": [
+      "目標",
+      "執行流程",
+      "需求",
+      "驗收標準"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "實作功能",
+        "body": "說明預期行為、API 相容性與遷移方式，從一般使用入口驗證回歸情境。"
+      },
+      "coding-bug": {
+        "name": "修復缺陷",
+        "body": "重現缺陷、定位根因、修復並驗證受影響的呼叫方。"
+      },
+      "coding-architecture": {
+        "name": "設計或重構架構",
+        "body": "記錄現有職責和邊界，將改動拆成可驗證步驟並保留既有行為。"
+      },
+      "coding-front-end": {
+        "name": "改進介面互動",
+        "body": "明確核心使用流程、鍵盤和無障礙狀態、佈局斷點與截圖證據。"
+      },
+      "coding-back-end": {
+        "name": "開發後端介面",
+        "body": "明確輸入、輸出、錯誤、重試和許可權，驗證契約及遷移場景。"
+      },
+      "coding-database": {
+        "name": "資料庫遷移",
+        "body": "明確架構對映和相容性，驗證代表性資料並說明部分失敗的恢復方式。"
+      },
+      "coding-review": {
+        "name": "審查程式碼變更",
+        "body": "優先報告可復現迴歸，記錄檔案、影響、證據和未驗證事項。"
+      },
+      "coding-security": {
+        "name": "防禦性安全審查",
+        "body": "檢查授權、輸入校驗和金鑰處理，給出修復和防禦性驗證建議。"
+      },
+      "coding-performance": {
+        "name": "最佳化效能",
+        "body": "測量基線，分析真實負載，在一致輸入下對比結果與耗時分佈。"
+      },
+      "coding-test": {
+        "name": "改進測試",
+        "body": "從實際入口識別風險，選取穩定用例並儲存失敗與透過證據。"
+      },
+      "coding-docs": {
+        "name": "更新技術文件",
+        "body": "對照實現核實介面和前置條件，提供可執行命令並記錄限制。"
+      },
+      "coding-readme": {
+        "name": "完善 README",
+        "body": "面向新使用者說明安裝、最低支援版本、最短可執行示例和貢獻入口。"
+      },
+      "coding-locale": {
+        "name": "檢查國際化",
+        "body": "核對術語、實際佈局、佔位符、長標籤和 RTL，並驗證語言切換。"
+      },
+      "coding-repository": {
+        "name": "完善倉庫治理",
+        "body": "確認檔案的歸屬與用途，保留使用者改動並清楚記錄證據。"
+      },
+      "coding-git": {
+        "name": "協調 Git 工作樹",
+        "body": "核對分支和提交，保護活動工作區，說明整合順序並驗證衝突。"
+      },
+      "coding-ci": {
+        "name": "完善持續整合",
+        "body": "明確目標平臺和可復現依賴，保留失敗診斷並核對產物。"
+      },
+      "coding-release": {
+        "name": "準備候選發行",
+        "body": "核對版本、安裝包、相容性、內容和校驗值，按授權安排釋出。"
+      },
+      "coding-platform": {
+        "name": "驗證跨平臺行為",
+        "body": "執行原生構建和代表性冒煙測試，記錄主機、架構和證據缺口。"
+      },
+      "coding-dependency": {
+        "name": "升級依賴",
+        "body": "核對上游變更、鎖檔案、許可證和相容性，執行改動前後相關測試。"
+      },
+      "coding-legacy": {
+        "name": "遷移舊版行為",
+        "body": "盤點舊版輸入和邊界，保留可回退條件並驗證資料遷移。"
+      },
+      "coding-hardware": {
+        "name": "硬體聯調",
+        "body": "驗證裝置、作業系統、傳輸、診斷和失敗行為，註明模擬證據。"
+      },
+      "coding-autonomy": {
+        "name": "長週期開發",
+        "body": "追蹤交付和阻塞決策，在授權範圍內持續實施、核驗並儲存證據。"
+      },
+      "coding-parallel": {
+        "name": "協調並行開發",
+        "body": "明確隔離範圍、介面、整合順序和各工作方需提交的驗證證據。"
+      },
+      "coding-project": {
+        "name": "啟動新專案",
+        "body": "明確交付物和首個可執行切片。記錄支援環境及安裝、驗證命令，並從乾淨檢出驗證。"
+      },
+      "assistant-question": {
+        "name": "回答問題",
+        "body": "明確問題和假設，給出以來源為依據的直接回答。"
+      },
+      "assistant-creation": {
+        "name": "創作草稿",
+        "body": "遵循受眾、格式、語氣和限制，交付可編輯的初稿。"
+      },
+      "assistant-analysis": {
+        "name": "分析給定資料",
+        "body": "核實資料質量，記錄假設並區分發現與解釋。"
+      },
+      "assistant-learning": {
+        "name": "講解與輔導",
+        "body": "結合學習基礎和例項講解，透過簡短練習檢驗理解。"
+      },
+      "assistant-complex": {
+        "name": "配置通用助手",
+        "body": "定義職責、可接受輸入、輸出結構及必要的回退行為。"
+      },
+      "assistant-task": {
+        "name": "處理通用任務",
+        "body": "明確交付物、輸入、限制和完成標準。自行處理可逆細節，記錄影響結論的假設。"
+      },
+      "assistant-role": {
+        "name": "按指定角色作答",
+        "body": "明確角色的專業背景與受眾，依據角色給出回應，並交代許可權、證據和假設的邊界。"
+      },
+      "assistant-custom": {
+        "name": "設計自定義助手",
+        "body": "定義助手的日常任務、回答格式、能力邊界和異常請求的交接方式，並提供正例和反例。"
+      },
+      "research-market": {
+        "name": "研究市場和行業",
+        "body": "界定地理範圍、時間和比較物件，引用有日期的原始證據並標明估算。"
+      },
+      "research-competitive": {
+        "name": "比較產品與技術",
+        "body": "統一比較標準，為關鍵能力引用負責該資訊的原始來源。"
+      },
+      "research-fact-check": {
+        "name": "核查事實",
+        "body": "區分一手與二手證據，釐清時間並標明必要的缺失證據。"
+      },
+      "research-investment": {
+        "name": "研究投資論點",
+        "body": "使用原始披露，分析驅動和風險，註明指標日期並區分事實與預測。"
+      },
+      "research-research-report": {
+        "name": "整理研究報告",
+        "body": "明確檢索範圍與來源，評估相互矛盾的發現並形成報告。"
+      },
+      "research-industry": {
+        "name": "研究行業",
+        "body": "界定產業鏈、細分領域、參與方、監管和地域範圍。引用有日期的一手資料，說明不同細分領域的證據差異。"
+      },
+      "research-product": {
+        "name": "調研產品",
+        "body": "區分第一手觀察與廠商自述，說明使用者、實際解決的問題及尚無測量資料的結果。"
+      },
+      "research-technology": {
+        "name": "比較技術路線",
+        "body": "在給定約束下比較成熟度、依賴、運營成本和可逆性，說明決策節點及可能改變判斷的測試。"
+      },
+      "research-search": {
+        "name": "檢索並篩選資訊",
+        "body": "將問題拆成檢索維度與時間範圍。記錄檢索詞，按納入標準篩選資料，並列出尚未解決的缺口。"
+      },
+      "research-evidence": {
+        "name": "核實證據鏈",
+        "body": "將每項主張對應到一手證據、日期和準確數值，檢查來源獨立性，追溯衝突證據。"
+      },
+      "academic-lit-review": {
+        "name": "開展文獻綜述",
+        "body": "定義納入標準、記錄文獻標識並區分作者結論和綜合分析。"
+      },
+      "academic-design": {
+        "name": "設計科研方案",
+        "body": "明確研究問題、變數、測量、分析和結果解釋標準。"
+      },
+      "academic-paper": {
+        "name": "編輯與審查論文",
+        "body": "保留論點、資料和參考文獻，指出證據不足或行文不一致。"
+      },
+      "academic-reproduce": {
+        "name": "復現研究結果",
+        "body": "追蹤輸入、方法、環境與對照，記錄實際復現證據。"
+      },
+      "academic-search": {
+        "name": "檢索學術文獻",
+        "body": "明確資料庫、檢索式、時間範圍、篩選規則和去重方法。記錄候選的數量並追溯至原始文獻。"
+      },
+      "academic-topic": {
+        "name": "確定科研選題",
+        "body": "將研究方向細化為可回答的問題，說明已有研究缺口、可觀測結果、可行性和待檢驗假設。"
+      },
+      "academic-proposal": {
+        "name": "編寫科研方案",
+        "body": "說明假設、方法、里程碑、資源和倫理要求。把每項分析對應到研究問題，界定可能推翻假設的證據。"
+      },
+      "academic-analysis": {
+        "name": "分析科研資料",
+        "body": "說明資料來源、排除標準、變換和不確定性。區分探索性與驗證性結果，並給出可復現步驟。"
+      },
+      "academic-edit": {
+        "name": "潤色學術論文",
+        "body": "在保留主張、數值、侷限、引文和術語的前提下改善表達。標出論證跳躍，保留作者的技術含義。"
+      },
+      "academic-review": {
+        "name": "審讀學術論文",
+        "body": "檢查問題、方法、可復現性、證據和侷限。區分主要問題和小問題，定位到具體段落。"
+      },
+      "multi-split": {
+        "name": "分配 Agent 角色",
+        "body": "明確各角色職責、共享介面和獨立交付。"
+      },
+      "multi-handoff": {
+        "name": "編寫交接說明",
+        "body": "記錄版本、已完成工作、共享檔案、阻塞和恢復起點。"
+      },
+      "multi-independent": {
+        "name": "安排獨立複核",
+        "body": "定義獨立檢查、共享證據和處理分歧的方法。"
+      },
+      "multi-roles": {
+        "name": "分配 Agent 角色",
+        "body": "明確各角色的目標、交付歸屬、輸入和交接。獨立分配審查角色，並指定爭議事項的負責人。"
+      },
+      "multi-parallel": {
+        "name": "安排並行工作",
+        "body": "按職責和工作樹分隔獨立改動，標出公共介面、必要快照、整合順序及重疊修改的處理方式。"
+      },
+      "multi-pipeline": {
+        "name": "組織序列依賴",
+        "body": "列出每項前置條件和產物，標明其使用方。為交接設定驗證條件和前置任務失敗時的處理方式。"
+      },
+      "multi-cross-check": {
+        "name": "獨立交叉驗證",
+        "body": "請審查者獨立使用同一標準，記錄方法和結論的一致或衝突，指定複核責任並保留不同證據。"
+      },
+      "multi-supervisor": {
+        "name": "組織主控與工作 Agent",
+        "body": "規定主控如何分配有明確邊界的任務、核驗工作產物及恢復部分進度。明確許可權和審批方式。"
+      },
+      "multi-isolation": {
+        "name": "隔離 Agent 工作區",
+        "body": "為各角色劃定工作樹、路徑和共享介面，記錄起始修訂，並定義安全的整合與衝突處理方式。"
+      },
+      "multi-synthesis": {
+        "name": "彙總 Agent 交付",
+        "body": "將結果對應到所需交付物，合併相容的證據，保留分歧並說明尚未核實的要求。"
+      },
+      "image-compose": {
+        "name": "設計影象構圖",
+        "body": "明確主體、構圖、視覺層級、光線和寬高比。"
+      },
+      "image-image-edit": {
+        "name": "編輯現有影象",
+        "body": "說明參考資源、需要保留的區域和預期改動。"
+      },
+      "image-design": {
+        "name": "準備視覺方向",
+        "body": "明確媒介、配色、產品展示方式和平臺交付要求。"
+      },
+      "image-generate": {
+        "name": "撰寫影象生成指令",
+        "body": "說明主體、場景、構圖、光線、材質、畫幅和固定細節，將硬性要求與可自由發揮的選擇分開。"
+      },
+      "image-style": {
+        "name": "定義視覺風格",
+        "body": "用可觀察的色彩、形狀、材質和紋理描述風格。僅使用已獲授權的參考與示例。"
+      },
+      "image-photography": {
+        "name": "設計攝影構圖",
+        "body": "明確視點、取景、鏡頭特性、光線、運動和畫幅，指出需要符合物理規律的細節。"
+      },
+      "image-illustration": {
+        "name": "編寫插畫需求",
+        "body": "說明場景、敘事目的、形狀語言、視覺焦點、媒介、色板及關鍵元素的位置。"
+      },
+      "image-platform": {
+        "name": "適配影象生成平臺",
+        "body": "使用所選工具經核實的能力，對映構圖、畫幅和排除項，不假定引數或編造控制語法。"
+      },
+      "tokens-compress": {
+        "name": "壓縮長指令",
+        "body": "精簡重複內容，保留範圍、許可權、需求、測試和交付。"
+      },
+      "tokens-context": {
+        "name": "規劃專案上下文",
+        "body": "按相關性排列文字，保留識別符號並計算選定文字的 Token 估算。"
+      },
+      "tokens-summary": {
+        "name": "總結以便續跑",
+        "body": "以簡明交接記錄決策、版本、完成證據及未解決依賴。"
+      },
+      "tokens-deduplicate": {
+        "name": "去除重複指令",
+        "body": "歸併重複規則並保留一處明確表述。保留條件、例外、優先順序及只是看起來相似的要求。"
+      },
+      "tokens-conversation": {
+        "name": "總結對話",
+        "body": "記錄最新目標、已定決策、未知項、進行中的產物和續跑所需的準確標識，略去無關插曲。"
+      },
+      "tokens-extract": {
+        "name": "提取文件相關上下文",
+        "body": "只選取能回答任務的區塊，保留準確約束與出處，並記錄排除其他區塊的原因。"
+      },
+      "tokens-budget": {
+        "name": "分配上下文預算",
+        "body": "規劃輸入與響應空間，為指令和必要來源留出容量，按優先順序安排可裁減的上下文。"
+      },
+      "configuration-rule": {
+        "name": "定義專案規則",
+        "body": "明確規則覆蓋檔案、優先順序、示例和驗證實踐。"
+      },
+      "configuration-skill": {
+        "name": "設計 Agent 技能",
+        "body": "定義觸發、預期輸入、可複用步驟、示例和參考資源。"
+      },
+      "configuration-tools": {
+        "name": "定義 MCP 與工具規範",
+        "body": "說明可用工具、資料範圍、許可權、破壞性操作和交接行為。"
+      },
+      "configuration-system": {
+        "name": "編寫系統指令",
+        "body": "定義用途、可執行操作、規則優先順序、預期響應和異常處理。驗證有歧義和越界的典型請求。"
+      },
+      "configuration-project": {
+        "name": "編寫專案規則",
+        "body": "記錄專案結構、常用命令、範圍約束、審查步驟和驗證方式，將本地規則放到適當的專案作用域。"
+      },
+      "configuration-mcp": {
+        "name": "編寫 MCP 工具指南",
+        "body": "列出工具、引數結構、所需授權、預期結果、錯誤處理和維護者已核實的平臺配置。"
+      },
+      "configuration-workflow": {
+        "name": "編寫可複用工作流",
+        "body": "定義觸發條件、前置要求、各階段輸出、失敗恢復和驗收方式，並提供可重複執行的離線小樣例。"
+      },
+      "configuration-handoff": {
+        "name": "制定交接協議",
+        "body": "記錄角色、穩定標識、產物格式、必需檢查和交接後的歸屬，並規定回退或重啟方式。"
+      },
+      "configuration-command": {
+        "name": "設計助手命令",
+        "body": "說明呼叫形式、引數、操作、可觀察結果和可恢復錯誤，並提供引數缺失時的處理示例。"
+      },
+      "custom-blank": {
+        "name": "新建空白模板",
+        "body": "定義任務、約束和輸出，按需新增變數和專案連結。"
+      },
+      "custom-reuse": {
+        "name": "分享可複用模板",
+        "body": "說明變數預設值、校驗、受眾和目標執行環境，排除私人資料。"
+      },
+      "custom-official": {
+        "name": "改編官方模板",
+        "body": "從場景模板開始，記錄調整內容。儲存可複用副本前，檢查區塊、輸入、策略和目標平臺約定。"
+      },
+      "custom-share": {
+        "name": "管理模板版本並分享",
+        "body": "建立自包含模板，包含示例輸入、穩定變數、版本說明和目標格式。預覽分享資產並排除私人資料。"
+      }
+    }
+  },
+  "ja_JP": {
+    "sections": [
+      "目的",
+      "作業手順",
+      "要件",
+      "受け入れ基準"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "機能を実装する",
+        "body": "期待する動作、API の互換性、移行手順を記述します。普段の操作経路から回帰テストを追加します。"
+      },
+      "coding-bug": {
+        "name": "バグを修正",
+        "body": "記録再生、根本原因を決定し、それを修正し、影響を受けた発信者を検証します。"
+      },
+      "coding-architecture": {
+        "name": "設計または製造建築",
+        "body": "既存の境界と責任を文書化します。 変更をテスト可能なステップに分割しながら行動を保存します。"
+      },
+      "coding-front-end": {
+        "name": "UIとUXの改善",
+        "body": "重要なユーザーフロー、キーボード、アクセシビリティの状態、レスポンシブポイント、スクリーンショットの証拠を決定します。"
+      },
+      "coding-back-end": {
+        "name": "APIのビルドまたは変更",
+        "body": "入力、出力、エラー、レトリス、認可を指定します。 演習契約と移行例。"
+      },
+      "coding-database": {
+        "name": "データベースの移行",
+        "body": "スキーマと互換性をマップし、代表的なデータを検証し、部分的な故障後に回復を指定します。"
+      },
+      "coding-review": {
+        "name": "変更を確認する",
+        "body": "再現性のある回帰を優先し、ファイル、影響、証拠、および未確認の残留物を含む。"
+      },
+      "coding-security": {
+        "name": "防御的なセキュリティレビュー",
+        "body": "承認、入力検証、および秘密の処理を確認します。 是正と防御的な検証をお勧めします。"
+      },
+      "coding-performance": {
+        "name": "パフォーマンス分析",
+        "body": "ベースライン、プロファイルの現実的なワークロードを測定し、出力を保存し、同じ入力で分布を比較します。"
+      },
+      "coding-test": {
+        "name": "試験の強化",
+        "body": "通常のエントリ ポイントでリスクを特定し、耐久性のあるケースを選択し、失敗と証拠を通過するキャプチャします。"
+      },
+      "coding-docs": {
+        "name": "技術文書の更新",
+        "body": "実際の実装に対して API 名と前提条件を確認します。 作業コマンドを含めると残りの制限を説明します。"
+      },
+      "coding-readme": {
+        "name": "README をリフレッシュ",
+        "body": "新規ユーザー、インストール、最小限のサポートされているバージョン、最速の作業例、コントリビューターリンクをアドレスします。"
+      },
+      "coding-locale": {
+        "name": "監査国際化",
+        "body": "カバー用語, 実際のレイアウト, プレースホルダー, 長いラベルと RTL 再現可能な言語スイッチチェック."
+      },
+      "coding-repository": {
+        "name": "リポジトリの衛生を改善する",
+        "body": "所有者とファイルの目的を特定します。 ユーザの変更を保存し、提案とは別々に証拠を保持します。"
+      },
+      "coding-git": {
+        "name": "Git ワークツリーのコーディネート",
+        "body": "ブランチを識別し、コミットし、アクティブなワークスペース、状態の統合順序を尊重し、競合を検証します。"
+      },
+      "coding-ci": {
+        "name": "CIを改善する",
+        "body": "ターゲットプラットフォーム、再現可能な依存関係、クリアな故障診断、一貫したアーティファクト検証を選択します。"
+      },
+      "coding-release": {
+        "name": "ローカルリリース候補を用意する",
+        "body": "バージョン、サポートされているパッケージ、互換性、コンテンツ、チェックサムを検証します。 出版物は、明示的な許可に従います。"
+      },
+      "coding-platform": {
+        "name": "クロスプラットフォームの動作を確認します。",
+        "body": "ネイティブビルドと代表的な煙テストを実行し、ホスト、アーキテクチャ、使用不能な証拠を状態にします。"
+      },
+      "coding-dependency": {
+        "name": "依存性をアップグレードする",
+        "body": "アップストリームの変更ログ、ロックファイル、ライセンスおよび互換性を確認します。 関連するスイートを前後に実行します。"
+      },
+      "coding-legacy": {
+        "name": "レガシーの行動を緩和する",
+        "body": "在庫サポートのレガシー入力とバウンダリー、ロールバック条件を保ち、保存されたデータの移行を検証します。"
+      },
+      "coding-hardware": {
+        "name": "ハードウェアの統合",
+        "body": "ハードウェア、オペレーティングシステム、輸送、診断、および安全な故障動作を確認します。 ラベルは証拠をシミュレートしました。"
+      },
+      "coding-autonomy": {
+        "name": "長い実装を実行",
+        "body": "成果物を追跡し、決定をブロックします。インスコープの作業を続け、各マイルストーンを確認し、証拠を保存します。"
+      },
+      "coding-parallel": {
+        "name": "並列開発",
+        "body": "分離されたスコープ、インターフェイス、統合順序、および各ワーカーの必要なテスト証拠を定義します。"
+      },
+      "coding-project": {
+        "name": "新規プロジェクトを開始",
+        "body": "納品可能で最初の実行可能なスライスを定義します。 文書のサポートされている環境、セットアップと検証コマンドを提供し、新鮮なチェックアウトを確認します。"
+      },
+      "assistant-question": {
+        "name": "質問に答える",
+        "body": "質問を識別し、仮定を明確にし、直接ソースグラウンドの答えを与えます。"
+      },
+      "assistant-creation": {
+        "name": "クリエイティブ素材の開発",
+        "body": "選択された聴衆、フォーマット、声および制約を使用して下さい。編集可能な最初の草案を作り出して下さい。"
+      },
+      "assistant-analysis": {
+        "name": "提供されたデータを分析する",
+        "body": "データを修飾します。, 記録の仮定と解釈から発見を区別."
+      },
+      "assistant-learning": {
+        "name": "トピックの説明",
+        "body": "学習者のレベルを推定し、例を使用して、短い練習で理解をチェックします。"
+      },
+      "assistant-complex": {
+        "name": "再利用可能なアシスタントの設計",
+        "body": "スコープ、ロール、許可された入力、出力構造、および有用なフォールバック動作を定義します。"
+      },
+      "assistant-task": {
+        "name": "一般的なタスクを完了",
+        "body": "期待される成果物、入力、制約、および成功基準を状態にします。 リバーシブルな詳細を独立して解決し、材料の仮定を報告します。"
+      },
+      "assistant-role": {
+        "name": "定義されたロールからの回答",
+        "body": "役割の専門知識と聴衆。権限、証拠、および仮定の明確な限界の、その役割に適切な応答を提供して下さい。"
+      },
+      "assistant-custom": {
+        "name": "カスタムアシスタントの設計",
+        "body": "アシスタントのルーチンタスクを定義します。, フォーマットの応答, 機能境界, 不完全なリクエストのためのハンドオフパス. 例と偽例を提供."
+      },
+      "research-market": {
+        "name": "市場や業界を調査",
+        "body": "地理的、タイムウィンドウ、比較可能を設定します。 引用語句は、プライマリ証拠とラベルの見積もりを日付表示しました。"
+      },
+      "research-competitive": {
+        "name": "製品と技術を比較する",
+        "body": "一貫性のある比較 rubric を使用して、各結果の機能を独自のソースにリンクします。"
+      },
+      "research-fact-check": {
+        "name": "クレームの確認",
+        "body": "プライマリおよび二次的証拠を分離し、タイミングを解決し、欠落した証拠を識別して下さい。"
+      },
+      "research-investment": {
+        "name": "投資論文の調査",
+        "body": "プライマリファイリングを使用して、ドライバーとリスクを識別し、日付メトリックを識別し、予測とは異なる事実を保持します。"
+      },
+      "research-research-report": {
+        "name": "証拠報告書を組み立てる",
+        "body": "検索境界を定義します。, ドキュメント ソース, 矛盾の検索を評価し、決定書簡を提示します。."
+      },
+      "research-industry": {
+        "name": "業界分析",
+        "body": "バリューチェーン、セグメント、参加者、規制、地理的スコープを定義します。日付付きプライマリソースを使用して、証拠がセグメントごとに異なる場所を説明してください。"
+      },
+      "research-product": {
+        "name": "製品を調べる",
+        "body": "ベンダーのクレームから直接の観察を分離します。製品を使用するか、その問題を解決する問題、そしてどの結果が未処理のままであるかを識別します。"
+      },
+      "research-technology": {
+        "name": "テクノロジーパスを比較する",
+        "body": "記載された制約に基づく成熟度、依存性、運用コスト、再生性を比較します。 推奨事項を変更できる決定ポイントとテストを特定します。"
+      },
+      "research-search": {
+        "name": "取得および画面情報",
+        "body": "質問を検索ファセットと日付バインドに変換します。検索条件、画面のソースを適格性基準に記録し、未解決のギャップをリストします。"
+      },
+      "research-evidence": {
+        "name": "証拠チェーンの確認",
+        "body": "各クレームをプライマリ証拠、日付、および正確な数字にマップします。 独立性をチェックし、矛盾する証拠をソースに戻します。"
+      },
+      "academic-lit-review": {
+        "name": "文献のレビュー",
+        "body": "インクルード基準を定義し、ソース識別子を追跡し、合成から著者の検索を識別します。"
+      },
+      "academic-design": {
+        "name": "研究研究をデザインする",
+        "body": "結果を解釈するための質問、変数、測定、分析および基準を指定します。"
+      },
+      "academic-paper": {
+        "name": "原稿の編集と見直し",
+        "body": "クレーム、数字、参照を保存します。未サポートの推論と矛盾するスタイルをフラグします。"
+      },
+      "academic-reproduce": {
+        "name": "結果を再生成する",
+        "body": "入力、メソッド、環境、比較を追跡します。 実際の再実行から証拠を記録します。"
+      },
+      "academic-search": {
+        "name": "学術文献検索",
+        "body": "データベース、クエリ文字列、日付、スクリーニングルール、重複削除を指定します。 レポート候補カウントと元の作品に縛られた引用を保存します。"
+      },
+      "academic-topic": {
+        "name": "研究課題を定義する",
+        "body": "関心のある領域を牽引可能な質問にします。既存のギャップ、観察可能な結果、実現可能性および仮定を識別し、検証します。"
+      },
+      "academic-proposal": {
+        "name": "研究提案書を書く",
+        "body": "仮説、方法、マイルストーン、リソース、倫理を記述します。各計画された分析を質問に結び、不確認の証拠としてカウントするものを状態にします。"
+      },
+      "academic-analysis": {
+        "name": "研究データ分析",
+        "body": "データの実証、除外、変換、および不確実性を記述します。 確認結果から別の探査器を分離し、再現可能な分析手順を与えます。"
+      },
+      "academic-edit": {
+        "name": "学術原稿の編集",
+        "body": "クレーム、数字、洞窟、引用、または用語を変更することなく、明快さとバランスを改善します。 フラグはサポートされていない飛躍を強調し、著者の技術的意味を維持します。"
+      },
+      "academic-review": {
+        "name": "manuscript のレビュー",
+        "body": "研究の質問、方法、再現性、証拠および制限を確認してください。 主要なマイナーな発見と正確な通過点を分離します。"
+      },
+      "multi-split": {
+        "name": "エージェントの役割を割り当てる",
+        "body": "役割の責任、共有インターフェイスおよび独立した成果物を定義します。"
+      },
+      "multi-handoff": {
+        "name": "handoff を書く",
+        "body": "修正、完了した作業、共有ファイル、ブロッカー、および再開する正確な状態を保存します。"
+      },
+      "multi-independent": {
+        "name": "独立したレビューを実行します",
+        "body": "独立したチェック、一般的なエビデンスを定義し、ダイバージェントの結論を解決する方法。"
+      },
+      "multi-roles": {
+        "name": "エージェントの役割を割り当てる",
+        "body": "各役割を精密な目的にし、成果物を所有し、入力し、手渡します。レビューを別々に割り当て、未解決の問題を決定する名前を割り当てます。"
+      },
+      "multi-parallel": {
+        "name": "並列作業を計画",
+        "body": "所有権とワークツリーによる独立した変更を分離します。 共有インターフェイス、必要なスナップショット、統合オーダー、オーバーラップを処理する方法。"
+      },
+      "multi-pipeline": {
+        "name": "シーケンシャルの依存関係を定義する",
+        "body": "各前提条件とアーティファクトをリストし、それを消費者に合わせます。 ハンドオフと失敗した前提条件のための明示的なパスのための検証ゲートを追加します。"
+      },
+      "multi-cross-check": {
+        "name": "クロスチェック独立した結果",
+        "body": "査読者は同じ rubric を独立して使用しています。 方法を記録し、同意するか否認を見つけるかを記録し、解像度を割り当て、偽りの証拠を保存します。"
+      },
+      "multi-supervisor": {
+        "name": "監督者と労働者の調整",
+        "body": "管理者が境界タスクを割り当てる方法を定義し、各ワーカーの出力を検証し、部分的な進捗を回復します。権限と承認を明示的に保持します。"
+      },
+      "multi-isolation": {
+        "name": "隔離剤のワークスペース",
+        "body": "ワークツリー、パス、共有インターフェイスをロールごとに準備します。 オリジナルのリビジョンを録音し、安全な統合と競合処理を定義します。"
+      },
+      "multi-synthesis": {
+        "name": "シンテサイズエージェントの成果物",
+        "body": "地図結果は、要求された成果物、互換性のある証拠を組み合わせ、矛盾を保存し、要件を未確認に特定します。"
+      },
+      "image-compose": {
+        "name": "画像プロンプトの構成",
+        "body": "主題、構成、視覚階層、照明およびアスペクトの比率を記述して下さい。"
+      },
+      "image-image-edit": {
+        "name": "既存の画像を編集する",
+        "body": "参照アセットを記述し、指定された領域を保存し、意図した変更を定義します。"
+      },
+      "image-design": {
+        "name": "視覚的な方向の準備",
+        "body": "媒体、パレット、プロダクト提示およびプラットホームの成果物を指定します。"
+      },
+      "image-generate": {
+        "name": "画像プロンプトのデザイン",
+        "body": "主題、設定、構成、照明、材料、出力比率および固定細部を記述して下さい。芸術的な選択からの別の堅い条件。"
+      },
+      "image-style": {
+        "name": "ビジュアルスタイルを定義する",
+        "body": "色、形状、材料、質感の観察可能な特性を記述します。使用が承認される参照か例を含んで下さい。"
+      },
+      "image-photography": {
+        "name": "写真の構成を計画する",
+        "body": "ビューポイント、フラミング、レンズキャラクタ、照明、モーション、アスペクト比を指定します。物理的に可塑性を維持しなければならない視覚的な詳細を特定します。"
+      },
+      "image-illustration": {
+        "name": "簡単なイラスト",
+        "body": "シーンとストーリーテリングの目的、形状言語、焦点ポイント、媒体、パレット、キー要素の配置を記述します。"
+      },
+      "image-platform": {
+        "name": "プラットフォーム用の画像の簡略化",
+        "body": "選択したツールで確認された機能を使用します。 ツール固有のフラグを想定したり、制御の構文を発明することなく、フラミング、アスペクト比、エクスクルージョンをマップします。"
+      },
+      "tokens-compress": {
+        "name": "長い指示を圧縮して下さい",
+        "body": "スコープ、パーミッション、要件、テストゲート、および成果物を保存しながら冗長性をトリムします。"
+      },
+      "tokens-context": {
+        "name": "予算プロジェクトコンテキスト",
+        "body": "関連するソースセクションをランク付けし、識別子を保持し、実際の選択したテキスト推定を計算します。"
+      },
+      "tokens-summary": {
+        "name": "再開のために要約",
+        "body": "レコードの決定、修正、完全なエビデンスと未解決の依存関係をコンパクトなハンドオフに記録します。"
+      },
+      "tokens-deduplicate": {
+        "name": "冗長な指示を削除",
+        "body": "グループはルールを繰り返し、1つの明示的な発生を保持します。条件、例外、優先事項、同様の外観のみの要件を保ちます。"
+      },
+      "tokens-conversation": {
+        "name": "会話を損なう",
+        "body": "最新の目的を記録し、決定を解決し、未知の、進行中のアーティファクトと、履歴書を再開するために必要な正確な識別子を解決しました。 関係のない迂回を除外します。"
+      },
+      "tokens-extract": {
+        "name": "関連する文書のコンテキストを抽出する",
+        "body": "タスクに答えるセクションのみを選択します。他のセクションが除外された理由を録画中に、正確な制約と実証を保存します。"
+      },
+      "tokens-budget": {
+        "name": "コンテキスト予算を割り当てる",
+        "body": "入力と応答スペースを割り当て、指示と必要なソースのリザーブルーム、およびトランチのオプションのコンテキストをランク付けします。"
+      },
+      "configuration-rule": {
+        "name": "プロジェクトルールを定義する",
+        "body": "ステートファイルスコープ、優先順位、有用な例、検証慣行。"
+      },
+      "configuration-skill": {
+        "name": "エージェントスキルをデザインする",
+        "body": "トリガー、期待される入力、再使用可能なステップ、例、参照リソースを定義します。"
+      },
+      "configuration-tools": {
+        "name": "MCPとツールポリシーを定義する",
+        "body": "準備済みのツール、データスコープ、権限、破壊的な操作、手渡された動作を分離します。"
+      },
+      "configuration-system": {
+        "name": "システムプロンプトの著者",
+        "body": "目的、許可された操作、優先順位、期待される応答および例外処理を指定します。 エクササイズ代表のあいまいさとアウトオブスコープ要求。"
+      },
+      "configuration-project": {
+        "name": "プロジェクトルールを書く",
+        "body": "プロジェクトのレイアウト、一般的なコマンド、スコープ制約、レビュー手順、検証を録画します。 適切なプロジェクトスコープにローカルルールを置きます。"
+      },
+      "configuration-mcp": {
+        "name": "MCP ツール契約の文書化",
+        "body": "リストツール, 引数スキーマ, 必須の承認, 期待される結果, エラー処理, メンテナーによって検証されたプラットフォームのセットアップ."
+      },
+      "configuration-workflow": {
+        "name": "再利用可能なワークフローの著者",
+        "body": "トリガーを定義します。, 前提条件, ステージ出力, 故障回復と受諾. 繰り返し実行することができる小さなオフラインフィクスチャを提供."
+      },
+      "configuration-handoff": {
+        "name": "handoff プロトコルを指定する",
+        "body": "レコードロール、安定した識別子、予想されるアーティファクトフォーマット、転送後に必要なチェックと所有権。ロールバックまたは再起動パスを含める。"
+      },
+      "configuration-command": {
+        "name": "再利用可能なアシスタントコマンドの設計",
+        "body": "呼び出し、引数、アクション、保存可能な結果と回復可能なエラーを記述します。コマンドが欠落した引数を処理する例を追加します。"
+      },
+      "custom-blank": {
+        "name": "空白のテンプレートから始める",
+        "body": "タスク、制約、出力を定義します。必要に応じてオプション変数とプロジェクトリンクを追加します。"
+      },
+      "custom-reuse": {
+        "name": "再利用可能なテンプレートを共有する",
+        "body": "個人データなしで変数のデフォルト、検証、オーディエンス、およびターゲットランタイムを理解できるようにします。"
+      },
+      "custom-official": {
+        "name": "公式テンプレートをカスタマイズする",
+        "body": "シナリオテンプレートで始まり、変更した内容を記録します。再利用可能なコピーを保存する前に、セクション、入力、ポリシー、およびターゲットの慣習を見直します。"
+      },
+      "custom-share": {
+        "name": "バージョンとテンプレートを共有する",
+        "body": "サンプル入力、安定した変数、バージョンノート、ターゲットフォーマットで自己完結型テンプレートを作成します。共有されたアセットをプレビューし、プライベートマテリアルを省略します。"
+      }
+    }
+  },
+  "ko_KR": {
+    "sections": [
+      "목표",
+      "작업 절차",
+      "요구 사항",
+      "인수 기준"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "기능 구현",
+        "body": "예상 동작, API 호환성, 마이그레이션 방법을 설명합니다. 일반적인 사용 경로에 회귀 테스트를 추가합니다."
+      },
+      "coding-bug": {
+        "name": "버그 수정",
+        "body": "기록 재생산, 루트 원인을 결정하고, 수정하고 영향을받는 통화를 확인합니다."
+      },
+      "coding-architecture": {
+        "name": "디자인 또는 refactor 건축",
+        "body": "문서 존재 경계 및 책임. 시험 가능한 단계로 변경을 나누는 동안 보존 행동."
+      },
+      "coding-front-end": {
+        "name": "UI 및 UX 향상",
+        "body": "주요 사용자 흐름, 키보드 및 접근성 상태, 응답된 Breakpoints 및 스크린 샷 증거를 결정하십시오."
+      },
+      "coding-back-end": {
+        "name": "API를 빌드 또는 변경",
+        "body": "입력, 출력, 오류, retries 및 권한 지정을 지정합니다. 운동 계약 및 마이그레이션 사례."
+      },
+      "coding-database": {
+        "name": "데이터베이스를 마이그레이션",
+        "body": "Map schemas 및 호환성, 대표 데이터를 확인하고 부분적인 실패 후 복구를 지정합니다."
+      },
+      "coding-review": {
+        "name": "자주 묻는 질문",
+        "body": "reproducible 회귀를 우선화하고 파일, 충격, 증거 및 불확실한 남아있는 것을 포함합니다."
+      },
+      "coding-security": {
+        "name": "보안 리뷰",
+        "body": "승인, 입력 유효성 및 비밀 취급을 검토하십시오. 구제 및 방어 검증을 추천하십시오."
+      },
+      "coding-performance": {
+        "name": "Analyze 성과",
+        "body": "baseline, profile realistic workloads, 보존 출력 및 동일한 입력으로 배포 비교."
+      },
+      "coding-test": {
+        "name": "힘 시험",
+        "body": "정상적인 입장 점에 위험을 식별하고 내구성이 좋은 경우를 선택하고 실패 및 통과 증거를 캡처합니다."
+      },
+      "coding-docs": {
+        "name": "기술 문서",
+        "body": "실제 구현에 대한 API 이름과 prerequisites를 검증합니다. 작업 명령을 포함하고 나머지 한계를 설명합니다."
+      },
+      "coding-readme": {
+        "name": "README를 새로 고침",
+        "body": "주소 새로운 사용자, 설치, 최소 지원 버전, 가장 빠른 작업 예 및 기여자 링크."
+      },
+      "coding-locale": {
+        "name": "감사 국제화",
+        "body": "Cover terminology, 실제 레이아웃, placeholders, 긴 라벨 및 RTL 재현 가능한 언어 스위치 체크."
+      },
+      "coding-repository": {
+        "name": "repository 위생 개량",
+        "body": "파일의 소유자 및 목적을 식별합니다. 사용자의 변경을 보존하고 제안에서 별도의 증거를 유지합니다."
+      },
+      "coding-git": {
+        "name": "좌표 Git worktrees",
+        "body": "분기 및 커밋을 식별하고, Active Workspaces, 상태 통합 명령을 존중하고 충돌을 확인합니다."
+      },
+      "coding-ci": {
+        "name": "CI 소개",
+        "body": "목표 플랫폼, 재현성 의존성, 명확한 실패 진단 및 일관된 artifact 검증을 선택하십시오."
+      },
+      "coding-release": {
+        "name": "로컬 릴리스 후보를 준비",
+        "body": "버전, 지원된 패키지, 호환성, 내용 및 체크섬을 검증합니다. 간행물은 명시된 허가를 따릅니다."
+      },
+      "coding-platform": {
+        "name": "Cross-platform 동작 확인",
+        "body": "기본 빌드 및 대표 연기 테스트를 실행하고 호스트, 건축 및 사용 가능한 증거를 상태."
+      },
+      "coding-dependency": {
+        "name": "신뢰할 수 있는 업그레이드",
+        "body": "업스트림 변경 로그, lockfile, 라이센스 및 호환성을 확인합니다. 이전 및 이후 관련 스위트를 실행합니다."
+      },
+      "coding-legacy": {
+        "name": "법적 책임",
+        "body": "Inventory는 레거시 입력 및 경계를 지원하며 롤백 조건을 유지하고 저장된 데이터 마이그레이션을 확인합니다."
+      },
+      "coding-hardware": {
+        "name": "통합 하드웨어",
+        "body": "하드웨어, 운영 체계, 수송, 진단 및 안전한 실패 행위를 검증하십시오. 상표는 증거를 가장했습니다."
+      },
+      "coding-autonomy": {
+        "name": "긴 구현을 실행",
+        "body": "전달 및 차단 결정 추적. Continue in-scope work, 각 이정표를 확인 하 고 증거를 보존."
+      },
+      "coding-parallel": {
+        "name": "협력 병렬 개발",
+        "body": "고립된 범위, 공용영역, 통합 순서 및 각 노동자의 필수 시험 증거를 정의하십시오."
+      },
+      "coding-project": {
+        "name": "새 프로젝트 시작",
+        "body": "전달 가능하고 첫 번째 실행 가능한 슬라이스를 정의합니다. 문서 지원 환경, 설정 및 검증 명령을 제공하며 신선한 체크 아웃을 확인하십시오."
+      },
+      "assistant-question": {
+        "name": "자주 묻는 질문",
+        "body": "질문, clarify assumptions를 식별하고 직접 소스 기반 답변을 제공합니다."
+      },
+      "assistant-creation": {
+        "name": "크리에이티브 소재 개발",
+        "body": "선택한 청중, 형식, 음성 및 제약을 사용하십시오. 편집 가능한 첫 번째 초안을 생산합니다."
+      },
+      "assistant-analysis": {
+        "name": "Analyze 공급된 자료",
+        "body": "데이터, 기록 가정 및 해석에서 발견을 구별합니다."
+      },
+      "assistant-learning": {
+        "name": "자주 묻는 질문",
+        "body": "학습자의 레벨을 평가, 사용 예제 및 짧은 연습을 통해 이해 확인."
+      },
+      "assistant-complex": {
+        "name": "reusable 조수 설계",
+        "body": "범위, 역할, 입력, 출력 구조 및 유용한 fallback 동작을 정의합니다."
+      },
+      "assistant-task": {
+        "name": "일반 작업 완료",
+        "body": "국가 예상된 배달, 입력, 제약 및 성공 기준. 재해할 수 있는 세부 사항 독립적으로 및 보고 자료 assumptions."
+      },
+      "assistant-role": {
+        "name": "정의된 역할에서 답변",
+        "body": "역할의 전문성과 청중. 그 역할에 적합한 응답을 제공, 권위, 증거 및 가정에 명확한 한계와."
+      },
+      "assistant-custom": {
+        "name": "사용자 정의 Assistant 디자인",
+        "body": "조수의 일상적인 작업을 정의하고, 형식, 기능 경계, 그리고 불완전한 요청에 대한 손전등 경로에 응답합니다. 예와 카운터 예시를 제공합니다."
+      },
+      "research-market": {
+        "name": "시장 또는 산업 연구",
+        "body": "지리, 시간 창 및 comparables를 설정합니다. Cite는 1 차적인 증거 및 상표 추정을 발행했습니다."
+      },
+      "research-competitive": {
+        "name": "제품 및 기술 비교",
+        "body": "일관된 비교 루퍼를 사용 하 여 각 원동적 인 기능을 자신의 소스에 연결."
+      },
+      "research-fact-check": {
+        "name": "자주 묻는 질문",
+        "body": "1 차 및 이차 증거를 분리하고 타이밍을 해결하고 누락 된 증거를 확인합니다."
+      },
+      "research-investment": {
+        "name": "투자 논문 연구",
+        "body": "1 차적인 서류를 사용하여, 운전사 및 위험을, 날짜 미터를 확인하고 계획에서 명백한 사실을 확인합니다."
+      },
+      "research-research-report": {
+        "name": "증거를 간단히 움직여",
+        "body": "검색 경계를 정의, 문서 소스, 피임약 발견을 평가하고 결정적인 간단한."
+      },
+      "research-industry": {
+        "name": "기업 분석",
+        "body": "가치 사슬, 세그먼트, 참가자, 규칙 및 지리적 범위를 정의합니다. 날짜를 입력하고 증거가 세그먼트에 따라 다르는 것을 설명하십시오."
+      },
+      "research-product": {
+        "name": "제품 투자",
+        "body": "납품업자 주장에서 분리되는 첫번째 손 관측. 제품을 이용하는 것을 알고, 그것이 해결하는 무슨 문제, 그리고 결과가 unmeasured 남아 있는."
+      },
+      "research-technology": {
+        "name": "기술 경로 비교",
+        "body": "매트릭스, 의존성, 운영 비용 및 역전성 비교. 권장 사항을 변경할 수 있는 결정점 및 테스트를 식별합니다."
+      },
+      "research-search": {
+        "name": "검색 및 화면 정보",
+        "body": "검색 얼굴과 날짜 경계로 질문을 변환합니다. 로그 검색 조건, 타당성 기준에 대한 화면 소스, 그리고 해결되지 않은 격차를 나열합니다."
+      },
+      "research-evidence": {
+        "name": "증거 사슬을 검증",
+        "body": "지도 각 주장 1 차 증거, 날짜, 및 정확한 숫자. 그것의 근원에 의존하고 추적 피임약 증거를 검사하십시오."
+      },
+      "academic-lit-review": {
+        "name": "문학의 검토",
+        "body": "정의 포함 기준, 트랙 소스 식별자 및 합성에서 저자 찾기를 구별합니다."
+      },
+      "academic-design": {
+        "name": "연구 연구 설계",
+        "body": "해석 결과에 대한 질문, 변수, 측정, 분석 및 기준을 지정합니다."
+      },
+      "academic-paper": {
+        "name": "편집 및 검토 manuscript",
+        "body": "보존 청구, 그림 및 참조. 플래그 지원되지 않은 inferences 및 inconsistent 스타일."
+      },
+      "academic-reproduce": {
+        "name": "결과에 Reproduce",
+        "body": "입력, 방법, 환경 및 비교를 추적합니다. 실제 재런의 기록 증거."
+      },
+      "academic-search": {
+        "name": "학회소개",
+        "body": "데이터베이스, 쿼리 문자열, 날짜, 심사 규칙 및 중복 제거를 지정하십시오. 후보자 수를보고 원래 작품에 묶인 인용을 유지합니다."
+      },
+      "academic-topic": {
+        "name": "연구 질문 정의",
+        "body": "가능한 질문에 대한 관심의 영역을 켭니다. 기존의 격차, 관찰 가능한 결과, 타당성 및 가정을 검증합니다."
+      },
+      "academic-proposal": {
+        "name": "연구 제안 작성",
+        "body": "hypotheses, 방법, 이정표, 자원 및 윤리를 설명합니다. Tie는 각 계획한 분석과 증거를 분해하는 것과 같이 계산할 것입니다."
+      },
+      "academic-analysis": {
+        "name": "Analyze 연구 자료",
+        "body": "데이터 검증, 배제, 변형 및 불확실성을 설명합니다. 확인 결과에서 별도의 탐험, 재현 가능한 분석 단계를 제공합니다."
+      },
+      "academic-edit": {
+        "name": "학술 논문 편집",
+        "body": "클레임, 숫자, 동굴, 인용 또는 용어를 변경하지 않고 선명하고 균형이 향상됩니다. 깃발은 도약을 지원하고 저자의 기술적인 의미를 유지합니다."
+      },
+      "academic-review": {
+        "name": "manuscript를 검토",
+        "body": "연구 질문, 방법, 재현성, 증거 및 제한을 확인하십시오. 주요 및 미성년자 발견 및 정확한 통행에 점 분리하십시오."
+      },
+      "multi-split": {
+        "name": "Allocate 대리인 역할",
+        "body": "역할 책임을 정의, 공유 인터페이스 및 독립적 인 제공."
+      },
+      "multi-handoff": {
+        "name": "Handoff를 씁니다",
+        "body": "보존 개정, 완료된 작업, 공유 파일, 차단제 및 정확한 상태에서 이력서."
+      },
+      "multi-independent": {
+        "name": "자주 묻는 질문",
+        "body": "독립적 인 검사, 일반적인 증거 및 다이렉트 결론을 해결하는 방법 정의."
+      },
+      "multi-roles": {
+        "name": "Assign 에이전트 역할",
+        "body": "각 역할은 정확한 목표, 소유 가능한 공급, 입력 및 손전등입니다. 해결되지 않은 문제를 결정하는 별표 검토와 별도로 이름을 할당합니다."
+      },
+      "multi-parallel": {
+        "name": "계획 평행한 일",
+        "body": "소유권 및 worktree에 의한 독립적 인 변경. Mark 공유 인터페이스, 필요한 스냅 샷, 통합 주문 및 오버랩 처리 방법."
+      },
+      "multi-pipeline": {
+        "name": "순차적 의존성 정의",
+        "body": "각 우선순위와 artifact를 나열하고 소비자에게 일치하십시오. Handoff 및 실패한 우선순위에 대한 명시적 경로에 대한 검증 게이트를 추가하십시오."
+      },
+      "multi-cross-check": {
+        "name": "Cross-check 독립적 인 결과",
+        "body": "리뷰어는 독립적으로 동일한 루퍼를 사용합니다. 방법 및 결과에 대한 기록은 동의 또는 다이브, 다음 해상도를 할당하고 불쾌감을 보존합니다."
+      },
+      "multi-supervisor": {
+        "name": "감독자 및 노동자를 조정",
+        "body": "각 작업자의 출력을 검증하고 부분의 진행을 복구하는 감독자가 어떻게 할당하는지 정의하십시오. 권한 및 승인을 명시하십시오."
+      },
+      "multi-isolation": {
+        "name": "고립된 대리인 workspaces",
+        "body": "역할 당 worktree, 경로 및 공유 인터페이스를 예약하십시오. 기록 원본 개정 및 안전한 통합 및 충돌 처리 정의."
+      },
+      "multi-synthesis": {
+        "name": "Synthesize 에이전트 전달 가능",
+        "body": "지정된 배달을 요청한 결과, 호환되는 증거를 결합하고, discrepancies를 보존하고, 여전히 비난된 요구 사항을 식별합니다."
+      },
+      "image-compose": {
+        "name": "이미지 프롬프트",
+        "body": "주제, 구성, 시각적 계층, 조명 및 측면 비율을 설명합니다."
+      },
+      "image-image-edit": {
+        "name": "기존 이미지 편집",
+        "body": "참고 자산을 설명하고 지정된 지역을 보존하고 의도한 변경을 정의합니다."
+      },
+      "image-design": {
+        "name": "시각 방향을 준비",
+        "body": "중간, 팔레트, 제품 프리젠 테이션 및 플랫폼 배달을 지정합니다."
+      },
+      "image-generate": {
+        "name": "이미지 프롬프트 디자인",
+        "body": "주제, 설정, 구성, 조명, 재료, 출력 비율 및 고정 세부 사항 설명. 예술적 선택에서 별도의 단단한 요구 사항."
+      },
+      "image-style": {
+        "name": "시각적 스타일 정의",
+        "body": "색깔, 모양, 물자 및 짜임새의 관찰 가능한 특성 설명. 사용법이 허가한 참고 또는 예를 포함하십시오."
+      },
+      "image-photography": {
+        "name": "사진 구성 계획",
+        "body": "viewpoint, framing, 렌즈 특성, 조명, 모션 및 측면 비율을 지정합니다. 물리적으로 가용되는 시각적 세부 정보를 식별합니다."
+      },
+      "image-illustration": {
+        "name": "일러스트",
+        "body": "장면과 스토리텔링 목적, 모양 언어, 초점, 중간, 팔레트 및 키 요소의 배치 설명."
+      },
+      "image-platform": {
+        "name": "플랫폼에 대한 이미지 간단한 적응",
+        "body": "선택된 도구에 의해 확인된 기능. 맵 framing, 측면 비율 및 exclusions assuming tool-specific flags 또는 inventing control syntax 없이."
+      },
+      "tokens-compress": {
+        "name": "긴 지시를 압축하십시오",
+        "body": "범위, 허가, 요구 사항, 테스트 게이트 및 배달을 보존하는 동안 트림 중복."
+      },
+      "tokens-context": {
+        "name": "예산 프로젝트 context",
+        "body": "relevance에 의해 순위 소스 섹션, 유지 식별자 및 실제 선택된 텍스트 견적을 준수."
+      },
+      "tokens-summary": {
+        "name": "resumption에 대 한 요약",
+        "body": "기록 결정, 개정, 완료된 증거 및 조밀한 handoff에 있는 해결된 종속."
+      },
+      "tokens-deduplicate": {
+        "name": "중복된 지시 제거",
+        "body": "그룹은 규칙을 반복하고 1개의 명시한 발생을 유지합니다. 조건, 예외, 우선 및 필요조건을 지키십시오."
+      },
+      "tokens-conversation": {
+        "name": "대화를 요약",
+        "body": "최근 객관적, 결의된 결정, 알 수없는, 인-progress artifacts 및 이력서에 필요한 정확한 식별자. 관련 detours 제외."
+      },
+      "tokens-extract": {
+        "name": "관련 문서 문헌",
+        "body": "작업에 응답하는 유일한 섹션을 선택하십시오. 다른 섹션이 제외되었는지 기록하는 동안 정확한 제약 및 입증을 보존하십시오."
+      },
+      "tokens-budget": {
+        "name": "context 예산 할당",
+        "body": "입력 및 응답 공간 배치, 지침 및 필수 소스에 대한 예약 룸, 및 truncation에 대한 옵션 상황에 따라."
+      },
+      "configuration-rule": {
+        "name": "프로젝트 규칙 정의",
+        "body": "국가 파일 범위, 우선, 유용한 예제 및 검증 관행."
+      },
+      "configuration-skill": {
+        "name": "에이전트 기술 설계",
+        "body": "트리거, 예상 입력, 재사용 가능한 단계, 예제 및 참조 리소스를 정의합니다."
+      },
+      "configuration-tools": {
+        "name": "MCP 및 도구 정책 정의",
+        "body": "별도의 준비 도구, 데이터 범위, 권한, 파괴적인 작업 및 Handoff 동작."
+      },
+      "configuration-system": {
+        "name": "시스템 프롬프트",
+        "body": "목적, 허용된 운영, 우선, 예상된 replies 및 예외 취급을 지정하십시오. 운동 대표 주변 및 out-of-scope 요청."
+      },
+      "configuration-project": {
+        "name": "프로젝트 규칙",
+        "body": "기록 프로젝트 레이아웃, 일반적인 명령, 범위 제약, 검토 단계 및 검증. 적절한 프로젝트 범위에서 로컬 규칙을 넣어."
+      },
+      "configuration-mcp": {
+        "name": "MCP 툴 계약서 작성",
+        "body": "목록 도구, 인수 schemas, 필요한 권한 부여, 예상 결과, 오류 처리, 및 플랫폼 설정은 유지자에 의해 확인."
+      },
+      "configuration-workflow": {
+        "name": "Reusable 워크플로우",
+        "body": "방아쇠, prerequisites, 단계 산출, 실패 회복 및 합격을 정의하십시오. 반복적으로 달릴 수 있는 작은 따로따로 정착물을 제공하십시오."
+      },
+      "configuration-handoff": {
+        "name": "Handoff 프로토콜을 지정합니다.",
+        "body": "기록 역할, 안정적인 식별자, 예상된 artifact 형식, 필요한 체크 및 소유권 전송 후. 롤백 또는 재시작 경로 포함."
+      },
+      "configuration-command": {
+        "name": "재사용 가능한 보조 명령 설계",
+        "body": "호출, 인수, 작업, 관찰 가능한 결과 및 복구 가능한 오류를 설명합니다. 명령이 누락 된 인수를 처리하는 방법을 보여주는 예를 추가합니다."
+      },
+      "custom-blank": {
+        "name": "빈 템플릿에서 시작",
+        "body": "작업, 제약 및 출력을 정의합니다. 필요한 옵션 변수 및 프로젝트 링크를 추가하십시오."
+      },
+      "custom-reuse": {
+        "name": "재사용 가능한 템플릿 공유",
+        "body": "개인 데이터없이 변수 기본, 유효성, 청중 및 대상 실행 시간을 확인합니다."
+      },
+      "custom-official": {
+        "name": "공식 템플릿을 사용자 정의",
+        "body": "시나리오 템플릿으로 시작하고 변경된 내용을 기록합니다. 재사용 가능한 복사를 저장하기 전에 섹션, 입력, 정책 및 대상 규칙을 검토하십시오."
+      },
+      "custom-share": {
+        "name": "버전과 템플릿 공유",
+        "body": "샘플 입력, 안정적인 변수, 버전 노트 및 대상 형식과 함께 자체 유지 템플릿을 만듭니다. 공유 자산 및 omit 개인 자료를 미리보기하십시오."
+      }
+    }
+  },
+  "es_ES": {
+    "sections": [
+      "Objetivo",
+      "Flujo de trabajo",
+      "Requisitos",
+      "Criterios de aceptación"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "Implementar una función",
+        "body": "Describe el comportamiento esperado, la compatibilidad de la API y la migración. Añade una prueba de regresión desde el punto de entrada habitual."
+      },
+      "coding-bug": {
+        "name": "Arreglar un error",
+        "body": "Reproducción de registros, determinar la causa raíz, corregirla y verificar los calladores afectados."
+      },
+      "coding-architecture": {
+        "name": "Arquitectura de diseño o refactor",
+        "body": "Documentar límites y responsabilidades existentes. Preserve comportamiento al dividir los cambios en pasos probados."
+      },
+      "coding-front-end": {
+        "name": "Mejorar la interfaz de usuario y UX",
+        "body": "Determinar el flujo de usuario clave, el teclado y los estados de accesibilidad, puntos de ruptura sensibles y pruebas de captura de pantalla."
+      },
+      "coding-back-end": {
+        "name": "Construya o cambie una API",
+        "body": "Especifique entradas, salidas, errores, retries y autorización. Casos de contrato de ejercicio y migración."
+      },
+      "coding-database": {
+        "name": "Migrar una base de datos",
+        "body": "Mapa esquemas y compatibilidad, verifique los datos representativos y especifique la recuperación después del fracaso parcial."
+      },
+      "coding-review": {
+        "name": "Revisar un cambio",
+        "body": "Priorizar las regresiones reproducibles e incluir archivos, impactos, evidencias y lo que sigue sin ser verificado."
+      },
+      "coding-security": {
+        "name": "Revisión de la seguridad defensiva",
+        "body": "Revisión de la autorización, validación de entrada y manejo secreto. Recomendar la remediación y verificación defensiva."
+      },
+      "coding-performance": {
+        "name": "Análisis de rendimiento",
+        "body": "Medir la base de referencia, perfilar las cargas de trabajo realistas, preservar la producción y comparar las distribuciones con insumos idénticos."
+      },
+      "coding-test": {
+        "name": "Fortalecer las pruebas",
+        "body": "Identificar el riesgo en puntos de entrada normales, elegir casos duraderos y capturar las pruebas fallidas y pasadas."
+      },
+      "coding-docs": {
+        "name": "Actualizar la documentación técnica",
+        "body": "Verifique los nombres y requisitos de la API contra la aplicación real. Incluya los comandos de trabajo y explique los límites restantes."
+      },
+      "coding-readme": {
+        "name": "Refrescar un README",
+        "body": "Dirija a nuevos usuarios, instalación, versiones mínimas soportadas, el ejemplo de trabajo más rápido y enlaces de colaboradores."
+      },
+      "coding-locale": {
+        "name": "Internacionalización de las auditorías",
+        "body": "Cubrir terminología, diseño real, marcadores de posición, etiquetas largas y RTL con cheques de conmutación de lenguaje reproducible."
+      },
+      "coding-repository": {
+        "name": "Mejorar la higiene del repositorio",
+        "body": "Identificar el propietario y el propósito de los archivos. Preserve los cambios de usuario y mantener las pruebas separadas de las propuestas."
+      },
+      "coding-git": {
+        "name": "Coordinate Git worktrees",
+        "body": "Identificar ramas y comprometer, respetar espacios de trabajo activos, orden de integración estatal y verificar conflictos."
+      },
+      "coding-ci": {
+        "name": "Mejorar la CI",
+        "body": "Elija plataformas de destino, dependencias reproducibles, diagnóstico de fallas claras y verificación de artefactos consistentes."
+      },
+      "coding-release": {
+        "name": "Preparar un candidato de liberación local",
+        "body": "Verificar versión, paquetes compatibles, compatibilidad, contenido y sumas de comprobación. Publicación sigue autorización explícita."
+      },
+      "coding-platform": {
+        "name": "Verificar el comportamiento multiplataforma",
+        "body": "Ejecute las construcciones nativas y pruebas de humo representativas y declare el anfitrión, la arquitectura y la evidencia indisponible."
+      },
+      "coding-dependency": {
+        "name": "Actualizar una dependencia",
+        "body": "Confirmar upstream changelog, lockfile, licencia y compatibilidad. Ejecute las suites pertinentes antes y después."
+      },
+      "coding-legacy": {
+        "name": "Migrar el comportamiento legado",
+        "body": "Inventory apoyó las entradas y los límites heredados, mantener las condiciones de devolución y verificar la migración de datos almacenados."
+      },
+      "coding-hardware": {
+        "name": "Integrar el hardware",
+        "body": "Verificar hardware, sistema operativo, transporte, diagnóstico y comportamiento de falla seguro. Label simula evidencia."
+      },
+      "coding-autonomy": {
+        "name": "Ejecutar una larga implementación",
+        "body": "Seguir los resultados y bloquear las decisiones. Continuar el trabajo en el lugar, verificar cada hito y preservar la evidencia."
+      },
+      "coding-parallel": {
+        "name": "Coordinación del desarrollo paralelo",
+        "body": "Definir los alcances aislados, las interfaces, el orden de integración y las pruebas requeridas de cada trabajador."
+      },
+      "coding-project": {
+        "name": "Iniciar un nuevo proyecto",
+        "body": "Definir la entregable y su primera rebanada ejecutable. Documentar entornos soportados, proporcionar comandos de configuración y verificación, y comprobar una salida fresca."
+      },
+      "assistant-question": {
+        "name": "Responder a una pregunta",
+        "body": "Identificar la pregunta, aclarar los supuestos y dar una respuesta directa basada en la fuente."
+      },
+      "assistant-creation": {
+        "name": "Desarrollar material creativo",
+        "body": "Utilice el público seleccionado, formato, voz y limitaciones. Produzca un primer borrador editable."
+      },
+      "assistant-analysis": {
+        "name": "Analizar datos suministrados",
+        "body": "Calificar los datos, registrar las suposiciones y distinguir las conclusiones de la interpretación."
+      },
+      "assistant-learning": {
+        "name": "Explique un tema",
+        "body": "Estimar el nivel del estudiante, utilizar ejemplos y comprobar la comprensión a través de la práctica corta."
+      },
+      "assistant-complex": {
+        "name": "Diseñar un asistente reutilizable",
+        "body": "Definir el alcance, el papel, las entradas permitidas, la estructura de salida y el comportamiento de retroceso útil."
+      },
+      "assistant-task": {
+        "name": "Completar una tarea general",
+        "body": "Establezca los criterios previstos de entrega, insumos, limitaciones y éxito. Resolver detalles reversibles de forma independiente e informar sobre hipótesis materiales."
+      },
+      "assistant-role": {
+        "name": "Respuesta de un papel definido",
+        "body": "Declara la experiencia y el público del papel. Ofrezca una respuesta adecuada a ese papel, con límites claros de autoridad, evidencia y suposiciones."
+      },
+      "assistant-custom": {
+        "name": "Diseñar un asistente personalizado",
+        "body": "Definir las tareas rutinarias del asistente, formato de respuesta, límites de capacidad y un camino de entrega para solicitudes incompletas. Proporcionar ejemplos y contraejemplos."
+      },
+      "research-market": {
+        "name": "Investigación de un mercado o industria",
+        "body": "Establecer geografía, ventana de tiempo y comparables. Citar evidencia primaria y estimaciones de etiquetas."
+      },
+      "research-competitive": {
+        "name": "Comparar productos y tecnologías",
+        "body": "Use una rúbrica de comparación consistente y vincule cada capacidad consecutiva a la fuente de propiedad."
+      },
+      "research-fact-check": {
+        "name": "Verificar una reclamación",
+        "body": "Separar las pruebas primarias y secundarias, resolver los plazos e identificar las pruebas que faltan."
+      },
+      "research-investment": {
+        "name": "Investigación de una tesis de inversión",
+        "body": "Usar archivos primarios, identificar controladores y riesgos, métricas de fecha y mantener los hechos distintos de las proyecciones."
+      },
+      "research-research-report": {
+        "name": "Assemble an evidence brief",
+        "body": "Definir los límites de búsqueda, fuentes de documentos, evaluar los hallazgos contradictorios y presentar un informe de decisión."
+      },
+      "research-industry": {
+        "name": "Analizar una industria",
+        "body": "Definir la cadena de valor, segmentos, participantes, regulación y alcance geográfico. Usar fuentes primarias datadas y explicar dónde las pruebas difieren por segmento."
+      },
+      "research-product": {
+        "name": "Investigar un producto",
+        "body": "Separar las observaciones de primera mano de las reclamaciones de proveedores. Identificar quién utiliza el producto, qué problemas resuelve, y qué resultados siguen sin estar seguros."
+      },
+      "research-technology": {
+        "name": "Compara las trayectorias tecnológicas",
+        "body": "Compare la madurez, las dependencias, los costos operativos y la reversibilidad con las limitaciones declaradas. Identificar puntos de decisión y pruebas que podrían cambiar la recomendación."
+      },
+      "research-search": {
+        "name": "Recuperar información y pantalla",
+        "body": "Convertir la pregunta en facetas de búsqueda y límites de fecha. Términos de búsqueda de registros, fuentes de pantalla contra criterios de elegibilidad, y enumerar las lagunas no resueltas."
+      },
+      "research-evidence": {
+        "name": "Verificar una cadena de pruebas",
+        "body": "Mape cada reclamación a pruebas primarias, fechas y cifras exactas. Compruebe la independencia y trazar evidencia contradictoria de nuevo a su fuente."
+      },
+      "academic-lit-review": {
+        "name": "Revisar la literatura",
+        "body": "Definir criterios de inclusión, identificadores de fuentes de seguimiento y distinguir los hallazgos del autor de la síntesis."
+      },
+      "academic-design": {
+        "name": "Diseño de un estudio de investigación",
+        "body": "Especifique la pregunta, variables, mediciones, análisis y criterios para interpretar los resultados."
+      },
+      "academic-paper": {
+        "name": "Editar y revisar un manuscrito",
+        "body": "Preserve afirmaciones, cifras y referencias. Bandera inferencias sin soporte y estilo inconsistente."
+      },
+      "academic-reproduce": {
+        "name": "Reproduce un resultado",
+        "body": "Seguimiento de insumos, métodos, medio ambiente y comparaciones. Registro de evidencia de la repetición real."
+      },
+      "academic-search": {
+        "name": "Buscar literatura académica",
+        "body": "Especifique bases de datos, cadenas de consulta, fechas, reglas de selección y eliminación duplicada. Report candidate counts and keep citations tied to original works."
+      },
+      "academic-topic": {
+        "name": "Definir una pregunta de investigación",
+        "body": "Convertir el área de interés en una cuestión tratable. Identificar la brecha existente, los resultados observables, la viabilidad y las suposiciones para validar."
+      },
+      "academic-proposal": {
+        "name": "Escribe una propuesta de investigación",
+        "body": "Describir hipótesis, métodos, hitos, recursos y ética. Tie cada análisis planificado a una pregunta y decir lo que contará como evidencia desconfirmante."
+      },
+      "academic-analysis": {
+        "name": "Analizar datos de investigación",
+        "body": "Describir la procedencia de datos, exclusiones, transformaciones e incertidumbre. Separar la exploración de los resultados confirmatorios, y dar pasos de análisis reproducibles."
+      },
+      "academic-edit": {
+        "name": "Editar un manuscrito académico",
+        "body": "Mejorar la claridad y el equilibrio sin cambiar las reivindicaciones, números, cavernas, citas o terminología. Marcar saltos sin soporte y mantener el significado técnico del autor."
+      },
+      "academic-review": {
+        "name": "Revisar un manuscrito",
+        "body": "Compruebe la pregunta de investigación, métodos, reproducibilidad, evidencia y limitaciones. Separar los principales y menores hallazgos y apuntar a pasajes exactos."
+      },
+      "multi-split": {
+        "name": "Asignar funciones de agente",
+        "body": "Definir responsabilidades de función, interfaces compartidas y entregables independientes."
+      },
+      "multi-handoff": {
+        "name": "Escribe un desvío.",
+        "body": "Preserve revisiones, trabajo completado, archivos compartidos, bloqueadores y el estado exacto para reanudar."
+      },
+      "multi-independent": {
+        "name": "Ejecutar la revisión independiente",
+        "body": "Definir controles independientes, pruebas comunes y cómo resolver conclusiones divergentes."
+      },
+      "multi-roles": {
+        "name": "Funciones del agente de asignación",
+        "body": "Dar a cada papel un objetivo preciso, los entregables de propiedad, los insumos y la entrega. Asignar revisión por separado y el nombre que decide cuestiones sin resolver."
+      },
+      "multi-parallel": {
+        "name": "Plan de trabajo paralelo",
+        "body": "Separar cambios independientes por propiedad y árbol de trabajo. Marcar interfaces compartidas, instantáneas requeridas, orden de integración y cómo manejar solapamiento."
+      },
+      "multi-pipeline": {
+        "name": "Definir las dependencias secuenciales",
+        "body": "Liste cada prerrequisito y artefacto y coincida con el consumidor. Agregue las puertas de verificación para el desvío y un camino explícito para un prerrequisito fallido."
+      },
+      "multi-cross-check": {
+        "name": "Análisis de resultados independientes",
+        "body": "Haga que los revisores usen la misma rúbrica independientemente. Recorde cómo los métodos y hallazgos coinciden o divergen, luego asigne resolución y preserve evidencia disente."
+      },
+      "multi-supervisor": {
+        "name": "Coordinar un supervisor y trabajadores",
+        "body": "Defina cómo el supervisor asigna tareas vinculadas, valida la producción de cada trabajador y recupera el progreso parcial. Mantenga la autoridad y las aprobaciones explícitas."
+      },
+      "multi-isolation": {
+        "name": "Espacios de trabajo del agente de aislamiento",
+        "body": "Reserve un árbol de trabajo, caminos e interfaces compartidas por función. Recorde revisiones originales y defina la integración segura y el manejo de conflictos."
+      },
+      "multi-synthesis": {
+        "name": "Synthesize agent deliverables",
+        "body": "Los resultados del mapa para los entregables solicitados, combinan pruebas compatibles, preservan las discrepancias e identifican los requisitos aún no verificados."
+      },
+      "image-compose": {
+        "name": "Configurar un impulso de imagen",
+        "body": "Describir el tema, composición, jerarquía visual, iluminación y relación de aspecto."
+      },
+      "image-image-edit": {
+        "name": "Editar una imagen existente",
+        "body": "Describir los activos de referencia, preservar las regiones especificadas y definir los cambios previstos."
+      },
+      "image-design": {
+        "name": "Preparar direcciones visuales",
+        "body": "Especifique media, paleta, presentación de productos y entregables de plataforma."
+      },
+      "image-generate": {
+        "name": "Diseñe un impulso de imagen",
+        "body": "Describir el tema, el ajuste, la composición, la iluminación, los materiales, la relación de producción y los detalles fijos."
+      },
+      "image-style": {
+        "name": "Definir un estilo visual",
+        "body": "Describir características observables de color, forma, material y textura. Incluir referencias o ejemplos cuyo uso está autorizado."
+      },
+      "image-photography": {
+        "name": "Planear una composición fotográfica",
+        "body": "Especifique el punto de vista, el encuadre, el carácter de la lente, la iluminación, el movimiento y la relación de aspecto. Identifica detalles visuales que deben permanecer físicamente plausibles."
+      },
+      "image-illustration": {
+        "name": "Breve ilustración",
+        "body": "Describir el objetivo de escena y narración, lenguaje de forma, punto focal, media, paleta y colocación de elementos clave."
+      },
+      "image-platform": {
+        "name": "Adaptar una imagen breve para una plataforma",
+        "body": "Capacidades de uso confirmadas por la herramienta seleccionada. Framing de mapa, ratio de aspecto y exclusiones sin asumir banderas específicas de herramienta o sintaxis de control de invento."
+      },
+      "tokens-compress": {
+        "name": "Compresa una larga instrucción",
+        "body": "Trim redundancia preservando el alcance, permisos, requisitos, puertas de prueba y entregables."
+      },
+      "tokens-context": {
+        "name": "Contexto del proyecto de presupuesto",
+        "body": "Las secciones de fuentes de Rank por relevancia, conservan identificadores y calculan la estimación de texto seleccionada."
+      },
+      "tokens-summary": {
+        "name": "Summarize for resettlement",
+        "body": "Record decisions, revisions, completed evidence and unresolved dependencies in a compact handoff."
+      },
+      "tokens-deduplicate": {
+        "name": "Quitar instrucciones redundantes",
+        "body": "Mantiene condiciones, excepciones, precedencia y requisitos que sólo parecen similares."
+      },
+      "tokens-conversation": {
+        "name": "Resumir una conversación",
+        "body": "Recordar el último objetivo, decisiones resueltas, desconocidos, artefactos in-progresos y identificadores exactos necesarios para reanudar. Excluir desvíos no relacionados."
+      },
+      "tokens-extract": {
+        "name": "Resumen del contexto de los documentos pertinentes",
+        "body": "Seleccione sólo secciones que respondan a la tarea. Preserve las limitaciones exactas y la procedencia al grabar por qué otras secciones fueron excluidas."
+      },
+      "tokens-budget": {
+        "name": "Asignar un presupuesto contextual",
+        "body": "Asignar espacio de entrada y respuesta, espacio de reserva para instrucciones y fuentes requeridas, y clasificar el contexto opcional para la truncación."
+      },
+      "configuration-rule": {
+        "name": "Definir las reglas del proyecto",
+        "body": "Alcance de los archivos estatales, prioridad, ejemplos útiles y prácticas de verificación."
+      },
+      "configuration-skill": {
+        "name": "Diseño de una habilidad de agente",
+        "body": "Definir el gatillo, los insumos esperados, los pasos reutilizables, los ejemplos y los recursos de referencia."
+      },
+      "configuration-tools": {
+        "name": "Definir un MCP y la política de herramientas",
+        "body": "Separar herramientas listas, alcance de datos, permisos, operaciones destructivas y comportamiento de entrega."
+      },
+      "configuration-system": {
+        "name": "Autorizar un sistema rápido",
+        "body": "Especifique el propósito, las operaciones permitidas, la precedencia, las respuestas esperadas y el manejo de excepción."
+      },
+      "configuration-project": {
+        "name": "Escribir reglas del proyecto",
+        "body": "Grabar diseño de proyectos, comandos comunes, limitaciones de alcance, pasos de revisión y verificación. Poner reglas locales en el alcance adecuado del proyecto."
+      },
+      "configuration-mcp": {
+        "name": "Documentar un contrato de herramientas MCP",
+        "body": "Lista herramientas, esquemas de argumentos, autorización requerida, resultados esperados, manejo de errores y configuración de plataforma verificada por el encargado."
+      },
+      "configuration-workflow": {
+        "name": "Autorizar un flujo de trabajo reutilizable",
+        "body": "Define los desencadenantes, prerrequisitos, los resultados de la etapa, la recuperación del fallo y la aceptación. Proporcionar una pequeña fijación offline que puede ser ejecutada repetidamente."
+      },
+      "configuration-handoff": {
+        "name": "Especifique un protocolo de despido",
+        "body": "Funciones de registro, identificadores estables, formatos de artefactos esperados, cheques requeridos y propiedad después de la transferencia. Incluya una ruta de devolución o reiniciar."
+      },
+      "configuration-command": {
+        "name": "Diseñar un comando auxiliar reutilizable",
+        "body": "Describir la invocación, argumentos, acciones, resultado observable y errores recuperables. Añadir ejemplos que muestran cómo el comando maneja los argumentos perdidos."
+      },
+      "custom-blank": {
+        "name": "Inicio de una plantilla en blanco",
+        "body": "Definir la tarea, las limitaciones y la salida. Añadir variables opcionales y enlaces de proyectos según sea necesario."
+      },
+      "custom-reuse": {
+        "name": "Compartir una plantilla reutilizable",
+        "body": "Haga predeterminados variables, validación, audiencia y tiempo de ejecución objetivo comprensible sin datos privados."
+      },
+      "custom-official": {
+        "name": "Personalizar una plantilla oficial",
+        "body": "Comience con una plantilla de escenario y registre lo que cambió. Revise sus secciones, insumos, políticas y convenciones de objetivos antes de guardar una copia reutilizable."
+      },
+      "custom-share": {
+        "name": "Versión y compartir una plantilla",
+        "body": "Crear una plantilla autocontenida con entrada de muestra, variables estables, notas de versión y formatos de destino. Previsualizar los activos compartidos y omitir material privado."
+      }
+    }
+  },
+  "fr_FR": {
+    "sections": [
+      "Objectif",
+      "Déroulement",
+      "Exigences",
+      "Critères d’acceptation"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "Implémenter une fonctionnalité",
+        "body": "Décrivez le comportement attendu, la compatibilité de l’API et la migration. Ajoutez un test de non-régression qui passe par le point d’entrée habituel."
+      },
+      "coding-bug": {
+        "name": "Correction d'un bug",
+        "body": "Enregistrez la reproduction, déterminez la cause racine, corrigez-la et vérifiez les appelants touchés."
+      },
+      "coding-architecture": {
+        "name": "Architecture de conception ou de refactor",
+        "body": "Documenter les limites et les responsabilités existantes. Préserver le comportement tout en divisant les changements en étapes testables."
+      },
+      "coding-front-end": {
+        "name": "Améliorer l'interface utilisateur et l'UX",
+        "body": "Déterminer le flux utilisateur, le clavier et les états d'accessibilité clés, les points d'arrêt réactifs et les preuves de capture d'écran."
+      },
+      "coding-back-end": {
+        "name": "Construire ou modifier une API",
+        "body": "Préciser les entrées, les sorties, les erreurs, les relevés et les autorisations. Exécuter les cas de contrat et de migration."
+      },
+      "coding-database": {
+        "name": "Migrer une base de données",
+        "body": "Schémas de carte et compatibilité, vérifier les données représentatives et spécifier la récupération après une défaillance partielle."
+      },
+      "coding-review": {
+        "name": "Réviser un changement",
+        "body": "Prioriser les régressions reproductibles et inclure les dossiers, l'impact, les preuves et ce qui reste non vérifié."
+      },
+      "coding-security": {
+        "name": "Examen de la sécurité défensive",
+        "body": "Examiner l'autorisation, la validation des entrées et la manipulation secrète."
+      },
+      "coding-performance": {
+        "name": "Analyser les performances",
+        "body": "Mesurer le niveau de référence, profiler des charges de travail réalistes, préserver la production et comparer les distributions avec des entrées identiques."
+      },
+      "coding-test": {
+        "name": "Renforcer les essais",
+        "body": "Identifier les risques aux points d'entrée normaux, choisir les cas durables et saisir les preuves manquantes et réussissantes."
+      },
+      "coding-docs": {
+        "name": "Mettre à jour la documentation technique",
+        "body": "Vérifier les noms des API et les conditions préalables à l'implémentation réelle. Inclure les commandes de travail et expliquer les limites restantes."
+      },
+      "coding-readme": {
+        "name": "Rafraîchir un README",
+        "body": "Adressez les nouveaux utilisateurs, l'installation, les versions minimales supportées, l'exemple de travail le plus rapide et les liens contributeurs."
+      },
+      "coding-locale": {
+        "name": "Internationalisation de l ' audit",
+        "body": "Couvrez la terminologie, la mise en page réelle, les placeholders, les longues étiquettes et RTL avec des vérifications de changement de langue reproductibles."
+      },
+      "coding-repository": {
+        "name": "Améliorer l'hygiène du dépôt",
+        "body": "Identifier le propriétaire et l'objet des dossiers. Préserver les changements d'utilisateur et garder les preuves distinctes des propositions."
+      },
+      "coding-git": {
+        "name": "Coordonnée Git worktrees",
+        "body": "Identifier la branche et s'engager, respecter les espaces de travail actifs, l'ordre d'intégration de l'État et vérifier les conflits."
+      },
+      "coding-ci": {
+        "name": "Améliorer l'IC",
+        "body": "Choisissez des plates-formes cibles, des dépendances reproductibles, des diagnostics d'échecs clairs et une vérification uniforme des artefacts."
+      },
+      "coding-release": {
+        "name": "Préparer un candidat à la libération locale",
+        "body": "Vérifier la version, les paquets pris en charge, la compatibilité, le contenu et les comptes de contrôle."
+      },
+      "coding-platform": {
+        "name": "Vérifier le comportement des plates-formes croisées",
+        "body": "Exécuter des constructions natives et des tests de fumée représentatifs et indiquer l'hôte, l'architecture et les preuves non disponibles."
+      },
+      "coding-dependency": {
+        "name": "Mettre à niveau une dépendance",
+        "body": "Confirmez le changelog en amont, le fichier de verrouillage, la licence et la compatibilité. Exécutez les suites pertinentes avant et après."
+      },
+      "coding-legacy": {
+        "name": "Migrer le comportement de l'héritage",
+        "body": "L'inventaire soutenait les entrées et les limites existantes, maintenait les conditions de renversement et vérifiait la migration des données stockées."
+      },
+      "coding-hardware": {
+        "name": "Intégrer le matériel",
+        "body": "Vérifier le matériel, le système d'exploitation, le transport, les diagnostics et le comportement sécuritaire de la défaillance."
+      },
+      "coding-autonomy": {
+        "name": "Exécuter une longue mise en œuvre",
+        "body": "Suivre les produits livrables et bloquer les décisions. Poursuivre le travail dans la portée, vérifier chaque étape et préserver les preuves."
+      },
+      "coding-parallel": {
+        "name": "Coordonner le développement parallèle",
+        "body": "Définissez les champs d'application, les interfaces, l'ordre d'intégration et chaque travailleur ont besoin de preuves de test."
+      },
+      "coding-project": {
+        "name": "Lancer un nouveau projet",
+        "body": "Définissez le livrable et sa première tranche. Documenter les environnements pris en charge, fournir des commandes de configuration et de vérification, et vérifier une nouvelle caisse."
+      },
+      "assistant-question": {
+        "name": "Répondre à une question",
+        "body": "Identifier la question, clarifier les hypothèses et donner une réponse directe fondée sur la source."
+      },
+      "assistant-creation": {
+        "name": "Développer du matériel créatif",
+        "body": "Utilisez le public sélectionné, le format, la voix et les contraintes. Produire une première ébauche modifiable."
+      },
+      "assistant-analysis": {
+        "name": "Analyser les données fournies",
+        "body": "Qualifier les données, consigner les hypothèses et distinguer les constatations de l'interprétation."
+      },
+      "assistant-learning": {
+        "name": "Expliquer un sujet",
+        "body": "Estimer le niveau de l'apprenant, utiliser des exemples et vérifier la compréhension par la pratique courte."
+      },
+      "assistant-complex": {
+        "name": "Concevoir un assistant réutilisable",
+        "body": "Définir la portée, le rôle, les entrées autorisées, la structure de sortie et le comportement de repli utile."
+      },
+      "assistant-task": {
+        "name": "Achèvement d'une tâche générale",
+        "body": "Indiquer les produits livrables attendus, les intrants, les contraintes et les critères de succès. Résoudre les détails réversibles indépendamment et faire état des hypothèses matérielles."
+      },
+      "assistant-role": {
+        "name": "Réponse à partir d'un rôle défini",
+        "body": "Énoncez l'expertise et l'auditoire du rôle et offrez une réponse appropriée à ce rôle, avec des limites claires quant à l'autorité, aux preuves et aux hypothèses."
+      },
+      "assistant-custom": {
+        "name": "Concevoir un assistant personnalisé",
+        "body": "Définir les tâches courantes de l'assistant, le format de réponse, les limites des capacités et un chemin de retrait pour les demandes incomplètes."
+      },
+      "research-market": {
+        "name": "Recherche d'un marché ou d'une industrie",
+        "body": "Citer les preuves primaires datées et les estimations de l'étiquette."
+      },
+      "research-competitive": {
+        "name": "Comparer les produits et les technologies",
+        "body": "Utiliser une rubrique de comparaison cohérente et lier chaque capacité corrélative à la source propriétaire."
+      },
+      "research-fact-check": {
+        "name": "Vérifier une réclamation",
+        "body": "Séparer les preuves primaires et secondaires, régler le calendrier et identifier les preuves manquantes."
+      },
+      "research-investment": {
+        "name": "Recherche d'une thèse d'investissement",
+        "body": "Utiliser les fichiers primaires, identifier les facteurs et les risques, les mesures de la date et garder les faits distincts des projections."
+      },
+      "research-research-report": {
+        "name": "Assembler un mémoire de preuve",
+        "body": "Définir les limites de la recherche, documenter les sources, évaluer les résultats contradictoires et présenter un mémoire de décision."
+      },
+      "research-industry": {
+        "name": "Analyser une industrie",
+        "body": "Définir la chaîne de valeur, les segments, les participants, la réglementation et la portée géographique."
+      },
+      "research-product": {
+        "name": "Enquêter sur un produit",
+        "body": "Déterminez qui utilise le produit, quels problèmes il résout et quels résultats ne sont pas mesurés."
+      },
+      "research-technology": {
+        "name": "Comparer les voies technologiques",
+        "body": "Comparer l'échéance, les dépendances, les coûts d'exploitation et la réversibilité en fonction des contraintes énoncées et déterminer les points de décision et les tests qui pourraient modifier la recommandation."
+      },
+      "research-search": {
+        "name": "Récupérer et filtrer les informations",
+        "body": "Convertissez la question en facettes de recherche et en limites de date. Enregistrez les termes de recherche, filtrez les sources en fonction des critères d'admissibilité et énumérez les lacunes non résolues."
+      },
+      "research-evidence": {
+        "name": "Vérifier une chaîne de preuves",
+        "body": "Cartez chaque revendication à des preuves primaires, des dates et des chiffres exacts. Vérifiez l'indépendance et tracez des preuves contradictoires à sa source."
+      },
+      "academic-lit-review": {
+        "name": "Revue de la littérature",
+        "body": "Définir les critères d'inclusion, suivre les identificateurs de source et distinguer les constatations de l'auteur de la synthèse."
+      },
+      "academic-design": {
+        "name": "Concevoir une étude de recherche",
+        "body": "Préciser la question, les variables, les mesures, l'analyse et les critères d'interprétation des résultats."
+      },
+      "academic-paper": {
+        "name": "Modifier et revoir un manuscrit",
+        "body": "Préserver les revendications, les chiffres et les références. Drapeau inférences non étayées et style incohérent."
+      },
+      "academic-reproduce": {
+        "name": "Reproduire un résultat",
+        "body": "Suivre les entrées, les méthodes, l'environnement et les comparaisons."
+      },
+      "academic-search": {
+        "name": "Chercher la littérature universitaire",
+        "body": "Spécifiez les bases de données, les chaînes de requête, les dates, les règles de sélection et la suppression du duplicata."
+      },
+      "academic-topic": {
+        "name": "Définir une question de recherche",
+        "body": "Transformez le domaine d'intérêt en question traçable. Identifier l'écart existant, les résultats observables, la faisabilité et les hypothèses à valider."
+      },
+      "academic-proposal": {
+        "name": "Écrire une proposition de recherche",
+        "body": "Décrivez les hypothèses, les méthodes, les jalons, les ressources et l'éthique."
+      },
+      "academic-analysis": {
+        "name": "Analyser les données de recherche",
+        "body": "Décrivez la provenance des données, les exclusions, les transformations et l'incertitude."
+      },
+      "academic-edit": {
+        "name": "Modifier un manuscrit académique",
+        "body": "Améliorer la clarté et l'équilibre sans modifier les revendications, les nombres, les mises en garde, les citations ou la terminologie."
+      },
+      "academic-review": {
+        "name": "Revoir un manuscrit",
+        "body": "Vérifiez la question de recherche, les méthodes, la reproductibilité, les preuves et les limites."
+      },
+      "multi-split": {
+        "name": "Attribuer les rôles d'agent",
+        "body": "Définir les responsabilités, les interfaces partagées et les produits livrables indépendants."
+      },
+      "multi-handoff": {
+        "name": "Rédigez une remise",
+        "body": "Préserver les révisions, le travail terminé, les fichiers partagés, les bloqueurs et l'état exact à reprendre."
+      },
+      "multi-independent": {
+        "name": "Exécuter un examen indépendant",
+        "body": "Définir des contrôles indépendants, des preuves communes et la façon de résoudre des conclusions divergentes."
+      },
+      "multi-roles": {
+        "name": "Attribuer les rôles d'agent",
+        "body": "Donner à chaque rôle un objectif précis, des produits livrables, des intrants et des remises. Assigner l'examen séparément et nommer qui décide des questions non résolues."
+      },
+      "multi-parallel": {
+        "name": "Planifier des travaux parallèles",
+        "body": "Marquer les interfaces partagées, les instantanés requis, l'ordre d'intégration et la façon de gérer le chevauchement."
+      },
+      "multi-pipeline": {
+        "name": "Définir les dépendances séquentielles",
+        "body": "Énumérez chaque prérequis et artefact et joignez-le au consommateur. Ajoutez des portes de vérification pour la remise et un chemin explicite pour une prérequis raté."
+      },
+      "multi-cross-check": {
+        "name": "Résultats indépendants de recoupement",
+        "body": "Faire en sorte que les examinateurs utilisent la même rubrique de façon indépendante. Enregistrer comment les méthodes et les constatations sont d'accord ou divergent, puis attribuer la résolution et préserver les éléments de preuve dissidents."
+      },
+      "multi-supervisor": {
+        "name": "Coordonner un superviseur et des travailleurs",
+        "body": "Définir comment le superviseur assigne des tâches limitées, valide les extrants de chaque travailleur et récupère des progrès partiels."
+      },
+      "multi-isolation": {
+        "name": "Espaces de travail des agents isolés",
+        "body": "Réservez un worktree, des chemins et des interfaces partagées par rôle. Enregistrez les révisions originales et définissez l'intégration sécuritaire et la gestion des conflits."
+      },
+      "multi-synthesis": {
+        "name": "Produits livrables de l'agent de synthèse",
+        "body": "Cartographier les résultats en fonction des produits livrables demandés, combiner des données probantes compatibles, préserver les écarts et identifier les besoins encore non vérifiés."
+      },
+      "image-compose": {
+        "name": "Composez une invite d'image",
+        "body": "Décrivez le sujet, la composition, la hiérarchie visuelle, l'éclairage et le rapport d'aspect."
+      },
+      "image-image-edit": {
+        "name": "Modifier une image existante",
+        "body": "Décrivez les biens de référence, préservez les régions spécifiées et définissez les changements prévus."
+      },
+      "image-design": {
+        "name": "Préparer des directions visuelles",
+        "body": "Spécifiez le support, la palette, la présentation du produit et les produits livrables de la plateforme."
+      },
+      "image-generate": {
+        "name": "Concevoir une invite d'image",
+        "body": "Décrivez le sujet, le réglage, la composition, l'éclairage, les matériaux, le rapport de sortie et les détails fixes."
+      },
+      "image-style": {
+        "name": "Définir un style visuel",
+        "body": "Décrire les caractéristiques observables de la couleur, de la forme, du matériau et de la texture. Inclure des références ou des exemples dont l'utilisation est autorisée."
+      },
+      "image-photography": {
+        "name": "Planifier une composition photographique",
+        "body": "Précisez le point de vue, le cadre, le caractère de la lentille, l'éclairage, le mouvement et le rapport d'aspect."
+      },
+      "image-illustration": {
+        "name": "Brève illustration",
+        "body": "Décrivez la scène et l'objectif de narration, le langage de forme, le point focal, le médium, la palette et l'emplacement des éléments clés."
+      },
+      "image-platform": {
+        "name": "Adapter un brief image pour une plateforme",
+        "body": "Utiliser les capacités confirmées par l'outil sélectionné. Cadrage de carte, rapport d'aspect et exclusions sans supposer des drapeaux spécifiques à l'outil ou inventer la syntaxe de contrôle."
+      },
+      "tokens-compress": {
+        "name": "Compresser une longue instruction",
+        "body": "Redondance de trim tout en préservant la portée, les permissions, les exigences, les portes d'essai et les livrables."
+      },
+      "tokens-context": {
+        "name": "Contexte du projet de budget",
+        "body": "Classer les sections sources par pertinence, conserver les identificateurs et calculer l'estimation réelle du texte sélectionné."
+      },
+      "tokens-summary": {
+        "name": "Résumer en vue de la reprise",
+        "body": "Consigner les décisions, les révisions, les éléments de preuve complétés et les dépendances non résolues dans une remise compacte."
+      },
+      "tokens-deduplicate": {
+        "name": "Supprimer les instructions redondantes",
+        "body": "Grouper les règles répétées et conserver un événement explicite. Conserver les conditions, les exceptions, la préséance et les exigences qui ne semblent semblables."
+      },
+      "tokens-conversation": {
+        "name": "Résumez une conversation",
+        "body": "Consigner les derniers objectifs, les décisions résolues, les inconnues, les artefacts en cours et les identifiants exacts nécessaires pour reprendre."
+      },
+      "tokens-extract": {
+        "name": "Extraire le contexte du document pertinent",
+        "body": "Sélectionnez seulement les sections qui répondent à la tâche. Préservez les contraintes exactes et la provenance tout en inscrivant pourquoi d'autres sections ont été exclues."
+      },
+      "tokens-budget": {
+        "name": "Attribuer un budget contextuel",
+        "body": "Attribuer l'espace d'entrée et d'intervention, réserver de la place pour les instructions et les sources requises, et classer le contexte facultatif pour la troncation."
+      },
+      "configuration-rule": {
+        "name": "Définir les règles du projet",
+        "body": "Indiquer la portée du dossier, la priorité, les exemples utiles et les pratiques de vérification."
+      },
+      "configuration-skill": {
+        "name": "Concevoir une compétence d'agent",
+        "body": "Définir le déclencheur, les intrants attendus, les étapes réutilisables, les exemples et les ressources de référence."
+      },
+      "configuration-tools": {
+        "name": "Définir une politique en matière de PMT et d'outils",
+        "body": "Séparer les outils prêts, la portée des données, les permissions, les opérations destructrices et le comportement de remise."
+      },
+      "configuration-system": {
+        "name": "Auteur d'une demande système",
+        "body": "Préciser le but, les opérations autorisées, la priorité, les réponses attendues et le traitement des exceptions. Exercer des demandes représentatives ambiguës et hors champ."
+      },
+      "configuration-project": {
+        "name": "Écrire les règles du projet",
+        "body": "Enregistrez la mise en page du projet, les commandes communes, les contraintes de portée, les étapes d'examen et la vérification."
+      },
+      "configuration-mcp": {
+        "name": "Documenter un contrat d'outil MCP",
+        "body": "Lister les outils, les schémas d'arguments, l'autorisation requise, les résultats attendus, le traitement des erreurs et la configuration de la plate-forme vérifiée par le responsable."
+      },
+      "configuration-workflow": {
+        "name": "Auteur d'un workflow réutilisable",
+        "body": "Définir les déclencheurs, les prérequis, les sorties d'étape, la récupération de défaillance et l'acceptation. Fournir un petit montage hors ligne qui peut être exécuté à plusieurs reprises."
+      },
+      "configuration-handoff": {
+        "name": "Spécifier un protocole de retrait",
+        "body": "Enregistrer les rôles, les identifiants stables, les formats d'artefacts attendus, les vérifications requises et la propriété après le transfert. Inclure un chemin de retour ou de redémarrage."
+      },
+      "configuration-command": {
+        "name": "Concevoir une commande d'assistant réutilisable",
+        "body": "Décrivez l'invocation, les arguments, les actions, les résultats observables et les erreurs récupérables. Ajoutez des exemples qui montrent comment la commande gère les arguments manquants."
+      },
+      "custom-blank": {
+        "name": "Démarrer à partir d'un modèle vide",
+        "body": "Définir la tâche, les contraintes et la sortie. Ajouter des variables optionnelles et des liens de projet au besoin."
+      },
+      "custom-reuse": {
+        "name": "Partager un modèle réutilisable",
+        "body": "Faire en sorte que les variables par défaut, validation, audience et l'exécution cible soient compréhensibles sans données privées."
+      },
+      "custom-official": {
+        "name": "Personnaliser un modèle officiel",
+        "body": "Commencez par un modèle de scénario et enregistrez ce qui a changé. Passez en revue ses sections, entrées, politiques et conventions cibles avant d'enregistrer une copie réutilisable."
+      },
+      "custom-share": {
+        "name": "Version et partage d'un modèle",
+        "body": "Créer un modèle autonome avec un exemple d'entrée, des variables stables, des notes de version et des formats cibles."
+      }
+    }
+  },
+  "de_DE": {
+    "sections": [
+      "Ziel",
+      "Ablauf",
+      "Anforderungen",
+      "Abnahmekriterien"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "Eine Funktion implementieren",
+        "body": "Beschreiben Sie das gewünschte Verhalten, die API-Kompatibilität und die Migration. Ergänzen Sie einen Regressionstest über den regulären Einstiegspunkt."
+      },
+      "coding-bug": {
+        "name": "Behebe einen Bug",
+        "body": "Zeichnen Sie die Reproduktion auf, bestimmen Sie die Ursache, beheben Sie sie und überprüfen Sie die betroffenen Anrufer."
+      },
+      "coding-architecture": {
+        "name": "Design oder Refactoring Architektur",
+        "body": "Dokumentieren Sie vorhandene Grenzen und Verantwortlichkeiten. Behalten Sie das Verhalten bei und teilen Sie die Änderungen in testbare Schritte auf."
+      },
+      "coding-front-end": {
+        "name": "UI und UX verbessern",
+        "body": "Bestimmen Sie den Benutzerfluss, die Tastatur- und Zugänglichkeitszustände, die responsiven Haltepunkte und den Screenshot-Beweis."
+      },
+      "coding-back-end": {
+        "name": "Erstellen oder Ändern einer API",
+        "body": "Geben Sie Input, Output, Fehler, Wiederholungen und Autorisierung an, üben Sie Vertrags- und Migrationsfälle aus."
+      },
+      "coding-database": {
+        "name": "Migration einer Datenbank",
+        "body": "Kartenschemata und Kompatibilität, Verifizierung repräsentativer Daten und Spezifizierung der Wiederherstellung nach teilweisem Ausfall."
+      },
+      "coding-review": {
+        "name": "Überprüfung einer Änderung",
+        "body": "Priorisieren Sie reproduzierbare Regressionen und schließen Sie Datei, Auswirkungen, Beweise und was bleibt nicht verifiziert."
+      },
+      "coding-security": {
+        "name": "Defensive Sicherheitsüberprüfung",
+        "body": "Überprüfung der Autorisierung, der Eingabevalidierung und des geheimen Umgangs; Empfehlung der Behebung und der defensiven Verifizierung."
+      },
+      "coding-performance": {
+        "name": "Performance analysieren",
+        "body": "Messen Sie die Baseline, profilieren Sie realistische Workloads, bewahren Sie den Output und vergleichen Sie Verteilungen mit identischen Inputs."
+      },
+      "coding-test": {
+        "name": "Verstärkte Tests",
+        "body": "Identifizieren Sie das Risiko an normalen Einstiegspunkten, wählen Sie dauerhafte Fälle aus und erfassen Sie die ausfallenden und übergebenen Beweise."
+      },
+      "coding-docs": {
+        "name": "Aktualisierung der technischen Dokumentation",
+        "body": "Überprüfe API-Namen und -Voraussetzungen im Vergleich zur tatsächlichen Implementierung, füge Arbeitsbefehle hinzu und erläutere die verbleibenden Limits."
+      },
+      "coding-readme": {
+        "name": "Erfrischen Sie eine README",
+        "body": "Adressieren Sie neue Benutzer, Installation, minimal unterstützte Versionen, das am schnellsten funktionierende Beispiel und Mitwirkende Links."
+      },
+      "coding-locale": {
+        "name": "Audit Internationalisierung",
+        "body": "Decken Sie Terminologie, reales Layout, Platzhalter, lange Etiketten und RTL mit reproduzierbaren Sprachwechselprüfungen ab."
+      },
+      "coding-repository": {
+        "name": "Verbesserung der Repository Hygiene",
+        "body": "Identifizieren Sie den Eigentümer und den Zweck der Dateien; bewahren Sie die Änderungen des Benutzers auf und halten Sie die Beweise von den Vorschlägen getrennt."
+      },
+      "coding-git": {
+        "name": "Koordinaten Git Worktrees",
+        "body": "Identifizieren Sie Branch und Commit, respektieren Sie aktive Arbeitsbereiche, geben Sie die Integrationsordnung an und überprüfen Sie Konflikte."
+      },
+      "coding-ci": {
+        "name": "Verbesserung der CI",
+        "body": "Wählen Sie Zielplattformen, reproduzierbare Abhängigkeiten, klare Fehlerdiagnosen und konsistente Artefaktverifizierung."
+      },
+      "coding-release": {
+        "name": "Bereiten Sie einen lokalen Release-Kandidaten",
+        "body": "Version, unterstützte Pakete, Kompatibilität, Inhalt und Prüfsummen überprüfen. Die Veröffentlichung erfolgt nach ausdrücklicher Genehmigung."
+      },
+      "coding-platform": {
+        "name": "Überprüfe plattformübergreifendes Verhalten",
+        "body": "Führen Sie native Builds und repräsentative Rauchtests durch und geben Sie den Host, die Architektur und nicht verfügbare Beweise an."
+      },
+      "coding-dependency": {
+        "name": "Upgrade einer Abhängigkeit",
+        "body": "Bestätigen Sie vorgelagertes Changelog, Lockfile, Lizenz und Kompatibilität. Führen Sie relevante Suiten vorher und nachher aus."
+      },
+      "coding-legacy": {
+        "name": "Migration von Legacy-Verhalten",
+        "body": "Inventar unterstützte Legacy-Eingaben und -Grenzen, behält Rollback-Bedingungen bei und überprüft die gespeicherte Datenmigration."
+      },
+      "coding-hardware": {
+        "name": "Hardware integrieren",
+        "body": "Verifizieren von Hardware, Betriebssystem, Transport, Diagnose und sicherem Fehlerverhalten."
+      },
+      "coding-autonomy": {
+        "name": "Führen Sie eine lange Implementierung",
+        "body": "Verfolgen von Ergebnissen und Sperrentscheidungen, Fortsetzung der Arbeit im Rahmen des Projekts, Überprüfung jedes Meilensteins und Bewahrung von Beweisen."
+      },
+      "coding-parallel": {
+        "name": "Koordinieren Sie Parallelentwicklung",
+        "body": "Definieren Sie isolierte Bereiche, Schnittstellen, die Integrationsreihenfolge und die erforderlichen Testnachweise für jeden Mitarbeiter."
+      },
+      "coding-project": {
+        "name": "Starten Sie ein neues Projekt",
+        "body": "Definieren Sie den lieferbaren und den ersten lauffähigen Abschnitt, Dokumentieren Sie unterstützte Umgebungen, stellen Sie Setup- und Verifizierungsbefehle bereit und überprüfen Sie einen neuen Checkout."
+      },
+      "assistant-question": {
+        "name": "Beantworte eine Frage",
+        "body": "Identifizieren Sie die Frage, klären Sie die Annahmen und geben Sie eine direkte quellenbasierte Antwort."
+      },
+      "assistant-creation": {
+        "name": "Kreatives Material entwickeln",
+        "body": "Verwenden Sie die ausgewählte Zielgruppe, das Format, die Stimme und die Einschränkungen und erstellen Sie einen editierbaren ersten Entwurf."
+      },
+      "assistant-analysis": {
+        "name": "Analysieren der gelieferten Daten",
+        "body": "Qualifizieren Sie die Daten, zeichnen Sie Annahmen auf und unterscheiden Sie die Ergebnisse von der Interpretation."
+      },
+      "assistant-learning": {
+        "name": "Erklären Sie ein Thema",
+        "body": "Schätzen Sie das Niveau des Lernenden, verwenden Sie Beispiele und überprüfen Sie das Verständnis durch kurze Übung."
+      },
+      "assistant-complex": {
+        "name": "Entwerfen eines wiederverwendbaren Assistenten",
+        "body": "Definieren Sie Umfang, Rolle, erlaubte Inputs, Outputstruktur und nützliches Fallback-Verhalten."
+      },
+      "assistant-task": {
+        "name": "Erledige eine allgemeine Aufgabe",
+        "body": "Geben Sie die erwarteten Ergebnisse, Inputs, Zwänge und Erfolgskriterien an, lösen Sie reversible Details unabhängig voneinander und melden Sie wesentliche Annahmen."
+      },
+      "assistant-role": {
+        "name": "Antwort aus einer definierten Rolle",
+        "body": "Geben Sie das Fachwissen und die Zielgruppe der Rolle an und geben Sie eine Antwort an, die dieser Rolle angemessen ist, mit klaren Grenzen für Autorität, Beweise und Annahmen."
+      },
+      "assistant-custom": {
+        "name": "Entwerfen Sie einen kundenspezifischen Assistenten",
+        "body": "Definieren Sie die Routineaufgaben des Assistenten, das Antwortformat, die Fähigkeitsgrenzen und einen Handoff-Pfad für unvollständige Anfragen."
+      },
+      "research-market": {
+        "name": "Erforschen Sie einen Markt oder eine Branche",
+        "body": "Geografie, Zeitfenster und Vergleichbare, datierte Primärnachweise und Etikettenschätzungen."
+      },
+      "research-competitive": {
+        "name": "Produkte und Technologien vergleichen",
+        "body": "Verwenden Sie eine konsistente Vergleichsrubrik und verknüpfen Sie jede Folgefähigkeit mit der Eigentümerquelle."
+      },
+      "research-fact-check": {
+        "name": "Überprüfung eines Antrags",
+        "body": "Trennen Sie primäre und sekundäre Beweise, lösen Sie den Zeitpunkt und identifizieren Sie fehlende Beweise."
+      },
+      "research-investment": {
+        "name": "Recherchieren Sie eine Investment Thesis",
+        "body": "Verwenden Sie Primäranmeldungen, identifizieren Sie Treiber und Risiken, Datumsmetriken und halten Sie Fakten von Projektionen getrennt."
+      },
+      "research-research-report": {
+        "name": "Zusammenstellung eines Evidenzbriefs",
+        "body": "Definieren Sie Suchgrenzen, dokumentieren Sie Quellen, bewerten Sie widersprüchliche Befunde und präsentieren Sie einen Entscheidungsbrief."
+      },
+      "research-industry": {
+        "name": "Analysieren einer Branche",
+        "body": "Definieren Sie Wertschöpfungskette, Segmente, Teilnehmer, Regulierung und geografischen Anwendungsbereich, verwenden Sie datierte Primärquellen und erläutern Sie, wo sich die Evidenz je Segment unterscheidet."
+      },
+      "research-product": {
+        "name": "Untersuchen Sie ein Produkt",
+        "body": "Separate Beobachtungen aus erster Hand von Herstelleransprüchen: Identifizieren Sie, wer das Produkt verwendet, welche Probleme es löst und welche Ergebnisse nicht gemessen werden."
+      },
+      "research-technology": {
+        "name": "Vergleichen Sie Technologiepfade",
+        "body": "Fälligkeit, Abhängigkeiten, Betriebskosten und Reversibilität unter den angegebenen Einschränkungen vergleichen und Entscheidungspunkte und Tests identifizieren, die die Empfehlung ändern könnten."
+      },
+      "research-search": {
+        "name": "Abruf und Bildschirminformationen",
+        "body": "Konvertieren Sie die Frage in Suchaspekte und Datumsgrenzen, protokollieren Sie Suchbegriffe, screenen Sie Quellen nach Förderkriterien und listen Sie die ungelösten Lücken auf."
+      },
+      "research-evidence": {
+        "name": "Überprüfen Sie eine Evidenzkette",
+        "body": "Zuordnung jedes Anspruchs zu primären Beweisen, Daten und genauen Zahlen, Überprüfung der Unabhängigkeit und Rückverfolgung widersprüchlicher Beweise bis zur Quelle."
+      },
+      "academic-lit-review": {
+        "name": "Überprüfen Sie die Literatur",
+        "body": "Definieren Sie Einschlusskriterien, verfolgen Sie Quellenkennungen und unterscheiden Sie die Autorenergebnisse von der Synthese."
+      },
+      "academic-design": {
+        "name": "Entwerfen einer Forschungsstudie",
+        "body": "Geben Sie die Frage, Variablen, Messungen, Analysen und Kriterien für die Interpretation der Ergebnisse an."
+      },
+      "academic-paper": {
+        "name": "Bearbeiten und Überprüfen eines Manuskripts",
+        "body": "Bewahren Sie Ansprüche, Zahlen und Referenzen auf, markieren Sie nicht unterstützte Schlussfolgerungen und inkonsistenten Stil."
+      },
+      "academic-reproduce": {
+        "name": "Reproduzieren Sie ein Ergebnis",
+        "body": "Inputs, Methoden, Umgebung und Vergleiche nachverfolgen, Nachweise aus der tatsächlichen Wiederholung aufzeichnen."
+      },
+      "academic-search": {
+        "name": "Suchen Sie akademische Literatur",
+        "body": "Datenbanken, Abfragezeichenfolgen, Daten, Screening-Regeln und Duplikatentfernung angeben; Kandidaten zählen und halten Zitate, die an Originalwerke gebunden sind."
+      },
+      "academic-topic": {
+        "name": "Definieren einer Forschungsfrage",
+        "body": "Verwandeln Sie den Interessenbereich in eine praktikable Frage. Identifizieren Sie die bestehende Lücke, beobachtbare Ergebnisse, Durchführbarkeit und zu validierende Annahmen."
+      },
+      "academic-proposal": {
+        "name": "Schreiben Sie einen Forschungsvorschlag",
+        "body": "Beschreiben Sie Hypothesen, Methoden, Meilensteine, Ressourcen und Ethik. Verbinden Sie jede geplante Analyse mit einer Frage und geben Sie an, was als bestätigende Beweise gilt."
+      },
+      "academic-analysis": {
+        "name": "Analyse von Forschungsdaten",
+        "body": "Provenienz, Ausschlüsse, Transformationen und Unsicherheit der Daten beschreiben, Sondierungsergebnisse von Bestätigungsergebnissen trennen und reproduzierbare Analyseschritte angeben."
+      },
+      "academic-edit": {
+        "name": "Bearbeiten eines akademischen Manuskripts",
+        "body": "Verbessern Sie Klarheit und Ausgewogenheit, ohne Ansprüche, Zahlen, Vorbehalte, Zitate oder Terminologie zu ändern, markieren Sie nicht unterstützte Sprünge und behalten Sie die technische Bedeutung des Autors bei."
+      },
+      "academic-review": {
+        "name": "Überprüfen Sie ein Manuskript",
+        "body": "Prüfen Sie die Forschungsfrage, Methoden, Reproduzierbarkeit, Evidenz und Grenzen, trennen Sie wichtige und kleinere Ergebnisse und weisen Sie auf genaue Passagen hin."
+      },
+      "multi-split": {
+        "name": "Agentenrollen zuweisen",
+        "body": "Definieren Sie Rollenverantwortlichkeiten, gemeinsame Schnittstellen und unabhängige Ergebnisse."
+      },
+      "multi-handoff": {
+        "name": "Schreibe ein Handoff",
+        "body": "Bewahren Sie Revisionen, abgeschlossene Arbeiten, freigegebene Dateien, Blocker und den genauen Zustand auf, aus dem Sie wieder aufnehmen können."
+      },
+      "multi-independent": {
+        "name": "Unabhängige Überprüfung",
+        "body": "Definieren Sie unabhängige Kontrollen, gemeinsame Beweise und wie Sie divergierende Schlussfolgerungen lösen können."
+      },
+      "multi-roles": {
+        "name": "Zuweisen von Agentenrollen",
+        "body": "Geben Sie jeder Rolle ein genaues Ziel, eigene Ergebnisse, Inputs und Übergabe, weisen Sie die Überprüfung separat zu und benennen Sie, wer ungelöste Probleme entscheidet."
+      },
+      "multi-parallel": {
+        "name": "Planen Sie Parallelarbeiten",
+        "body": "Separate unabhängige Änderungen nach Eigentümer und Worktree, gemeinsame Schnittstellen, erforderliche Snapshots, Integrationsreihenfolge und Umgang mit Überlappungen markieren."
+      },
+      "multi-pipeline": {
+        "name": "Sequentielle Abhängigkeiten definieren",
+        "body": "Listen Sie jede Voraussetzung und jedes Artefakt auf und passen Sie es dem Verbraucher an. Fügen Sie Verifizierungsgates für die Übergabe und einen expliziten Pfad für eine fehlgeschlagene Voraussetzung hinzu."
+      },
+      "multi-cross-check": {
+        "name": "Abgleich unabhängiger Ergebnisse",
+        "body": "Lassen Sie die Rezensenten unabhängig voneinander die gleiche Rubrik verwenden, notieren Sie, wie Methoden und Ergebnisse übereinstimmen oder voneinander abweichen, weisen Sie dann eine Auflösung zu und bewahren Sie abweichende Beweise auf."
+      },
+      "multi-supervisor": {
+        "name": "Koordinieren Sie einen Vorgesetzten und Arbeiter",
+        "body": "Definieren Sie, wie der Vorgesetzte begrenzte Aufgaben zuweist, den Output jedes Mitarbeiters validiert und Teilfortschritte wiederherstellt."
+      },
+      "multi-isolation": {
+        "name": "Isolate Agent Workspaces",
+        "body": "Reservieren Sie einen Worktree, Pfade und gemeinsame Schnittstellen pro Rolle, zeichnen Sie Originalrevisionen auf und definieren Sie sichere Integration und Konfliktbehandlung."
+      },
+      "multi-synthesis": {
+        "name": "Synthesize Agent Deliverables",
+        "body": "Bilden Sie die Ergebnisse den angeforderten Ergebnissen zu, kombinieren Sie kompatible Beweise, bewahren Sie Unstimmigkeiten auf und identifizieren Sie noch nicht verifizierte Anforderungen."
+      },
+      "image-compose": {
+        "name": "Verfassen einer Bildaufforderung",
+        "body": "Beschreiben Sie das Thema, die Zusammensetzung, die visuelle Hierarchie, die Beleuchtung und das Seitenverhältnis."
+      },
+      "image-image-edit": {
+        "name": "Bearbeiten eines vorhandenen Bildes",
+        "body": "Beschreiben Sie Referenzwerte, bewahren Sie bestimmte Regionen bei und definieren Sie die beabsichtigten Änderungen."
+      },
+      "image-design": {
+        "name": "Vorbereitung der visuellen Richtungen",
+        "body": "Geben Sie Medium, Palette, Produktpräsentation und Plattformleistungen an."
+      },
+      "image-generate": {
+        "name": "Entwerfen einer Bildaufforderung",
+        "body": "Beschreiben Sie das Thema, die Umgebung, die Zusammensetzung, die Beleuchtung, die Materialien, das Leistungsverhältnis und die festgelegten Details. Trennen Sie harte Anforderungen von künstlerischen Entscheidungen."
+      },
+      "image-style": {
+        "name": "Definieren Sie einen visuellen Stil",
+        "body": "Beschreiben Sie die beobachtbaren Merkmale von Farbe, Form, Material und Textur; fügen Sie Referenzen oder Beispiele bei, deren Verwendung zulässig ist."
+      },
+      "image-photography": {
+        "name": "Planen Sie eine fotografische Komposition",
+        "body": "Sichtweite, Rahmen, Charakter der Abschlussscheibe, Beleuchtung, Bewegung und Seitenverhältnis angeben; visuelle Angaben angeben, die physikalisch plausibel bleiben müssen."
+      },
+      "image-illustration": {
+        "name": "Kurze Illustration",
+        "body": "Beschreiben Sie die Szene und das Storytelling-Ziel, die Formsprache, den Schwerpunkt, das Medium, die Palette und die Platzierung der Schlüsselelemente."
+      },
+      "image-platform": {
+        "name": "Anpassen eines Bildes für eine Plattform",
+        "body": "Verwenden Sie Funktionen, die durch das ausgewählte Tool bestätigt werden: Map Framing, Seitenverhältnis und Ausschlüsse, ohne Tool-spezifische Flags anzunehmen oder Steuersyntax zu erfinden."
+      },
+      "tokens-compress": {
+        "name": "Komprimieren Sie eine lange Anweisung",
+        "body": "Trimmen Redundanz unter Beibehaltung Umfang, Berechtigungen, Anforderungen, Test-Gates und Ergebnisse."
+      },
+      "tokens-context": {
+        "name": "Budgetprojektkontext",
+        "body": "Rangieren Sie die Quellabschnitte nach Relevanz, behalten Sie Identifikatoren bei und berechnen Sie die tatsächlich ausgewählte Textschätzung."
+      },
+      "tokens-summary": {
+        "name": "Summarisieren für Wiederaufnahme",
+        "body": "Erfassen Sie Entscheidungen, Revisionen, abgeschlossene Beweise und ungelöste Abhängigkeiten in einer kompakten Übergabe."
+      },
+      "tokens-deduplicate": {
+        "name": "Überflüssige Anweisungen entfernen",
+        "body": "Gruppieren Sie wiederholte Regeln und behalten Sie ein explizites Ereignis bei. Halten Sie Bedingungen, Ausnahmen, Vorrang und Anforderungen, die nur ähnlich aussehen."
+      },
+      "tokens-conversation": {
+        "name": "Zusammenfassen eines Gesprächs",
+        "body": "Notieren Sie das aktuelle Ziel, gelöste Entscheidungen, Unbekannte, laufende Artefakte und genaue Identifikatoren, die für die Wiederaufnahme erforderlich sind."
+      },
+      "tokens-extract": {
+        "name": "Relevanter Dokumentkontext extrahieren",
+        "body": "Wählen Sie nur Abschnitte aus, die die Aufgabe beantworten.Bewahren Sie die genauen Einschränkungen und die Herkunft bei der Aufzeichnung, warum andere Abschnitte ausgeschlossen wurden."
+      },
+      "tokens-budget": {
+        "name": "Zuweisung eines Kontextbudgets",
+        "body": "Weisen Sie Eingabe- und Antwortraum zu, reservieren Sie Raum für Anweisungen und erforderliche Quellen und stufen Sie den optionalen Kontext für die Verkürzung ein."
+      },
+      "configuration-rule": {
+        "name": "Definieren von Projektregeln",
+        "body": "Umfang der Staatsakte, Priorität, nützliche Beispiele und Verifizierungspraktiken."
+      },
+      "configuration-skill": {
+        "name": "Entwerfen einer Agent Skill",
+        "body": "Definieren Sie Trigger, erwartete Eingaben, wiederverwendbare Schritte, Beispiele und Referenzressourcen."
+      },
+      "configuration-tools": {
+        "name": "Definieren einer MCP- und Tools-Richtlinie",
+        "body": "Separate ready Tools, Datenumfang, Berechtigungen, destruktive Operationen und Handoff-Verhalten."
+      },
+      "configuration-system": {
+        "name": "Autor einer System-Prompt",
+        "body": "Geben Sie den Zweck, die zulässigen Vorgänge, den Vorrang, die erwarteten Antworten und die Behandlung von Ausnahmen an, und führen Sie repräsentative mehrdeutige und außerhalb des Geltungsbereichs liegende Anfragen aus."
+      },
+      "configuration-project": {
+        "name": "Projektregeln schreiben",
+        "body": "Projektlayout, gemeinsame Befehle, Umfangsbeschränkungen, Überprüfungsschritte und Verifizierung aufzeichnen und lokale Regeln dem entsprechenden Projektumfang zuordnen."
+      },
+      "configuration-mcp": {
+        "name": "Dokumentieren Sie einen MCP-Tool-Vertrag",
+        "body": "Listen Sie Tools, Argumentschemata, erforderliche Autorisierung, erwartete Ergebnisse, Fehlerbehandlung und vom Betreuer verifizierte Plattformeinrichtung auf."
+      },
+      "configuration-workflow": {
+        "name": "Autor eines wiederverwendbaren Workflows",
+        "body": "Definieren Sie Trigger, Voraussetzungen, Bühnenausgänge, Fehlerwiederherstellung und -akzeptanz, stellen Sie eine kleine Offline-Leuchte bereit, die wiederholt ausgeführt werden kann."
+      },
+      "configuration-handoff": {
+        "name": "Geben Sie ein Handoff-Protokoll an",
+        "body": "Rollen, stabile Identifikatoren, erwartete Artefaktformate, erforderliche Überprüfungen und Eigentumsrechte nach der Übertragung aufzeichnen; einen Rollback- oder Neustartpfad einschließen."
+      },
+      "configuration-command": {
+        "name": "Entwerfen eines wiederverwendbaren Assistentenbefehls",
+        "body": "Beschreiben Sie den Aufruf, Argumente, Aktionen, beobachtbares Ergebnis und wiederherstellbare Fehler und fügen Sie Beispiele hinzu, die zeigen, wie der Befehl mit fehlenden Argumenten umgeht."
+      },
+      "custom-blank": {
+        "name": "Beginnen Sie mit einer leeren Vorlage",
+        "body": "Definieren Sie die Aufgabe, die Einschränkungen und die Ausgabe, fügen Sie optionale Variablen und Projektlinks hinzu, je nach Bedarf."
+      },
+      "custom-reuse": {
+        "name": "Teilen einer wiederverwendbaren Vorlage",
+        "body": "Machen Sie Variable Defaults, Validierung, Zielgruppe und Ziellaufzeit ohne private Daten verständlich."
+      },
+      "custom-official": {
+        "name": "Anpassen einer offiziellen Vorlage",
+        "body": "Beginnen Sie mit einer Szenariovorlage und notieren Sie, was sich geändert hat, überprüfen Sie die Abschnitte, Eingaben, Richtlinien und Zielkonventionen, bevor Sie eine wiederverwendbare Kopie speichern."
+      },
+      "custom-share": {
+        "name": "Version und Teilen eines Templates",
+        "body": "Erstellen Sie eine in sich geschlossene Vorlage mit Beispieleingabe, stabilen Variablen, Versionsnotizen und Zielformaten."
+      }
+    }
+  },
+  "pt_BR": {
+    "sections": [
+      "Objetivo",
+      "Fluxo de trabalho",
+      "Requisitos",
+      "Critérios de aceitação"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "Implementar uma funcionalidade",
+        "body": "Descreva o comportamento esperado, a compatibilidade da API e a migração. Acrescente um teste de regressão pelo ponto de entrada habitual."
+      },
+      "coding-bug": {
+        "name": "Corrigir um erro",
+        "body": "Gravar a reprodução, determinar a causa raiz, corrigi-lo e verificar os chamados afetados."
+      },
+      "coding-architecture": {
+        "name": "Arquitetura de projeto ou refator",
+        "body": "Documentar os limites e responsabilidades existentes. Preservar o comportamento ao dividir as mudanças em etapas testáveis."
+      },
+      "coding-front-end": {
+        "name": "Melhorar a UI e a UX",
+        "body": "Determine o fluxo de usuário chave, teclado e estados de acessibilidade, pontos de interrupção responsivos e evidência de captura de tela."
+      },
+      "coding-back-end": {
+        "name": "Compilar ou alterar uma API",
+        "body": "Especifique a entrada, saída, erros, repetições e autorização. Exercite casos de contrato e migração."
+      },
+      "coding-database": {
+        "name": "Migrar uma base de dados",
+        "body": "Mapa esquemas e compatibilidade, verificar dados representativos e especificar recuperação após falha parcial."
+      },
+      "coding-review": {
+        "name": "Rever uma alteração",
+        "body": "Priorizar regressões reprodutíveis e incluir arquivo, impacto, evidência e o que permanece não verificado."
+      },
+      "coding-security": {
+        "name": "Revisão de segurança defensiva",
+        "body": "Rever autorização, validação de entrada e manipulação secreta. Recomendar reparação e verificação defensiva."
+      },
+      "coding-performance": {
+        "name": "Analisar o desempenho",
+        "body": "Medir a linha de base, perfilar cargas de trabalho realistas, preservar a saída e comparar distribuições com entradas idênticas."
+      },
+      "coding-test": {
+        "name": "Reforço dos testes",
+        "body": "Identificar o risco em pontos de entrada normais, escolher casos duráveis e capturar as provas de falha e aprovação."
+      },
+      "coding-docs": {
+        "name": "Actualizar a documentação técnica",
+        "body": "Verifique os nomes e pré- requisitos da API contra a implementação real. Inclua comandos de trabalho e explique os limites restantes."
+      },
+      "coding-readme": {
+        "name": "Atualizar um README",
+        "body": "Endereçar novos usuários, instalação, versões mínimas suportadas, o exemplo de trabalho mais rápido e links de contribuidor."
+      },
+      "coding-locale": {
+        "name": "Internacionalização da auditoria",
+        "body": "Cobrir terminologia, layout real, placeholders, rótulos longos e RTL com verificações reprodutíveis de mudança de idioma."
+      },
+      "coding-repository": {
+        "name": "Melhorar a higiene do repositório",
+        "body": "Identificar o proprietário e o propósito dos arquivos. Preservar as alterações do usuário e manter a evidência separada das propostas."
+      },
+      "coding-git": {
+        "name": "Coordenar as árvores de trabalho Git",
+        "body": "Identificar branch e commit, respeitar espaços de trabalho ativos, ordem de integração do estado e verificar conflitos."
+      },
+      "coding-ci": {
+        "name": "Melhorar a CI",
+        "body": "Escolha plataformas de destino, dependências reprodutíveis, diagnósticos de falha claros e verificação de artefato consistente."
+      },
+      "coding-release": {
+        "name": "Preparar um candidato a lançamento local",
+        "body": "Verificar versão, pacotes suportados, compatibilidade, conteúdo e checksums. Publicação segue autorização explícita."
+      },
+      "coding-platform": {
+        "name": "Verificar o comportamento da plataforma cruzada",
+        "body": "Execute compilações nativas e testes de fumaça representativos e defina o host, arquitetura e evidência indisponível."
+      },
+      "coding-dependency": {
+        "name": "Atualizar uma dependência",
+        "body": "Confirmar upstream changelog, lockfile, licença e compatibilidade. Execute suites relevantes antes e depois."
+      },
+      "coding-legacy": {
+        "name": "Migrar o comportamento legado",
+        "body": "Inventário suportado entradas e limites legados, manter condições de rollback e verificar migração de dados armazenados."
+      },
+      "coding-hardware": {
+        "name": "Integrar hardware",
+        "body": "Verificar hardware, sistema operacional, transporte, diagnósticos e comportamento de falha segura."
+      },
+      "coding-autonomy": {
+        "name": "Executar uma implementação longa",
+        "body": "Acompanhe os resultados e as decisões de bloqueio. Continue trabalhando no escopo, verifique cada marco e preserve as evidências."
+      },
+      "coding-parallel": {
+        "name": "Desenvolvimento paralelo coordenado",
+        "body": "Defina escopos isolados, interfaces, ordem de integração e evidência de teste necessária de cada trabalhador."
+      },
+      "coding-project": {
+        "name": "Iniciar um novo projeto",
+        "body": "Defina o deliverable e sua primeira fatia executável. Documente ambientes suportados, forneça comandos de configuração e verificação e verifique um checkout novo."
+      },
+      "assistant-question": {
+        "name": "Responder a uma pergunta",
+        "body": "Identifique a questão, esclareça os pressupostos e dê uma resposta direta fundamentada na fonte."
+      },
+      "assistant-creation": {
+        "name": "Desenvolver material criativo",
+        "body": "Use o público, formato, voz e restrições selecionados. Produza um primeiro rascunho editável."
+      },
+      "assistant-analysis": {
+        "name": "Analisar os dados fornecidos",
+        "body": "Qualifique os dados, registre suposições e distinga os achados da interpretação."
+      },
+      "assistant-learning": {
+        "name": "Explicar um tópico",
+        "body": "Estimar o nível do aluno, usar exemplos e verificar a compreensão através de uma prática curta."
+      },
+      "assistant-complex": {
+        "name": "Desenhar um assistente reutilizável",
+        "body": "Defina escopo, papel, entradas permitidas, estrutura de saída e comportamento de retrocesso útil."
+      },
+      "assistant-task": {
+        "name": "Completar uma tarefa geral",
+        "body": "Declare os resultados esperados, inputs, restrições e critérios de sucesso. Resolva os detalhes reversíveis de forma independente e relate os pressupostos materiais."
+      },
+      "assistant-role": {
+        "name": "Resposta de um papel definido",
+        "body": "Declare a perícia e o público do papel. Ofereça uma resposta adequada a esse papel, com limites claros de autoridade, evidência e pressupostos."
+      },
+      "assistant-custom": {
+        "name": "Desenhar um assistente personalizado",
+        "body": "Defina as tarefas de rotina do assistente, o formato de resposta, os limites de capacidade e um caminho de transferência para solicitações incompletas. Forneça exemplos e contraexemplos."
+      },
+      "research-market": {
+        "name": "Investigação um mercado ou uma indústria",
+        "body": "Definir geografia, janela de tempo e comparáveis. Citar dados de evidência primária e estimativas de etiqueta."
+      },
+      "research-competitive": {
+        "name": "Comparar produtos e tecnologias",
+        "body": "Use um rubric de comparação consistente e ligue cada capacidade conseqüente à fonte proprietária."
+      },
+      "research-fact-check": {
+        "name": "Verificar um pedido",
+        "body": "Separar as provas primárias e secundárias, resolver o momento e identificar a prova em falta."
+      },
+      "research-investment": {
+        "name": "Pesquisa uma tese de investimento",
+        "body": "Use arquivamentos primários, identifique drivers e riscos, métricas de data e mantenha fatos distintos das projeções."
+      },
+      "research-research-report": {
+        "name": "Reúna um resumo de provas",
+        "body": "Definir limites de busca, fontes documentais, avaliar achados contraditórios e apresentar um resumo de decisão."
+      },
+      "research-industry": {
+        "name": "Analisar uma indústria",
+        "body": "Defina a cadeia de valor, segmentos, participantes, regulação e escopo geográfico. Use fontes primárias datadas e explique onde as evidências diferem por segmento."
+      },
+      "research-product": {
+        "name": "Investigar um produto",
+        "body": "Separar observações em primeira mão de reivindicações de fornecedores. Identificar quem usa o produto, quais os problemas que ele resolve, e quais os resultados permanecem desmedidos."
+      },
+      "research-technology": {
+        "name": "Comparar os caminhos da tecnologia",
+        "body": "Compare maturidade, dependências, custos operacionais e reversibilidade sob restrições declaradas. Identifique pontos de decisão e testes que poderiam alterar a recomendação."
+      },
+      "research-search": {
+        "name": "Recolha e informação do ecrã",
+        "body": "Converta a questão em facetas de pesquisa e limites de data. Registre os termos de pesquisa, as fontes de tela contra os critérios de elegibilidade e lista as lacunas não resolvidas."
+      },
+      "research-evidence": {
+        "name": "Verificar uma cadeia de provas",
+        "body": "Mapeie cada reivindicação de evidência primária, datas e números exatos. Verifique a independência e rastreie a evidência contraditória de volta à sua fonte."
+      },
+      "academic-lit-review": {
+        "name": "Rever a literatura",
+        "body": "Defina critérios de inclusão, identificadores da fonte de rastreamento e diferencie os achados do autor da síntese."
+      },
+      "academic-design": {
+        "name": "Projetar um estudo de pesquisa",
+        "body": "Especifique a questão, variáveis, medidas, análise e critérios para interpretação dos resultados."
+      },
+      "academic-paper": {
+        "name": "Edite e reveja um manuscrito",
+        "body": "Preservar reivindicações, figuras e referências. Marcar inferências não suportadas e estilo inconsistente."
+      },
+      "academic-reproduce": {
+        "name": "Reproduzir um resultado",
+        "body": "Rastreie entradas, métodos, ambiente e comparações. Registre evidências da repetição real."
+      },
+      "academic-search": {
+        "name": "Pesquisa literatura acadêmica",
+        "body": "Especifique bancos de dados, cadeias de pesquisa, datas, regras de triagem e remoção duplicada. Relate as contagens de candidatos e mantenha as citações ligadas aos trabalhos originais."
+      },
+      "academic-topic": {
+        "name": "Definir uma questão de pesquisa",
+        "body": "Transforme a área de interesse em uma questão tratável. Identifique o gap existente, resultados observáveis, viabilidade e pressupostos para validar."
+      },
+      "academic-proposal": {
+        "name": "Escreva uma proposta de pesquisa",
+        "body": "Descreva hipóteses, métodos, marcos, recursos e ética. Amarre cada análise planejada a uma pergunta e declare o que contará como evidência desconfirmante."
+      },
+      "academic-analysis": {
+        "name": "Analisar dados de pesquisa",
+        "body": "Descreva a proveniência dos dados, exclusões, transformações e incertezas. Separar os resultados exploratórios dos resultados confirmatórios e dar passos de análise reprodutíveis."
+      },
+      "academic-edit": {
+        "name": "Edite um manuscrito acadêmico",
+        "body": "Melhore a clareza e o equilíbrio sem alterar as reivindicações, números, ressalvas, citações ou terminologia. Bandeira saltos não suportados e manter o significado técnico do autor."
+      },
+      "academic-review": {
+        "name": "Reveja um manuscrito",
+        "body": "Verifique a questão de pesquisa, métodos, reprodutibilidade, evidências e limitações. Separar achados maiores e menores e apontar passagens exatas."
+      },
+      "multi-split": {
+        "name": "Alocar funções do agente",
+        "body": "Defina responsabilidades de papel, interfaces compartilhadas e entregas independentes."
+      },
+      "multi-handoff": {
+        "name": "Escrever uma transferência",
+        "body": "Preservar revisões, trabalho completo, arquivos compartilhados, bloqueadores e o estado exato para retomar."
+      },
+      "multi-independent": {
+        "name": "Executar revisão independente",
+        "body": "Definir controlos independentes, provas comuns e como resolver conclusões divergentes."
+      },
+      "multi-roles": {
+        "name": "Atribuir funções do agente",
+        "body": "Dê a cada papel um objetivo preciso, entregabilidades de propriedade, entradas e entrega. Atribuir revisão separadamente e nome quem decide questões não resolvidas."
+      },
+      "multi-parallel": {
+        "name": "Planejar trabalhos paralelos",
+        "body": "Separe as mudanças independentes por propriedade e worktree. Marque interfaces compartilhadas, instantâneos necessários, ordem de integração e como lidar com sobreposição."
+      },
+      "multi-pipeline": {
+        "name": "Definir dependências sequenciais",
+        "body": "Liste cada pré-requisito e artefato e combine-o com o consumidor. Adicione as portas de verificação para a transferência e um caminho explícito para um pré-requisito falhado."
+      },
+      "multi-cross-check": {
+        "name": "Controlo cruzado dos resultados independentes",
+        "body": "Faça com que os revisores usem a mesma rubrica independentemente. Registre como os métodos e achados concordam ou divergem, então atribua resolução e preserve evidências divergentes."
+      },
+      "multi-supervisor": {
+        "name": "Coordenar um supervisor e os trabalhadores",
+        "body": "Defina como o supervisor atribui tarefas limitadas, valida o resultado de cada trabalhador e recupera o progresso parcial. Mantenha a autoridade e aprovações explícitas."
+      },
+      "multi-isolation": {
+        "name": "Isolar os espaços de trabalho dos agentes",
+        "body": "Reserve uma worktree, caminhos e interfaces compartilhadas por função. Registre revisões originais e defina integração segura e manipulação de conflitos."
+      },
+      "multi-synthesis": {
+        "name": "Fornecimentos de agentes sintetizados",
+        "body": "Mapa de resultados para entregas solicitadas, combinar provas compatíveis, preservar discrepâncias e identificar requisitos ainda não verificados."
+      },
+      "image-compose": {
+        "name": "Compor um prompt de imagem",
+        "body": "Descrever o sujeito, composição, hierarquia visual, iluminação e relação de aspecto."
+      },
+      "image-image-edit": {
+        "name": "Editar uma imagem existente",
+        "body": "Descrever os activos de referência, preservar as regiões especificadas e definir as alterações pretendidas."
+      },
+      "image-design": {
+        "name": "Preparar as direções visuais",
+        "body": "Especifique média, paleta, apresentação do produto e entrega de plataforma."
+      },
+      "image-generate": {
+        "name": "Desenhar um prompt de imagem",
+        "body": "Descreva o assunto, configuração, composição, iluminação, materiais, relação de saída e detalhes fixos."
+      },
+      "image-style": {
+        "name": "Definir um estilo visual",
+        "body": "Descreva características observáveis de cor, forma, material e textura. Inclua referências ou exemplos cujo uso está autorizado."
+      },
+      "image-photography": {
+        "name": "Planeje uma composição fotográfica",
+        "body": "Especifique o ponto de vista, enquadramento, caráter da lente, iluminação, movimento e relação de aspecto. Identifique detalhes visuais que devem permanecer fisicamente plausíveis."
+      },
+      "image-illustration": {
+        "name": "Resumir uma ilustração",
+        "body": "Descreva a cena e a narrativa objetiva, a linguagem de forma, o ponto focal, o meio, a paleta e a colocação de elementos-chave."
+      },
+      "image-platform": {
+        "name": "Adapte uma breve imagem para uma plataforma",
+        "body": "Usar recursos confirmados pela ferramenta selecionada. Mapeamento, proporção de aspecto e exclusões sem assumir sinalizadores específicos da ferramenta ou inventar sintaxe de controle."
+      },
+      "tokens-compress": {
+        "name": "Comprimir uma instrução longa",
+        "body": "Reduzir a redundância preservando o escopo, permissões, requisitos, portões de teste e entregas."
+      },
+      "tokens-context": {
+        "name": "Contexto do projecto orçamental",
+        "body": "Rank seções de origem por relevância, reter identificadores e calcular a estimativa de texto selecionado real."
+      },
+      "tokens-summary": {
+        "name": "Resumir para a retomada",
+        "body": "Registre decisões, revisões, provas completas e dependências não resolvidas em uma entrega compacta."
+      },
+      "tokens-deduplicate": {
+        "name": "Remover instruções redundantes",
+        "body": "Agrupar regras repetidas e manter uma ocorrência explícita. Mantenha as condições, exceções, precedência e requisitos que só parecem semelhantes."
+      },
+      "tokens-conversation": {
+        "name": "Resumir uma conversa",
+        "body": "Registre o objetivo mais recente, decisões resolvidas, incógnitas, artefatos em andamento e identificadores exatos necessários para retomar. Excluir desvios não relacionados."
+      },
+      "tokens-extract": {
+        "name": "Extrair o contexto do documento relevante",
+        "body": "Selecione apenas as seções que respondem à tarefa. Preservar as restrições e a procedência exatas enquanto registra o porquê de outras seções terem sido excluídas."
+      },
+      "tokens-budget": {
+        "name": "Alocar um orçamento de contexto",
+        "body": "Alocar espaço de entrada e resposta, espaço de reserva para instruções e fontes necessárias, e classificar contexto opcional para truncamento."
+      },
+      "configuration-rule": {
+        "name": "Definir as regras do projeto",
+        "body": "Âmbito de arquivo do estado, prioridade, exemplos úteis e práticas de verificação."
+      },
+      "configuration-skill": {
+        "name": "Projetar uma habilidade de agente",
+        "body": "Defina gatilho, entradas esperadas, passos reutilizáveis, exemplos e recursos de referência."
+      },
+      "configuration-tools": {
+        "name": "Definir uma política de MCP e ferramentas",
+        "body": "Separe ferramentas prontas, escopo de dados, permissões, operações destrutivas e comportamento de transferência."
+      },
+      "configuration-system": {
+        "name": "Autoriar um prompt de sistema",
+        "body": "Especifique finalidade, operações permitidas, precedência, respostas esperadas e manipulação de exceções. Exercite solicitações representativas ambíguas e fora do escopo."
+      },
+      "configuration-project": {
+        "name": "Gravar as regras do projecto",
+        "body": "Gravar o layout do projeto, comandos comuns, restrições de escopo, etapas de revisão e verificação. Coloque as regras locais no escopo do projeto apropriado."
+      },
+      "configuration-mcp": {
+        "name": "Documentar um contrato de ferramenta MCP",
+        "body": "Liste ferramentas, esquemas de argumentos, autorização necessária, resultados esperados, manipulação de erros e configuração da plataforma verificada pelo mantenedor."
+      },
+      "configuration-workflow": {
+        "name": "Autor de um fluxo de trabalho reutilizável",
+        "body": "Defina gatilhos, pré-requisitos, saídas de palco, recuperação de falhas e aceitação. Forneça um pequeno dispositivo offline que pode ser executado repetidamente."
+      },
+      "configuration-handoff": {
+        "name": "Especificar um protocolo de transferência",
+        "body": "Registre funções, identificadores estáveis, formatos de artefato esperados, verificações necessárias e propriedade após a transferência. Inclua um caminho de retrocesso ou reinício."
+      },
+      "configuration-command": {
+        "name": "Desenhar um comando assistente reutilizável",
+        "body": "Descreva a invocação, argumentos, ações, resultado observável e erros recuperáveis. Adicione exemplos que mostram como o comando lida com os argumentos em falta."
+      },
+      "custom-blank": {
+        "name": "Iniciar a partir de um modelo em branco",
+        "body": "Defina a tarefa, restrições e saída. Adicione variáveis opcionais e links de projeto conforme necessário."
+      },
+      "custom-reuse": {
+        "name": "Partilhar um modelo reutilizável",
+        "body": "Torne os padrões variáveis, validação, audiência e destino de tempo de execução compreensível sem dados privados."
+      },
+      "custom-official": {
+        "name": "Personalizar um modelo oficial",
+        "body": "Comece com um modelo de cenário e grave o que mudou. Revise suas seções, entradas, políticas e convenções de destino antes de salvar uma cópia reutilizável."
+      },
+      "custom-share": {
+        "name": "Versão e partilha um modelo",
+        "body": "Crie um modelo autocontido com entrada de amostra, variáveis estáveis, notas de versão e formatos de destino. Visualize os ativos compartilhados e omita material privado."
+      }
+    }
+  },
+  "ru_RU": {
+    "sections": [
+      "Цель",
+      "Порядок работы",
+      "Требования",
+      "Критерии приёмки"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "Реализовать функцию",
+        "body": "Опишите ожидаемое поведение, совместимость API и порядок миграции. Добавьте регрессионный тест, который использует обычную точку входа."
+      },
+      "coding-bug": {
+        "name": "Исправь баг",
+        "body": "Запишите воспроизведение, определите первопричину, исправьте ее и проверьте пострадавших абонентов."
+      },
+      "coding-architecture": {
+        "name": "Проектирование или рефакторная архитектура",
+        "body": "Документируйте существующие границы и обязанности. Сохраняйте поведение, разделяя изменения на проверяемые шаги."
+      },
+      "coding-front-end": {
+        "name": "Улучшение UI и UX",
+        "body": "Определите ключевой поток пользователя, состояния клавиатуры и доступности, адаптивные точки останова и доказательства скриншота."
+      },
+      "coding-back-end": {
+        "name": "Создать или изменить API",
+        "body": "Укажите входные данные, выходные данные, ошибки, повторные записи и разрешения."
+      },
+      "coding-database": {
+        "name": "Миграция базы данных",
+        "body": "Картографические схемы и совместимость, проверка репрезентативных данных и конкретизация восстановления после частичного отказа."
+      },
+      "coding-review": {
+        "name": "Обзор изменений",
+        "body": "Расставьте приоритеты воспроизводимых регрессий и включите файлы, влияние, доказательства и то, что остается непроверенным."
+      },
+      "coding-security": {
+        "name": "Оборонительный обзор безопасности",
+        "body": "Авторизация обзора, валидация ввода и секретная обработка. Рекомендовать исправление и защитную проверку."
+      },
+      "coding-performance": {
+        "name": "Анализ производительности",
+        "body": "Измеряйте исходные данные, реалистичные рабочие нагрузки профиля, сохраняйте выход и сравнивайте распределения с идентичными входами."
+      },
+      "coding-test": {
+        "name": "Усилить испытания",
+        "body": "Определите риск в нормальных точках входа, выберите длительные случаи и улавливайте неисправные и проходящие доказательства."
+      },
+      "coding-docs": {
+        "name": "Обновление технической документации",
+        "body": "Проверяйте имена и предпосылки API на соответствие фактической реализации. Включите рабочие команды и объясните оставшиеся ограничения."
+      },
+      "coding-readme": {
+        "name": "Обновить чтение",
+        "body": "Адрес новых пользователей, установка, минимальные поддерживаемые версии, самый быстрый рабочий пример и ссылки на вкладчиков."
+      },
+      "coding-locale": {
+        "name": "Интернационализация аудита",
+        "body": "Терминология покрытия, реальный макет, заполнители, длинные ярлыки и RTL с воспроизводимыми проверками языкового переключателя."
+      },
+      "coding-repository": {
+        "name": "Улучшение гигиены репозитория",
+        "body": "Идентификация владельца и цели файлов. Сохранение изменений пользователя и сохранение доказательств отдельно от предложений."
+      },
+      "coding-git": {
+        "name": "Координация Git Worktrees",
+        "body": "Выявляйте ветвь и обязательства, уважайте активные рабочие пространства, порядок государственной интеграции и проверяйте конфликты."
+      },
+      "coding-ci": {
+        "name": "Улучшить CI",
+        "body": "Выберите целевые платформы, воспроизводимые зависимости, четкую диагностику отказов и последовательную проверку артефактов."
+      },
+      "coding-release": {
+        "name": "Подготовьте местного кандидата на освобождение",
+        "body": "Проверяйте версию, поддерживаемые пакеты, совместимость, контент и контрольные суммы. Публикация следует за явной авторизацией."
+      },
+      "coding-platform": {
+        "name": "Проверить кросс-платформенное поведение",
+        "body": "Запустите нативные сборки и репрезентативные тесты дыма и укажите хозяина, архитектуру и недоступные доказательства."
+      },
+      "coding-dependency": {
+        "name": "Обновить зависимость",
+        "body": "Подтвердите вышестоящий журнал изменений, файл блокировки, лицензию и совместимость. Запустите соответствующие пакеты до и после."
+      },
+      "coding-legacy": {
+        "name": "Мигрантное наследие поведения",
+        "body": "Инвентаризация поддерживала устаревшие входы и границы, сохраняла условия отката и проверяла миграцию хранимых данных."
+      },
+      "coding-hardware": {
+        "name": "Интегрировать аппаратное обеспечение",
+        "body": "Проверяйте аппаратное обеспечение, операционную систему, транспорт, диагностику и безопасное поведение при сбоях."
+      },
+      "coding-autonomy": {
+        "name": "Запуск длинной реализации",
+        "body": "Отслеживайте результаты и блокирующие решения. Продолжайте работу в масштабе, проверяйте каждую веху и сохраняйте доказательства."
+      },
+      "coding-parallel": {
+        "name": "Координация параллельного развития",
+        "body": "Определите отдельные области, интерфейсы, порядок интеграции и требуемые тестовые доказательства каждого работника."
+      },
+      "coding-project": {
+        "name": "Начать новый проект",
+        "body": "Определите результат и его первый исполняемый срез. Поддерживаемые среды документа, предоставьте команды настройки и проверки и проверьте свежий кассовый сбор."
+      },
+      "assistant-question": {
+        "name": "Ответь на вопрос",
+        "body": "Определите вопрос, проясните предположения и дайте прямой ответ, основанный на источнике."
+      },
+      "assistant-creation": {
+        "name": "Развивать творческий материал",
+        "body": "Используйте выбранную аудиторию, формат, голос и ограничения. Создайте редактируемый первый черновик."
+      },
+      "assistant-analysis": {
+        "name": "Анализ предоставленных данных",
+        "body": "Квалифицировать данные, записывать предположения и отличать выводы от интерпретации."
+      },
+      "assistant-learning": {
+        "name": "Объясните тему",
+        "body": "Оцените уровень учащегося, используйте примеры и проверьте понимание через короткую практику."
+      },
+      "assistant-complex": {
+        "name": "Дизайн многоразового помощника",
+        "body": "Определите масштаб, роль, разрешенные входы, структуру вывода и полезное резервное поведение."
+      },
+      "assistant-task": {
+        "name": "Выполнить общее задание",
+        "body": "Укажите ожидаемые результаты, исходные данные, ограничения и критерии успеха. Решите обратимые детали самостоятельно и сообщите о существенных предположениях."
+      },
+      "assistant-role": {
+        "name": "Ответ на определенную роль",
+        "body": "Объясните экспертизу и аудиторию роли. Предложите ответ, соответствующий этой роли, с четкими ограничениями на полномочия, доказательства и предположения."
+      },
+      "assistant-custom": {
+        "name": "Дизайн пользовательского помощника",
+        "body": "Определите рутинные задачи помощника, формат ответа, границы возможностей и путь передачи неполных запросов. Приведите примеры и контрпримеры."
+      },
+      "research-market": {
+        "name": "Исследование рынка или отрасли",
+        "body": "Установите географию, временное окно и сопоставимые данные."
+      },
+      "research-competitive": {
+        "name": "Сравнение продуктов и технологий",
+        "body": "Используйте последовательную рубрику сравнения и связывайте каждую последующую способность с собственным источником."
+      },
+      "research-fact-check": {
+        "name": "проверить претензию",
+        "body": "Отдельные первичные и вторичные доказательства, определение сроков и выявление недостающих доказательств."
+      },
+      "research-investment": {
+        "name": "Исследование инвестиционной диссертации",
+        "body": "Используйте первичные заявки, идентифицируйте драйверы и риски, метрики дат и держите факты отличными от прогнозов."
+      },
+      "research-research-report": {
+        "name": "Собрать краткое доказательство",
+        "body": "Определите границы поиска, источники документов, оцените противоречивые результаты и представьте краткое решение."
+      },
+      "research-industry": {
+        "name": "Анализировать отрасль",
+        "body": "Определите цепочку создания стоимости, сегменты, участников, регламент и географический охват. Используйте датированные первичные источники и объясните, где доказательства различаются по сегментам."
+      },
+      "research-product": {
+        "name": "Исследуйте продукт",
+        "body": "Отдельные наблюдения из первых рук от поставщиков утверждают. Определите, кто использует продукт, какие проблемы он решает, и какие результаты остаются неизмеренными."
+      },
+      "research-technology": {
+        "name": "Сравнение технологических путей",
+        "body": "Сравните зрелость, зависимость, эксплуатационные расходы и обратимость в соответствии с установленными ограничениями. Определите точки принятия решений и тесты, которые могут изменить рекомендацию."
+      },
+      "research-search": {
+        "name": "Восстановление и отображение информации",
+        "body": "Преобразуйте вопрос в аспекты поиска и границы даты. Условия поиска журнала, источники экрана в соответствии с критериями приемлемости и перечислите нерешенные пробелы."
+      },
+      "research-evidence": {
+        "name": "Проверить цепочку доказательств",
+        "body": "Сопоставьте каждое утверждение с первичными доказательствами, датами и точными цифрами, проверьте независимость и проследите противоречивые доказательства до их источника."
+      },
+      "academic-lit-review": {
+        "name": "Обзор литературы",
+        "body": "Определить критерии включения, отслеживать идентификаторы источников и отличать выводы автора от синтеза."
+      },
+      "academic-design": {
+        "name": "Дизайн исследовательского исследования",
+        "body": "Укажите вопрос, переменные, измерения, анализ и критерии интерпретации результатов."
+      },
+      "academic-paper": {
+        "name": "Редактировать и просматривать рукопись",
+        "body": "Сохраняйте утверждения, цифры и ссылки. Флаг неподтвержденных выводов и непоследовательного стиля."
+      },
+      "academic-reproduce": {
+        "name": "Воспроизводить результат",
+        "body": "Отслеживайте вводимые данные, методы, окружающую среду и сравнения."
+      },
+      "academic-search": {
+        "name": "Поиск академической литературы",
+        "body": "Укажите базы данных, строки запросов, даты, правила отбора и удаления дубликатов. Сообщите о количестве кандидатов и держите ссылки привязанными к оригинальным работам."
+      },
+      "academic-topic": {
+        "name": "Определить исследовательский вопрос",
+        "body": "Определить существующий пробел, наблюдаемые результаты, осуществимость и предположения для подтверждения."
+      },
+      "academic-proposal": {
+        "name": "Написать исследовательское предложение",
+        "body": "Опишите гипотезы, методы, вехи, ресурсы и этику. Свяжите каждый запланированный анализ с вопросом и укажите, что будет считаться неподтверждающим доказательством."
+      },
+      "academic-analysis": {
+        "name": "Анализ данных исследований",
+        "body": "Опишите происхождение данных, исключения, преобразования и неопределенность. Отделите исследование от подтверждающих результатов и дайте воспроизводимые этапы анализа."
+      },
+      "academic-edit": {
+        "name": "Редактировать академическую рукопись",
+        "body": "Улучшить ясность и сбалансированность без изменения формулировок, цифр, оговорок, цитат или терминологии. Флаг неподдерживаемых скачков и сохранить авторское техническое значение."
+      },
+      "academic-review": {
+        "name": "Обзор рукописи",
+        "body": "Проверьте вопрос исследования, методы, воспроизводимость, доказательства и ограничения. Отдельные основные и незначительные выводы и укажите точные отрывки."
+      },
+      "multi-split": {
+        "name": "Распределение ролей агента",
+        "body": "Определение ролевых обязанностей, общих интерфейсов и независимых результатов."
+      },
+      "multi-handoff": {
+        "name": "Напиши подачку",
+        "body": "Сохраняйте изменения, завершенную работу, общие файлы, блокировщики и точное состояние для возобновления."
+      },
+      "multi-independent": {
+        "name": "Запуск независимого обзора",
+        "body": "Определите независимые проверки, общие доказательства и способы решения расходящихся выводов."
+      },
+      "multi-roles": {
+        "name": "Назначение агентских ролей",
+        "body": "Дайте каждой роли точную цель, собственные результаты, вклады и передачи. Назначьте обзор отдельно и назовите, кто решает нерешенные вопросы."
+      },
+      "multi-parallel": {
+        "name": "План параллельной работы",
+        "body": "Отдельные независимые изменения по владению и рабочему дереву. Отметьте общие интерфейсы, необходимые снимки, порядок интеграции и способы обработки перекрытий."
+      },
+      "multi-pipeline": {
+        "name": "Определение последовательных зависимостей",
+        "body": "Перечислите каждую предпосылку и артефакт и сопоставьте его с потребителем. Добавьте верификационные ворота для передачи и явный путь для неисправной предпосылки."
+      },
+      "multi-cross-check": {
+        "name": "Перекрестная проверка независимых результатов",
+        "body": "Рецензенты используют одну и ту же рубрику независимо. Запишите, как методы и результаты согласуются или расходятся, затем назначьте разрешение и сохраните несогласные доказательства."
+      },
+      "multi-supervisor": {
+        "name": "Координировать работу руководителя и работников",
+        "body": "Определите, как руководитель назначает ограниченные задачи, проверяет производительность каждого работника и восстанавливает частичный прогресс."
+      },
+      "multi-isolation": {
+        "name": "Изолированные рабочие пространства агентов",
+        "body": "Зарезервируйте рабочее дерево, пути и общие интерфейсы для каждой роли. Запишите оригинальные изменения и определите безопасную интеграцию и обработку конфликтов."
+      },
+      "multi-synthesis": {
+        "name": "Результаты работы синтетического агента",
+        "body": "Карта результатов для запрашиваемых результатов, объединение совместимых доказательств, сохранение расхождений и определение требований все еще непроверенных."
+      },
+      "image-compose": {
+        "name": "Составьте изображение подсказки",
+        "body": "Опишите предмет, композицию, визуальную иерархию, освещение и соотношение сторон."
+      },
+      "image-image-edit": {
+        "name": "Редактировать существующее изображение",
+        "body": "Опишите справочные активы, сохраните указанные регионы и определите предполагаемые изменения."
+      },
+      "image-design": {
+        "name": "Подготовьте визуальные инструкции",
+        "body": "Укажите среду, палитру, презентацию продукта и результаты платформы."
+      },
+      "image-generate": {
+        "name": "Создайте изображение подсказки",
+        "body": "Опишите предмет, настройку, композицию, освещение, материалы, выходное соотношение и фиксированные детали. Отделите жесткие требования от художественного выбора."
+      },
+      "image-style": {
+        "name": "Определите визуальный стиль",
+        "body": "Опишите наблюдаемые характеристики цвета, формы, материала и текстуры. Включите ссылки или примеры, использование которых разрешено."
+      },
+      "image-photography": {
+        "name": "Планировать фотографическую композицию",
+        "body": "Укажите точку зрения, кадр, характер объектива, освещение, движение и соотношение сторон. Определите визуальные детали, которые должны оставаться физически правдоподобными."
+      },
+      "image-illustration": {
+        "name": "Краткая иллюстрация",
+        "body": "Опишите цель сцены и повествования, язык формы, фокус, среду, палитру и размещение ключевых элементов."
+      },
+      "image-platform": {
+        "name": "Адаптация краткого изображения для платформы",
+        "body": "Возможности использования, подтвержденные выбранным инструментом. Картографическое обрамление, соотношение сторон и исключения без использования флагов, специфичных для инструмента, или изобретения синтаксиса управления."
+      },
+      "tokens-compress": {
+        "name": "Сжать длинную инструкцию",
+        "body": "Увольнение обрезки при сохранении объема, разрешений, требований, тестовых ворот и результатов."
+      },
+      "tokens-context": {
+        "name": "Контекст бюджетного проекта",
+        "body": "Разделы источников рангов по релевантности, сохраняют идентификаторы и вычисляют фактически выбранную оценку текста."
+      },
+      "tokens-summary": {
+        "name": "Резюме для возобновления",
+        "body": "Решения, пересмотры, завершенные доказательства и неразрешенные зависимости в компактной передаче."
+      },
+      "tokens-deduplicate": {
+        "name": "Удалить избыточные инструкции",
+        "body": "Группа повторяет правила и сохраняет одно явное происшествие. Сохранить условия, исключения, приоритет и требования, которые только выглядят похожими."
+      },
+      "tokens-conversation": {
+        "name": "Подытожить разговор",
+        "body": "Записывайте последние цели, решения, неизвестные, артефакты и точные идентификаторы, необходимые для возобновления. Исключите несвязанные обходы."
+      },
+      "tokens-extract": {
+        "name": "Извлечение соответствующего контекста документа",
+        "body": "Выберите только те разделы, которые отвечают поставленной задаче. Сохраняйте точные ограничения и происхождение, записывая, почему другие разделы были исключены."
+      },
+      "tokens-budget": {
+        "name": "Выделить контекстный бюджет",
+        "body": "Выделите пространство ввода и отклика, зарезервируйте место для инструкций и требуемых источников и ранжируйте необязательный контекст для усечения."
+      },
+      "configuration-rule": {
+        "name": "Определить правила проекта",
+        "body": "Объем государственных файлов, приоритет, полезные примеры и методы проверки."
+      },
+      "configuration-skill": {
+        "name": "Дизайн мастерства агента",
+        "body": "Определение триггера, ожидаемых входных данных, шагов многоразового использования, примеров и справочных ресурсов."
+      },
+      "configuration-tools": {
+        "name": "Определить политику MCP и инструментов",
+        "body": "Отдельные готовые инструменты, объем данных, разрешения, деструктивные операции и поведение передачи."
+      },
+      "configuration-system": {
+        "name": "Автор системы Быстрый",
+        "body": "Укажите цель, разрешенные операции, приоритет, ожидаемые ответы и обработку исключений."
+      },
+      "configuration-project": {
+        "name": "Пишите правила проекта",
+        "body": "Запись схемы проекта, общие команды, ограничения объема, этапы обзора и проверки. Поместите местные правила в соответствующий объем проекта."
+      },
+      "configuration-mcp": {
+        "name": "Документация контракта на инструмент MCP",
+        "body": "Инструменты списка, схемы аргументов, требуемая авторизация, ожидаемые результаты, обработка ошибок и настройка платформы, проверенные администратором."
+      },
+      "configuration-workflow": {
+        "name": "Автор многоразового рабочего процесса",
+        "body": "Определите триггеры, предпосылки, выходы этапов, восстановление после сбоя и приемку. Предоставьте небольшой автономный прибор, который можно запускать неоднократно."
+      },
+      "configuration-handoff": {
+        "name": "Укажите протокол передачи",
+        "body": "Запись ролей, стабильные идентификаторы, ожидаемые форматы артефактов, необходимые проверки и право собственности после передачи."
+      },
+      "configuration-command": {
+        "name": "Создайте команду многоразового помощника",
+        "body": "Опишите вызов, аргументы, действия, наблюдаемый результат и восстанавливаемые ошибки. Добавьте примеры, которые показывают, как команда обрабатывает недостающие аргументы."
+      },
+      "custom-blank": {
+        "name": "Начните с пустого шаблона",
+        "body": "Определите задачу, ограничения и результат. Добавьте дополнительные переменные и ссылки на проекты по мере необходимости."
+      },
+      "custom-reuse": {
+        "name": "Поделитесь шаблоном многоразового использования",
+        "body": "Сделайте переменные по умолчанию, валидацию, аудиторию и целевое время выполнения понятными без личных данных."
+      },
+      "custom-official": {
+        "name": "Настройте официальный шаблон",
+        "body": "Начните с шаблона сценария и запишите, что изменилось. Просмотрите его разделы, входные данные, политики и целевые конвенции, прежде чем сохранять многоразовую копию."
+      },
+      "custom-share": {
+        "name": "Версия и общий шаблон",
+        "body": "Создайте автономный шаблон с вводом выборки, стабильными переменными, примечаниями к версиям и целевыми форматами. Предварительно просмотрите общие активы и опустите частный материал."
+      }
+    }
+  },
+  "ar": {
+    "sections": [
+      "الهدف",
+      "سير العمل",
+      "المتطلبات",
+      "معايير القبول"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "تنفيذ ميزة",
+        "body": "صِف السلوك المطلوب وتوافق واجهة API وخطوات الترحيل. أضِف اختبارًا لاكتشاف التراجعات عبر نقطة الدخول المعتادة."
+      },
+      "coding-bug": {
+        "name": "اصلح حشرة",
+        "body": "استنساخ السجلات، تحديد السبب الجذري، اصلاحها والتحقق من أجهزة الاتصال المتضررة."
+      },
+      "coding-architecture": {
+        "name": "بنية التصميم أو المفاعل",
+        "body": "توثيق الحدود والمسؤوليات القائمة - الحفاظ على السلوك مع تقسيم التغييرات إلى خطوات قابلة للاختبار."
+      },
+      "coding-back-end": {
+        "name": "بناء أو تغيير نظام API",
+        "body": "تحديد المدخلات، والنواتج، والأخطاء، وال retries، والترخيص."
+      },
+      "coding-database": {
+        "name": "أخفي قاعدة بيانات",
+        "body": "(ج) بيان الخرائط والتوافق، والتحقق من البيانات التمثيلية، وتحديد الاسترداد بعد الفشل الجزئي."
+      },
+      "coding-review": {
+        "name": "استعراض التغيير",
+        "body": ":: إعطاء الأولوية للانتهاكات القابلة للتكرار وتشمل الملف والأثر والأدلة وما لا يزال غير متحقق."
+      },
+      "coding-security": {
+        "name": "استعراض أمني دفاعي",
+        "body": "أذون الاستعراض والتحقق من صحة المدخلات والمناولة السرية - التوصية بالانتصاف والتحقق الدفاعي."
+      },
+      "coding-performance": {
+        "name": "تحليل الأداء",
+        "body": ":: قياس خط الأساس، وتبيان حجم العمل الواقعي، والحفاظ على الناتج، ومقارنة التوزيع بمدخلات متطابقة."
+      },
+      "coding-test": {
+        "name": "تعزيز الاختبارات",
+        "body": "تحديد المخاطر في نقاط الدخول العادية، واختيار القضايا الدائمة، والإمساك بالأدلة الفشلية والمرورة."
+      },
+      "coding-docs": {
+        "name": "آخر الوثائق التقنية",
+        "body": "التحقق من الأسماء والشرطين الأساسيين في مجال التنفيذ الفعلي، بما في ذلك أوامر العمل وتوضيح الحدود المتبقية."
+      },
+      "coding-readme": {
+        "name": "إعادة تجديد نظام الحكم",
+        "body": "معالجة المستخدمين الجدد، والتركيب، والنسخ الدنيا المدعومة، وأسرع مثال على العمل، ووصلات المساهمين."
+      },
+      "coding-locale": {
+        "name": "إضفاء الطابع الدولي على مراجعة الحسابات",
+        "body": ":: تغطية المصطلحات، والتصميمات الحقيقية، وحملة الأماكن، والعلامات الطويلة، وشركة RTL، مع عمليات التحقق من مذاهب اللغات القابلة للاستنساخ."
+      },
+      "coding-repository": {
+        "name": "تحسين النظافة المستودعية",
+        "body": "تحديد هوية مالك الملفات والغرض منها - الحفاظ على تغيرات المستعملين والاحتفاظ بأدلة منفصلة عن المقترحات."
+      },
+      "coding-release": {
+        "name": "إعداد مرشح للإفراج المحلي",
+        "body": "التحقق من النسخ، والحزم المدعومة، والتوافق، والمحتوى، والمراجع، والنشر يتبع إذنا صريحا."
+      },
+      "coding-platform": {
+        "name": "التحقق من السلوك المتقاطع",
+        "body": "إجراء عمليات بناء محلية وتمثّل اختبارات للدخان وتبيّن المضيف والهيكل والأدلة غير المتوفرة."
+      },
+      "coding-dependency": {
+        "name": "تحسين التبعية",
+        "body": "التأكيد على تغيير المسارات، والقفل، والرخصة، والتوافق، وإدارة الدعاوى ذات الصلة قبل وبعد."
+      },
+      "coding-hardware": {
+        "name": "المعدات المتكاملة",
+        "body": "التحقق من المعدات، ونظام التشغيل، والنقل، والتشخيص، وسلوك الفشل المأمون."
+      },
+      "coding-autonomy": {
+        "name": "تنفيذ طويل",
+        "body": "(ب) النواتج المنجزة على المسارات والقرارات المعرقلة - مواصلة العمل على نطاق واسع، والتحقق من كل علامة بارزة، والحفاظ على الأدلة."
+      },
+      "coding-project": {
+        "name": "بدء مشروع جديد",
+        "body": "(ب) تحديد المنجزات وأول شريحة قابلة للطي، ودعمت الوثائق البيئات، وتوفير أوامر التجهيز والتحقق، والتحقق من عملية التفتيش الجديدة."
+      },
+      "assistant-question": {
+        "name": "أجيب على سؤال",
+        "body": "(ب) تحديد السؤال، وتوضيح الافتراضات وتقديم إجابة مباشرة على أساس المصدر."
+      },
+      "assistant-creation": {
+        "name": "تطوير المواد الإبداعية",
+        "body": "استخدام الجمهور المختار، والشكل، والصوت، والمعوقات، وإنتاج مسودة أولى قابلة للتجزئة."
+      },
+      "assistant-analysis": {
+        "name": "تحليل البيانات المقدمة",
+        "body": "مؤهلة البيانات وتسجيل الافتراضات والتمييز بين النتائج والتفسير."
+      },
+      "assistant-learning": {
+        "name": "شرح الموضوع",
+        "body": "وتقدير مستوى المتعلم، واستخدام الأمثلة والتحقق من التفاهم عن طريق الممارسة القصيرة."
+      },
+      "assistant-complex": {
+        "name": "تصميم مساعد قابل لإعادة الاستخدام",
+        "body": ":: تحديد النطاق، والدور، والسماح بالمدخلات، وهيكل النواتج، والسلوك التراجعي المفيد."
+      },
+      "assistant-task": {
+        "name": "إنجاز مهمة عامة",
+        "body": "يرجى بيان ما هو متوقع من نواتج ومدخلات وقيود ومعايير للنجاح، والبت في التفاصيل القابلة للنقض بصورة مستقلة وتقديم تقارير عن الافتراضات المادية."
+      },
+      "assistant-role": {
+        "name": "الرد من دور محدد",
+        "body": "اعرض رد مناسب لهذا الدور مع حدود واضحة على السلطة والدليل والافتراضات"
+      },
+      "assistant-custom": {
+        "name": "تصميم مساعد لشؤون العرف",
+        "body": "حدد المهام الروتينية للمساعد، شكل الإجابة، حدود القدرات، ومسار تسليم الطلبات غير المكتملة."
+      },
+      "research-market": {
+        "name": "البحث في السوق أو الصناعة",
+        "body": "حدد الجغرافيا، والنوافذ الزمنية، والقابلات للمقارنة، واستكمل الموقع الأدلة الأولية وتقديرات الوسم."
+      },
+      "research-fact-check": {
+        "name": "التصديق على المطالبة",
+        "body": "منفصل عن الأدلة الأولية والثانوية، وحسم التوقيت وتحديد الأدلة المفقودة."
+      },
+      "research-investment": {
+        "name": "البحث عن أطروحة استثمارية",
+        "body": "استخدام الملفات الأولية، وتحديد السائقين والمخاطر، وتاريخ القياسات، والاحتفاظ بالوقائع المختلفة عن التوقعات."
+      },
+      "research-industry": {
+        "name": "تحليل الصناعة",
+        "body": "(ب) تحديد سلسلة القيمة، وشرائحها، والمشاركين فيها، والتنظيم، والنطاق الجغرافي: استخدام مصادر أولية، والشرح أين تختلف الأدلة حسب القطاع."
+      },
+      "research-product": {
+        "name": "التحقيق في المنتج",
+        "body": "(ب) ملاحظات مستقلة مباشرة من مطالبات البائعين - تحديد من يستخدم المنتج، وما هي المشاكل التي يحلها، وما هي النتائج التي لا تزال غير مقيّمة."
+      },
+      "research-search": {
+        "name": "استرجاع المعلومات والشاشة",
+        "body": "تحويل هذه المسألة إلى جوانب بحثية ومواعيد محددة، وشروط البحث عن البضائع، وفرز المصادر مقابل معايير الأهلية، وحصر الثغرات التي لم يتم حلها."
+      },
+      "research-evidence": {
+        "name": "التحقق من سلسلة الأدلة",
+        "body": "(ب) أن ترسم كل مطالبة على الأدلة الأولية والتواريخ والأرقام الدقيقة، وأن تحقق من الاستقلال وتتتبع أدلة متناقضة تعود إلى مصدرها."
+      },
+      "academic-lit-review": {
+        "name": "استعراض الأدبيات",
+        "body": "تحديد معايير الإدراج، وتحديد هوية المصدر، والتمييز بين النتائج التي يتوصل إليها المؤلف من التوليفي."
+      },
+      "academic-design": {
+        "name": "تصميم دراسة بحثية",
+        "body": "يرجى بيان السؤال والمتغيرات والقياسات والتحليلات والمعايير المتعلقة بتفسير النتائج."
+      },
+      "academic-paper": {
+        "name": "حرر وراجع مخطوطة",
+        "body": "صحة المطالبات والأرقام والإشارات لا تستند إلى أي أساس وأسلوب غير متسق."
+      },
+      "academic-reproduce": {
+        "name": "استنساخ نتيجة",
+        "body": "مدخلات المسار، والأساليب، والبيئة والمقارنات - سجل الأدلة من إعادة التشغيل الفعلية."
+      },
+      "academic-search": {
+        "name": "البحث عن المؤلفات الأكاديمية",
+        "body": "(ج) تحديد قواعد البيانات، وسلاسل الاستفسارات، والتواريخ، وقواعد الفرز، وازدواجية الإبعاد."
+      },
+      "academic-topic": {
+        "name": "تحديد سؤال بحثي",
+        "body": "حوّل مجال الاهتمام إلى مسألة قابلة للجدل - تحديد الفجوة القائمة، والنتائج الجديرة بالملاحظة، والجدوى، والافتراضات المثبتة."
+      },
+      "academic-proposal": {
+        "name": "كتابة اقتراح بحثي",
+        "body": "وصف الافتراضات والأساليب والمعالم والموارد والأخلاقيات، وربط كل تحليل يخطط لطرح سؤال وبيان ما سيعتبر دليلاً غير مؤكد."
+      },
+      "academic-edit": {
+        "name": "حرر مخطوطة أكاديمية",
+        "body": "تحسّن الوضوح والتوازن بدون تغيير الإدعاءات أو الأرقام أو الكهوف أو الاستشهاد أو المصطلحات"
+      },
+      "academic-review": {
+        "name": "راجع المخطوطة",
+        "body": "تحقق من مسألة البحث، والأساليب، والقابلية للاستنساخ، والأدلة، والقيود، وفصل النتائج الرئيسية والطفيفة، والإشارة إلى ممرات دقيقة."
+      },
+      "multi-handoff": {
+        "name": "شطب تسليم",
+        "body": "التنقيحات الاحتياطية، والعمل المنجز، والملفات المشتركة، والمجمّعات، والدولة الدقيقة التي ستستأنف من."
+      },
+      "multi-roles": {
+        "name": "أدوار وكلاء المهام",
+        "body": "إعطاء كل دور هدفاً محدداً وممتلكاً وقابلاً للإنجاز، ومدخلاً، ونُقلاً، واستعراضاً مستقلاً، والاسم الذي يقرر المسائل التي لم تُبت فيها."
+      },
+      "multi-parallel": {
+        "name": "خطة العمل الموازية",
+        "body": ":: إجراء تغييرات مستقلة منفصلة عن طريق الملكية والعمل - يتطلب مارك وصلات بينية مشتركة، طلقات سريعة، ونظام تكامل، وكيفية التعامل مع التداخل."
+      },
+      "multi-cross-check": {
+        "name": "إجراء فحص شامل للنتائج المستقلة",
+        "body": "(ب) أن يستعمل المستعرضون نفس الأنقاض على نحو مستقل، وأن يسجلوا كيف تتفق الأساليب والنتائج أو تنفصل، ثم يُكلفون بالتسوية ويحافظون على الأدلة المخالفة."
+      },
+      "multi-supervisor": {
+        "name": "التنسيق بين المشرف والعمال",
+        "body": "حدد كيف يقوم المشرف بإسناد مهام مُحدّدة، ويحقّق من ناتج كلّ عامل ويستردّ تقدّماً جزئيّاً، حافظ على سلطته وموافقته."
+      },
+      "multi-isolation": {
+        "name": "أماكن عمل العميلة المعزولة",
+        "body": "احتياط العمل والمسارات والوصلات البينية المشتركة لكل دور، وتسجيل التنقيحات الأصلية وتحديد التكامل الآمن ومناولة النزاعات."
+      },
+      "image-compose": {
+        "name": "اجمعي صورة سريعة",
+        "body": "يرجى وصف الموضوع، والتكوين، والتسلسل الهرمي البصري، والإضاءة، ونسبة الجوانب."
+      },
+      "image-image-edit": {
+        "name": "حرر صورة قائمة",
+        "body": "يرجى بيان الأصول المرجعية، والحفاظ على مناطق محددة، وتحديد التغييرات المنشودة."
+      },
+      "image-design": {
+        "name": "إعداد الاتجاهات البصرية",
+        "body": "(ب) تحديد نواتج متوسطة وشاحبة وعرض منتجات ومنصة."
+      },
+      "image-generate": {
+        "name": "تصميم صورة سريعة",
+        "body": "يرجى وصف الموضوع، والإطار، والتكوين، والإضاءة، والمواد، ونسبة النواتج، والتفاصيل الثابتة، والفصل بين الاحتياجات المادية والخيارات الفنية."
+      },
+      "image-style": {
+        "name": "عرّفْ a أسلوب بصري",
+        "body": "وصف الخصائص المميزة لللون والشكل والمواد والنسيج، بما في ذلك الإشارات أو الأمثلة التي يؤذن باستخدامها."
+      },
+      "image-photography": {
+        "name": "تخطيط تركيبة فوتوغرافية",
+        "body": "تحديد وجهة النظر، والتشكيل، والطابع العدس، والإضاءة، والحركة، ونسبة الجانب، وتحديد التفاصيل البصرية التي يجب أن تظل معقولة مادياً."
+      },
+      "image-platform": {
+        "name": "أشترى مُلخصاً للصورة للمنصة",
+        "body": "قدرات الاستخدام التي تؤكدها الأداة المختارة - وضع الخرائط ونسبة الجوانب والاستبعادات دون افتراض أعلام خاصة بأداة معينة أو اختراع تركيبة التحكم."
+      },
+      "tokens-compress": {
+        "name": "اضغط على تعليم طويل",
+        "body": "التكرار الثلاثي مع الحفاظ على النطاق، والإذن، والمتطلبات، وبوابات الاختبار والنواتج."
+      },
+      "tokens-context": {
+        "name": "سياق مشروع الميزانية",
+        "body": "وتحتفظ أقسام المصادر الراقصة حسب الأهمية، بمحددات الهوية، وتحسب التقديرات الفعلية للنص المختار."
+      },
+      "tokens-deduplicate": {
+        "name": "إزالة التعليمات الزائدة عن الحاجة",
+        "body": "وتكرار المجموعة والاحتفاظ بحدث واحد صريح، والاحتفاظ بالشروط والاستثناءات والأسبقية والمتطلبات التي لا تبدو متشابهة إلا."
+      },
+      "tokens-extract": {
+        "name": "سياق الوثيقة ذات الصلة",
+        "body": "لا تختار سوى الأقسام التي تجيب على المهمة، وتحافظ على القيود والثبات الدقيقتين مع تسجيل سبب استبعاد الأقسام الأخرى."
+      },
+      "tokens-budget": {
+        "name": "تخصيص ميزانية للسياق",
+        "body": "تخصيص حيز للمدخلات والاستجابة، وغرفة احتياطية للتعليمات والمصادر المطلوبة، وترتيب السياق الاختياري للتطوير."
+      },
+      "configuration-skill": {
+        "name": "تصميم مهارة عملاء",
+        "body": ":: تحديد المحفز، والمدخلات المتوقعة، والخطوات القابلة لإعادة الاستخدام، والأمثلة، والموارد المرجعية."
+      },
+      "configuration-tools": {
+        "name": "تحديد سياسة برنامج المقارنات المتعددة الأطراف والأدوات",
+        "body": "أدوات جاهزة منفصلة، نطاق البيانات، التصاريح، العمليات المدمّرة وسلوك التسليم."
+      },
+      "configuration-system": {
+        "name": "إصدار نظام على وجه السرعة",
+        "body": "تحديد الغرض، والسماح بالعمليات، والأسبقية، والردود المتوقعة، ومناولة الاستثناءات."
+      },
+      "configuration-project": {
+        "name": "قواعد المشاريع",
+        "body": "وضع مشاريع التسجيل، والقيادات المشتركة، وقيود النطاق، والخطوات الاستعراضية والتحقق، ووضع القواعد المحلية على نطاق المشروع المناسب."
+      },
+      "configuration-mcp": {
+        "name": "وثيقة عقد لأداة برنامج المقارنات المتعددة الأطراف",
+        "body": "وضع قائمة بالأدوات، وخصائص الحجج، والترخيص المطلوب، والنتائج المتوقعة، ومناولة الأخطاء، وإنشاء منصة تحقق منها المحافظ."
+      },
+      "configuration-workflow": {
+        "name": "مُؤدِّرة لتدفق العمل المُعاد استخدامها",
+        "body": "تحديد المحفزات، والمتطلبات المسبقة، والنواتج المرحلية، والفشل في التعافي والقبول، وتوفير تركيبة صغيرة غير مباشرة يمكن تشغيلها بصورة متكررة."
+      },
+      "configuration-handoff": {
+        "name": "تحديد بروتوكول التسليم",
+        "body": "وأدوار التسجيل، والتعرف المستقر، وأشكال القطع الأثرية المتوقعة، وعمليات التفتيش والملكية اللازمة بعد النقل، بما في ذلك مسار التراجع أو إعادة التشغيل."
+      },
+      "configuration-command": {
+        "name": "تصميم قائد مساعد قابل لإعادة الاستخدام",
+        "body": "يرجى وصف الاحتجاجات والحجج والإجراءات والنتائج الجديرة بالملاحظة والأخطاء التي يمكن استردادها، إضافة أمثلة تبين كيفية معالجة القيادة للحجج المفقودة."
+      },
+      "custom-blank": {
+        "name": "ابدأ من نموذج فارغ",
+        "body": "تحديد المهمة والمعوقات والناتج - إضافة متغيرات اختيارية ووصلات مشاريع حسب الحاجة."
+      },
+      "custom-reuse": {
+        "name": "حصة نموذج قابل لإعادة الاستخدام",
+        "body": "جعل التخلف المتغير، والمصادقة، والجمهور، واستهدافه أمراً مفهوماً بدون بيانات خاصة."
+      },
+      "custom-official": {
+        "name": "استخدام نموذج رسمي",
+        "body": "البدء بنموذج السيناريو وتسجيل ما تغير، استعراض فروعه ومدخلاته وسياساته واتفاقياته المستهدفة قبل توفير نسخة قابلة لإعادة استخدامها."
+      },
+      "custom-share": {
+        "name": "التصويب و المشاركة في النموذج",
+        "body": "(ج) وضع نموذج مكتفي ذاتياً مع مدخلات العينات، والمتغيرات المستقرة، ومذكرات النسخ، والأشكال المستهدفة؛ واستعراض الأصول المشتركة وحذف المواد الخاصة."
+      },
+      "coding-front-end": {
+        "name": "تحسين تجربة الاستخدام والواجهة",
+        "body": "حدّد مسار المستخدم الأساسي، وحالات لوحة المفاتيح وإتاحة الوصول، وأحجام العرض، ولقطات الشاشة المطلوبة للتحقق."
+      },
+      "coding-git": {
+        "name": "تنسيق أشجار عمل Git",
+        "body": "حدّد الفرع والتثبيت، واحترم مساحات العمل النشطة، واذكر ترتيب الدمج وتحقّق من التعارضات."
+      },
+      "coding-ci": {
+        "name": "تحسين التكامل المستمر",
+        "body": "حدّد المنصّات المستهدفة، وثبّت إصدارات التبعيات، واجعل أسباب الإخفاق واضحة، وتحقّق من المخرجات بالطريقة نفسها."
+      },
+      "coding-legacy": {
+        "name": "ترحيل السلوك القديم",
+        "body": "احصر المدخلات القديمة المدعومة وحدودها، واحفظ شروط التراجع، ثم تحقّق من ترحيل البيانات المخزّنة."
+      },
+      "coding-parallel": {
+        "name": "تنسيق التطوير المتوازي",
+        "body": "حدّد نطاقًا معزولًا لكل مشارك، ووضّح الواجهات المشتركة وترتيب الدمج وأدلة الاختبار المطلوبة لكل مهمة."
+      },
+      "research-competitive": {
+        "name": "مقارنة المنتجات والتقنيات",
+        "body": "استخدم معايير مقارنة موحّدة وأَسنِد كل قدرة مؤثّرة إلى مصدرها الأصلي."
+      },
+      "research-research-report": {
+        "name": "إعداد موجز مدعوم بالأدلة",
+        "body": "حدّد نطاق البحث، ووثّق المصادر، وقيّم النتائج المتعارضة، واعرض موجزًا يساعد على اتخاذ القرار."
+      },
+      "research-technology": {
+        "name": "مقارنة المسارات التقنية",
+        "body": "قارن النضج والتبعيات وتكاليف التشغيل وإمكان التراجع في ظل القيود المحدّدة. اذكر نقاط القرار والاختبارات التي قد تغيّر التوصية."
+      },
+      "academic-analysis": {
+        "name": "تحليل بيانات البحث",
+        "body": "وضّح مصدر البيانات والاستبعادات والتحويلات ومواطن عدم اليقين. افصل النتائج الاستكشافية عن التوكيدية، وقدّم خطوات تحليل قابلة للتكرار."
+      },
+      "multi-split": {
+        "name": "توزيع أدوار الوكلاء",
+        "body": "حدّد مسؤولية كل دور والواجهات المشتركة والمخرجات التي يمكن تسليمها بصورة مستقلة."
+      },
+      "multi-independent": {
+        "name": "إجراء مراجعة مستقلة",
+        "body": "حدّد الاختبارات المستقلة والأدلة المشتركة وطريقة تسوية النتائج المتعارضة."
+      },
+      "multi-pipeline": {
+        "name": "تنظيم التبعيات المتسلسلة",
+        "body": "اذكر كل متطلب سابق والمخرج المتوقع ومن سيستخدمه. حدّد شروط التحقق قبل التسليم وطريقة التعامل مع إخفاق أي متطلب."
+      },
+      "multi-synthesis": {
+        "name": "دمج مخرجات الوكلاء",
+        "body": "اربط النتائج بالمخرجات المطلوبة واجمع الأدلة المتوافقة. احتفظ بالخلافات واذكر المتطلبات التي ما زالت تحتاج إلى تحقق."
+      },
+      "image-illustration": {
+        "name": "إعداد موجز لرسم توضيحي",
+        "body": "صِف المشهد والهدف السردي وطبيعة الأشكال ونقطة التركيز والوسيط ولوحة الألوان ومواضع العناصر الرئيسية."
+      },
+      "tokens-summary": {
+        "name": "تلخيص العمل لاستئنافه",
+        "body": "دوّن القرارات والتعديلات والأدلة المكتملة والتبعيات العالقة في موجز للتسليم."
+      },
+      "tokens-conversation": {
+        "name": "تلخيص محادثة",
+        "body": "دوّن أحدث هدف والقرارات المتّخذة والمجهولات والعمل الجاري والمعرّفات الدقيقة التي يحتاجها من سيستأنف العمل. احذف النقاشات غير ذات الصلة."
+      },
+      "configuration-rule": {
+        "name": "تعريف قواعد المشروع",
+        "body": "حدّد نطاق الملفات وأولوية التعليمات، وأرفق أمثلة مفيدة وطرق التحقق."
+      }
+    }
+  },
+  "hi_IN": {
+    "sections": [
+      "लक्ष्य",
+      "कार्य-प्रवाह",
+      "आवश्यकताएँ",
+      "स्वीकृति मानदंड"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "फ़ीचर लागू करें",
+        "body": "अपेक्षित व्यवहार, API की संगतता और माइग्रेशन का तरीका बताएँ। सामान्य प्रवेश बिंदु से रिग्रेशन जाँच जोड़ें।"
+      },
+      "coding-bug": {
+        "name": "एक बग फिक्स",
+        "body": "रिकॉर्ड प्रजनन, रूट कारण निर्धारित करते हैं, इसे ठीक करते हैं और प्रभावित कॉलरों को सत्यापित करते हैं।"
+      },
+      "coding-architecture": {
+        "name": "डिज़ाइन या रिफैक्टर आर्किटेक्चर",
+        "body": "मौजूदा सीमाओं और जिम्मेदारियों को दस्तावेज़ दें। व्यवहार को संरक्षित करें जबकि परीक्षण योग्य चरणों में बदलाव को विभाजित करें।"
+      },
+      "coding-front-end": {
+        "name": "यूआई और यूएक्स में सुधार",
+        "body": "कुंजी उपयोगकर्ता प्रवाह, कीबोर्ड और अभिगम्यता राज्यों, उत्तरदायी ब्रेकपॉइंट्स और स्क्रीनशॉट साक्ष्य का निर्धारण करें।"
+      },
+      "coding-back-end": {
+        "name": "एपीआई का निर्माण या परिवर्तन करें",
+        "body": "इनपुट, आउटपुट, त्रुटियों, रिटरीज़ और प्राधिकरण निर्दिष्ट करें। व्यायाम अनुबंध और प्रवासन मामलों।"
+      },
+      "coding-database": {
+        "name": "डेटाबेस को माइग्रेट करें",
+        "body": "मानचित्र स्कीमा और संगतता, प्रतिनिधि डेटा को सत्यापित करें और आंशिक विफलता के बाद वसूली निर्दिष्ट करें।"
+      },
+      "coding-review": {
+        "name": "बदलाव की समीक्षा करें",
+        "body": "पुन: प्रयोज्य प्रतिगमन को प्राथमिकता दें और इसमें फ़ाइल, प्रभाव, साक्ष्य और क्या अपरिवर्तित रहता है शामिल हैं।"
+      },
+      "coding-security": {
+        "name": "रक्षात्मक सुरक्षा समीक्षा",
+        "body": "प्राधिकरण, इनपुट सत्यापन और गुप्त हैंडलिंग की समीक्षा करें। पुन: ध्यान और रक्षात्मक सत्यापन की सिफारिश करें।"
+      },
+      "coding-performance": {
+        "name": "विश्लेषण",
+        "body": "बेसलाइन को मापें, प्रोफाइल यथार्थवादी वर्कलोड, आउटपुट को संरक्षित करें और समान इनपुट के साथ वितरण की तुलना करें।"
+      },
+      "coding-test": {
+        "name": "परीक्षण को मजबूत करना",
+        "body": "सामान्य प्रविष्टि बिंदुओं पर जोखिम की पहचान करें, टिकाऊ मामलों का चयन करें, और असफलता और गुजरने वाले सबूतों को कैप्चर करें।"
+      },
+      "coding-docs": {
+        "name": "तकनीकी दस्तावेज अद्यतन करें",
+        "body": "वास्तविक कार्यान्वयन के खिलाफ एपीआई नामों और पूर्वापेक्षाओं को सत्यापित करें। कार्य आदेशों को शामिल करें और शेष सीमाओं को समझाएं।"
+      },
+      "coding-readme": {
+        "name": "README को ताज़ा करें",
+        "body": "नए उपयोगकर्ताओं, स्थापना, न्यूनतम समर्थित संस्करणों, सबसे तेजी से काम करने का उदाहरण और योगदानकर्ता लिंक का पता लगाएं।"
+      },
+      "coding-locale": {
+        "name": "लेखापरीक्षण अंतर्राष्ट्रीयकरण",
+        "body": "कवर टर्मिनोलॉजी, वास्तविक लेआउट, प्लेसहोल्डर, लंबे लेबल और RTL के साथ प्रत्यावर्ती भाषा-स्विच चेक।"
+      },
+      "coding-repository": {
+        "name": "भंडारी स्वच्छता में सुधार",
+        "body": "मालिक और फ़ाइलों के उद्देश्य की पहचान करें। उपयोगकर्ता परिवर्तन को संरक्षित करें और प्रस्तावों से अलग सबूत रखें।"
+      },
+      "coding-ci": {
+        "name": "CI में सुधार",
+        "body": "लक्ष्य प्लेटफार्मों, पुन: प्रयोज्य निर्भरता, स्पष्ट विफलता निदान और सुसंगत कलाकृति सत्यापन का चयन करें।"
+      },
+      "coding-release": {
+        "name": "स्थानीय रिलीज उम्मीदवार तैयार करें",
+        "body": "संस्करण सत्यापित करें, समर्थित संकुल, संगतता, सामग्री और checksum. प्रकाशन स्पष्ट प्राधिकरण का अनुसरण करता है।"
+      },
+      "coding-platform": {
+        "name": "क्रॉस-प्लेटफॉर्म व्यवहार को सत्यापित करें",
+        "body": "रन मूल निर्माण और प्रतिनिधि धुआँ परीक्षण और राज्य मेजबान, वास्तुकला और अनुपलब्ध सबूत है।"
+      },
+      "coding-dependency": {
+        "name": "एक निर्भरता को अपग्रेड करें",
+        "body": "अपस्ट्रीम चेंजलॉग, लॉकफ़ाइल, लाइसेंस और संगतता की पुष्टि करें। पहले और बाद में प्रासंगिक सूट चलाएं।"
+      },
+      "coding-legacy": {
+        "name": "प्रवासी विरासत व्यवहार",
+        "body": "इन्वेंटरी समर्थित विरासत इनपुट और सीमाएं, रोलबैक की स्थिति रखते हैं, और संग्रहीत डेटा माइग्रेशन को सत्यापित करते हैं।"
+      },
+      "coding-hardware": {
+        "name": "एकीकृत हार्डवेयर",
+        "body": "हार्डवेयर, ऑपरेटिंग सिस्टम, परिवहन, निदान और सुरक्षित विफलता व्यवहार को सत्यापित करें। लेबल नकली सबूत।"
+      },
+      "coding-autonomy": {
+        "name": "लंबे समय तक कार्यान्वयन चलाएं",
+        "body": "रिलिवरेबल्स ट्रैक करें और निर्णयों को अवरुद्ध करें। इन-स्कोप काम जारी रखें, प्रत्येक मील के पत्थर को सत्यापित करें और सबूतों को संरक्षित करें।"
+      },
+      "coding-parallel": {
+        "name": "समानांतर विकास समन्वय",
+        "body": "अलग-अलग गुंजाइश, इंटरफेस, एकीकरण आदेश और प्रत्येक कार्यकर्ता के आवश्यक परीक्षण साक्ष्य को परिभाषित करें।"
+      },
+      "coding-project": {
+        "name": "एक नई परियोजना शुरू करें",
+        "body": "डिफेंसेबल और इसके पहले रनेबल स्लाइस को परिभाषित करें। दस्तावेज़ समर्थित वातावरण, सेटअप और सत्यापन आदेश प्रदान करते हैं, और एक नए चेकआउट की जांच करते हैं।"
+      },
+      "assistant-question": {
+        "name": "प्रश्न का उत्तर दें",
+        "body": "प्रश्न की पहचान करें, मान्यताओं को स्पष्ट करें और प्रत्यक्ष स्रोत आधारित जवाब दें।"
+      },
+      "assistant-creation": {
+        "name": "रचनात्मक सामग्री का विकास",
+        "body": "चयनित दर्शकों, प्रारूप, आवाज और बाधाओं का उपयोग करें। एक संपादन योग्य पहला ड्राफ्ट तैयार करें।"
+      },
+      "assistant-analysis": {
+        "name": "एनालिसिस ने डेटा की आपूर्ति की",
+        "body": "डेटा को Qualify, रिकॉर्ड मान्यताओं और व्याख्या से निष्कर्षों को अलग करते हैं।"
+      },
+      "assistant-learning": {
+        "name": "किसी विषय की व्याख्या करें",
+        "body": "शिक्षार्थी के स्तर का आकलन करें, उदाहरणों का उपयोग करें और लघु अभ्यास के माध्यम से समझ की जांच करें।"
+      },
+      "assistant-complex": {
+        "name": "एक पुन: प्रयोज्य सहायक डिजाइन",
+        "body": "दायरे, भूमिका, अनुमति इनपुट, आउटपुट संरचना और उपयोगी गिरावट व्यवहार को परिभाषित करें।"
+      },
+      "assistant-task": {
+        "name": "सामान्य कार्य पूरा करें",
+        "body": "अपेक्षित प्रसव योग्य, इनपुट, बाधाएं और सफलता मानदंड राज्य करें। स्वतंत्र रूप से प्रतिवर्ती विवरण को हल करें और सामग्री की धारणाओं की रिपोर्ट करें।"
+      },
+      "assistant-role": {
+        "name": "एक निर्धारित भूमिका से उत्तर दें",
+        "body": "भूमिका की विशेषज्ञता और दर्शकों को राज्य दें। उस भूमिका के लिए उपयुक्त प्रतिक्रिया प्रदान करें, प्राधिकरण, साक्ष्य और धारणाओं पर स्पष्ट सीमाएं।"
+      },
+      "assistant-custom": {
+        "name": "एक कस्टम सहायक डिजाइन",
+        "body": "सहायक के नियमित कार्यों, उत्तर प्रारूप, क्षमता सीमाओं और अधूरे अनुरोधों के लिए एक हैंडऑफ़ पथ को परिभाषित करें। उदाहरण और प्रतिवादी प्रदान करें।"
+      },
+      "research-market": {
+        "name": "एक बाजार या उद्योग का अनुसंधान करें",
+        "body": "भूगोल, समय खिड़की और तुलनीय सेट करें। Cite ने प्राथमिक साक्ष्य और लेबल अनुमानों का उल्लेख किया।"
+      },
+      "research-competitive": {
+        "name": "उत्पादों और प्रौद्योगिकियों की तुलना करें",
+        "body": "एक सुसंगत तुलना रूब्रिक का उपयोग करें और प्रत्येक परिणामी क्षमता को अपने स्रोत पर लिंक करें।"
+      },
+      "research-fact-check": {
+        "name": "दावा सत्यापित करें",
+        "body": "प्राथमिक और माध्यमिक साक्ष्य अलग करें, समय का समाधान करें और लापता सबूत की पहचान करें।"
+      },
+      "research-investment": {
+        "name": "एक निवेश थीसिस अनुसंधान",
+        "body": "प्राथमिक फाइलिंग का उपयोग करें, ड्राइवरों और जोखिमों की पहचान करें, तारीख मीट्रिक और अनुमानों से अलग तथ्यों को रखने के लिए।"
+      },
+      "research-research-report": {
+        "name": "एक साक्ष्य संक्षिप्त",
+        "body": "खोज सीमाओं, दस्तावेज़ स्रोतों को परिभाषित करें, विरोधाभासी निष्कर्षों का मूल्यांकन करें और निर्णय संक्षिप्त प्रस्तुत करें।"
+      },
+      "research-industry": {
+        "name": "एक उद्योग का विश्लेषण",
+        "body": "मूल्य श्रृंखला, खंडों, प्रतिभागियों, विनियमन और भौगोलिक क्षेत्र को परिभाषित करें। दिनांकित प्राथमिक स्रोतों का उपयोग करें और समझाएं कि खंडों द्वारा कौन से सबूत भिन्न हैं।"
+      },
+      "research-product": {
+        "name": "एक उत्पाद को निवेश करें",
+        "body": "विक्रेता के दावों से पहले हाथ के अवलोकन को अलग करें। पहचानें कि कौन उत्पाद का उपयोग करता है, यह क्या समस्या हल करती है, और कौन से परिणाम असंतुष्ट रहते हैं।"
+      },
+      "research-technology": {
+        "name": "प्रौद्योगिकी पथ की तुलना",
+        "body": "वर्णित बाधाओं के तहत परिपक्वता, निर्भरता, परिचालन लागत और प्रतिवर्तीता की तुलना करें। निर्णय बिंदुओं और परीक्षणों की पहचान करें जो सिफारिश को बदल सकते हैं।"
+      },
+      "research-search": {
+        "name": "Retrieve और स्क्रीन जानकारी",
+        "body": "प्रश्न को खोज पहलुओं और तिथि सीमाओं में कनवर्ट करें। लॉग खोज शब्द, पात्रता मानदंडों के खिलाफ स्क्रीन स्रोत, और अनसुलझ अंतराल की सूची।"
+      },
+      "research-evidence": {
+        "name": "एक सबूत श्रृंखला सत्यापित करें",
+        "body": "प्रत्येक दावे को प्राथमिक साक्ष्य, तिथियों और सटीक आंकड़ों के लिए मानचित्रित करें। स्वतंत्रता की जाँच करें और विरोधाभासी सबूतों का पता लगाएं।"
+      },
+      "academic-lit-review": {
+        "name": "साहित्य की समीक्षा करें",
+        "body": "समावेश मानदंड, ट्रैक सोर्स पहचानकर्ता को परिभाषित करें और संश्लेषण से लेखक निष्कर्षों को अलग करें।"
+      },
+      "academic-design": {
+        "name": "एक शोध अध्ययन डिजाइन",
+        "body": "परिणामों की व्याख्या के लिए प्रश्न, चर, माप, विश्लेषण और मापदंड निर्दिष्ट करें।"
+      },
+      "academic-paper": {
+        "name": "एक पांडुलिपि संपादित करें और समीक्षा करें",
+        "body": "दावों, आंकड़े और संदर्भों को संरक्षित करें। ध्वज unसमर्थित inferences और असंगत शैली।"
+      },
+      "academic-reproduce": {
+        "name": "परिणाम को फिर से शुरू करना",
+        "body": "ट्रैक इनपुट, विधियां, पर्यावरण और तुलना। वास्तविक पुनरुत्थान से रिकॉर्ड सबूत।"
+      },
+      "academic-search": {
+        "name": "अकादमिक साहित्य",
+        "body": "डेटाबेस, क्वेरी स्ट्रिंग्स, तारीखों, स्क्रीनिंग नियमों और डुप्लिकेट हटाने को निर्दिष्ट करें। उम्मीदवार की गिनती रिपोर्ट करें और मूल कार्यों से जुड़े उद्धरण रखें।"
+      },
+      "academic-topic": {
+        "name": "एक शोध प्रश्न को परिभाषित करें",
+        "body": "एक ट्रैक करने योग्य सवाल में रुचि के क्षेत्र को बदल दें। मौजूदा अंतराल, अवलोकनीय परिणाम, व्यवहार्यता और मान्यताओं को मान्य करने की पहचान करें।"
+      },
+      "academic-proposal": {
+        "name": "एक शोध प्रस्ताव लिखें",
+        "body": "hypotheses, विधियों, मील के पत्थरों, संसाधनों और नैतिकता का वर्णन करें। प्रत्येक योजनाबद्ध विश्लेषण को एक प्रश्न और अवस्था में बांधें जो सबूतों की पुष्टि के रूप में गिना जाएगा।"
+      },
+      "academic-analysis": {
+        "name": "अनुसंधान डेटा विश्लेषण",
+        "body": "डेटा सिद्धि, बहिष्करण, परिवर्तन और अनिश्चितता का वर्णन करें। पुष्टिकरण परिणामों से अलग एक्सप्लोरेटरी, और reproducible विश्लेषण चरणों को देते हैं।"
+      },
+      "academic-edit": {
+        "name": "एक अकादमिक पांडुलिपि संपादित करें",
+        "body": "दावों, संख्याओं, गुफाओं, प्रशस्तिओं या शब्दावली को बदलने के बिना स्पष्टता और संतुलन में सुधार। फ्लैग ने बिना समर्थित छलांग लगाई और लेखक के तकनीकी अर्थ को बनाए रखा।"
+      },
+      "academic-review": {
+        "name": "एक पांडुलिपि की समीक्षा करें",
+        "body": "अनुसंधान प्रश्न, विधियों, उत्तरदायित्व, साक्ष्य और सीमाओं की जाँच करें। प्रमुख और मामूली निष्कर्षों को अलग करें और सटीक मार्गों पर इंगित करें।"
+      },
+      "multi-split": {
+        "name": "आवंटित एजेंट भूमिकाएं",
+        "body": "भूमिका जिम्मेदारियों, साझा इंटरफेस और स्वतंत्र प्रसव की परिभाषा।"
+      },
+      "multi-handoff": {
+        "name": "एक हैंडऑफ़ लिखें",
+        "body": "संशोधनों को संरक्षित करने, कार्य पूरा करने, साझा फ़ाइलों, ब्लॉकर्स और सटीक राज्य से फिर से शुरू करने के लिए।"
+      },
+      "multi-independent": {
+        "name": "स्वतंत्र समीक्षा",
+        "body": "स्वतंत्र जांच, सामान्य साक्ष्य को परिभाषित करें और विविध निष्कर्षों को कैसे हल करें।"
+      },
+      "multi-roles": {
+        "name": "असाइन एजेंट भूमिका",
+        "body": "प्रत्येक भूमिका को एक सटीक उद्देश्य, स्वामित्व वाले प्रसव, इनपुट और हैंडऑफ़ दें। अलग से समीक्षा असाइन करें और नाम जो अनसुलझ मुद्दों का फैसला करता है।"
+      },
+      "multi-parallel": {
+        "name": "योजना समानांतर कार्य",
+        "body": "स्वामित्व और worktree द्वारा स्वतंत्र परिवर्तन को अलग करें। मार्क ने इंटरफेस साझा किया, आवश्यक स्नैपशॉट, एकीकरण आदेश और ओवरलैप को कैसे संभालना है।"
+      },
+      "multi-pipeline": {
+        "name": "परिणामी निर्भरता को परिभाषित करना",
+        "body": "प्रत्येक पूर्वापेक्षा और कलाकृति की सूची और इसे उपभोक्ता से मेल खाता है। हैंडऑफ़ के लिए सत्यापन गेट्स और असफल पूर्वापेक्षा के लिए एक स्पष्ट पथ जोड़ें।"
+      },
+      "multi-cross-check": {
+        "name": "क्रॉस-चेक स्वतंत्र परिणाम",
+        "body": "क्या समीक्षक स्वतंत्र रूप से एक ही रूब्रिक का उपयोग करते हैं। रिकॉर्ड कैसे तरीके और निष्कर्ष सहमत हैं या विचलन करते हैं, फिर संकल्प को असाइन करते हैं और असंतोष सबूत को संरक्षित करते हैं।"
+      },
+      "multi-supervisor": {
+        "name": "एक पर्यवेक्षक और श्रमिकों का समन्वय",
+        "body": "यह परिभाषित करें कि पर्यवेक्षक बाध्य कार्यों को कैसे असाइन करता है, प्रत्येक कार्यकर्ता के आउटपुट को मान्य करता है और आंशिक प्रगति को ठीक करता है। अधिकार रखें और अनुमोदन स्पष्ट करें।"
+      },
+      "multi-isolation": {
+        "name": "एजेंट वर्कस्पेस को अलग करें",
+        "body": "प्रति भूमिका एक कार्यत्रि, पथ और साझा इंटरफेस आरक्षित करें। मूल संशोधनों को रिकॉर्ड करें और सुरक्षित एकीकरण और संघर्ष हैंडलिंग को परिभाषित करें।"
+      },
+      "multi-synthesis": {
+        "name": "Synthesize एजेंट प्रसव",
+        "body": "नक्शा के परिणाम देने योग्य हैं, संगत साक्ष्यों को जोड़ते हैं, विसंगति को संरक्षित करते हैं और अभी भी अत्यावश्यकताओं की पहचान करते हैं।"
+      },
+      "image-compose": {
+        "name": "एक छवि प्रॉम्प्ट लिखें",
+        "body": "विषय, रचना, दृश्य पदानुक्रम, प्रकाश और पहलू अनुपात का वर्णन करें।"
+      },
+      "image-image-edit": {
+        "name": "एक मौजूदा छवि संपादित करें",
+        "body": "संदर्भ परिसंपत्तियों का वर्णन करें, निर्दिष्ट क्षेत्रों को संरक्षित करें और इच्छित परिवर्तनों को परिभाषित करें।"
+      },
+      "image-design": {
+        "name": "दृश्य दिशाएँ तैयार करना",
+        "body": "मध्यम, पैलेट, उत्पाद प्रस्तुति और प्लेटफ़ॉर्म प्रसव योग्य निर्दिष्ट करें।"
+      },
+      "image-generate": {
+        "name": "एक छवि शीघ्र डिजाइन",
+        "body": "विषय, सेटिंग, रचना, प्रकाश व्यवस्था, सामग्री, उत्पादन अनुपात और निश्चित विवरण का वर्णन करें। कलात्मक विकल्पों से हार्ड आवश्यकताओं को अलग करें।"
+      },
+      "image-style": {
+        "name": "एक दृश्य शैली को परिभाषित करें",
+        "body": "रंग, आकार, सामग्री और बनावट की व्यवहार्य विशेषताओं का वर्णन करें। उन संदर्भों या उदाहरणों को शामिल करें जिनका उपयोग अधिकृत है।"
+      },
+      "image-photography": {
+        "name": "एक फोटोग्राफिक संरचना की योजना बनाएं",
+        "body": "दृश्य बिंदु, फ़्रेमिंग, लेंस चरित्र, प्रकाश व्यवस्था, गति और पहलू अनुपात निर्दिष्ट करें। दृश्य विवरण की पहचान करें जो शारीरिक रूप से स्वीकार्य रहना चाहिए।"
+      },
+      "image-illustration": {
+        "name": "संक्षिप्त विवरण",
+        "body": "दृश्य और कहानी के उद्देश्य, आकार की भाषा, फोकल पॉइंट, मध्यम, पैलेट और प्रमुख तत्वों के प्लेसमेंट का वर्णन करें।"
+      },
+      "image-platform": {
+        "name": "एक मंच के लिए एक छवि संक्षिप्त अनुकूलित करें",
+        "body": "चयनित उपकरण द्वारा पुष्टि की गई क्षमताओं का उपयोग करें। मानचित्र फ़्रेमिंग, पहलू अनुपात और अपवाद उपकरण-विशिष्ट झंडे को इकट्ठा किए बिना या नियंत्रण वाक्यविन्यास को आविष्कार किए बिना।"
+      },
+      "tokens-compress": {
+        "name": "लंबे समय तक निर्देश को कंप्रेस करें",
+        "body": "गुंजाइश, अनुमतियों, आवश्यकताओं, परीक्षण द्वार और प्रसव की रक्षा करते समय अतिरेक को ट्रिम करें।"
+      },
+      "tokens-context": {
+        "name": "बजट परियोजना संदर्भ",
+        "body": "प्रासंगिकता, पहचानकर्ता बनाए रखने और वास्तविक चयनित पाठ अनुमान की गणना करके स्रोत वर्गों को रैंक करें।"
+      },
+      "tokens-summary": {
+        "name": "पुनरुत्थान के लिए संक्षेप",
+        "body": "रिकॉर्ड निर्णय, संशोधन, पूर्ण साक्ष्य और एक कॉम्पैक्ट हैंडऑफ़ में असुरक्षित निर्भरता।"
+      },
+      "tokens-deduplicate": {
+        "name": "अनावश्यक निर्देश निकालें",
+        "body": "समूह दोहराए गए नियमों और एक स्पष्ट घटना को बनाए रखते हैं। परिस्थितियों, अपवादों, प्राथमिकताओं और आवश्यकताओं को रखने के लिए जो केवल समान दिखते हैं।"
+      },
+      "tokens-conversation": {
+        "name": "बातचीत को संक्षेप में प्रस्तुत करना",
+        "body": "नवीनतम उद्देश्यों को रिकॉर्ड करें, निर्णयों को हल करें, अज्ञात, इन-प्रगति कलाकृतियों और सटीक पहचानकर्ताओं को फिर से शुरू करने की आवश्यकता है। असंबंधित detours को छोड़कर।"
+      },
+      "tokens-extract": {
+        "name": "प्रासंगिक दस्तावेज़ संदर्भ निकालें",
+        "body": "केवल उन अनुभागों का चयन करें जो कार्य का उत्तर देते हैं। अन्य वर्गों को क्यों बाहर रखा गया है, जबकि रिकॉर्डिंग सटीक बाधाओं और सिद्धियों को संरक्षित करें।"
+      },
+      "tokens-budget": {
+        "name": "एक संदर्भ बजट आवंटित करें",
+        "body": "आवंटित इनपुट और प्रतिक्रिया स्थान, निर्देशों और आवश्यक स्रोतों के लिए आरक्षित कक्ष, और ट्रंचेशन के लिए वैकल्पिक संदर्भ रैंक करें।"
+      },
+      "configuration-rule": {
+        "name": "परियोजना के नियमों को परिभाषित करना",
+        "body": "राज्य फ़ाइल गुंजाइश, प्राथमिकता, उपयोगी उदाहरण और सत्यापन प्रथाओं।"
+      },
+      "configuration-skill": {
+        "name": "एक एजेंट कौशल डिजाइन",
+        "body": "ट्रिगर, अपेक्षित इनपुट, पुन: प्रयोज्य चरणों, उदाहरणों और संदर्भ संसाधनों को परिभाषित करें।"
+      },
+      "configuration-tools": {
+        "name": "एक MCP और उपकरण नीति को परिभाषित करें",
+        "body": "अलग तैयार उपकरण, डेटा गुंजाइश, अनुमतियां, विनाशकारी संचालन और हैंडऑफ़ व्यवहार।"
+      },
+      "configuration-system": {
+        "name": "लेखक एक सिस्टम प्रॉम्प्ट",
+        "body": "उद्देश्य निर्दिष्ट करें, अनुमति संचालन, पूर्ववर्ती, अपेक्षित उत्तर और अपवाद हैंडलिंग। एक्सरसाइज प्रतिनिधि अस्पष्ट और आउट-ऑफ-स्कोप अनुरोध।"
+      },
+      "configuration-project": {
+        "name": "परियोजना के नियम लिखें",
+        "body": "रिकॉर्ड परियोजना लेआउट, आम आदेश, गुंजाइश बाधाओं, समीक्षा चरणों और सत्यापन। उपयुक्त परियोजना गुंजाइश पर स्थानीय नियमों को रखो।"
+      },
+      "configuration-mcp": {
+        "name": "दस्तावेज़ एक MCP उपकरण अनुबंध",
+        "body": "सूची उपकरण, तर्क स्कीमा, आवश्यक प्राधिकरण, अपेक्षित परिणाम, त्रुटि हैंडलिंग और रखरखाव द्वारा सत्यापित मंच सेटअप।"
+      },
+      "configuration-workflow": {
+        "name": "लेखक एक पुन: प्रयोज्य वर्कफ़्लो",
+        "body": "ट्रिगर्स, पूर्वाग्रह, स्टेज आउटपुट, विफलता वसूली और स्वीकृति को परिभाषित करें। एक छोटा सा ऑफ़लाइन स्थिरता प्रदान करें जिसे बार-बार चलाया जा सकता है।"
+      },
+      "configuration-handoff": {
+        "name": "एक हैंडऑफ़ प्रोटोकॉल निर्दिष्ट करें",
+        "body": "रिकॉर्ड भूमिकाओं, स्थिर पहचानकर्ता, अपेक्षित कलाकृति प्रारूपों, स्थानांतरण के बाद चेक और स्वामित्व की आवश्यकता होती है। एक रोलबैक या पुनरारंभ पथ शामिल करें।"
+      },
+      "configuration-command": {
+        "name": "एक पुन: प्रयोज्य सहायक कमांड डिजाइन करें",
+        "body": "Invocation, तर्क, क्रियाओं, observable परिणाम और पुनर्प्राप्त करने योग्य त्रुटियों का वर्णन करें। उदाहरण जोड़ें जो दिखाते हैं कि कमांड लापता तर्कों को कैसे संभालता है।"
+      },
+      "custom-blank": {
+        "name": "एक खाली टेम्पलेट से शुरू",
+        "body": "कार्य, बाधाओं और आउटपुट को परिभाषित करें। आवश्यकतानुसार वैकल्पिक चर और परियोजना लिंक जोड़ें।"
+      },
+      "custom-reuse": {
+        "name": "एक पुन: प्रयोज्य टेम्पलेट साझा करें",
+        "body": "वेरिएबल डिफॉल्ट, वैधता, दर्शकों और लक्ष्य रनटाइम को निजी डेटा के बिना समझने योग्य बनाते हैं।"
+      },
+      "custom-official": {
+        "name": "एक आधिकारिक टेम्पलेट को अनुकूलित करें",
+        "body": "एक परिदृश्य टेम्पलेट के साथ शुरू करें और क्या बदल गया रिकॉर्ड करें। पुन: प्रयोज्य प्रतिलिपि को बचाने से पहले अपने अनुभागों, इनपुट, नीतियों और लक्ष्य सम्मेलनों की समीक्षा करें।"
+      },
+      "custom-share": {
+        "name": "संस्करण और एक टेम्पलेट साझा करें",
+        "body": "नमूना इनपुट, स्थिर चर, संस्करण नोट्स और लक्ष्य प्रारूपों के साथ एक स्वयं निर्मित टेम्पलेट बनाएं। साझा परिसंपत्तियों का पूर्वावलोकन करें और निजी सामग्री को छोड़ दें।"
+      },
+      "coding-git": {
+        "name": "Git वर्कट्री का समन्वय करें",
+        "body": "ब्रांच और कमिट लिखें, सक्रिय कार्यक्षेत्रों का सम्मान करें, एकीकरण का क्रम बताएँ और टकरावों की जाँच करें।"
+      }
+    }
+  },
+  "zh_CN": {
+    "sections": [
+      "目标",
+      "执行流程",
+      "需求",
+      "验收标准"
+    ],
+    "templates": {
+      "coding-feature": {
+        "name": "实现功能",
+        "body": "说明预期行为、API 兼容性和迁移方式，并通过常规使用入口检查回归场景。"
+      }
+    }
+  }
+}

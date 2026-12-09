@@ -4,9 +4,11 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v2.5.5, version stable** · [Utiliser Web en ligne](https://sirizhao.github.io/CleanText-Studio/) · [Télécharger les packages bureau](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Exécuter localement](web/README.md)
+> **CleanText Studio v3.0.0 candidat source non publié · validation des plateformes en attente** · [Utiliser Web en ligne](https://sirizhao.github.io/CleanText-Studio/) · [Téléchargements bureau publiés](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Exécuter localement](web/README.md)
 >
 > CleanText Studio is an open-source Document & Markdown Studio for humans and AI agents. Text Cleaning removes presentation residue. Document Conversion preserves structure across Markdown, TXT, DOCX, and real binary DOC input through the desktop LibreOffice bridge.
+>
+> Le code actuel est un candidat source v3.0.0 non publié. Les builds et la validation installation pour Windows, macOS, Linux et Web sont en attente.
 
 
 <p align="center"><strong>Transformez le texte désordonné généré et copié par l'IA en documents propres, structurés et professionnels.</strong></p>
@@ -20,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
@@ -36,13 +38,9 @@
   <a href="#contributing">Contribuer</a>
 </p>
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/locale-main-fr.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
-</div>
-
 Dans l’application de bureau, passez du nettoyage à la conversion depuis la barre latérale sans perdre le document ni les résultats. Dans les paramètres, la langue et le thème suivent le système par défaut et conservent vos choix. La version web propose les mêmes 12 langues et exporte en TXT UTF-8, Word DOCX ou Markdown structuré. Les fichiers restent dans le navigateur. Les objets propres à Word peuvent être simplifiés ; les formules restent du texte.
 
->  [v2.5.5 ? Version d?origine](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).**Publié :** v2.5.5 · **Téléchargements bureau :** [GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Espace Web :** [ouvrir en ligne](https://sirizhao.github.io/CleanText-Studio/)
+> **État du code source :** v3.0.0 est un candidat source non publié et la validation des plateformes est en attente. **Téléchargements publiés :** [dernière GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Espace Web :** [ouvrir en ligne](https://sirizhao.github.io/CleanText-Studio/)
 
 CleanText Studio permet de transformer les pages copiées, les notes et les brouillons assistés par l'IA en documents modifiables sans aplatir leur structure utile. Il nettoie les résidus de présentation, récupère les titres, les listes, les tableaux et les expressions mathématiques prises en charge, puis exporte les fichiers DOCX ou UTF-8 TXT raffinés.
 
@@ -182,70 +180,29 @@ Le nettoyage local ne nécessite pas de compte. L'application n'a pas de clé pu
 
 Lorsque le raffinement de l'IA est utilisé, le fournisseur sélectionné reçoit uniquement le matériel requis par cette demande initiée par l'utilisateur. Les conditions du fournisseur et la politique de partage de votre organisation s’appliquent toujours.
 
-## Captures d'écran
+## Captures decran
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/web-light.png" alt="Browser workspace in Light appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/desktop-dark.png" alt="Desktop workspace in Dark appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-collapsed.png" alt="Browser workspace with collapsed navigation" width="48%">
-</div>
+Ces images candidates montrent le code source v3.0.0. La validation des plateformes est en attente.
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/desktop-collapsed.png" alt="Desktop preview and collapsed navigation with the rules inspector open" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-dark.png" alt="Browser workspace in Dark appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/desktop-conversion.png" alt="Desktop Markdown to DOCX conversion" width="48%">
-</div>
-
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/desktop-about.png" alt="Desktop About and help" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-mobile.png" alt="Mobile browser workspace" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-about.png" alt="Browser About and help" width="48%">
-</div>
-
-Toutes les captures d'écran sont capturées à partir de la véritable application Qt avec un exemple de contenu public. Ils ne contiennent aucune clé API, chemin privé, fenêtre de navigateur ou maquette générée.
+<p align="center">
+  <img src="assets/screenshots/v3.0.0/cleanup-light.png" alt="Espace de nettoyage de texte en thème clair de la version candidate CleanText Studio v3.0.0" width="48%">
+  <img src="assets/screenshots/v3.0.0/ai-writing-dark.png" alt="Espace de rédaction assistée par IA en thème sombre de la version candidate CleanText Studio v3.0.0" width="48%">
+</p>
 
 <a id="download"></a>
 
-## Télécharger pour Windows, macOS et Linux
+## Télécharger pour Windows, macOS, Linux et Web
 
-CleanText Studio v2.5.5 propose des packages Windows x64, macOS arm64 et Linux x86_64. Retrouvez les téléchargements, les notes et les sommes SHA256 dans la [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/latest).
+Le code v3.0.0 actuel est un candidat source non publié. Les builds de plateforme et la validation installation sont en attente. Les paquets publiés se trouvent dans la [dernière GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest).
 
-**[Dernière version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
+| Plateforme | Artefact prévu pour v3.0.0 |
+| --- | --- |
+| Windows x64 | Installateur Inno Setup, `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` |
+| macOS arm64 | Image disque DMG, `CleanText-Studio-v3.0.0-macOS-arm64.dmg` |
+| Linux x86_64 (Ubuntu 24.04) | Paquet Debian, `CleanText-Studio-v3.0.0-Linux-x86_64.deb` |
+| Web | Archive Web hors ligne, `CleanText-Studio-v3.0.0-Web.zip` |
 
-| Forfait | Idéal pour | Remarques |
-| --- | --- | --- |
-| **Windows Installateur** | Utilisation quotidienne | Installation par utilisateur, entrée du menu Démarrer et prise en charge de la désinstallation. |
-| **ZIP portable** | Un dossier autonome | Extrayez d'abord, puis exécutez l'exécutable ; pas d'installation Python distincte. |
-| **SHA256SUMS.txt** | Télécharger la vérification | Comparez votre package téléchargé avant l'installation. |
-
-> v2.5.5 est la version stable officielle. Téléchargez le package correspondant à votre plateforme depuis GitHub Releases et vérifiez-le avec le fichier SHA256SUMS.txt fourni.
-
-### Installateur
-
-Choisissez le programme d'installation lorsque vous souhaitez une intégration normale de Windows, une entrée du menu Démarrer et une désinstallation via Windows.
-
-### Version portableChoisissez le ZIP portable lorsque vous souhaitez un dossier autonome. Extrayez-le dans un emplacement accessible en écriture et conservez les fichiers extraits ensemble.
-
-
-Noms de fichiers des versions publiées :
-
-- `CleanText-Studio-v2.5.5-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.5.5-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.5.5-macOS-arm64.zip`
-- `CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz`
-- `CleanText-Studio-v2.5.5-Web.zip`
-- `CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-Web-SBOM.cdx.json`
-- `SHA256SUMS.txt`
-
-### Vérifier un téléchargement
-
-```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-Windows-x64-Setup.exe -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt
-```
+Les noms de fichiers candidats sont des formats prévus et ne désignent pas des fichiers publiés. Pour les téléchargements publiés, consultez la [dernière version sur GitHub](https://github.com/SiriZhao/CleanText-Studio/releases/latest). Tant que ce candidat n’est pas publié, il n’existe pas de lien de téléchargement dédié à la v3.0.0.
 
 ## Démarrage rapide
 
@@ -304,10 +261,6 @@ The table and supported formula remain structured in Preview and DOCX export.
 Les tables Markdown deviennent des blocs de tables structurés. Le mode Aperçu affiche un tableau et l'exportation DOCX écrit un tableau Word natif avec une ligne d'en-tête et des largeurs sensibles au contenu.
 
 Pour les formules, CleanText Studio protège les mathématiques prises en charge tandis que la prose environnante est nettoyée. La version 2.1.0 améliore spécifiquement les expressions intégrées dans la prose, les listes et les cellules de tableau. La régression de la dynamique d'opinion mappe 172 nœuds mathématiques sources à 172 nœuds Preview et DOCX sans nœuds supprimés, dupliqués, déplacés, marqueurs d'échec ou pris en charge brut-LaTeX.
-
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/web-conversion.png" alt="Browser conversion result" width="72%">
-</div>
 
 ### Flux de travail des tableaux
 

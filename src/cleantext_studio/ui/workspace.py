@@ -32,6 +32,8 @@ PATHS = {
     "copy": '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
     "download": '<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',
     "dot": '<circle cx="12" cy="12" r="9" fill="currentColor"/>',
+    "coffee": '<path d="M10 2v2M14 2v2M4 7h16l-1.2 11.2A2 2 0 0 1 16.8 20H7.2a2 2 0 0 1-2-1.8L4 7Z"/><path d="M20 10h1a2 2 0 1 1 0 4h-1M8 11v3M12 11v3M16 11v3"/>',
+    "bell": '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
 }
 
 

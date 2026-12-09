@@ -1,5 +1,30 @@
 # Changelog
 
+## 3.0.0, unreleased source candidate
+
+Full native acceptance is pending for all three v3.0.0 desktop installers.
+Published downloads are available from the [latest GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest).
+
+### Added
+
+- Shared Cleanup, Document Conversion, AI Writing, Prompt Studio, and Settings
+  & About workflows in the candidate product surface.
+- Browser screenshots of the light Cleanup workspace and dark AI Writing
+  workspace under `assets/screenshots/v3.0.0/`.
+
+### Distribution
+
+- Plan standard desktop installers for Windows x64 (Inno Setup EXE), macOS
+  arm64 (DMG), and Linux amd64 on Ubuntu 24.04 (DEB).
+- Continue the online Web workspace and plan a separate offline Web ZIP.
+
+### Verification status
+
+- Local Windows evidence covers an unsigned release installer build and earlier
+  tests with an isolated diagnostic AppId.
+- The final release record will include native lifecycle results, signing
+  status, model download and inference checks, and verified test and asset data.
+
 ## 2.5.5, revision 1
 
 - Embed format conversion, AI refinement, and settings in the desktop workbench without discarding document state.

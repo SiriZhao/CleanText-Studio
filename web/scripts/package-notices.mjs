@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const output = join(root, "dist");
+const output = join(root, process.argv.includes("--desktop") ? "dist-desktop" : "dist");
 const lock = JSON.parse(await readFile(join(root, "package-lock.json"), "utf8"));
 const iconLicense = await readFile(join(root, "..", "assets", "icons", "LUCIDE-LICENSE.txt"), "utf8");
 const notices = ["## Lucide interface icons\n\n" + iconLicense.trimEnd()];
@@ -28,13 +28,15 @@ for (const [location, locked] of Object.entries(lock.packages)) {
       const contents = await readFile(join(directory, file.name), "utf8");
       notices.push("## " + component + " · " + file.name + "\n\n" + contents.trimEnd());
     }
-  } else if (metadata.name === "isarray") {
-    const readme = await readFile(join(directory, "README.md"), "utf8");
-    const license = readme.match(/^## License\s*\n([\s\S]+)$/m);
-    if (!license) throw new Error("Could not find the published isarray license");
-    notices.push("## " + component + " · README.md\n\n" + license[1].trimEnd());
+  } else if (component === "@cfworker/json-schema@4.1.7") {
+    const upstream = "https://github.com/cfworker/cfworker/blob/a76c3c984424ae80bc762b2a278fa1797357cd1a/LICENSE.md";
+    const contents = await readFile(join(root, "licenses", "cfworker-json-schema-4.1.7.txt"), "utf8");
+    notices.push("## " + component + "\n\n" + upstream + "\n\n" + contents.trimEnd());
   } else {
-    throw new Error("Missing published license text for " + component);
+    const readme = await readFile(join(directory, "README.md"), "utf8").catch(() => "");
+    const license = readme.match(/^#{1,6}\s+License\s*\r?\n([\s\S]*?)(?=\r?\n#{1,6}\s|\s*$)/im);
+    if (!license) throw new Error("Missing published license text for " + component);
+    notices.push("## " + component + " · README.md\n\n" + license[1].trimEnd());
   }
 }
 

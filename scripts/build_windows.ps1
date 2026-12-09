@@ -50,29 +50,6 @@ $ReleaseRoot = if ($SeparateCandidateOutput) { 'dist\candidates' } else { 'dist\
 $Release = Join-Path $ReleaseRoot "v$Version"
 if (Test-Path $Release) { Remove-Item $Release -Recurse -Force }
 New-Item $Release -ItemType Directory -Force | Out-Null
-$Stage = "dist\portable"
-Remove-Item $Stage -Recurse -Force -ErrorAction SilentlyContinue
-New-Item $Stage -ItemType Directory -Force | Out-Null
-Copy-Item 'dist\CleanText Studio' "$Stage\CleanText Studio" -Recurse
-Copy-Item LICENSE, README.md "$Stage"
-Copy-Item docs\USER_GUIDE.md "$Stage"
-$PythonLicense = & $Python -c "import sys; from pathlib import Path; print(Path(sys.base_prefix, 'LICENSE.txt'))"
-if (Test-Path $PythonLicense) { Copy-Item $PythonLicense "$Stage\PYTHON_LICENSE.txt" }
-$Zip = "$Release\CleanText-Studio-v$Version-Windows-x64-Portable.zip"
-Remove-Item $Zip -Force -ErrorAction SilentlyContinue
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-for ($Attempt = 1; $Attempt -le 3; $Attempt++) {
-  try {
-    if (Test-Path $Zip) { Remove-Item $Zip -Force }
-    [System.IO.Compression.ZipFile]::CreateFromDirectory((Resolve-Path $Stage), (Resolve-Path '.').Path + '\\' + $Zip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
-    break
-  } catch {
-    if ($Attempt -eq 3) { throw "Portable ZIP creation failed: $($_.Exception.Message)" }
-    Start-Sleep -Seconds 2
-  }
-}
-if (-not (Test-Path $Zip) -or (Get-Item $Zip).Length -lt 1MB) { throw 'Portable ZIP is missing or incomplete.' }
-"Created $Zip" | Set-Content 'dist\logs\portable-package.log'
 $Iscc = Get-Command iscc -ErrorAction SilentlyContinue
 if (-not $Iscc) {
   $LocalIscc = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'

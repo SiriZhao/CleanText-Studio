@@ -2,12 +2,19 @@ from __future__ import annotations
 
 import re
 import time
+from collections import Counter
 
 import emoji
 from bs4 import BeautifulSoup
 
 from cleantext_studio.document.normalizer import SafeUnicodeNormalizer
-from cleantext_studio.document.scripts import ScriptContext, is_sentence_complete, join_text
+from cleantext_studio.document.scripts import (
+    Script,
+    ScriptContext,
+    is_sentence_complete,
+    join_text,
+    script_counts,
+)
 from cleantext_studio.document.structure import HeadingDetector
 from cleantext_studio.document.tables import TableDetector, TableRegion, TableSourceType
 from cleantext_studio.math import (
@@ -48,6 +55,7 @@ TABLE = re.compile(r"^\s*\|.*\|\s*$")
 END = re.compile(r"[。！？.!?；;]$")
 STEP = re.compile(r"^(?:第[一二三四五六七八九十]+步|步骤\s*\d+|Step\s+\d+)")
 REFERENCE = re.compile(r"^\s*(?:\[\d+]|\d+\.\s+).*(?:19|20)\d{2}")
+HTML_TABLE = re.compile(r"<table", re.IGNORECASE)
 DECORATIONS = "◆◇■□●○▶▷★☆🔹🔸"
 
 
@@ -100,7 +108,12 @@ def _heading_type(markdown_level: int | None, line: str) -> TextBlockType:
     return TextBlockType(f"heading_{min(3, assessment.level)}")
 
 
-def _should_merge(previous: TextBlock, current: TextBlock, level: MergeLevel) -> bool:
+def _should_merge(
+    previous: TextBlock,
+    current: TextBlock,
+    level: MergeLevel,
+    previous_script_counts: Counter[Script] | None = None,
+) -> bool:
     protected = {
         TextBlockType.CODE,
         TextBlockType.TABLE,
@@ -122,7 +135,9 @@ def _should_merge(previous: TextBlock, current: TextBlock, level: MergeLevel) ->
         return False
     if a.endswith(("，", "、", "：", ",", ":", "和", "与", "及", "或")):
         return True
-    context = ScriptContext.analyze(a + b)
+    context = ScriptContext.analyze(a + b) if previous_script_counts is None else ScriptContext.from_counts(
+        previous_script_counts + script_counts(b)
+    )
     if context.rtl_required or any(script.value in {"latin", "cyrillic", "devanagari", "hangul"} for script in context.dominant_scripts):
         return True
     limit = {MergeLevel.CONSERVATIVE: 24, MergeLevel.STANDARD: 60, MergeLevel.AGGRESSIVE: 100}[
@@ -186,16 +201,11 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     options = options or CleanOptions()
     original = text
     normalized = _normalize(text)
-    source_lines = normalized.split("\n")
+    source_lines = normalized.split("\n") if HTML_TABLE.search(normalized) else []
     html_regions = [
-        region
-        for region in TableDetector().detect(source_lines)
-        if region.source_type == TableSourceType.HTML
-    ]
-    if html_regions:
-        text = "\n".join(_convert_non_table_html(source_lines, html_regions))
-    else:
-        text = _html_to_text(normalized)
+        region for region in TableDetector().detect(source_lines) if region.source_type == TableSourceType.HTML
+    ] if source_lines else []
+    text = "\n".join(_convert_non_table_html(source_lines, html_regions)) if html_regions else _html_to_text(normalized)
     # Scan explicit formula spans before Markdown, emoji, punctuation, table,
     # list or whitespace processing. These stable source objects are bound to
     # the resulting AST after structural parsing.
@@ -439,7 +449,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
             quote_level = len(quote.group(1))
             line = line[quote.end() :]
             markdown_count += quote_level
-        if options.remove_emoji:
+        if options.remove_emoji and not line.isascii():
             before = line
             line = emoji.replace_emoji(line, replace="")
             emoji_count += len(before) - len(line)
@@ -520,14 +530,19 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     merged = 0
     if options.merge_fragments:
         compact: list[TextBlock] = []
+        merge_script_counts: Counter[Script] | None = None
         for block in blocks:
-            if compact and _should_merge(compact[-1], block, options.merge_level):
+            if compact and _should_merge(compact[-1], block, options.merge_level, merge_script_counts):
+                if merge_script_counts is None:
+                    merge_script_counts = script_counts(compact[-1].text)
+                merge_script_counts.update(script_counts(block.text))
                 compact[-1].text = _join(compact[-1].text, block.text)
                 compact[-1].modified = True
                 compact[-1].reasons.append("fragment_linebreak")
                 merged += 1
             else:
                 compact.append(block)
+                merge_script_counts = None
         blocks = compact
     formatted = ParagraphFormatter().format(blocks)
     result_text = formatted.text

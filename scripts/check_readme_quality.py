@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -9,40 +10,44 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 MANIFEST = ROOT / "docs" / "readme-content-manifest.yml"
 README_HEROES = {
-    "README.md": "locale-main-en.png",
-    "README.zh-CN.md": "locale-main-zh-CN.png",
-    "README.zh-TW.md": "locale-main-zh-TW.png",
-    "README.ja.md": "locale-main-ja.png",
-    "README.ko.md": "locale-main-ko.png",
-    "README.es.md": "locale-main-es.png",
-    "README.fr.md": "locale-main-fr.png",
-    "README.de.md": "locale-main-de.png",
-    "README.pt-BR.md": "locale-main-pt-BR.png",
-    "README.ru.md": "locale-main-ru.png",
-    "README.ar.md": "locale-main-ar.png",
-    "README.hi.md": "locale-main-hi.png",
+    name: "cleanup-light.png"
+    for name in (
+        "README.md",
+        "README.zh-CN.md",
+        "README.zh-TW.md",
+        "README.ja.md",
+        "README.ko.md",
+        "README.es.md",
+        "README.fr.md",
+        "README.de.md",
+        "README.pt-BR.md",
+        "README.ru.md",
+        "README.ar.md",
+        "README.hi.md",
+    )
 }
-VERSION = "v2.5.5"
-RELEASE = "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5"
+VERSION = "v3.0.0"
 LATEST = "https://github.com/SiriZhao/CleanText-Studio/releases/latest"
-ARTIFACTS = {
-    "CleanText-Studio-v2.5.5-Windows-x64-Setup.exe",
-    "CleanText-Studio-v2.5.5-Windows-x64-Portable.zip",
-    "CleanText-Studio-v2.5.5-macOS-arm64.zip",
-    "CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz",
-    "CleanText-Studio-v2.5.5-Web.zip",
+RELEASE_TAG = os.environ.get("CLEANTEXT_RELEASE_TAG", "").strip()
+if RELEASE_TAG and RELEASE_TAG != VERSION:
+    raise SystemExit(f"Unexpected release tag for this README set: {RELEASE_TAG}")
+RELEASE = f"https://github.com/SiriZhao/CleanText-Studio/releases/tag/{VERSION}"
+RELEASE_ARTIFACTS = {
+    "CleanText-Studio-v3.0.0-Windows-x64-Setup.exe",
+    "CleanText-Studio-v3.0.0-macOS-arm64.dmg",
+    "CleanText-Studio-v3.0.0-Linux-x86_64.deb",
+    "CleanText-Studio-v3.0.0-Web.zip",
+    "CleanText-Studio-v3.0.0-Windows-BUILD_MANIFEST.json",
+    "CleanText-Studio-v3.0.0-macOS-BUILD_MANIFEST.json",
+    "CleanText-Studio-v3.0.0-Linux-BUILD_MANIFEST.json",
+    "CleanText-Studio-v3.0.0-Web-BUILD_MANIFEST.json",
+    "CleanText-Studio-v3.0.0-Web-SBOM.cdx.json",
     "SHA256SUMS.txt",
-    "CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json",
-    "CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json",
-    "CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json",
-    "CleanText-Studio-v2.5.5-Web-SBOM.cdx.json",
 }
+ARTIFACTS = RELEASE_ARTIFACTS if RELEASE_TAG else set()
 REQUIRED_SHARED_IMAGES = {
-    "web-conversion.png",
-    "desktop-collapsed.png",
-    "web-dark.png",
-    "desktop-conversion.png",
-    "web-collapsed.png",
+    "cleanup-light.png",
+    "ai-writing-dark.png",
 }
 NAVIGATION = {
     "README.md",
@@ -71,7 +76,7 @@ FORBIDDEN = {
 }
 IMAGE_RE = re.compile(
     r"(?:!\[[^\]]+\]\(|<img[^>]+src=[\"'])"
-    r"(assets/screenshots/v2\.5\.5/[^\"')>\s]+\.png)"
+    r"(assets/screenshots/v3\.0\.0/[^\"')>\s]+\.png)"
 )
 MARKDOWN_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)")
 HTML_LINK_RE = re.compile(r"<a[^>]+href=[\"']([^\"']+)[\"']")
@@ -171,7 +176,7 @@ def main() -> int:
         errors.append("missing docs/readme-content-manifest.yml")
     else:
         manifest = MANIFEST.read_text(encoding="utf-8")
-        if VERSION not in manifest or RELEASE not in manifest:
+        if VERSION not in manifest or LATEST not in manifest:
             errors.append("README content manifest has stale release facts")
 
     heading_counts: dict[str, int] = {}
@@ -191,8 +196,12 @@ def main() -> int:
         duplicates = [title for title, count in Counter(normalized).items() if title and count > 1]
         if duplicates:
             errors.append(f"{name}: duplicate headings {duplicates[:3]}")
-        if VERSION not in content or RELEASE not in content or LATEST not in content:
+        if VERSION not in content or LATEST not in content:
             errors.append(f"{name}: missing current release/latest links")
+        if RELEASE_TAG and RELEASE not in content:
+            errors.append(f"{name}: missing tagged release link")
+        if not RELEASE_TAG and RELEASE in content:
+            errors.append(f"{name}: candidate README links to an unpublished v3.0.0 release")
         for artifact in ARTIFACTS:
             if artifact not in content:
                 errors.append(f"{name}: missing artifact name {artifact}")

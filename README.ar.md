@@ -6,9 +6,11 @@
 
 <h1 align="center">CleanText Studio</h1>
 
-> **الإصدار المستقر CleanText Studio v2.5.5** · [استخدم مساحة Web عبر الإنترنت](https://sirizhao.github.io/CleanText-Studio/) · [نزّل حزم سطح المكتب](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [تعليمات التشغيل المحلي](web/README.md)
+> **مرشح المصدر CleanText Studio v3.0.0 غير منشور · التحقق من المنصات قيد الانتظار** · [استخدم مساحة Web عبر الإنترنت](https://sirizhao.github.io/CleanText-Studio/) · [تنزيلات سطح المكتب المنشورة](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [تعليمات التشغيل المحلي](web/README.md)
 >
 > CleanText Studio مساحة مفتوحة المصدر للمستندات وMarkdown صُممت للأشخاص ووكلاء الذكاء الاصطناعي. تزيل ميزة تنظيف النص آثار التنسيق، وتحافظ ميزة تحويل المستندات على البنية عبر Markdown وTXT وDOCX، وكذلك ملفات DOC الثنائية الحقيقية باستخدام LibreOffice في تطبيق سطح المكتب.
+>
+> الشجرة الحالية هي مرشح مصدر v3.0.0 غير منشور. ما زالت عمليات بناء المنصات والتحقق من التثبيت لـ Windows وmacOS وLinux وWeb قيد الانتظار.
 
 
 <p align="center"><strong>تحويل النص الفوضوي الذي تم إنشاؤه بواسطة الذكاء الاصطناعي ونسخه إلى مستندات نظيفة ومنظمة واحترافية.</strong></p>
@@ -22,7 +24,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
   <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
@@ -38,13 +40,9 @@
   <a href="#contributing">مساهمة</a>
 </p>
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/locale-main-ar.png" alt="CleanText Studio showing source text, cleanup controls, and a structured result" width="100%">
-</div>
-
 في تطبيق سطح المكتب، يمكنك التبديل من الشريط الجانبي بين تنظيف النص وتحويل الملفات مع الاحتفاظ بالمستندات والنتائج. تتبع لغة الواجهة والسمة إعدادات النظام افتراضيًا، ويُحفظ اختيارك اليدوي. يدعم إصدار الويب اللغات الاثنتي عشرة نفسها ويصدّر TXT بترميز UTF-8 أو Word DOCX أو Markdown منظّمًا. تُعالَج الملفات داخل المتصفح. قد تُبسَّط عناصر Word الخاصة، وتبقى الصيغ نصًا.
 
->  [v2.5.5 ? ?????? ??????](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5).**علامة المصدر الحالية:** الإصدار 2.1.0 · **منصة سطح المكتب المنشورة:** Windows / macOS / Linux · **التنظيف الأساسي:** محلي أولاً
+> **حالة المصدر:** v3.0.0 مرشح مصدر غير منشور، والتحقق من المنصات قيد الانتظار. **التنزيلات المنشورة:** [أحدث إصدار على GitHub](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **مساحة Web:** [فتحها عبر الإنترنت](https://sirizhao.github.io/CleanText-Studio/)
 
 يساعد CleanText Studio في تحويل الصفحات المنسوخة والملاحظات والمسودات المدعومة بالذكاء الاصطناعي إلى مستندات قابلة للتحرير دون تسطيح بنيتها المفيدة. فهو ينظف بقايا العرض التقديمي، ويستعيد العناوين، والقوائم، والجداول، والتعبيرات الرياضية المدعومة، ثم يصدر ملفات DOCX أو UTF-8 TXT المصقولة.
 
@@ -186,68 +184,27 @@ CleanText Studio هي أداة لإنتاجية الكتابة وتنسيق ال
 
 ## لقطات الشاشة
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/web-light.png" alt="Browser workspace in Light appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/desktop-dark.png" alt="Desktop workspace in Dark appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-collapsed.png" alt="Browser workspace with collapsed navigation" width="48%">
-</div>
+تعرض صور المرشح هذه شجرة مصدر v3.0.0. التحقق من المنصات قيد الانتظار.
 
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/desktop-collapsed.png" alt="Desktop preview and collapsed navigation with the rules inspector open" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-dark.png" alt="Browser workspace in Dark appearance" width="48%">
-  <img src="assets/screenshots/v2.5.5/desktop-conversion.png" alt="Desktop Markdown to DOCX conversion" width="48%">
-</div>
-
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/desktop-about.png" alt="Desktop About and help" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-mobile.png" alt="Mobile browser workspace" width="48%">
-  <img src="assets/screenshots/v2.5.5/web-about.png" alt="Browser About and help" width="48%">
-</div>
-
-يتم التقاط جميع لقطات الشاشة من تطبيق Qt الحقيقي مع محتوى عينة عام. لا تحتوي على مفتاح API أو مسار خاص أو نافذة متصفح أو نموذج بالحجم الطبيعي تم إنشاؤه.
+<p align="center">
+  <img src="assets/screenshots/v3.0.0/cleanup-light.png" alt="مساحة عمل تنظيف النصوص في الإصدار المرشح من CleanText Studio v3.0.0 بالوضع الفاتح" width="48%">
+  <img src="assets/screenshots/v3.0.0/ai-writing-dark.png" alt="مساحة كتابة الذكاء الاصطناعي في الإصدار المرشح من CleanText Studio v3.0.0 بالوضع الداكن" width="48%">
+</p>
 
 <a id="download"></a>
 
-## تنزيل لـ Windows و macOS و Linux
+## تنزيل لـ Windows وmacOS وLinux وWeb
 
-يوفر CleanText Studio v2.5.5 حزم Windows x64 وmacOS arm64 وLinux x86_64. نزّل الملفات وراجع ملاحظات الإصدار ومجاميع SHA256 في [GitHub Release v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/latest).
+الشجرة الحالية v3.0.0 هي مرشح مصدر غير منشور. ما زالت عمليات بناء المنصات والتحقق من التثبيت قيد الانتظار. استخدم [أحدث إصدار على GitHub](https://github.com/SiriZhao/CleanText-Studio/releases/latest) للتنزيلات المنشورة.
 
-**[أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)**
+| المنصة | حزمة البناء المرشحة للإصدار v3.0.0 |
+| --- | --- |
+| Windows x64 | مثبّت Inno Setup, `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` |
+| macOS arm64 | صورة قرص DMG, `CleanText-Studio-v3.0.0-macOS-arm64.dmg` |
+| Linux x86_64 (Ubuntu 24.04) | حزمة Debian, `CleanText-Studio-v3.0.0-Linux-x86_64.deb` |
+| Web | أرشيف Web للعمل دون اتصال, `CleanText-Studio-v3.0.0-Web.zip` |
 
-| الحزمة | الأفضل لـ | ملاحظات |
-| --- | --- | --- |
-| **Windows المثبت** | الاستخدام اليومي | التثبيت لكل مستخدم، وإدخال قائمة ابدأ، ودعم إلغاء التثبيت. |
-| **الرمز البريدي المحمول** | مجلد قائم بذاته | قم بالاستخراج أولاً، ثم قم بتشغيل الملف القابل للتنفيذ؛ لا يوجد تثبيت منفصل لـ Python. |
-| **SHA256SUMS.txt** | تحميل التحقق | قارن الحزمة التي تم تنزيلها قبل التثبيت. |
-
-> الإصدار v2.5.5 هو الإصدار المستقر الرسمي. نزّل حزمة منصتك من GitHub Releases وتحقق منها باستخدام ملف SHA256SUMS.txt المرفق.
-
-### المثبت
-
-اختر المثبت عندما تريد التكامل العادي Windows، وإدخال قائمة ابدأ، وإلغاء التثبيت من خلال Windows.
-
-### النسخة المحمولةاختر ملف ZIP المحمول عندما تريد مجلدًا قائمًا بذاته. قم باستخراجه إلى موقع قابل للكتابة واحتفظ بالملفات المستخرجة معًا.
-
-
-أسماء ملفات الإصدار المنشور:
-
-- `CleanText-Studio-v2.5.5-Windows-x64-Setup.exe`
-- `CleanText-Studio-v2.5.5-Windows-x64-Portable.zip`
-- `CleanText-Studio-v2.5.5-macOS-arm64.zip`
-- `CleanText-Studio-v2.5.5-Linux-x86_64.tar.gz`
-- `CleanText-Studio-v2.5.5-Web.zip`
-- `CleanText-Studio-v2.5.5-Windows-x64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-macOS-arm64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-Linux-x86_64-SBOM.cdx.json`
-- `CleanText-Studio-v2.5.5-Web-SBOM.cdx.json`
-- `SHA256SUMS.txt`
-
-### التحقق من التنزيل
-
-```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-Windows-x64-Setup.exe -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt
-```
+أسماء الملفات المرشحة هي صيغ مخططة فقط ولا تشير إلى ملفات منشورة. للتنزيلات المنشورة، استخدم [أحدث إصدار على GitHub](https://github.com/SiriZhao/CleanText-Studio/releases/latest). لا يوجد رابط تنزيل مخصص لـ v3.0.0 ما دامت هذه النسخة المرشحة غير منشورة.
 
 ## بداية سريعة
 
@@ -306,10 +263,6 @@ The table and supported formula remain structured in Preview and DOCX export.
 تصبح جداول Markdown كتل جداول منظمة. يعرض وضع المعاينة جدولاً، ويقوم تصدير DOCX بكتابة جدول Word أصلي مع صف رأس وعروض مدركة للمحتوى.
 
 بالنسبة للصيغ، يحمي CleanText Studio العمليات الحسابية المدعومة بينما يتم تنظيف النثر المحيط. يعمل الإصدار 2.1.0 على تحسين التعبيرات المضمنة في النثر والقوائم وخلايا الجدول على وجه التحديد. يقوم انحدار ديناميكيات الرأي بتعيين 172 عقدة رياضية مصدر إلى 172 عقدة معاينة وDOCX بدون عقد مسقطة أو مكررة أو منقولة أو علامة فشل أو عقد خام LaTeX مدعومة.
-
-<div align="center">
-  <img src="assets/screenshots/v2.5.5/web-conversion.png" alt="Browser conversion result" width="72%">
-</div>
 
 ### سير عمل الجدول
 

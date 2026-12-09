@@ -1,6 +1,7 @@
 # Document conversion
 
-CleanText Studio v2.5.0 has two explicit workflows.
+CleanText Studio v3.0.0 keeps two explicit workflows. The current tree is an
+unreleased source candidate and platform verification is pending.
 
 ## Text Cleaning
 
@@ -48,8 +49,8 @@ desktop-only because a static site has no safe local Office converter.
 | Word equations | Supported OMML through the shared formula AST | Import may flatten equations. Export preserves LaTeX as text |
 | Word tables | Native tables and supported merged cells | Pipe tables and sanitized HTML fallbacks on import. Export supports Markdown pipe tables |
 | Images | Conversion may omit image resources and report a diagnostic | Available descriptions with export diagnostics |
-| Interface languages | Twelve, including Arabic with RTL | English and Simplified Chinese |
-| Processing | Local conversion. Separate AI refinement uses explicit BYOK | Local browser processing |
+| Interface languages | Twelve, including Arabic with RTL | Twelve, including Arabic with RTL |
+| Processing | Local conversion. Separate AI refinement and model actions are explicit | Local browser processing. Model setup and inference use the desktop candidate |
 
 The desktop uses the Python DocumentTree and math pipeline. The browser builds
 with Vite and runs document parsing and Word generation in a Web Worker.
@@ -59,3 +60,7 @@ HTML. The browser bundles its runtime dependencies with the site.
 Review conversion diagnostics for unsupported Word objects, images, and
 equations. For instructions with paths and commands, put literal examples in
 fenced code blocks and use a language identifier where available.
+
+Candidate package names and download formats are recorded in the
+[Chinese-first release notes](../release-notes.md). Published downloads use the
+[latest GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest).

@@ -28,7 +28,7 @@ class ProtectedRegionScanner:
 
     def scan(self, text: str) -> list[ProtectedRange]:
         candidates = [
-            *(ProtectedRange(node.source_start, node.source_end, "math") for node in MathSpanScanner().scan(text)),
+            *(ProtectedRange(start, end, "math") for start, end in MathSpanScanner().ranges(text)),
             *(ProtectedRange(match.start(), match.end(), "code") for match in self._fenced_code.finditer(text)),
             *(ProtectedRange(match.start(), match.end(), "code") for match in self._inline_code.finditer(text)),
             *(ProtectedRange(match.start(), match.end(), "url") for match in self._url.finditer(text)),
@@ -66,6 +66,8 @@ class SafeUnicodeNormalizer:
 
     def _normalize_prose(self, text: str) -> str:
         value = html.unescape(text)
+        if value.isascii():
+            return value
         # Keep intentional width distinctions.  ftfy's width folding would
         # otherwise turn CJK punctuation such as U+FF0C into ASCII.
         value = ftfy.fix_text(value, normalization="NFC", fix_character_width=False)

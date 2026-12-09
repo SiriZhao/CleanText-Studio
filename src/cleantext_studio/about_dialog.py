@@ -23,6 +23,7 @@ from cleantext_studio import __version__
 from cleantext_studio.about_view_model import HOMEPAGE_URL, AboutViewModel
 from cleantext_studio.i18n import I18nService
 from cleantext_studio.platform import resource_path
+from cleantext_studio.support import SupportPopover
 from cleantext_studio.ui.workspace import box, label, row
 
 REPOSITORY = HOMEPAGE_URL
@@ -106,6 +107,7 @@ class AboutDialog(QDialog):
         self.home.setOpenExternalLinks(True)
         self.license_button = QPushButton()
         self.copy = QPushButton()
+        self.support_button = QPushButton()
         self.guide = QLabel()
         self.download = QLabel()
         self.web = QLabel()
@@ -117,7 +119,7 @@ class AboutDialog(QDialog):
         layout.addWidget(links)
         controls = QWidget()
         buttons = row(controls, (0, 0, 0, 0), 6)
-        for button in (self.license_button, self.copy):
+        for button in (self.license_button, self.copy, self.support_button):
             buttons.addWidget(button)
         buttons.addStretch()
         layout.addWidget(controls)
@@ -125,6 +127,7 @@ class AboutDialog(QDialog):
         layout.addWidget(self.notice)
         self.license_button.clicked.connect(self.show_license)
         self.copy.clicked.connect(self.copy_version_information)
+        self.support_button.clicked.connect(self.show_support)
         self.close_button.clicked.connect(self.accept)
         service.language_changed.connect(self.retranslate_ui)
         self.retranslate_ui()
@@ -168,6 +171,7 @@ class AboutDialog(QDialog):
         self.home.setText(f'<a href="{REPOSITORY}">GitHub</a>')
         self.license_button.setText(model.license_name)
         self.copy.setText(tr("about.copy_version"))
+        self.support_button.setText(tr("sponsor.open"))
         self.close_button.setText(tr("dialog.close"))
         self.notice.clear()
 
@@ -193,6 +197,12 @@ class AboutDialog(QDialog):
         close.clicked.connect(dialog.accept)
         layout.addWidget(close)
         dialog.exec()
+
+    def show_support(self) -> None:
+        dialog = SupportPopover(self.service, self)
+        dialog.adjustSize()
+        dialog.move(self.mapToGlobal(self.rect().center()) - dialog.rect().center())
+        dialog.show()
 
     def open_repository(self) -> None:
         if not QDesktopServices.openUrl(QUrl(REPOSITORY)):

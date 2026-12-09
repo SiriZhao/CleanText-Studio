@@ -108,7 +108,8 @@ class TableDetector:
             value = value[1:]
         if value.endswith("|") and not value.endswith(r"\|"):
             value = value[:-1]
-        ranges = [(node.source_start, node.source_end) for node in MathSpanScanner().scan(value)]
+        ranges = iter(MathSpanScanner().ranges(value))
+        math = next(ranges, None)
         cells: list[str] = []
         current: list[str] = []
         index = 0
@@ -117,7 +118,9 @@ class TableDetector:
                 current.append("|")
                 index += 2
                 continue
-            if value[index] == "|" and not any(start <= index < end for start, end in ranges):
+            while math is not None and index >= math[1]:
+                math = next(ranges, None)
+            if value[index] == "|" and (math is None or index < math[0]):
                 cells.append("".join(current).strip())
                 current = []
             else:

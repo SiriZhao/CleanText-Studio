@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"CleanText Studio primary workbench capabilities.","local":true,"windows":["main"],"permissions":["core:default","clipboard-manager:allow-read-text","clipboard-manager:allow-write-text"]}}

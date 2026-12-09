@@ -9,7 +9,9 @@ if (!url || !output) throw new Error("Usage: node capture-workspace.cjs <built-a
 
 (async () => {
   await fs.mkdir(output, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({
+    channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL || undefined,
+  });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: "en-US" });
     const screenshot = (name) => page.screenshot({ path: path.join(output, `${name}.png`) });
