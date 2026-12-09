@@ -109,7 +109,8 @@ bundle_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' 
   echo "Installed app version $bundle_version does not match $expected_version." >&2
   exit 1
 }
-main_executable="$installed_app/Contents/MacOS/CleanText Studio"
+main_executable_name=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$installed_app/Contents/Info.plist")
+main_executable="$installed_app/Contents/MacOS/$main_executable_name"
 [[ -x "$main_executable" ]] || { echo "The installed app has no executable main binary." >&2; exit 1; }
 bundle_architectures=$(lipo -archs "$main_executable")
 [[ " $bundle_architectures " == *" arm64 "* ]] || {

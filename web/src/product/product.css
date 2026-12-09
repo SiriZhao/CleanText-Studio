@@ -124,7 +124,7 @@
 .writing-model-select { display: flex; min-width: 0; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
 .writing-model-select select { min-width: 130px; max-width: min(29vw, 270px); color: var(--ink); font-size: 13px; }
 .writing-model-state { max-width: 240px; color: var(--warning); font-size: 12px; line-height: 1.4; }
-.writing-focus-mobile { display: none; }
+.writing-advanced button.writing-focus-mobile { display: none; }
 .writing-taskbar { display: flex; min-width: 0; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 .writing-taskbar > .product-tabs { flex: 1 1 auto; }
 .writing-taskbar > button { flex: 0 0 auto; }
@@ -169,7 +169,7 @@
 }
 @media (max-width: 700px) {
   .product-page { gap: 8px; }
-  .writing-page { gap: 5px; padding-block-start: 12px; }
+  .writing-page { gap: 4px; padding-block-start: 8px; }
   .product-settings-layout, .product-split, .model-row { grid-template-columns: minmax(0, 1fr); }
   .product-settings-nav { grid-template-columns: repeat(2,minmax(0,1fr)); border: 0; padding: 0; }
   .product-setting { grid-template-columns: minmax(115px,1fr) minmax(0,1fr); }
@@ -186,8 +186,8 @@
   .writing-model-select select { width: 100%; min-width: 0; max-width: none; }
   .writing-model-setup { grid-column: 2; grid-row: 1; min-height: 34px; padding-inline: 9px; }
   .writing-model-state { grid-column: 1 / -1; max-width: none; font-size: 12px; line-height: 1.3; }
-  .writing-model-controls .writing-focus-desktop { display: none; }
-  .writing-focus-mobile { display: inline-flex; margin-block-end: 8px; }
+  .writing-model-controls button.writing-focus-desktop { display: none; }
+  .writing-advanced button.writing-focus-mobile { display: inline-flex; margin-block-end: 8px; }
   .writing-taskbar { align-items: stretch; }
   .writing-taskbar > .product-tabs { display: grid; flex: 0 0 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .writing-taskbar .product-tabs > :is(button, select) { width: 100%; min-width: 0; padding-inline: 5px; font-size: 12px; line-height: 1.2; }

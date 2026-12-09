@@ -98,6 +98,8 @@ export default function WritingWorkspace({ t, locale, platform, models, model, s
     return missingWritingProtection(version.original, selectedOutput, version.protection.vocabulary, version.protection.kinds).length > 0;
   }, [busy, selectedOutput, version]);
   const available = models.some((item) => item.id === model && item.lifecycle === "ready");
+  const showsParameters = tool === "style" || tool === "polish" || tool === "shorten" || tool === "expand"
+    || (extraFields[tool]?.length ?? 0) > 0 || ["translate", "language", "custom"].includes(tool) || draft.rules.length > 0;
 
   const updateSource = (value: string) => setDraft((current) => ({ ...current, source: value }));
   const rememberSource = (value: string) => {
@@ -236,7 +238,7 @@ export default function WritingWorkspace({ t, locale, platform, models, model, s
         {t(version ? "product.writing.regenerate" : "product.ai.generate")}</button>
       {busy && <button type="button" onClick={() => request.current?.abort()}>{t("dialog.cancel")}</button>}
     </div>
-    {!focus && <div className="product-params">
+    {!focus && showsParameters && <div className="product-params">
       {tool === "style" && <label>{t("product.writing.style")}<select aria-label={t("product.writing.style")} value={options.style} onChange={(event) => setting("style", event.target.value)}>
         {styles.map((name) => <option value={name} key={name}>{t("product.style." + name)}</option>)}
         {draft.personalStyles.map((name) => <option value={name} key={name}>{name}</option>)}

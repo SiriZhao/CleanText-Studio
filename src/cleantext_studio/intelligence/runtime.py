@@ -517,9 +517,7 @@ class LlamaRuntime:
                         stderr=subprocess.STDOUT,
                         cwd=installation.server_path.parent,
                         env=environment,
-                        creationflags=(
-                            subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
-                        ),
+                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
                     )
             except OSError as exc:
                 raise RuntimeStartError("Could not start the managed local inference engine.") from exc

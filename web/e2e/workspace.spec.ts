@@ -86,6 +86,8 @@ test("transfers a selected source passage into AI Writing", async ({ page }) => 
   const selectedText = "A passage for careful revision.";
   await source.fill(selectedText);
   await source.press("Control+A");
+  const mobileResultTab = page.getByRole("tab", { name: "Result", exact: true });
+  if (await mobileResultTab.isVisible()) await mobileResultTab.click();
   await page.locator(".result-actions").getByRole("button", { name: "AI Writing", exact: true }).click();
 
   const writing = page.locator(".writing-page");
