@@ -6,16 +6,16 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">MIT 授權</a> · Python 3.12 · Windows · macOS · Linux</p>
+<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">MIT 授權</a> · Tauri 2 · React · Rust · Python sidecar · Windows · macOS · Linux</p>
 
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">立即線上試用</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">下載桌面版</a> · <a href="docs/USER_GUIDE.md">使用指南</a></p>
 
 <!-- release:begin -->
-**CleanText Studio 2.5.5** · [v2.5.5-r1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5-r1) · [最新發行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio v3.0.0 候選版** · [最新發行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
-![CleanText Studio 桌面工作區](assets/screenshots/current/locale-main-zh-TW.png)
+![CleanText Studio 文字清理工作區](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio 是開放原始碼的文字與文件工作區，可將複製的內容和日常文件整理成清楚、有結構的 Markdown、TXT 與 Word 檔案。你可以清理文字、轉換格式、預覽結果並檢查文件結構。桌面版適合批次處理及較完整的 Word 文件工作流程；Web 版免安裝，可在瀏覽器中處理單一檔案。
 
@@ -47,6 +47,10 @@ Web 工作區可直接試用，不必安裝桌面程式；兩個版本都不需�
 - **Agent-ready Markdown：** 確定性預設模式可整理可辨識的步驟與清單，同時保留圍欄程式碼、路徑及指令。它不會呼叫、控制或正式整合 Codex、Claude Code 等 Agent。
 - **選用 AI 潤飾：** 桌面版可由使用者設定服務提供者與自己的金鑰；檢視所選文字及請求資訊並確認後才會傳送。AI 建議須經檢查才會採用。
 - **多語言介面：** 桌面版與 Web 版皆支援 12 種語言（含阿拉伯文 RTL），並提供淺色、深色或跟隨系統的佈景主題。
+
+
+
+- **AI 寫作與提示詞工作室：** v3.0.0 候選版新增桌面端校對、潤飾、改寫與修改審閱工作區，並提供可在桌面端及 Web 使用的提示詞編輯。模型設定與推論需要桌面應用程式；雲端服務需設定自己的服務商憑證。
 
 <!-- topic:desktop -->
 <!-- topic:web -->
@@ -102,7 +106,7 @@ Web 版是靜態瀏覽器應用程式，使用 Web Worker 在瀏覽器本機處�
 - **Linux x86_64：** tar.gz 套件。
 - **Web：** 離線 ZIP 含 Web 執行檔案，但部分瀏覽器功能或整合仍可能需要網路。
 
-桌面版發行套件已包含執行環境，不必另外安裝 Python。目前應用程式版本為 **2.5.5**；修訂版 **v2.5.5-r1** 使用獨立套件，與原始 `v2.5.5` 標籤下的檔案不同。請由「最新發行版」頁面選取，不要依舊檔名猜測。
+CleanText Studio v3.0.0 目前是尚未發佈的原始碼候選版，「最新發行版」入口仍提供目前已發佈的穩定版。v3 預計提供 Windows x64 Setup EXE、macOS arm64 DMG、適用於 Ubuntu 24.04 的 Linux x86_64 DEB，以及離線 Web ZIP。三平台安裝、啟動、升級與解除安裝驗證通過後，才會發佈 v3.0.0 下載。
 
 Windows 套件未簽署；macOS 套件未簽署且未經公證，因此系統可能顯示安全提醒。請確認檔案來自官方 Release 並核對雜湊值，不要關閉系統安全保護。Windows 安裝版可在系統設定中解除安裝；免安裝版刪除解壓資料夾即可。macOS 解壓後請遵循系統正常安全流程。Linux 若提示缺少系統程式庫，請查看 Release 說明。
 
@@ -185,31 +189,16 @@ Agent-ready Markdown 預設模式會依規則辨識常見的編號步驟並整�
 對於 `$x^2 + y^2 = z^2$` 這類支援的公式，桌面 DOCX 流程可能匯出為可編輯的 Word 公式。請依診斷與實際輸出確認；這不表示完整支援 LaTeX，Web 版會將公式表示為文字。
 
 <!-- topic:architecture -->
+
 ## 技術架構概覽
 
-桌面端與瀏覽器端各自使用獨立的處理流程；兩者共享產品概念與在地化內容，但並非共用同一套跨平台執行環境。
-
-```mermaid
-flowchart LR
-  U["使用者"] --> D["桌面端：Python / PySide6"]
-  U --> W["Web：TypeScript / Vite"]
-  D --> DC["清理與文件轉換"]
-  DC --> DT["文件樹 / 匯入 / 匯出 / 公式"]
-  DT --> DP["預覽與診斷"]
-  D --> AI["選用 Provider 介面"]
-  AI --> EXT["使用者確認後送出請求"]
-  W --> WW["瀏覽器 Web Worker"]
-  WW --> WC["瀏覽器清理與轉換"]
-  WC --> WP["預覽與下載"]
-```
-
-桌面應用程式將清理器、文件模型與介面卡、轉換器、匯入匯出、公式處理、PySide6 介面及選用 AI Provider 分層。靜態 Web 應用程式有自己的 TypeScript Worker 流程與瀏覽器程式庫，不使用桌面版 LibreOffice 橋接功能或 AI Provider 層。
+桌面端使用 Tauri 2、React 與 TypeScript 建構介面，由 Rust 宿主連接具版本的 JSON Lines Python sidecar，提供文件處理與模型功能。Web 端是靜態 React/Vite 應用程式，使用 TypeScript Web Worker 在瀏覽器本機執行文字清理與支援的格式轉換。提示詞編輯可在 Web 使用，模型設定與推論僅於桌面端提供。
 
 ```text
-src/cleantext_studio/  桌面應用程式與文件處理流程
-web/src/               瀏覽器工作區、Worker、轉換及在地化
-tests/                 單元、文件、整合、回歸及介面測試
-docs/                  使用、轉換、隱私、架構與開發指南
+web/src/                 React UI, TypeScript workers, localization
+web/src-tauri/           Rust/Tauri desktop host
+web/src-tauri/python/    JSON Lines bridge to the Python sidecar
+src/cleantext_studio/    Python document and intelligence modules
 ```
 
 <!-- topic:limitations -->

@@ -12,7 +12,7 @@ from docx import Document
 ROOT = Path(__file__).resolve().parents[2]
 BRIDGE = ROOT / "web" / "src-tauri" / "python" / "bridge.py"
 FIXTURES = ROOT / "tests" / "fixtures"
-PYTHON = ROOT / ".venv" / "Scripts" / "python.exe"
+PYTHON = Path(sys.executable)
 
 
 def run_engine(*requests: dict[str, object], deep_json: bool = False) -> list[dict[str, object]]:

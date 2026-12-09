@@ -39,14 +39,21 @@ def _languages() -> list[dict[str, str]]:
         r"(?ms)^- file: (README[^\n]+)\n"
         r"  label: ([^\n]+)\n"
         r"  hero: ([^\n]+)\n"
-        r"  latest_label: ([^\n]+)",
+        r"  latest_label: ([^\n]+)\n"
+        r"  candidate_label: ([^\n]+)",
         content,
     )
     if tuple(item[0] for item in entries) != README_NAMES:
         raise ValueError("README locale inventory/order differs from the supported locale list")
     return [
-        {"file": name, "label": label, "hero": hero, "latest_label": latest}
-        for name, label, hero, latest in entries
+        {
+            "file": name,
+            "label": label,
+            "hero": hero,
+            "latest_label": latest,
+            "candidate_label": candidate,
+        }
+        for name, label, hero, latest, candidate in entries
     ]
 
 
@@ -179,9 +186,18 @@ def _errors_for(
     tag_url = facts["tag_release"]
     if f"[{latest_label}]({latest})" not in content:
         errors.append(f"{name}: missing localized latest-release link")
-    if not re.search(rf"\[{re.escape(facts['release_tag'])}\]\({re.escape(tag_url)}\)", content):
-        errors.append(f"{name}: missing current release-tag link")
-    if f"**CleanText Studio {facts['application_version']}**" not in content:
+    if facts["release_status"] == "candidate":
+        candidate = next(item["candidate_label"] for item in _languages() if item["file"] == name)
+        if f"**CleanText Studio v{facts['application_version']} {candidate}**" not in content:
+            errors.append(f"{name}: missing unreleased candidate status")
+        if f"/releases/tag/v{facts['application_version']}" in content:
+            errors.append(f"{name}: links to an unpublished v{facts['application_version']} tag")
+    else:
+        if not re.search(rf"\[{re.escape(facts['release_tag'])}\]\({re.escape(tag_url)}\)", content):
+            errors.append(f"{name}: missing current release-tag link")
+        if f"**CleanText Studio {facts['application_version']}**" not in content:
+            errors.append(f"{name}: incorrect application version")
+    if facts["application_version"] not in content:
         errors.append(f"{name}: incorrect application version")
     if any(marker in content for marker in ("v1.5.2", "v2.1.0", "v2.5.0")):
         errors.append(f"{name}: contains historical release narrative")
@@ -234,7 +250,7 @@ def main() -> int:
         )
     facts = {
         key: _scalar(RELEASE_CONFIG, key)
-        for key in ("latest_release", "tag_release", "application_version", "release_tag", "web_file_limit_mib")
+        for key in ("latest_release", "tag_release", "application_version", "release_tag", "release_status", "web_file_limit_mib")
     }
     errors = [
         error

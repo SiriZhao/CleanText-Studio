@@ -131,8 +131,10 @@ $LocalAppData = Resolve-ContainedPath (Join-Path $TestRoot 'installer-localappda
 $AppData = Resolve-ContainedPath (Join-Path $TestRoot 'installer-appdata') $TestRoot 'installer roaming app data'
 $Temporary = Resolve-ContainedPath (Join-Path $TestRoot 'installer-temp') $TestRoot 'installer temporary directory'
 $DefaultTarget = Join-Path $LocalAppData 'Programs\CleanText Studio'
+$RecoveryTarget = Resolve-ContainedPath (Join-Path $TestRoot 'recovered custom location with spaces') $TestRoot 'protected-path recovery target'
 $LogPath = Resolve-ContainedPath (Join-Path $TestRoot 'stale-location-install.log') $TestRoot 'installer log'
-foreach ($Path in @($ProtectedDirectory, $LocalAppData, $AppData, $Temporary, $DefaultTarget)) {
+$RecoveryLogPath = Resolve-ContainedPath (Join-Path $TestRoot 'protected-path-recovery.log') $TestRoot 'recovery installer log'
+foreach ($Path in @($ProtectedDirectory, $LocalAppData, $AppData, $Temporary, $DefaultTarget, $RecoveryTarget)) {
     if (Test-Path -LiteralPath $Path) { throw "Fixture path already exists. Use a fresh case directory: '$Path'." }
 }
 
@@ -215,15 +217,39 @@ try {
         throw 'The refused per-user install created an all-users registration.'
     }
 
+    $RecoveryArguments = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /ACCEPTPROTECTEDPATHRECOVERY=yes /DIR="' + $RecoveryTarget + '" /LOG="' + $RecoveryLogPath + '"'
+    $RecoveryProcess = Start-Process -FilePath $Installer -ArgumentList $RecoveryArguments -WindowStyle Hidden -Wait -PassThru
+    if ($RecoveryProcess.ExitCode -ne 0) {
+        throw "Setup did not accept explicit recovery into the writable selected folder. Exit code $($RecoveryProcess.ExitCode)."
+    }
+    if (!(Test-Path -LiteralPath (Join-Path $RecoveryTarget 'cleantext-studio.exe') -PathType Leaf) -or
+        !(Test-Path -LiteralPath (Join-Path $RecoveryTarget 'cleantext-engine.exe') -PathType Leaf)) {
+        throw 'Explicit recovery did not install the application and engine into the selected writable folder.'
+    }
+    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $MarkerPath).Hash -cne $MarkerHash) {
+        throw 'The previous protected installation data changed during accepted recovery.'
+    }
+    if (Test-Path -LiteralPath (Join-Path $ProtectedDirectory 'unins000.exe')) {
+        throw 'Accepted recovery created or replaced files in the previous protected installation directory.'
+    }
+    $RecoveredRegistration = Get-ItemProperty -LiteralPath $CurrentUserRegistration -ErrorAction Stop
+    if ($RecoveredRegistration.InstallLocation -cne $RecoveryTarget -or
+        $RecoveredRegistration.UninstallString -cne (Join-Path $RecoveryTarget 'unins000.exe')) {
+        throw 'The accepted recovery did not register the new installation directory for uninstall.'
+    }
+
     [ordered]@{
         diagnostic_app_id = $ExpectedAppId
         installer_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $Installer).Hash.ToLowerInvariant()
         stale_location = $ProtectedDirectory
+        recovery_target = $RecoveryTarget
         stale_location_was_unwritable = $WriteWasDenied
         setup_exit_code = $Process.ExitCode
-        old_registration_preserved = $true
-        old_fixture_data_preserved = $true
-        default_install_not_created = $true
+        recovery_exit_code = $RecoveryProcess.ExitCode
+        registration_unchanged_after_refusal = $true
+        recovery_registration_points_to_new_install = $true
+        previous_fixture_data_preserved = $true
+        recovery_install_created = $true
     } | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath (Join-Path $TestRoot 'relocation-safety-result.json')
 } finally {
     try {
@@ -246,6 +272,7 @@ try {
         Remove-FixtureTree $LocalAppData $TestRoot 'installer local app data fixture'
         Remove-FixtureTree $AppData $TestRoot 'installer roaming app data fixture'
         Remove-FixtureTree $Temporary $TestRoot 'installer temporary fixture'
+        Remove-FixtureTree $RecoveryTarget $TestRoot 'protected-path recovery fixture'
     } finally {
         foreach ($Name in $EnvironmentNames) {
             [Environment]::SetEnvironmentVariable($Name, $OriginalEnvironment[$Name], 'Process')

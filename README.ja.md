@@ -6,16 +6,16 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">MIT License</a> · Python 3.12 · Windows · macOS · Linux</p>
+<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">MIT License</a> · Tauri 2 · React · Rust · Python sidecar · Windows · macOS · Linux</p>
 
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web 版を試す</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">デスクトップ版を入手</a> · <a href="docs/USER_GUIDE.md">ユーザーガイド</a></p>
 
 <!-- release:begin -->
-**CleanText Studio 2.5.5** · [v2.5.5-r1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5-r1) · [最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio v3.0.0 候補版** · [最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
-![CleanText Studio のデスクトップワークスペース](assets/screenshots/current/locale-main-ja.png)
+![CleanText Studio のテキストクリーニング画面](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio は、コピーした文章や日々の文書を、読みやすく構造の整った Markdown、TXT、Word ファイルに整理するオープンソースのワークスペースです。テキストのクリーニング、形式変換、プレビュー、構造の確認を一か所で行えます。デスクトップ版は複数ファイルの処理や Word 文書の扱いに適しており、Web 版はインストール不要で一つのファイルを手軽に処理できます。
 
@@ -47,6 +47,10 @@ Web 版はインストールせずに試せます。どちらの版も CleanText
 - **Agent-ready Markdown：** 規則ベースのプリセットで、認識できる手順や箇条書きを整え、コードフェンス、パス、指示文を保持します。Codex、Claude Code などの Agent を呼び出したり、制御・公式連携したりはしません。
 - **任意の AI 改善：** デスクトップ版でプロバイダーと自分の API キーを設定し、選択テキストとリクエスト内容を確認してから送信できます。提案は確認後に採用します。
 - **多言語 UI：** 両方のクライアントでアラビア語 RTL を含む 12 言語と、ライト、ダーク、システム連動のテーマを利用できます。
+
+
+
+- **AI Writing と Prompt Studio：** v3.0.0 候補版では、校正・推敲・書き換え・変更レビューに対応するデスクトップ作業スペースと、デスクトップ／Web で使えるプロンプト編集を追加します。モデル設定と推論にはデスクトップ版が必要です。クラウドサービスには利用者自身の認証情報を設定してください。
 
 <!-- topic:desktop -->
 <!-- topic:web -->
@@ -102,7 +106,7 @@ Web 版は静的なブラウザーアプリです。Web Worker が選択した�
 - **Linux x86_64：** tar.gz パッケージ。
 - **Web：** オフライン用 ZIP。ただしブラウザー機能や一部連携がオフラインで動くとは限りません。
 
-デスクトップ配布物には実行環境が含まれており、Python の別途インストールは不要です。アプリのバージョンは **2.5.5**、改訂リリース **v2.5.5-r1** は独自の配布物を持ちます。元の `v2.5.5` タグのファイルとは別物です。「最新リリース」から選び、古いファイル名を頼りにダウンロードしないでください。
+CleanText Studio 3.0.0 は未公開のソース候補版です。「最新リリース」リンクでは、現在公開中の安定版を引き続き提供します。v3 では Windows x64 Setup EXE、macOS arm64 DMG、Ubuntu 24.04 向け Linux x86_64 DEB と、オフライン用 Web ZIP を予定しています。3 つの OS でインストール、起動、アップグレード、アンインストールを検証した後に v3.0.0 を公開します。
 
 Windows 版は署名されていません。macOS 版も署名・公証されていないため、OS が警告を出す場合があります。公式 Release から取得したこととチェックサムを確認し、OS の保護機能を無効にしないでください。Windows インストーラーはシステム設定からアンインストールできます。Portable 版は展開したフォルダーを削除します。macOS は展開後、通常のセキュリティ手順に従ってください。Linux でシステムライブラリー不足の表示が出た場合は Release の説明を確認してください。
 
@@ -185,31 +189,16 @@ Markdown でもリストのまま保持され、見出しへの変換やモデ�
 `$x^2 + y^2 = z^2$` のような対応数式は、デスクトップ版 DOCX で編集可能な Word 数式として書き出せる場合があります。診断と実際の出力を確認してください。LaTeX 全般への対応を示す例ではなく、Web 版では数式はテキストになります。
 
 <!-- topic:architecture -->
+
 ## アーキテクチャの概要
 
-デスクトップとブラウザーでは別々の処理パイプラインを使います。製品コンセプトやローカライズは共有しますが、同じクロスプラットフォーム実行環境ではありません。
-
-```mermaid
-flowchart LR
-  U["ユーザー"] --> D["デスクトップ：Python / PySide6"]
-  U --> W["Web：TypeScript / Vite"]
-  D --> DC["クリーニングと文書変換"]
-  DC --> DT["文書ツリー / 入出力 / 数式"]
-  DT --> DP["プレビューと診断"]
-  D --> AI["任意の Provider インターフェース"]
-  AI --> EXT["ユーザー確認後のリクエスト"]
-  W --> WW["ブラウザー Web Worker"]
-  WW --> WC["ブラウザー内の処理と変換"]
-  WC --> WP["プレビューとダウンロード"]
-```
-
-デスクトップ版はクリーナー、文書モデルとアダプター、コンバーター、入出力、数式処理、PySide6 UI、任意の AI Provider に分かれています。静的 Web 版は独自の TypeScript Worker とブラウザー用ライブラリーで構成され、デスクトップ版の LibreOffice 連携や AI Provider 層は使いません。
+デスクトップ版の UI は Tauri 2、React、TypeScript で構成し、Rust ホストからバージョン付き JSON Lines の Python sidecar に接続して文書処理とモデル機能を提供します。Web 版は静的な React/Vite アプリで、TypeScript worker がブラウザー内でテキスト整形と対応する形式変換を実行します。プロンプト編集は Web でも利用でき、モデル設定と推論はデスクトップ版に限られます。
 
 ```text
-src/cleantext_studio/  デスクトップアプリと文書処理
-web/src/               ブラウザーワークスペース、Worker、変換、ローカライズ
-tests/                 単体、文書、統合、回帰、UI テスト
-docs/                  ユーザー、変換、プライバシー、構成、開発ガイド
+web/src/                 React UI, TypeScript workers, localization
+web/src-tauri/           Rust/Tauri desktop host
+web/src-tauri/python/    JSON Lines bridge to the Python sidecar
+src/cleantext_studio/    Python document and intelligence modules
 ```
 
 <!-- topic:limitations -->

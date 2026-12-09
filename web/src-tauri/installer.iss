@@ -252,6 +252,25 @@ begin
                 RemoveBackslashUnlessRoot(ExpandFileName(Second))) = 0;
 end;
 
+function ProtectedPathRecoveryAcceptedByAutomation: Boolean;
+var
+  Index: Integer;
+  Argument: String;
+begin
+  Result := False;
+  for Index := 1 to ParamCount do
+  begin
+    Argument := ParamStr(Index);
+    if (Length(Argument) > 0) and (Argument[1] = '/') then
+      Delete(Argument, 1, 1);
+    if CompareText(Argument, 'ACCEPTPROTECTEDPATHRECOVERY=yes') = 0 then
+    begin
+      Result := True;
+      Exit;
+    end;
+  end;
+end;
+
 function CanWriteDirectory(Directory: String): Boolean;
 var
   ProbePath: String;
@@ -363,6 +382,34 @@ begin
         PreviousUninstaller + #13#10#13#10 +
         'The existing installation was left unchanged. Restore its uninstaller or remove the stale registration, then run setup again.';
     end;
+    Exit;
+  end;
+
+  if not CanWriteDirectory(PreviousInstallDirectory) then
+  begin
+    if WizardSilent then
+    begin
+      if not ProtectedPathRecoveryAcceptedByAutomation then
+      begin
+        Result :=
+          'CleanText Studio is registered in a folder that this account cannot modify:' + #13#10 +
+          PreviousInstallDirectory + #13#10#13#10 +
+          'No files were changed. To accept recovery into the selected writable folder in an automated installation, pass /ACCEPTPROTECTEDPATHRECOVERY=yes.';
+        Exit;
+      end;
+    end
+    else if MsgBox(
+      'CleanText Studio is registered in a folder that this account cannot modify:' + #13#10 +
+      PreviousInstallDirectory + #13#10#13#10 +
+      'Setup can install into the selected writable folder. The previous folder will not be modified or removed, and Windows uninstall registration will point to the selected folder after setup.' + #13#10#13#10 +
+      'Continue with recovery?',
+      mbConfirmation, MB_YESNO) <> IDYES then
+    begin
+      Result := 'Protected-path recovery was declined. No files were changed.';
+      Exit;
+    end;
+
+    Result := '';
     Exit;
   end;
 

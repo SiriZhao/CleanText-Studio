@@ -73,7 +73,10 @@ test("cleans text and renders the result in the shared editor workspace", async 
   const textFile = await (await textDownload).path();
   expect(await readFile(textFile!, "utf-8")).toContain("Release notes");
   await mkdir(screenshotDirectory, { recursive: true });
+  await page.getByRole("button", { name: "Light", exact: true }).click();
   await page.screenshot({ path: path.join(screenshotDirectory, "web-cleaner-light.png"), fullPage: true });
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await page.screenshot({ path: path.join(screenshotDirectory, "web-cleaner-dark.png"), fullPage: true });
   expect(errors).toEqual([]);
 });
 
@@ -180,6 +183,7 @@ test("shows voluntary sponsor support and accurate offline update feedback", asy
 });
 
 test("edits AI Writing drafts on the Web and uses Prompt Studio without inference", async ({ page }) => {
+  await mkdir(screenshotDirectory, { recursive: true });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("./", { waitUntil: "domcontentloaded" });
   await page.getByRole("navigation", { name: "Workspace" }).getByRole("button", { name: "AI Writing" }).click();
@@ -195,6 +199,14 @@ test("edits AI Writing drafts on the Web and uses Prompt Studio without inferenc
   await separator.focus();
   await page.keyboard.press("ArrowRight");
   await expect(separator).toHaveAttribute("aria-valuenow", "53");
+  await page.keyboard.press("Home");
+  await expect(separator).toHaveAttribute("aria-valuenow", "30");
+  await page.keyboard.press("ArrowLeft");
+  await expect(separator).toHaveAttribute("aria-valuenow", "30");
+  await page.keyboard.press("End");
+  await expect(separator).toHaveAttribute("aria-valuenow", "70");
+  await page.keyboard.press("ArrowRight");
+  await expect(separator).toHaveAttribute("aria-valuenow", "70");
   await page.keyboard.press("Escape");
   await expect(separator).toHaveAttribute("aria-valuenow", "50");
   const splitBounds = await writing.locator(".product-split").boundingBox();
@@ -238,7 +250,10 @@ test("edits AI Writing drafts on the Web and uses Prompt Studio without inferenc
     Number.parseFloat(getComputedStyle(element).gridTemplateColumns),
   )).toBe(desktopRailWidth);
   await expect(separator).toHaveAttribute("aria-valuenow", "62");
+  await page.getByRole("button", { name: "Light", exact: true }).click();
   await page.screenshot({ path: path.join(screenshotDirectory, "web-ai-writing.png"), fullPage: true });
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await page.screenshot({ path: path.join(screenshotDirectory, "web-ai-writing-dark.png"), fullPage: true });
 
   await page.getByRole("button", { name: "Prompt Studio" }).click();
   const studio = page.locator(".studio-page");
@@ -368,6 +383,46 @@ test("queues files, preserves edits when switching documents, and exposes keyboa
   await page.getByRole("button", { name: "File conversion" }).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(900);
   await page.screenshot({ path: path.join(screenshotDirectory, "web-conversion-tablet.png"), fullPage: true });
+});
+
+test("keeps AI Writing resizable and its draft intact at 125% and 150% browser scale", async ({ browser }) => {
+  for (const scale of [1.25, 1.5]) {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      deviceScaleFactor: scale,
+      locale: "en-US",
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto("./", { waitUntil: "domcontentloaded" });
+      const navigation = page.getByRole("navigation", { name: "Workspace" });
+      await navigation.getByRole("button", { name: "AI Writing" }).click();
+
+      const writing = page.locator(".writing-page");
+      const source = writing.getByRole("textbox", { name: "Source", exact: true });
+      const separator = writing.getByRole("separator", { name: /Resize source and result panes/ });
+      await source.fill(`Display-scale draft ${scale}`);
+      const split = await writing.locator(".product-split").boundingBox();
+      const handle = await separator.boundingBox();
+      expect(split).not.toBeNull();
+      expect(handle).not.toBeNull();
+
+      await page.mouse.move(handle!.x + handle!.width / 2, handle!.y + handle!.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(split!.x + split!.width * 0.64, split!.y + split!.height / 2, { steps: 6 });
+      await page.mouse.up();
+      await expect(separator).toHaveAttribute("aria-valuenow", "64");
+      await expect(source).toHaveValue(`Display-scale draft ${scale}`);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+      await navigation.getByRole("button", { name: "Text cleanup" }).click();
+      await navigation.getByRole("button", { name: "AI Writing" }).click();
+      await expect(writing.getByRole("textbox", { name: "Source", exact: true })).toHaveValue(`Display-scale draft ${scale}`);
+      await expect(writing.getByRole("separator", { name: /Resize source and result panes/ })).toHaveAttribute("aria-valuenow", "64");
+    } finally {
+      await context.close();
+    }
+  }
 });
 
 test("offers a Web build refresh without discarding unsaved text", async ({ page }) => {

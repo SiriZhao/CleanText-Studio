@@ -8,16 +8,16 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="حالة CI"></a> · <a href="LICENSE">رخصة MIT</a> · Python 3.12 · Windows · macOS · Linux</p>
+<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="حالة CI"></a> · <a href="LICENSE">رخصة MIT</a> · Tauri 2 · React · Rust · Python sidecar · Windows · macOS · Linux</p>
 
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">جرّب مساحة Web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">نزّل تطبيق سطح المكتب</a> · <a href="docs/USER_GUIDE.md">دليل الاستخدام</a></p>
 
 <!-- release:begin -->
-**CleanText Studio 2.5.5** · [v2.5.5-r1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5-r1) · [أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio v3.0.0 إصدار مرشح** · [أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
-![مساحة عمل CleanText Studio على سطح المكتب](assets/screenshots/current/locale-main-ar.png)
+![مساحة تنظيف النصوص في CleanText Studio](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio مساحة عمل مفتوحة المصدر لتنظيم النصوص المنسوخة والمستندات اليومية وتحويلها إلى ملفات Markdown وTXT وWord واضحة ومنظمة. تتيح تنظيف النص، وتحويل التنسيقات، ومعاينة النتيجة وفحص بنية المستند. يناسب تطبيق سطح المكتب قوائم الملفات والتعامل الأوسع مع مستندات Word، بينما تعالج نسخة Web ملفاً واحداً في المتصفح دون تثبيت.
 
@@ -49,6 +49,10 @@ CleanText Studio مساحة عمل مفتوحة المصدر لتنظيم الن
 - **Agent-ready Markdown:** تنسّق إعدادات محددة الخطوات والقوائم التي يمكن التعرّف عليها مع الحفاظ على كتل الشفرة والمسارات والتعليمات. لا تستدعي Codex أو Claude Code أو غيرهما، ولا تتحكم بها أو تتكامل معها رسمياً.
 - **تحسين اختياري بالذكاء الاصطناعي:** في سطح المكتب، اضبط المزوّد والمفتاح الخاصين بك، وراجع النص المحدد وتفاصيل الطلب، ثم أكّد الإرسال. افحص الاقتراح قبل اعتماده.
 - **واجهة متعددة اللغات:** يدعم الإصداران 12 لغة، منها العربية باتجاه RTL، إلى جانب السمات الفاتحة والداكنة والمتبعة لإعداد النظام.
+
+
+
+- **AI Writing وPrompt Studio:** يضيف الإصدار المرشح 3.0.0 أدوات سطح مكتب للتدقيق والتحسين وإعادة الصياغة ومراجعة التغييرات المقترحة. يتوفر تحرير المطالبات على سطح المكتب والويب. يتطلب إعداد النماذج والاستدلال تطبيق سطح المكتب، كما تتطلب الخدمات السحابية بيانات اعتمادك الخاصة.
 
 <!-- topic:desktop -->
 <!-- topic:web -->
@@ -104,7 +108,7 @@ CleanText Studio مساحة عمل مفتوحة المصدر لتنظيم الن
 - **Linux x86_64:** حزمة tar.gz.
 - **Web:** ملف ZIP للاستخدام دون اتصال؛ وقد تتطلب بعض ميزات المتصفح أو عمليات التكامل اتصالاً بالشبكة.
 
-تتضمن حزم سطح المكتب بيئة التشغيل، فلا يلزم تثبيت Python منفصلاً. إصدار التطبيق الحالي هو **2.5.5**؛ أما المراجعة **v2.5.5-r1** فلها ملفات مستقلة عن الملفات التي نُشرت مع الوسم الأصلي `v2.5.5`. استخدم رابط أحدث إصدار ولا تعتمد على أسماء ملفات قديمة.
+لا يزال CleanText Studio 3.0.0 مرشحاً للمصدر غير منشور. يواصل رابط أحدث إصدار توفير النسخة المستقرة المنشورة حالياً. تشمل الحزم المخططة لـ v3 مُثبّت Setup EXE لـ Windows x64، وصورة DMG لـ macOS arm64، وحزمة DEB لـ Linux x86_64 على Ubuntu 24.04، وملف Web ZIP للاستخدام دون اتصال. لن يُنشر v3.0.0 إلا بعد اجتياز التثبيت والتشغيل والترقية وإلغاء التثبيت على الأنظمة الثلاثة.
 
 حزم Windows غير موقّعة. وحزمة macOS غير موقّعة وغير موثّقة، لذلك قد يعرض النظام تحذيراً. تحقّق من المصدر الرسمي ومن قيمة SHA256، ولا توقف وسائل حماية النظام. أزل تثبيت إصدار Windows من إعدادات النظام؛ وللنسخة المحمولة احذف المجلد الذي فككت ضغطه. على macOS اتبع إرشادات الأمان المعتادة بعد فك الضغط. إذا أشار Linux إلى مكتبة نظام مفقودة، راجع ملاحظات الإصدار.
 
@@ -187,31 +191,16 @@ Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA25
 في مسار DOCX على سطح المكتب، قد تُصدّر صيغة مدعومة مثل `$x^2 + y^2 = z^2$` كمعادلة Word قابلة للتحرير. تحقق من التشخيص والملف الناتج؛ فهذا المثال لا يعني دعماً كاملاً لـ LaTeX، كما تعرض Web الصيغ كنص.
 
 <!-- topic:architecture -->
+
 ## نظرة سريعة على البنية
 
-لعميل سطح المكتب وعميل المتصفح مسارا معالجة مستقلان. يشتركان في مفاهيم المنتج والتوطين، لا في بيئة تشغيل واحدة عابرة للمنصات.
-
-```mermaid
-flowchart LR
-  U["المستخدم"] --> D["سطح المكتب: Python / PySide6"]
-  U --> W["Web: TypeScript / Vite"]
-  D --> DC["تنظيف المستندات وتحويلها"]
-  DC --> DT["شجرة المستند / استيراد / تصدير / صيغ"]
-  DT --> DP["معاينة وتشخيص"]
-  D --> AI["واجهة مزوّد اختيارية"]
-  AI --> EXT["طلب بعد تأكيد المستخدم"]
-  W --> WW["Web Worker في المتصفح"]
-  WW --> WC["تنظيف وتحويل في المتصفح"]
-  WC --> WP["معاينة وتنزيل"]
-```
-
-يفصل تطبيق سطح المكتب بين أدوات التنظيف ونماذج المستند ومحوّلاته، وأدوات التحويل والاستيراد والتصدير ومعالجة الصيغ وواجهة PySide6 ومزوّدي الذكاء الاصطناعي الاختياريين. لتطبيق Web الثابت خط TypeScript/Worker ومكتبات متصفح خاصة به؛ ولا يستخدم جسر LibreOffice أو طبقة مزوّدي AI الخاصة بسطح المكتب.
+تستخدم واجهة سطح المكتب Tauri 2 وReact وTypeScript. ويربط مضيف Rust الواجهة بخدمة Python جانبية تستخدم بروتوكول JSON Lines ذي إصدار لمعالجة المستندات وميزات النماذج. عميل الويب تطبيق React/Vite ثابت، وتنفّذ عمال TypeScript التنظيف والتحويلات المدعومة داخل المتصفح. يتوفر تحرير المطالبات على الويب أيضاً، بينما يقتصر إعداد النماذج والاستدلال على تطبيق سطح المكتب.
 
 ```text
-src/cleantext_studio/  تطبيق سطح المكتب ومسار معالجة المستندات
-web/src/               مساحة المتصفح وWorker والتحويل والتوطين
-tests/                 اختبارات الوحدات والمستندات والتكامل والانحدار والواجهة
-docs/                  أدلة الاستخدام والتحويل والخصوصية والبنية والتطوير
+web/src/                 React UI, TypeScript workers, localization
+web/src-tauri/           Rust/Tauri desktop host
+web/src-tauri/python/    JSON Lines bridge to the Python sidecar
+src/cleantext_studio/    Python document and intelligence modules
 ```
 
 <!-- topic:limitations -->

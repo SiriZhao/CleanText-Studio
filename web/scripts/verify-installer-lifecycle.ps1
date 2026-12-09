@@ -85,10 +85,16 @@ if ($Identity.diagnostic -ne $true -or $Identity.app_id -cne $ExpectedAppId -or
     -UseDefaultDirectory `
     -AppGuid $DiagnosticAppGuid
 
-& $RelocationScript `
+$RelocationAcceptance = & $RelocationScript `
     -Installer $Installer `
     -FixtureRoot $CaseRoot `
-    -AppGuid $DiagnosticAppGuid
+    -AppGuid $DiagnosticAppGuid | ConvertFrom-Json
+if ($RelocationAcceptance.registration_unchanged_after_refusal -ne $true -or
+    $RelocationAcceptance.recovery_registration_points_to_new_install -ne $true -or
+    $RelocationAcceptance.previous_fixture_data_preserved -ne $true -or
+    $RelocationAcceptance.recovery_install_created -ne $true) {
+    throw 'The protected-path refusal and explicit recovery checks did not both pass.'
+}
 
 if ($StablePayload) {
     & $StableUpgradeScript `
@@ -133,6 +139,7 @@ if ($ReleaseInstaller) {
     custom_directory_lifecycle = 'passed'
     default_user_directory_lifecycle = 'passed'
     stale_protected_path_refusal = 'passed'
+    protected_path_recovery = 'passed'
     upgrade_check = $(if ($StablePayload) { 'stable_payload_upgrade_passed' } elseif ($PriorDiagnosticInstaller) { 'diagnostic_rc_upgrade_passed' } else { 'not_run_no_prior_payload_supplied' })
     release_installer = $(if ($ReleaseInstaller) { 'installed_package_and_native_smoke_passed' } else { 'not_run_no_release_installer_supplied' })
     release_installer_sha256 = $(if ($ReleaseAcceptance) { $ReleaseAcceptance.installer_sha256 } else { $null })

@@ -6,16 +6,16 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">Licença MIT</a> · Python 3.12 · Windows · macOS · Linux</p>
+<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">Licença MIT</a> · Tauri 2 · React · Rust · Python sidecar · Windows · macOS · Linux</p>
 
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Experimentar a versão Web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Baixar o aplicativo para desktop</a> · <a href="docs/USER_GUIDE.md">Guia do usuário</a></p>
 
 <!-- release:begin -->
-**CleanText Studio 2.5.5** · [v2.5.5-r1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5-r1) · [Versão mais recente](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio v3.0.0 candidato** · [Versão mais recente](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
-![Área de trabalho do CleanText Studio](assets/screenshots/current/locale-main-pt-BR.png)
+![Área de limpeza de texto do CleanText Studio](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio é um espaço de trabalho de código aberto para organizar textos copiados e documentos do dia a dia em arquivos Markdown, TXT e Word bem estruturados. Você pode limpar o texto, converter formatos, visualizar o resultado e conferir a estrutura do documento. O aplicativo para desktop atende a filas de arquivos e documentos Word mais completos; a versão Web processa um arquivo no navegador sem exigir instalação.
 
@@ -47,6 +47,10 @@ Você pode testar a versão Web sem instalar o aplicativo para desktop. Nenhuma 
 - **Agent-ready Markdown:** uma predefinição determinística organiza etapas e listas reconhecíveis e preserva blocos de código, caminhos e instruções. Ela não chama, controla nem oferece integração oficial com Codex, Claude Code ou outros agentes.
 - **Aprimoramento opcional com IA:** no desktop, configure seu provedor e sua chave, revise o texto selecionado e os detalhes da solicitação e confirme antes do envio. Confira a sugestão antes de aceitá-la.
 - **Interface localizada:** os dois clientes oferecem doze idiomas, incluindo árabe RTL, e temas claro, escuro ou conforme o sistema.
+
+
+
+- **AI Writing e Prompt Studio:** a v3.0.0 adiciona ferramentas desktop para revisar, aprimorar, reescrever e conferir alterações sugeridas. A edição de prompts funciona no desktop e na Web. A configuração de modelos e a inferência exigem o aplicativo desktop; provedores em nuvem exigem credenciais próprias.
 
 <!-- topic:desktop -->
 <!-- topic:web -->
@@ -102,7 +106,7 @@ Os pacotes mais recentes estão em [GitHub Releases](https://github.com/SiriZhao
 - **Linux x86_64:** pacote tar.gz.
 - **Web:** ZIP para uso offline; alguns recursos ou integrações do navegador ainda podem exigir conexão.
 
-Os pacotes desktop já incluem o ambiente necessário e não exigem instalar Python separadamente. A versão atual do aplicativo é **2.5.5**; a revisão **v2.5.5-r1** tem arquivos próprios, diferentes dos publicados originalmente na tag `v2.5.5`. Use o link da versão mais recente em vez de procurar nomes antigos.
+O CleanText Studio 3.0.0 ainda é um candidato de código-fonte não publicado. O link da versão mais recente continua oferecendo a versão estável publicada atualmente. Para a v3, estão previstos um instalador Setup EXE para Windows x64, um DMG para macOS arm64, um pacote DEB para Linux x86_64 no Ubuntu 24.04 e um ZIP Web para uso offline. A v3.0.0 só será publicada após a validação de instalação, inicialização, atualização e desinstalação nos três sistemas.
 
 Os pacotes de Windows não são assinados. O pacote de macOS também não é assinado nem notarizado, então o sistema pode exibir um alerta. Confirme que o download veio da publicação oficial e verifique o hash; não desative as proteções do sistema. Remova o instalador do Windows pelas configurações do sistema. Para a versão portátil, apague a pasta extraída. No macOS, siga o procedimento de segurança habitual após extrair. No Linux, consulte as notas da versão se faltar alguma biblioteca do sistema.
 
@@ -185,31 +189,16 @@ Em Markdown, ela continua sendo uma lista; não vira título nem é reescrita po
 No fluxo DOCX do desktop, uma fórmula compatível como `$x^2 + y^2 = z^2$` pode ser exportada como equação editável do Word. Confira o diagnóstico e o arquivo resultante: o exemplo não indica suporte completo a LaTeX, e a Web representa fórmulas como texto.
 
 <!-- topic:architecture -->
+
 ## Arquitetura em resumo
 
-Os clientes desktop e navegador seguem caminhos de processamento separados. Eles compartilham conceitos do produto e o trabalho de localização, não um único runtime multiplataforma.
-
-```mermaid
-flowchart LR
-  U["Usuário"] --> D["Desktop: Python / PySide6"]
-  U --> W["Web: TypeScript / Vite"]
-  D --> DC["Limpeza e conversão de documentos"]
-  DC --> DT["Árvore documental / importação / exportação / fórmulas"]
-  DT --> DP["Prévia e diagnósticos"]
-  D --> AI["Interface opcional de provedores"]
-  AI --> EXT["Solicitação confirmada pelo usuário"]
-  W --> WW["Web Worker do navegador"]
-  WW --> WC["Limpeza e conversão no navegador"]
-  WC --> WP["Prévia e download"]
-```
-
-O app desktop separa os limpadores, modelos e adaptadores documentais, conversores, importação e exportação, tratamento de fórmulas, interface PySide6 e provedores de IA opcionais. O aplicativo Web estático tem seu próprio pipeline TypeScript com Worker e bibliotecas de navegador; não usa o conector do LibreOffice nem a camada de provedores de IA do desktop.
+A interface desktop usa Tauri 2, React e TypeScript. Um host Rust se conecta a um sidecar Python com protocolo JSON Lines versionado para processamento de documentos e recursos baseados em modelos. O cliente Web é um aplicativo estático React/Vite. Workers TypeScript executam a limpeza e as conversões compatíveis no navegador. A edição de prompts também funciona na Web, enquanto a configuração de modelos e a inferência ficam no desktop.
 
 ```text
-src/cleantext_studio/  aplicativo desktop e pipeline documental
-web/src/               espaço Web, Worker, conversão e localização
-tests/                 testes unitários, documentais, integração, regressão e UI
-docs/                  guias de uso, conversão, privacidade, arquitetura e desenvolvimento
+web/src/                 React UI, TypeScript workers, localization
+web/src-tauri/           Rust/Tauri desktop host
+web/src-tauri/python/    JSON Lines bridge to the Python sidecar
+src/cleantext_studio/    Python document and intelligence modules
 ```
 
 <!-- topic:limitations -->
