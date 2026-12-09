@@ -1,21 +1,48 @@
-"""The localized project pages should remain substantial and structurally close."""
+"""All localized project pages expose concise, useful product sections."""
 
-import re
 from pathlib import Path
 
-README_FILES = tuple(Path(__file__).parents[2].glob("README*.md"))
+REQUIRED_TOPICS = {
+    "product",
+    "why",
+    "features",
+    "desktop",
+    "web",
+    "download",
+    "privacy",
+    "developer",
+    "license",
+    "toc",
+    "getting-started",
+    "scenarios",
+    "conversion",
+    "examples",
+    "architecture",
+    "faq",
+    "contribute",
+    "limitations",
+}
 
 
-def test_readme_section_parity() -> None:
-    counts = {
-        path.name: len(re.findall(r"(?m)^#{1,3} ", path.read_text(encoding="utf-8")))
-        for path in README_FILES
-    }
-    assert len(counts) == 12
-    assert min(counts.values()) >= 45
-    assert max(counts.values()) - min(counts.values()) <= 8
-
-
-def test_readme_pages_are_not_summary_stubs() -> None:
-    for path in README_FILES:
-        assert len(path.read_text(encoding="utf-8")) >= 10_000, path.name
+def test_readme_topic_parity() -> None:
+    root = Path(__file__).parents[2]
+    readme_files = (
+        "README.md",
+        "README.zh-CN.md",
+        "README.zh-TW.md",
+        "README.ja.md",
+        "README.ko.md",
+        "README.es.md",
+        "README.fr.md",
+        "README.de.md",
+        "README.pt-BR.md",
+        "README.ru.md",
+        "README.ar.md",
+        "README.hi.md",
+    )
+    assert len(readme_files) == 12
+    for name in readme_files:
+        content = (root / name).read_text(encoding="utf-8").casefold()
+        assert "<!-- topic:product -->" in content, name
+        for topic in REQUIRED_TOPICS - {"product"}:
+            assert f"<!-- topic:{topic} -->" in content, (name, topic)

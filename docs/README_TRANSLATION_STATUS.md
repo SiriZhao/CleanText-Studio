@@ -1,15 +1,26 @@
-# README translation status
+# README localization status
 
-The v1.5.1 repository contains a complete README homepage for each supported
-documentation locale: English, Simplified Chinese, Traditional Chinese,
-Japanese, Korean, Spanish, French, German, Brazilian Portuguese, Russian,
-Arabic, and Hindi.
+All twelve product landing pages are maintained as independent reviewed
+source files. Automation checks file inventory, language navigation, local
+links, screenshot references, Markdown fences, and the release facts source.
+These checks do not claim native-speaker review.
 
-The English README is the factual source. `docs/readme/build_readmes.py`
-protects URLs, commands, file names, screenshots, and brand terms while
-creating a full localized Markdown draft. Each committed README is ordinary
-Markdown and can be read on GitHub without running the generator.
+| Locale | File | Status |
+| --- | --- | --- |
+| English | `README.md` | Maintained |
+| 简体中文 | `README.zh-CN.md` | Maintained |
+| 繁體中文 | `README.zh-TW.md` | Maintained |
+| 日本語 | `README.ja.md` | Maintained |
+| 한국어 | `README.ko.md` | Maintained |
+| Español | `README.es.md` | Maintained |
+| Français | `README.fr.md` | Maintained |
+| Deutsch | `README.de.md` | Maintained |
+| Português (Brasil) | `README.pt-BR.md` | Maintained |
+| Русский | `README.ru.md` | Maintained |
+| العربية | `README.ar.md` | Maintained |
+| हिन्दी | `README.hi.md` | Maintained |
 
-The project welcomes community review of terminology, clarity, and regional
-usage. This status does not claim that every documentation page has received a
-native-speaker editorial review.
+Suggest terminology changes with context and keep product names, file formats,
+commands, API identifiers, and URLs intact. See
+[`TRANSLATION_GLOSSARY.md`](TRANSLATION_GLOSSARY.md) and
+[`TRANSLATION_GUIDE.md`](TRANSLATION_GUIDE.md).

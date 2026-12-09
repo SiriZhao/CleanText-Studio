@@ -1,27 +1,20 @@
 """Keep community-facing launch material complete and professionally scoped."""
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parents[2]
-LAUNCH = ROOT / "docs" / "launch"
-REQUIRED = {
-    "README.md",
-    "github-launch.md",
-    "reddit-launch.md",
-    "hackernews-launch.md",
-    "producthunt-launch.md",
-    "twitter-launch.md",
-    "community-list.md",
-    "release-v1.5.md",
-}
 
 
-def test_launch_kit_is_complete_and_uses_the_project_positioning() -> None:
-    assert {path.name for path in LAUNCH.glob("*.md")} >= REQUIRED
-    content = "\n".join(path.read_text(encoding="utf-8") for path in LAUNCH.glob("*.md"))
-    assert "privacy-first" in content.casefold()
-    assert "local-first" in content.casefold()
-    assert "document formatting" in content.casefold()
+def test_product_readmes_have_current_positioning_and_no_launch_archive_links() -> None:
+    readmes = sorted(ROOT.glob("README*.md"))
+    assert len(readmes) == 12
+    for path in readmes:
+        content = path.read_text(encoding="utf-8")
+        assert "<!-- topic:product -->" in content
+        assert "<!-- topic:privacy -->" in content
+        assert "<!-- topic:developer -->" in content
+        assert not re.search(r"docs/launch/|v1\.5\.0 launch", content, re.IGNORECASE)
 
 
 def test_discussion_templates_and_label_guide_exist() -> None:

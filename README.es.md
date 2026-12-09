@@ -1,446 +1,297 @@
-<p align="center">
-  <img src="assets/icon.png" width="96" alt="CleanText Studio logo">
-</p>
+<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="Logotipo de CleanText Studio"></p>
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v3.0.0 candidato de código fuente no publicado · validación de plataformas pendiente** · [Usar Web en línea](https://sirizhao.github.io/CleanText-Studio/) · [Descargas de escritorio publicadas](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Ejecutar localmente](web/README.md)
->
-> CleanText Studio is an open-source Document & Markdown Studio for humans and AI agents. Text Cleaning removes presentation residue. Document Conversion preserves structure across Markdown, TXT, DOCX, and real binary DOC input through the desktop LibreOffice bridge.
->
-> El árbol actual es un candidato de código fuente v3.0.0 no publicado. Las compilaciones y la validación de instalación para Windows, macOS, Linux y Web están pendientes.
+<p align="center"><strong>Documentos claros, listos para lo que sigue.</strong></p>
 
+<p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><strong>Transforme texto desordenado generado y copiado por IA en documentos limpios, estructurados y profesionales.</strong></p>
+<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">Licencia MIT</a> · Python 3.12 · Windows · macOS · Linux</p>
 
-<p align="center">
-  Una aplicación de formato de documentos y limpieza de texto con IA que prioriza la privacidad y lo local para Windows, macOS y Linux.
-</p>
+<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Probar la versión Web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Descargar la aplicación de escritorio</a> · <a href="docs/USER_GUIDE.md">Guía de uso</a></p>
 
-<p align="center">
-  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a>
-</p>
+<!-- release:begin -->
+**CleanText Studio 2.5.5** · [v2.5.5-r1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5-r1) · [Última versión](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+<!-- release:end -->
 
-<p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
-  <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
-  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-000000" alt="macOS Apple Silicon">
-  <img src="https://img.shields.io/badge/Linux-x86_64-FCC624" alt="Linux x86_64">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
-</p>
+<!-- topic:product -->
+![Espacio de trabajo de escritorio de CleanText Studio](assets/screenshots/current/locale-main-es.png)
 
-<p align="center">
-  <a href="#download"><strong>Descargar para Windows, macOS y Linux</strong></a> ·
-  <a href="#quick-start">Inicio rápido</a> ·
-  <a href="#contributing">Contribuir</a>
-</p>
+CleanText Studio es un espacio de trabajo de código abierto para ordenar textos copiados y documentos habituales en Markdown, TXT y Word con una estructura clara. Permite limpiar texto, convertir formatos, previsualizar el resultado y revisar su estructura. La aplicación de escritorio sirve para trabajar con colas de archivos y documentos Word con mayor profundidad; la versión Web permite procesar un archivo en el navegador sin instalar nada.
 
-En el escritorio puedes alternar entre limpieza y conversión desde la barra lateral sin perder el documento ni los resultados. El idioma y el tema se ajustan en Configuración: siguen al sistema de forma predeterminada y recuerdan tu selección. La versión web está disponible en los mismos 12 idiomas y exporta TXT UTF-8, Word DOCX o Markdown estructurado. Los archivos no salen del navegador. Algunos objetos propios de Word pueden simplificarse y las fórmulas se conservan como texto.
+[**Probar la versión Web**](https://sirizhao.github.io/CleanText-Studio/) · [**Descargar la aplicación de escritorio**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Leer la guía de uso](docs/USER_GUIDE.md)
 
-> **Estado del código fuente:** v3.0.0 es un candidato no publicado y la validación de plataformas está pendiente. **Descargas publicadas:** [última GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Espacio Web:** [usar en línea](https://sirizhao.github.io/CleanText-Studio/)
+Si CleanText Studio te resulta útil para estudiar, trabajar o desarrollar, puedes [darle una estrella en GitHub](https://github.com/SiriZhao/CleanText-Studio) para que otras personas lo encuentren.
 
-CleanText Studio ayuda a convertir páginas copiadas, notas y borradores asistidos por IA en documentos editables sin aplanar su útil estructura. Limpia los residuos de la presentación, recupera títulos, listas, tablas y expresiones matemáticas admitidas y luego exporta archivos pulidos DOCX o UTF-8 TXT.
+<!-- topic:toc -->
+## Contenido
 
-- **Mantener estructura:** recupere títulos, citas, listas, tablas, enlaces y párrafos en lugar de tratar el documento como un flujo de caracteres.
-- **Mantener fórmulas editables:** detectar LaTeX admitidos, importar Word OMML admitidos y emitir ecuaciones nativas Word OMML.
-- **Mantener la estructura DOCX nativa:** abrir documentos Word a través de un árbol canónico, preservar las celdas de la tabla fusionada y limpiar sin aplanar la fuente nuevamente al texto.
-- **Mantenga el control local:** limpieza básica, vista previa y exportación del trabajo en el dispositivo; El refinamiento opcional de la IA lo inicia explícitamente el usuario.
-- **Mantenga la revisión al tanto:** inspeccione el modo Texto o el modo Vista previa antes de exportar.
+[Por qué usarlo](#por-qué-usar-cleantext-studio) · [Funciones](#funciones) · [Escritorio o Web](#escritorio-o-web) · [Primeros pasos](#empieza-en-cinco-minutos) · [A quién ayuda](#a-quién-le-resulta-útil) · [Formatos](#matriz-de-formatos) · [Ejemplos](#ejemplos-reproducibles) · [Arquitectura](#arquitectura-en-pocas-palabras) · [Privacidad](#privacidad-y-control-de-los-datos) · [Preguntas frecuentes](#preguntas-frecuentes) · [Contribuir](#participa-en-el-proyecto)
 
-### Conversión de documentos en v2.5.0
+<!-- topic:why -->
+## Por qué usar CleanText Studio
 
-La versión estable v2.5.0 separa la limpieza de texto de la conversión que conserva la estructura. El preset Agent-ready Markdown mantiene las instrucciones, los bloques de código y las rutas sin reescribir el contenido ni enviarlo a un servicio de IA. El espacio Web procesa archivos Markdown, TXT y DOCX de hasta 20 MiB localmente en el navegador. [Úsalo en línea](https://sirizhao.github.io/CleanText-Studio/) o consulta las [instrucciones para ejecutar Web localmente](web/README.md). La conversión de DOC binario, la limpieza completa y OMML compatible siguen siendo funciones de escritorio. Consulta la [matriz de conversión](docs/DOCUMENT_CONVERSION.md).
+El texto copiado de una página, un chat o una herramienta de IA puede traer saltos de línea incómodos, marcas Markdown sobrantes y listas desordenadas. En Word, un encabezado, una celda de tabla o una fórmula no son simples caracteres. Una búsqueda y sustitución no suele distinguir con fiabilidad la estructura útil del ruido de formato.
 
-## ✨ Características
+CleanText Studio permite limpiar y convertir el documento, revisar una vista estructurada y consultar diagnósticos antes de exportarlo. Markdown es un formato de texto con marcas ligeras para títulos, listas, enlaces, código y tablas; DOCX es el formato de documento editable de Word. Convertir entre ambos facilita seguir editando, compartir el contenido u organizar contexto para un flujo de trabajo con IA.
 
-### Limpieza de texto AI para la calidad del documento
+Puedes probar la versión Web sin instalar la aplicación de escritorio. Ninguna versión requiere una cuenta de CleanText Studio. El proyecto usa la licencia MIT; la limpieza y conversión básicas no necesitan un servicio de IA, una clave API ni pagar a un proveedor de modelos.
 
-CleanText Studio es una herramienta de productividad de escritura y formato de documentos. Elimina residuos de formato innecesarios del texto copiado y asistido por IA, preservando al mismo tiempo el significado. Su finalidad es la calidad de los documentos, la recuperación de estructuras y la exportación.
+<!-- topic:features -->
+## Funciones
 
-- Elimina marcadores Markdown, residuos de énfasis, reglas horizontales, fragmentos HTML copiados, emoji decorativos y etiquetas de instrucciones fragmentadas.
-- Restaure párrafos naturales con modos compacto, de sección inteligente o de conservar todo el salto de línea.
-- Elija cómo se deben conservar el texto mostrado, los enlaces y las URL independientes.
+- **Limpieza de texto:** configura el tratamiento de marcas Markdown, párrafos, saltos de línea, URL y etiquetas de acción fragmentadas. Revisa el original y el resultado antes de copiar o exportar.
+- **Estructura documental:** trata títulos, párrafos, listas, enlaces, código, tablas y fórmulas compatibles como elementos del documento, en lugar de borrar símbolos indiscriminadamente.
+- **Conversión entre Markdown, TXT y Word:** importa y exporta Markdown, texto UTF-8 y DOCX. Los diagnósticos señalan elementos que conviene revisar.
+- **Tablas y fórmulas:** la versión de escritorio procesa tablas nativas de Word, celdas combinadas compatibles y fórmulas reconocidas de estilo LaTeX u OMML de Word. Las fórmulas compatibles pueden exportarse como ecuaciones editables de Word; esto no significa que se admita todo LaTeX.
+- **Agent-ready Markdown:** un preajuste determinista organiza pasos y listas reconocibles sin alterar bloques de código, rutas ni instrucciones. No invoca, controla ni se integra oficialmente con Codex, Claude Code u otros agentes.
+- **Mejora opcional con IA:** en escritorio, configura tu proveedor y tu clave, revisa el texto elegido y los datos de la solicitud y confirma el envío. Examina la sugerencia antes de aceptarla.
+- **Interfaz localizada:** ambas versiones ofrecen doce idiomas, incluido árabe con escritura RTL, y temas claro, oscuro o según el sistema.
 
-### Markdown limpieza
+<!-- topic:desktop -->
+<!-- topic:web -->
+## Escritorio o Web
 
-Elimine Markdown solo de presentación y al mismo tiempo conserve el contenido que necesita un documento: los encabezados, el significado del énfasis, los enlaces, el código y las tablas se pueden manejar de forma independiente en lugar de mediante un reemplazo global destructivo.
+| Capacidad | Escritorio | Web |
+| --- | --- | --- |
+| Entrada y salida Markdown, TXT y DOCX | Sí | Sí |
+| `.doc` binario antiguo | Sí, con LibreOffice local | No |
+| Varios archivos | Cola de archivos | Uno cada vez |
+| Límite por archivo | Depende de los recursos del equipo | 20 MiB |
+| Tablas Word y celdas combinadas | Tablas nativas y combinaciones compatibles | La estructura importada puede normalizarse |
+| Ecuaciones Word | OMML compatible puede seguir siendo editable | Las fórmulas se representan como texto |
+| Mejora opcional con IA | Sí, con un proveedor configurado por ti | No disponible |
+| Idiomas y temas | 12; claro, oscuro, sistema | 12; claro, oscuro, sistema |
 
-### Refinamiento de párrafos
+La versión Web es una aplicación estática que procesa el archivo elegido localmente mediante un Web Worker del navegador; el flujo de limpieza y conversión no sube su contenido. Al abrir el sitio alojado sí se realizan las solicitudes normales al proveedor de alojamiento, y no se garantiza su uso sin conexión. Para una tarea rápida con un archivo, usa Web. Para colas, `.doc` antiguo, más estructuras de Word o mejora opcional con IA, elige escritorio.
 
-Elija si los resúmenes breves de las fuentes deben convertirse en prosa compacta, permanecer separados en límites significativos o conservar cada salto de párrafo para revisión editorial.
+![Espacio de trabajo de conversión de documentos](assets/screenshots/current/desktop-conversion.png)
 
-## Motor de recuperación de estructura de documentos
+<!-- topic:getting-started -->
+## Empieza en cinco minutos
 
-v2.1.0 convierte la salida protegida de limpieza en una escrita `DocumentTree`.
-El modo de texto, la vista previa del documento, los informes de estructura y la exportación DOCX consumen eso
-mismo árbol, por lo que las tablas y fórmulas no se vuelven a detectar de forma independiente por cada
-ruta de salida.- Títulos y jerarquía.
-- Listas ordenadas y desordenadas
-- Cotizaciones y bloques de código.
-- Markdown tablas y celdas limpias
-- Párrafos, enlaces y ejecuciones en línea con reconocimiento de fuente
-- ID de nodo estables, rangos de fuentes, advertencias de validación y metadatos de respaldo explícitos
+### Prueba la versión Web
 
-Para la entrada nativa DOCX, el adaptador de origen lee párrafos, listas, hipervínculos,
-tablas, celdas fusionadas, fórmulas y orden del cuerpo directamente en el formato canónico
-árbol. El texto DOCX sin editar permanece consciente de la estructura durante la limpieza; editando el
-La proyección de texto invalida el árbol de origen y vuelve a la normalidad.
-ruta de recuperación de texto. Word OMML se importa a la misma fórmula AST utilizada por
-Obtenga una vista previa y exporte DOCX, para que las ecuaciones admitidas puedan realizar un recorrido de ida y vuelta
-`Formula AST -> OMML -> Formula AST` sin ser tratado como texto sin formato.
+1. Abre el [espacio de trabajo Web de CleanText Studio](https://sirizhao.github.io/CleanText-Studio/). No necesitas cuenta ni clave API.
+2. En la barra lateral, elige **Text Cleaning** o **Document Conversion**.
+3. Pega el texto en el área de origen o elige **Open file** para cargar un archivo Markdown, TXT o DOCX de hasta 20 MiB.
+4. Para convertir, elige el formato de salida y, si te conviene, un preajuste como **Agent-ready Markdown**.
+5. Pulsa **Clean text** o **Convert**. Revisa la vista previa y los diagnósticos; después usa **Copy** o **Download**.
 
-Las tablas fusionadas se representan con intervalos de filas, intervalos de columnas, anclajes de combinación y
-celdas de continuación tanto en el AST canónico como en la Vista previa. DOCX `w:gridSpan` y
-`w:vMerge`, más HTML `rowspan` y `colspan`, se asignan a ese modelo compartido y son
-restaurado durante la exportación Word.
+Los nombres en negrita son las etiquetas reales de la interfaz en inglés; la aplicación ofrece doce idiomas. Web no admite `.doc` binario, procesamiento por lotes ni mejora con IA. Puede simplificar objetos propios de Word y exporta las fórmulas como texto, no como ecuaciones nativas de Word. Consulta la [guía de conversión](docs/DOCUMENT_CONVERSION.md).
 
-El complejo dispositivo de regresión contiene 33 títulos, 20 tablas Markdown, 160
-filas de datos, 1221 celdas de tabla, incluidos encabezados, y 39 nodos de fórmula. el
-La puerta de paridad v2.1.0 verifica las mismas 20 tablas, 180 filas de tabla, 1221 celdas y
-39 ecuaciones OMML editables en el DOCX generado, con cero admitido LaTeX
-residuo. Las expresiones personalizadas no admitidas o con formato incorrecto siguen siendo revisables y se
-reportado; CleanText Studio no reclama cobertura completa de LaTeX.
+### Tutorial 1: limpiar texto copiado de una herramienta de IA
 
-### Encabezados y listas
+Abre **Text Cleaning**, pega el borrador, selecciona las opciones adecuadas para su origen y ejecuta la limpieza. Compara el original y el resultado en vista de texto o documento. Comprueba títulos, listas, enlaces y fórmulas; luego copia o exporta a Markdown, TXT o DOCX. Conserva el original hasta revisar el archivo exportado.
 
-Utilice los modos de preservación o naturalización para mantener una jerarquía útil sin incluir marcadores Markdown accidentales en un documento profesional.
+### Tutorial 2: convertir Markdown en un documento Word editable
 
-### Tablas y citas
+En **Document Conversion**, abre un archivo `.md`, selecciona DOCX como destino y elige el preajuste estructural que corresponda al contenido. Convierte y revisa la vista previa, los diagnósticos, las tablas y las fórmulas. Descarga el DOCX y ábrelo en Word u otro editor compatible. La paginación y el diseño no tienen por qué coincidir exactamente.
 
-Las celdas de la tabla Markdown reciben la misma protección de limpieza que la prosa normal, y las citas/bloques de código siguen siendo bloques distintos en lugar de fusionarse con el texto circundante.
+### Tutorial 3: preparar Markdown para un flujo con agentes
 
-v2.1.0 agrega compatibilidad canónica con celdas fusionadas. La vista previa utiliza intervalos reales de filas/columnas,
-y DOCX export escribe fusiones horizontales y verticales desde el mismo árbol.
-Las tablas HTML fusionadas se aceptan como entrada y se convierten al mismo formato canónico.
-representación.
+En **Document Conversion** de escritorio, abre un TXT o DOCX, elige Markdown como salida y selecciona **Agent-ready Markdown**. Antes de exportar, revisa títulos, pasos, listas, bloques de código, rutas y diagnósticos. Añade el Markdown al contexto o a las instrucciones del agente que uses. CleanText Studio prepara el documento; el agente se ejecuta por separado.
 
-### Soporte de fórmula avanzada
+<!-- topic:download -->
+## Descarga e instalación
 
-El manejo de fórmulas es deliberadamente estructural en lugar de una colección de reemplazos de texto para mostrar.
+Descarga la versión más reciente en [GitHub Releases](https://github.com/SiriZhao/CleanText-Studio/releases/latest):
 
-- Detectar `$...$`, `$$...$$`, `\(...\)`, `\[...]` y candidatos de fórmulas simples delimitadas en prosa, listas y celdas de tablas.
-- Analizar un subconjunto LaTeX seguro en un AST compartido por Vista previa y exportación DOCX.
-- Admite fracciones, raíces indexadas, escrituras, delimitadores, acentos, estilos comunes, símbolos griegos, funciones, integrales, sumas, productos, límites y matrices admitidas.
-- Exportar fórmulas admitidas como fuente Word OMML editable en lugar de fuente LaTeX visible.
-- Importación admitida Word OMML en la fórmula AST en lugar de perder ecuaciones nativas al aplanar el texto.
+- **Windows x64:** instalador Setup para la instalación habitual o Portable ZIP para extraer y ejecutar.
+- **macOS Apple Silicon:** ZIP para equipos Mac con Apple Silicon.
+- **Linux x86_64:** paquete tar.gz.
+- **Web:** ZIP para uso sin conexión; algunas funciones del navegador o integraciones aún pueden necesitar conexión.
 
-**Límites de detección.**
+Los paquetes de escritorio incluyen el entorno necesario y no requieren instalar Python. La versión actual de la aplicación es **2.5.5**; la revisión **v2.5.5-r1** tiene archivos propios y distintos de los de la etiqueta original `v2.5.5`. Usa el enlace a la última versión y no busques paquetes por nombres antiguos.
 
-Los candidatos a fórmulas están protegidos antes de la limpieza ordinaria. El detector rechaza URL obvias, rutas Windows, texto tipo código y valores en dólares tipo moneda para evitar convertir texto normal en ecuaciones.
+Los paquetes de Windows no están firmados. El paquete de macOS tampoco está firmado ni notarizado, por lo que el sistema puede mostrar una advertencia. Comprueba que lo descargaste desde la versión oficial y verifica el hash; no desactives las protecciones del sistema. Desinstala el instalador de Windows desde la configuración del sistema. Para la versión portátil, elimina la carpeta extraída. En macOS, sigue las indicaciones de seguridad habituales. Si Linux indica que falta una biblioteca del sistema, consulta las notas de la versión.
 
-**Normalización de fórmulas.**
+Descarga `SHA256SUMS.txt` desde la misma versión y compara el hash del paquete. Ejemplo en Windows PowerShell:
 
-Los problemas de espaciado y delimitadores obvios se pueden normalizar dentro de la ejecución de la fórmula protegida. El texto fuente alrededor de una fórmula en línea sigue siendo texto normal y mantiene su puntuación.
+```powershell
+Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+```
 
-**Word OMML.**
+El hash comprueba que el archivo coincide con el valor publicado; no equivale a una firma de código. Consulta la [guía de compilación y publicación](docs/RELEASE.md).
 
-Las fórmulas admitidas se convierten en elementos nativos de Office Math, como fracciones, raíces, guiones, acentos, delimitadores, matrices y operadores n-arios. Están pensados ​​para seguir siendo editables en Word.
+<!-- topic:privacy -->
+## Privacidad y control de los datos
 
-**OMML importación.**Cuando un DOCX ya contiene Office Math nativo, el adaptador conserva la fórmula
-límites y analiza las estructuras soportadas en el AST compartido. No compatible
-OMML se mantiene visible en la proyección del texto, marcado con una advertencia y nunca
-reemplazado silenciosamente por una ecuación parcial.
+La limpieza básica, la vista previa y la conversión se ejecutan localmente. El Web Worker procesa en el navegador el archivo seleccionado; el flujo de limpieza y conversión no sube su contenido. Abrir el sitio alojado sí requiere solicitudes web normales y no garantiza disponibilidad sin conexión.
 
-### Exportar y revisar
+La mejora con IA es opcional y solo está disponible en escritorio. Tras configurar un proveedor, seleccionar texto, revisar la solicitud y confirmar el envío, ese texto se envía al servicio elegido. Su conservación y tratamiento dependen de las políticas del proveedor. Cuando la plataforma lo permite, las claves API se guardan en el almacén de credenciales del sistema; también pueden conservarse solo durante la sesión. No se escriben en el JSON normal de configuración. La detección de datos sensibles es un intento, no una garantía. Revisa el texto y el proveedor antes de enviarlo.
 
-| Capacidad | Lo que obtienes |
-| --- | --- |
-| **DOCX exportar** | Encabezados, listas, tablas y ecuaciones editables compatibles Word nativos. |
-| **TXT exportar** | Una transferencia de texto limpia UTF-8 sin objetos de documento enriquecidos. |
-| **Markdown entrada** | Limpie la fuente Markdown/MD preservando al mismo tiempo la estructura significativa. |
-| **Modos Texto y Vista previa** | Revise el texto normalizado o una vista previa orientada al documento antes de exportar. |
+Consulta [privacidad](docs/PRIVACY.md), [tratamiento de datos de IA](docs/AI_PRIVACY.md), [configuración de API](docs/API_CONFIGURATION.md) y la [política de seguridad](SECURITY.md).
 
-### DOCX exportar
+<!-- topic:scenarios -->
+## A quién le resulta útil
 
-Utilice DOCX cuando un destinatario necesite un documento editable con encabezados, listas, tablas nativas y ecuaciones admitidas. El exportador informa limitaciones estructurales en lugar de aplanar silenciosamente un objeto reconocido.
+| Perfil | Tarea habitual | Cómo empezar |
+| --- | --- | --- |
+| Usuario general | Arreglar saltos al copiar de una web o un chat | Pegar, revisar la vista previa y copiar o descargar |
+| Estudiante | Ordenar apuntes y material de estudio | Conservar títulos y listas y exportar un DOCX editable |
+| Investigador | Pasar fórmulas y tablas compatibles a Word | Convertir en escritorio y revisar sus diagnósticos |
+| Personal de oficina | Ordenar actas, informes o documentos | Abrir TXT, Markdown o DOCX y exportar tras revisar |
+| Escritor | Preparar un borrador para otro formato | Comparar la estructura antes de compartirlo |
+| Usuario de IA | Preparar instrucciones y contexto de proyecto | Exportar Agent-ready Markdown y revisar código y rutas |
+| Desarrollador | Organizar especificaciones y notas del repositorio | Mantener legibles títulos, enlaces, listas y código |
 
-### TXT exportar
+<!-- topic:conversion -->
+## Matriz de formatos
 
-Utilice TXT para una transferencia portátil UTF-8. Conserva la semántica de texto normalizada, pero intencionalmente no puede codificar tablas Word u objetos OMML nativos.
+Los formatos de origen de la tabla pueden convertirse a los destinos indicados. El `.doc` binario es un formato antiguo de Word, no otra forma de llamar a DOCX.
 
-**Vista previa antes de la entrega.**
+| Origen | Destinos en escritorio | Destinos en Web | Observaciones |
+| --- | --- | --- | --- |
+| Markdown | Markdown, TXT, DOCX | Markdown, TXT, DOCX | Analiza la estructura para previsualizar y exportar |
+| TXT | Markdown, TXT, DOCX | Markdown, TXT, DOCX | El reconocimiento depende del texto y del preajuste |
+| DOCX | Markdown, TXT, DOCX | Markdown, TXT, DOCX | Web puede simplificar elementos propios de Word |
+| `.doc` binario | Markdown, TXT, DOCX con LibreOffice local | No compatible | Hay que instalar LibreOffice aparte |
 
-El modo de vista previa representa el mismo modelo de bloque y fórmula utilizado para la exportación. Es una superficie de revisión, no un motor de reescritura independiente.
+La conversión de escritorio utiliza un árbol documental para los elementos compatibles y puede conservar tablas nativas, celdas combinadas compatibles y fórmulas reconocidas. Encabezados y pies, cuadros de texto, comentarios, campos, notas al pie, imágenes, tablas complejas o fórmulas no compatibles pueden no conservarse por completo. Markdown tampoco representa todos los diseños de Word. Revisa los diagnósticos y abre los documentos importantes en la aplicación de destino. Ninguna conversión garantiza que no haya pérdidas ni que el diseño sea idéntico. Consulta la [guía de conversión](docs/DOCUMENT_CONVERSION.md).
 
-### Privacidad primero
+<!-- topic:examples -->
+## Ejemplos reproducibles
 
-- La limpieza básica, la vista previa y la exportación DOCX/TXT se realizan localmente.
-- El texto no se carga simplemente porque se pega, se limpia, se obtiene una vista previa o se exporta.
-- La mejora de la IA es opcional y utiliza un proveedor, punto final, modelo y clave API elegidos por usted.
-- Las claves API nunca se incluyen en la configuración del documento exportado.
+El preajuste Agent-ready Markdown organiza de forma determinista pasos numerados que reconoce; no pide a un modelo que reescriba el contenido.
 
-**Procesamiento local.**
+**Texto de entrada**
 
-La limpieza local no requiere una cuenta. La aplicación no tiene una clave pública compartida y no carga un documento como parte del pegado, vista previa, limpieza o exportación normal.
+```text
+1. Objetivo del proyecto
+Describe el público y el alcance.
+2. Restricciones
+No modifiques los archivos originales.
+```
 
-**Acceso a IA propiedad del usuario.**
-
-Cuando se utiliza el refinamiento de la IA, el proveedor seleccionado recibe solo el material requerido por la solicitud iniciada por el usuario. Se siguen aplicando los términos del proveedor y la política de uso compartido de su organización.
-
-## Capturas de pantalla
-
-Estas imágenes candidatas muestran el árbol de código fuente v3.0.0. La validación de plataformas está pendiente.
-
-<p align="center">
-  <img src="assets/screenshots/v3.0.0/cleanup-light.png" alt="Espacio de limpieza de texto con tema claro del candidato de CleanText Studio v3.0.0" width="48%">
-  <img src="assets/screenshots/v3.0.0/ai-writing-dark.png" alt="Espacio de escritura con IA con tema oscuro del candidato de CleanText Studio v3.0.0" width="48%">
-</p>
-
-<a id="download"></a>
-
-## Descargar para Windows, macOS, Linux y Web
-
-El árbol v3.0.0 actual es un candidato de código fuente no publicado. Las compilaciones de plataforma y la validación de instalación están pendientes. Los paquetes publicados están en la [última GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest).
-
-| Plataforma | Artefacto previsto para v3.0.0 |
-| --- | --- |
-| Windows x64 | Instalador de Inno Setup, `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` |
-| macOS arm64 | Imagen de disco DMG, `CleanText-Studio-v3.0.0-macOS-arm64.dmg` |
-| Linux x86_64 (Ubuntu 24.04) | Paquete Debian, `CleanText-Studio-v3.0.0-Linux-x86_64.deb` |
-| Web | Archivo Web sin conexión, `CleanText-Studio-v3.0.0-Web.zip` |
-
-Los nombres de los archivos candidatos son solo formatos previstos y no representan archivos publicados. Para descargar versiones publicadas, consulta la [última versión de GitHub](https://github.com/SiriZhao/CleanText-Studio/releases/latest). Mientras este candidato no se publique, no habrá un enlace de descarga específico para v3.0.0.
-
-## Inicio rápido
-
-1. **Pegue o abra texto.** Agregue texto copiado, Markdown, TXT o un documento compatible.
-2. **Elija reglas de limpieza.** Seleccione un ajuste preestablecido, luego ajuste Markdown, enlaces, párrafos, encabezados/listas, tablas y opciones de fórmulas.
-3. **Procesar y revisar.** Haga clic en **Limpiar**, cambie entre los modos Texto y Vista previa e inspeccione el resultado.
-4. **Exportar.** Elija Word para la estructura del documento recuperado o TXT para un archivo de texto normalizado portátil.
-
-### Importar texto
-
-Pegue directamente en el panel de origen o abra la entrada de texto/documento compatible. Conserve la fuente original cuando trabaje con material de archivo, contractual o de publicación.
-
-### Seleccionar reglas
-
-Comience con un ajuste preestablecido y luego cambie solo las configuraciones necesarias para el documento actual. Las selecciones de limpieza son valores estables en lugar de etiquetas traducidas.
-
-### Revisar el resultado
-
-Utilice el modo Texto para inspeccionar texto normalizado y el modo Vista previa para inspeccionar encabezados, listas, tablas y fórmulas antes de realizar una exportación.
-
-## Un breve ejemplo de antes y después
-
-**Entrada**
+**Salida real del conversor de escritorio**
 
 ```markdown
-### **Research notes** ✨
----
-
-Read the **draft** first.
-
-- Keep the main conclusion
-- Remove decorative labels
-
-| Item | Value |
-| --- | --- |
-| Formula | \( E = mc^2 \) |
-
-https://example.com/reference
+# Objetivo del proyecto
+Describe el público y el alcance.
+## Restricciones
+No modifiques los archivos originales.
 ```
 
-**Resultado**
+Una lista normal de acciones conserva su contenido:
 
 ```text
-Research notes
+- Revisar el original
+- Comprobar las advertencias
+- Exportar el resultado
+```
+En Markdown sigue siendo una lista: no se convierte en títulos ni se reescribe con un modelo.
 
-Read the draft first.
+En el flujo DOCX de escritorio, una fórmula compatible como `$x^2 + y^2 = z^2$` puede exportarse como una ecuación de Word editable. Comprueba el diagnóstico y el resultado; el ejemplo no implica compatibilidad completa con LaTeX y Web representa las fórmulas como texto.
 
-• Keep the main conclusion
-• Remove decorative labels
+<!-- topic:architecture -->
+## Arquitectura en pocas palabras
 
-The table and supported formula remain structured in Preview and DOCX export.
+Los clientes de escritorio y navegador tienen procesos independientes. Comparten conceptos de producto y trabajo de localización, no un único entorno de ejecución multiplataforma.
+
+```mermaid
+flowchart LR
+  U["Usuario"] --> D["Escritorio: Python / PySide6"]
+  U --> W["Web: TypeScript / Vite"]
+  D --> DC["Limpieza y conversión documental"]
+  DC --> DT["Árbol documental / entrada / salida / fórmulas"]
+  DT --> DP["Vista previa y diagnósticos"]
+  D --> AI["Interfaz de proveedores opcional"]
+  AI --> EXT["Solicitud confirmada por el usuario"]
+  W --> WW["Web Worker del navegador"]
+  WW --> WC["Limpieza y conversión en el navegador"]
+  WC --> WP["Vista previa y descarga"]
 ```
 
-## Tablas, fórmulas y exportación Word
-
-Las tablas Markdown se convierten en bloques de tablas estructuradas. El modo de vista previa muestra una tabla y la exportación DOCX escribe una tabla Word nativa con una fila de encabezado y anchos según el contenido.
-
-Para fórmulas, CleanText Studio protege las matemáticas admitidas mientras se limpia la prosa circundante. v2.1.0 mejora específicamente las expresiones incrustadas en prosa, listas y celdas de tablas. La regresión de dinámica de opinión asigna 172 nodos matemáticos de origen a 172 nodos de vista previa y DOCX sin nodos eliminados, duplicados, movidos, marcadores de falla o nodos raw-LaTeX compatibles.
-
-### Flujo de trabajo de tabla
-
-Revise los encabezados, las celdas y el diseño de las tablas en el modo Vista previa. El resultado DOCX es una tabla nativa en lugar de una cuadrícula separadora Markdown pegada.
-
-### Flujo de trabajo de fórmula
-
-Mantenga las fórmulas en su contexto textual. Para ver la sintaxis admitida, exporte las ecuaciones Word como OMML; para macros desconocidas, revise la advertencia de reserva de fórmula completa antes de la entrega.
-
-## Refinamiento de IA opcional (BYOK)
-
-El refinamiento de la IA es opcional. La limpieza local no requiere una cuenta, una conexión de red ni una clave API. Cuando utiliza deliberadamente el refinamiento de la IA, proporciona su propia configuración de proveedor y la clave API. DeepSeek y otros proveedores expuestos por la configuración instalada se presentan en el cuadro de diálogo de configuración de AI; Revise los términos de datos del proveedor seleccionado antes de enviar material confidencial.
-
-### Configuración del proveedor
-
-El proveedor, el punto final, el modelo, el estilo API y el almacenamiento de claves se configuran en la aplicación. Las identificaciones técnicas siguen siendo independientes de las etiquetas de visualización localizadas.
-
-### Flujo de datos
-
-La aplicación no opera un proxy compartido API. Una solicitud viaja solo al punto final del proveedor que usted configura cuando solicita explícitamente el refinamiento de la IA.
-
-## Localización y temas
-
-La interfaz de usuario del escritorio admite chino simplificado, chino tradicional, inglés, japonés, coreano, español, francés, alemán, portugués brasileño, ruso, árabe e hindi. Los cambios de idioma se producen en tiempo de ejecución y conservan el origen, el resultado, las selecciones y el estado de deshacer. El árabe utiliza el diseño RTL, mientras que las URL, el código y los valores técnicos siguen siendo legibles.
-
-Los temas claros y oscuros comparten un sistema de componentes redondeado. El proyecto no redistribuye las fuentes Apple PingFang.
-
-### Idiomas
-
-Se verifican doce catálogos oficiales de UI para verificar que las claves estén completas y que el texto en tiempo de ejecución sea coherente. La revisión comunitaria de las traducciones es bienvenida.
-
-### Temas
-
-Las paletas claras y oscuras utilizan las mismas reglas de tarjeta, enfoque, casilla de verificación y superficie de desplazamiento para que la jerarquía visual permanezca consistente.
-
-## Requisitos del sistema
-
-- Windows / macOS / Linux
-- Un entorno de escritorio Windows, macOS o Linux compatible actualmente
-- No hay tiempo de ejecución Python separado para los paquetes de lanzamiento
-- Internet solo para descargas de GitHub, enlaces externos o una solicitud de IA que usted realice explícitamente
-
-Windows SmartScreen puede advertir sobre una nueva compilación sin firmar o de baja reputación. Descargue desde la página de versiones del repositorio, verifique la suma de verificación SHA256 y siga la política de instalación de su organización.
-
-### Uso sin conexión
-
-No se necesita conexión de red para la limpieza local, la vista previa o la exportación DOCX/TXT después de la instalación.
-
-## Ejecutar desde la fuente
-
-```powershell
-git clone https://github.com/SiriZhao/CleanText-Studio.git
-cd CleanText-Studio
-py -3.12 -m venv .venv
-.\.venv\Scripts\pip install -e ".[dev]"
-$env:PYTHONPATH = "src"
-.\.venv\Scripts\python -m cleantext_studio.main
-```
-
-### Entorno de desarrollo
-
-Utilice Python 3.12 y los extras de desarrollo. Las herramientas de todas las plataformas del proyecto se ejecutan en CI en ejecutores reales de Windows, macOS y Linux.
-
-## Probar y construir
-
-```powershell
-$env:PYTHONPATH = "src"
-.\.venv\Scripts\ruff check .
-.\.venv\Scripts\mypy src/cleantext_studio
-.\.venv\Scripts\python -m pytest -q
-.\.venv\Scripts\python scripts/check_translations.py
-.\.venv\Scripts\python scripts/audit_user_visible_strings.py
-.\.venv\Scripts\pip-audit -r requirements.lock
-.\.venv\Scripts\python scripts/verify_cleaning_freeze.py
-.\scripts\build_windows.ps1
-```
-
-La compilación escribe artefactos portátiles y de instalación, sumas de comprobación, un SBOM y
-notas de la versión para `dist/`. La salida de la compilación no se compromete intencionalmente.
-
-### Puertas de calidad
-
-Ruff, mypy, pytest, puertas de cobertura de paquetes, comprobaciones de traducción,
-auditorías de cadenas visibles para el usuario, auditorías de dependencia, comprobaciones de capturas de pantalla y la
-La limpieza de la protección contra congelación se ejecuta localmente y en CI. Un cambio que afecta estable
-El resultado de la limpieza debe explicar y probar ese impacto en la compatibilidad.
-
-## Arquitectura del proyecto
+La aplicación de escritorio separa limpiadores, modelos y adaptadores documentales, conversores, importación y exportación, tratamiento de fórmulas, interfaz PySide6 y proveedores de IA opcionales. La aplicación Web estática tiene su propio proceso TypeScript con Worker y bibliotecas para el navegador; no usa LibreOffice ni la capa de proveedores de IA del escritorio.
 
 ```text
-src/cleantext_studio/
-├── cleaners/    stable cleanup pipeline and document blocks
-├── math/        detection, parsing, preview, and Word OMML rendering
-├── exporters/   DOCX and TXT export
-├── i18n/        runtime locale service and catalogs
-├── ui/          themes, cards, and desktop widgets
-└── llm/         optional user-configured AI providers
+src/cleantext_studio/  aplicación de escritorio y proceso documental
+web/src/               espacio Web, Worker, conversión y localización
+tests/                 pruebas unitarias, documentales, integración, regresión y UI
+docs/                  guías de uso, conversión, privacidad, arquitectura y desarrollo
 ```
 
-### Capa de presentación
-
-La interfaz de usuario del escritorio, el sistema de temas y el servicio i18n generan datos estables e ID de mensajes. Cambiar de idioma o tema no debería volver a ejecutar la limpieza ni cambiar el estado del documento.
-
-### Capa central
-
-Los limpiadores, el análisis de fórmulas, el manejo de tablas y los exportadores consumen bloques de documentos estructurados. Esta separación evita que el trabajo de la interfaz de usuario cambie silenciosamente la semántica del contenido.
-
-## Hoja de ruta
-
-### v1.5 — completado
-
-- UI multilingüe en tiempo de ejecución
-- Detección de fórmulas y exportación Word OMML
-- Tablas nativas Word, exportación DOCX y empaquetado Windows
-
-### Exploración futura
-
-- Soporte para Linux
-- compatibilidad con macOS
-- Sistema de complementos
-- Más proveedores de IA opcionales
-
-Los elementos de la hoja de ruta no son promesas ni plataformas lanzadas actualmente.
-
-### Prioridades comunitarias
-
-Los informes de errores de alta calidad, la revisión de traducciones, las mejoras de la documentación y los accesorios de exportación reproducibles son contribuciones particularmente útiles.
-
+<!-- topic:limitations -->
 ## Limitaciones conocidas
 
-- Las macros LaTeX personalizadas desconocidas pueden requerir una fórmula completa legible en lugar de ecuaciones Word nativas.
-- La importación DOCX conserva la estructura admitida, las celdas fusionadas y OMML, pero no puede conservar todos los diseños, objetos incrustados, configuraciones de página o estilos originales de Word.
-- Word OMML no compatible permanece visible y revisable, pero no se convierte silenciosamente en una fórmula adivinada.
-- TXT no puede llevar tablas nativas Word ni ecuaciones editables.
-- Se puede convertir entre Markdown, TXT y DOCX. Los archivos DOC binarios solo se admiten en escritorio con LibreOffice local; la versión Web admite archivos Markdown, TXT y DOCX de hasta 20 MiB.
-- El paquete de Windows x64 no está firmado. El ZIP de macOS arm64 no está firmado ni notarizado; el sistema operativo puede pedir confirmación en el primer inicio.
+- La conversión basada en estructura no garantiza un resultado sin pérdidas ni idéntico píxel a píxel.
+- Web procesa un archivo cada vez, con un límite de 20 MiB; no admite `.doc` ni mejora con IA.
+- Web puede simplificar objetos propios de Word al importar DOCX. Las fórmulas se exportan como texto, no como ecuaciones OMML editables.
+- Para convertir `.doc` binario en escritorio hace falta tener LibreOffice instalado localmente.
+- Solo las fórmulas compatibles pueden convertirse en ecuaciones Word editables. Las fórmulas mal formadas o no compatibles requieren revisión.
+- Algunos elementos del documento pueden simplificarse u omitirse; revisa los diagnósticos y los resultados importantes en la aplicación de destino.
+- La mejora con IA requiere configurar un proveedor propio y puede tener coste. El proyecto no proporciona una clave API pública.
 
+<!-- topic:faq -->
 ## Preguntas frecuentes
 
-**¿Necesito estar en línea?** No. La limpieza local, la vista previa y la exportación local funcionan sin conexión. La creación de redes solo es necesaria para las acciones que usted elija, como el refinamiento de la IA o la apertura de enlaces externos.
+**¿Es gratis? ¿Necesito una cuenta?**
 
-### ¿Mi texto se carga automáticamente?
+El proyecto usa la licencia MIT. Ni la versión Web ni la de escritorio requieren una cuenta de CleanText Studio.
 
-**¿Se cargará mi documento?** No apto para procesamiento local normal. Una solicitud de un tercero se produce solo cuando usted invoca explícitamente el refinamiento de la IA con su propio proveedor.
+**¿Necesito IA o una clave API?**
 
-### ¿Se requiere una clave API?
+No. La limpieza y conversión funcionan sin IA. Solo necesitas tu propia configuración si eliges la mejora con IA de escritorio.
 
-**¿Necesito una clave API?** No. Solo se necesita una clave para el refinamiento opcional de la IA.
+**¿Se suben mis archivos?**
 
-### ¿Qué documentos son compatibles?
+Los flujos de limpieza y conversión procesan los datos localmente; Web utiliza un Worker del navegador. Si confirmas una solicitud de mejora con IA, el texto seleccionado se envía al proveedor configurado.
 
-**¿Por qué se recomienda la exportación Word?** DOCX conserva la jerarquía recuperada, las tablas nativas y las ecuaciones editables admitidas con mayor fidelidad que TXT.
+**¿Admite documentos Word y fórmulas?**
 
-### ¿Las ecuaciones son editables?
+Ambas versiones admiten DOCX con distintos niveles de conservación. Escritorio puede mantener estructuras compatibles y exportar fórmulas reconocidas como ecuaciones Word editables. Web puede simplificar objetos y representa las fórmulas como texto. `.doc` binario requiere escritorio y LibreOffice local.
 
-**¿Las fórmulas son editables?** Las fórmulas admitidas se exportan como ecuaciones Word OMML. Verifique las macros personalizadas desconocidas antes de publicar un documento.
+**¿Por qué cambió el diseño del documento Word?**
 
-### ¿Cómo cambio de idioma o tema?
+Word permite diseños y objetos que Markdown o el conversor del navegador no pueden representar. Revisa los diagnósticos y las [notas de conversión](docs/DOCUMENT_CONVERSION.md), y abre el resultado en un editor DOCX.
 
-Utilice los controles de idioma y tema en la interfaz de usuario del escritorio. El cambio en tiempo de ejecución conserva el documento actual y las opciones de limpieza.
+**¿Por qué el sistema advierte sobre la descarga?**
 
-### ¿Cómo puedo contribuir?
+Los paquetes actuales de Windows no están firmados; el paquete de macOS tampoco está firmado ni notarizado. Usa la página oficial de Releases, comprueba el hash y sigue las indicaciones del sistema. No desactives las protecciones.
 
-**¿Cómo puedo informar un problema?** Utilice las plantillas de problemas e incluya una muestra mínima y no confidencial más el resultado esperado.
+**¿Cómo cambio el idioma o el tema?**
 
-## Contribuyendo
+Abre **Settings** y elige un idioma o **Light**, **Dark** o **System**. Ambos clientes ofrecen doce idiomas y esas tres opciones de tema.
 
-Se aceptan contribuciones: informes de errores, correcciones específicas, pruebas, documentación, traducciones e investigación de plataformas. Lea [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir una solicitud de extracción y [SECURITY.md](SECURITY.md) antes de informar una vulnerabilidad.
+<!-- topic:contribute -->
+## Participa en el proyecto
 
-Si CleanText Studio le ahorra tiempo, una **Estrella** ayuda a otros desarrolladores a descubrirlo y respalda el mantenimiento continuo. ⭐
+No hace falta programar para colaborar. Prueba un flujo, comparte un caso real, informa de un problema reproducible o señala una traducción poco natural. Mejorar la documentación y las traducciones también ayuda.
 
-## Material de presentación y lanzamiento
+1. Revisa los [Issues existentes](https://github.com/SiriZhao/CleanText-Studio/issues) y los Pull Requests; comenta los cambios grandes antes de empezar.
+2. Para informar de un error, incluye la versión, el sistema operativo, los pasos para reproducirlo y el resultado esperado y real en el [formulario de errores](https://github.com/SiriZhao/CleanText-Studio/issues/new?template=bug_report.yml).
+3. Quienes desarrollan pueden hacer un Fork, crear una rama enfocada, añadir o actualizar pruebas y abrir un Pull Request.
+4. Lee las pautas de [contribución](CONTRIBUTING.md), la [guía de desarrollo](docs/DEVELOPMENT.md) y la [guía de traducción](docs/TRANSLATION_GUIDE.md).
 
-- [¿Por qué CleanText Studio?](docs/showcase.md)
-- [GitHub copia de lanzamiento](docs/launch/github-launch.md)
-- [Kit de lanzamiento de código abierto](docs/launch/README.md)
-- [Glosario de traducción](docs/TRANSLATION_GLOSSARY.md)
+No publiques documentos privados, claves API, datos personales ni registros sin limpiar en Issues públicos. Informa de vulnerabilidades de forma privada según [SECURITY.md](SECURITY.md). Si te resulta útil, puedes [darle una estrella en GitHub](https://github.com/SiriZhao/CleanText-Studio) para que otras personas lo descubran.
 
-## Licencia
+<!-- topic:developer -->
+## Para desarrolladores
 
-CleanText Studio está disponible bajo la [MIT License](LICENSE). Consulte [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) para ver avisos de dependencias y fuentes.
+El cliente de escritorio utiliza Python 3.12 y PySide6. El cliente Web estático usa TypeScript, Vite y Web Workers; CI fija Node.js 24.14.0. Empieza por las guías de [desarrollo](docs/DEVELOPMENT.md), [arquitectura](docs/ARCHITECTURE.md), [conversión documental](docs/DOCUMENT_CONVERSION.md) y [contribución](CONTRIBUTING.md).
 
-> Agradecemos la revisión comunitaria de la traducción de este README.
+En Windows, crea el entorno y ejecuta la aplicación de escritorio:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+$env:PYTHONPATH = "src"
+python -m cleantext_studio.main
+```
+
+Para iniciar el servidor de desarrollo Web desde la raíz del repositorio:
+
+```sh
+cd web
+npm ci
+npm run dev
+```
+
+Las comprobaciones principales son `ruff check .`, `mypy src` y `python -m pytest`. En `web/`, ejecuta `npm test`, `npm run build` y `npm run e2e`. CI también comprueba traducciones, comportamiento de limpieza congelado, regresiones de conversión, seguridad de dependencias y paquetes para las plataformas previstas. Consulta el flujo para ver la matriz y los umbrales; una prueba local no valida otros sistemas operativos.
+
+<!-- topic:license -->
+## Información del proyecto
+
+CleanText Studio se distribuye bajo la [Licencia MIT](LICENSE). El [registro de cambios](CHANGELOG.md) recoge la historia; [SECURITY.md](SECURITY.md) explica cómo informar de vulnerabilidades; las [licencias de terceros](THIRD_PARTY_LICENSES.md) y los [avisos](THIRD_PARTY_NOTICES.md) atribuyen dependencias; los paquetes publicados están en [GitHub Releases](https://github.com/SiriZhao/CleanText-Studio/releases). Mantenedor: SiriZhao. Se agradecen los informes concretos, las mejoras de documentación y las contribuciones de localización.

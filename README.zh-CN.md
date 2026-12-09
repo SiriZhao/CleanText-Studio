@@ -1,446 +1,297 @@
-<p align="center">
-  <img src="assets/icon.png" width="96" alt="CleanText Studio logo">
-</p>
+<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="CleanText Studio 标志"></p>
 
 <h1 align="center">CleanText Studio</h1>
 
-> **CleanText Studio v3.0.0 未发布源码候选版 · 平台验证待完成** · [在线使用 Web 工作台](https://sirizhao.github.io/CleanText-Studio/) · [已发布桌面下载](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [本地运行说明](web/README.md)
->
-> CleanText Studio 是面向人类与 AI Agent 的开源文档与 Markdown 工作台。文本清洗用于去除排版残留，文档转换用于保留 Markdown、TXT、DOCX 及通过桌面版 LibreOffice 转换的真实二进制 DOC 文档结构。
->
-> 当前工作树是未发布的 v3.0.0 源码候选版。Windows、macOS、Linux 和 Web 的平台构建及安装验证尚未完成。
+<p align="center"><strong>让文档清晰起来，方便继续使用。</strong></p>
 
+<p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><strong>将杂乱的人工智能生成和复制的文本转换为干净、结构化、专业的文档。</strong></p>
+<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">MIT 许可证</a> · Python 3.12 · Windows · macOS · Linux</p>
 
-<p align="center">
-  Windows、macOS、Linux 的隐私优先、本地优先的 AI 文本清理和文档格式化应用程序。
-</p>
+<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">立即在线试用</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">下载桌面版</a> · <a href="docs/USER_GUIDE.md">用户指南</a></p>
 
-<p align="center">
-  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a>
-</p>
+<!-- release:begin -->
+**CleanText Studio 2.5.5** · [v2.5.5-r1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5-r1) · [最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+<!-- release:end -->
 
-<p align="center">
-  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><img src="https://img.shields.io/github/v/tag/SiriZhao/CleanText-Studio?label=release&sort=semver" alt="Latest tag"></a>
-  <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
-  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-000000" alt="macOS Apple Silicon">
-  <img src="https://img.shields.io/badge/Linux-x86_64-FCC624" alt="Linux x86_64">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/open%20source-community%20welcome-8250df" alt="Open source">
-</p>
+<!-- topic:product -->
+![CleanText Studio 桌面工作区](assets/screenshots/current/locale-main-zh-CN.png)
 
-<p align="center">
-  <a href="#download"><strong>下载 Windows、macOS、Linux</strong></a> ·
-  <a href="#quick-start">快速入门</a> ·
-  <a href="#contributing">贡献</a>
-</p>
+CleanText Studio 是一款开源文本与文档工作台，可将复制来的内容和日常文档整理为清晰、有结构的 Markdown、TXT 和 Word 文件。清理文本、转换格式、预览结果，并检查文档结构。桌面版适合批量处理及更完整的 Word 文档工作流；Web 版无需安装，可在浏览器中完成单文件处理。
 
-桌面端可从侧栏切换文本清理和格式转换，当前文档及结果会保留。「设置」中可调整界面语言和主题，两者默认跟随系统，也会保存手动选择。Web 端支持与桌面端相同的 12 种界面语言，并可下载 UTF-8 TXT、Word DOCX 或结构化 Markdown。文件只在浏览器内处理。Web 转换可能简化 Word 专用对象，公式保留为文本。
+[**立即在线试用**](https://sirizhao.github.io/CleanText-Studio/) · [**下载桌面版**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [阅读用户指南](docs/USER_GUIDE.md)
 
-> **源码状态：** v3.0.0 为未发布源码候选版，平台验证待完成。**已发布下载：** [GitHub 最新 Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · **Web 工作台：** [在线使用](https://sirizhao.github.io/CleanText-Studio/)
+如果它为你的学习、工作或开发带来了便利，欢迎在 [GitHub 上点亮 Star](https://github.com/SiriZhao/CleanText-Studio)，让更多人发现这个项目。
 
-CleanText Studio 有助于将复制的页面、笔记和人工智能辅助草稿转换为可编辑文档，而无需扁平化其有用结构。它会清理演示文稿残留物，恢复标题、列表、表格和支持的数学表达式，然后导出经过修饰的 DOCX 或 UTF-8 TXT 文件。
+<!-- topic:toc -->
+## 本页导航
 
-- **保持结构：** 恢复标题、引文、列表、表格、链接和段落，而不是将文档视为字符流。
-- **保持公式可编辑：** 检测支持的 LaTeX，导入支持的 Word OMML，并发出本机 Word OMML 方程。
-- **保持 DOCX 结构原生：** 通过规范树打开 Word 文档，保留合并的表格单元格，并在不将源扁平化回文本的情况下进行清理。
-- **保持本地控制：** 设备上的基本清理、预览和导出工作；可选的人工智能细化是由用户明确发起的。
-- **保持循环查看：** 在导出之前检查文本模式或预览模式。
+[为什么使用](#为什么使用-cleantext-studio) · [主要功能](#主要功能) · [桌面版与 Web 版](#桌面版与-web-版) · [五分钟上手](#五分钟上手) · [适用人群](#适用人群) · [格式支持](#格式支持矩阵) · [效果示例](#可复现的效果示例) · [技术架构](#技术架构概览) · [隐私](#隐私与数据控制) · [常见问题](#常见问题) · [参与贡献](#参与贡献)
 
-### v2.5.0 文档转换
+<!-- topic:why -->
+## 为什么使用 CleanText Studio
 
-v2.5.0 正式版将文本清理与保留结构的文档转换分开。Agent-ready Markdown 预设保留指令、代码块和路径，不改写内容，也不将内容发送到 AI 服务。Web 工作台在浏览器本地处理最大 20 MiB 的 Markdown、TXT 和 DOCX 文件，可[在线使用](https://sirizhao.github.io/CleanText-Studio/)或查看[本地运行说明](web/README.md)。二进制 DOC、完整清理及支持的 OMML 仍为桌面版功能。请参阅[转换矩阵](docs/DOCUMENT_CONVERSION.md)。
+从网页、聊天工具或 AI 助手复制文字时，常会带上断裂的换行、多余的 Markdown 符号和不一致的列表。Word 文档里的标题、表格单元格和公式也不只是普通字符：简单的查找替换很难判断哪些结构有用、哪些只是格式残留。
 
-## ✨ 特点
+CleanText Studio 将清理和格式转换放在一个可检查的工作区中。你可以预览文档结构、查看转换诊断，再决定是否导出。Markdown 是一种带有轻量标记的纯文本格式，可表达标题、列表、链接、代码和表格；DOCX 是 Word 的可编辑文档格式。两者之间转换，有助于继续编辑、分享，或为 AI 工作流整理上下文。
 
-### AI 文本清理确保文档质量
+Web 版可直接试用，无需安装桌面软件；两个版本都不要求注册 CleanText Studio 账号。项目采用 MIT 许可证。基础文本清理和文档转换不需要 AI 服务、API Key 或向模型服务商付费。
 
-CleanText Studio 是一款提高写作效率和文档格式设置的工具。它可以从复制的文本和人工智能辅助的文本中删除不必要的格式残留，同时保留含义。其目的是文档质量、结构恢复和导出。
+<!-- topic:features -->
+## 主要功能
 
-- 删除 Markdown 标记、强调残留、水平线、复制的 HTML 片段、装饰性表情符号和碎片说明标签。
-- 使用紧凑、智能部分或保留所有换行模式恢​​复自然段落。
-- 选择如何保留显示文本、链接和独立 URL。
+- **文本清理：** 按需处理 Markdown 标记、段落换行、URL 和拆散的操作标签。清理后可对照原文检查，再复制或导出。
+- **保留文档结构：** 将标题、段落、列表、链接、代码、表格和受支持的公式作为文档内容处理，而不是一概删除符号。
+- **常用格式互转：** 支持导入和导出 Markdown、TXT 与 DOCX。转换诊断会提示可能需要复核的内容。
+- **表格与公式：** 桌面版可处理原生 Word 表格、受支持的合并单元格，以及可识别的 LaTeX 风格或 Word OMML 公式。受支持的公式可导出为可编辑的 Word 公式，但这不等于完整支持 LaTeX。
+- **Agent-ready Markdown：** 确定性预设可整理可识别的步骤和列表，并保留围栏代码、路径和指令。它不会调用、控制或官方集成 Codex、Claude Code 等 Agent。
+- **可选 AI 优化：** 桌面版可由用户配置服务商和自己的密钥；查看所选文本与请求信息并确认后才会发送。AI 建议需经检查后才会采纳。
+- **多语言界面：** 桌面版和 Web 版均支持 12 种语言（含阿拉伯语 RTL），并提供浅色、深色和跟随系统主题。
 
-### Markdown 清理
+<!-- topic:desktop -->
+<!-- topic:web -->
+## 桌面版与 Web 版
 
-删除仅表示的 Markdown，同时保留文档所需的内容：标题、强调含义、链接、代码和表格可以独立处理，而不是通过破坏性的全局替换来处理。
+| 能力 | 桌面版 | Web 版 |
+| --- | --- | --- |
+| Markdown、TXT、DOCX 输入与输出 | 支持 | 支持 |
+| 旧式二进制 `.doc` | 支持，需本机安装 LibreOffice | 不支持 |
+| 多文件处理 | 文件队列 | 一次处理一个文件 |
+| 单文件大小限制 | 取决于系统可用资源 | 20 MiB |
+| Word 表格与合并单元格 | 原生表格及受支持的合并结构 | 导入结构可能被规范化 |
+| Word 公式 | 受支持的 OMML 可保留为可编辑公式 | 公式以文本形式表示 |
+| 可选 AI 优化 | 支持自带服务商配置 | 不提供 |
+| 语言与主题 | 12 种；浅色、深色、跟随系统 | 12 种；浅色、深色、跟随系统 |
 
-### 段落细化
+Web 版是静态浏览器应用，使用 Web Worker 在浏览器本地处理所选文件；清理和转换流程不会上传文件内容。访问托管网页仍会向站点托管服务发送常规请求，也不保证离线可用。临时处理、单文件任务可先用 Web 版；需要队列、旧式 `.doc`、更完整的 Word 结构处理或可选 AI 优化时，选择桌面版。
 
-选择简短的源代码包装是否应成为紧凑的散文，在有意义的边界上保持分隔，或保留每个段落分隔符以供编辑审查。
+![CleanText Studio 文档转换工作区](assets/screenshots/current/desktop-conversion.png)
 
-## 文档结构恢复引擎
+<!-- topic:getting-started -->
+## 五分钟上手
 
-v2.1.0 将受保护的清理输出转换为一种类型的 `DocumentTree`。
-文本模式、文档预览、结构报告和 DOCX 导出消耗
-同一棵树，因此表格和公式不会被每个独立地重新检测
-输出路径。- 标题和层次结构
-- 有序和无序列表
-- 引号和代码块
-- Markdown 表和已清理的单元格
-- 段落、链接和源感知内联运行
-- 稳定的节点 ID、源范围、验证警告和显式回退元数据
+### 在线试用
 
-对于本机 DOCX 输入，源适配器读取段落、列表、超链接、
-表格、合并单元格、公式和正文顺序直接放入规范中
-树。未编辑的 DOCX 文本在清理过程中保持结构感知；编辑
-文本投影使源树无效并切换回正常状态
-文本恢复路径。 Word OMML 导入到使用的相同公式 AST 中
-预览和 DOCX 导出，因此支持的方程可以往返
-`Formula AST -> OMML -> Formula AST` 而不被视为纯文本。
+1. 打开 [CleanText Studio Web 工作台](https://sirizhao.github.io/CleanText-Studio/)，无需账号或 API Key。
+2. 在侧边栏选择 **Text Cleaning**（文本清理）或 **Document Conversion**（文档转换）。
+3. 将文字粘贴到来源区域，或选择 **Open file**（打开文件），导入不超过 20 MiB 的 Markdown、TXT 或 DOCX。
+4. 转换时选择目标格式，并按需选择 **Agent-ready Markdown** 等预设。
+5. 点击 **Clean text**（清理文本）或 **Convert**（转换），检查预览与诊断信息，再点击 **Copy**（复制）或 **Download**（下载）。
 
-合并表用行跨度、列跨度、合并锚点和
-规范 AST 和预览中的延续单元。 DOCX `w:gridSpan` 和
-`w:vMerge`，加上 HTML `rowspan` 和 `colspan`，映射到该共享模型，并且是
-在 Word 导出期间恢复。
+粗体英文为当前英文界面的实际标签，软件也提供其他语言界面。Web 版不支持二进制 `.doc`、批量处理或 AI 优化；部分 Word 专有对象可能被简化，公式会以文本形式导出。详见[格式转换指南](docs/DOCUMENT_CONVERSION.md)。
 
-复杂的回归夹具包含 33 个标题、20 个 Markdown 表、160 个
-数据行、1,221 个表格单元格（包括标题）和 39 个公式节点。的
-v2.1.0 奇偶校验门验证相同的 20 个表、180 个表行、1,221 个单元格和
-生成的 DOCX 中有 39 个可编辑的 OMML 方程，支持零 LaTeX
-残留物。不受支持或格式错误的自定义表达式仍然可以审查，并且可以
-报告； CleanText Studio 未声明完整的 LaTeX 覆盖范围。
+### 教程一：清理从 AI 工具复制的文本
 
-### 标题和列表
+进入 **Text Cleaning**，粘贴草稿，按文本来源选择清理选项并运行。用文本视图或文档预览对照原文和结果，检查标题、列表、链接及公式，再复制或导出为 Markdown、TXT 或 DOCX。确认导出内容无误前，请保留原始文档。
 
-使用保存或归化模式来保留有用的层次结构，而不会将意外的 Markdown 标记带入专业文档中。
+### 教程二：将 Markdown 转成可编辑的 Word 文件
 
-### 表格和引文
+进入 **Document Conversion**，打开 `.md` 文件，将目标格式设为 DOCX，并选择适合源文档的结构预设。转换后查看预览、诊断、表格和公式，再下载文件并用 Word 或其他 DOCX 编辑器检查。转换不保证分页和版式完全一致。
 
-Markdown 表格单元格获得与普通散文相同的清理保护，并且引用/代码块保持不同的块，而不是合并到周围的文本中。
+### 教程三：准备供 Agent 工作流使用的 Markdown
 
-v2.1.0 添加了规范的合并单元支持。预览使用真实的行/列跨度，
-和 DOCX 导出从同一棵树写入水平和垂直合并。
-HTML 合并表被接受作为输入并转换为相同的规范
-代表。
+在桌面版 **Document Conversion** 中打开 TXT 或 DOCX，选择 Markdown 输出及 **Agent-ready Markdown** 预设。导出前检查标题、步骤、列表、代码块、路径和诊断信息，再将 Markdown 放入你使用的 Agent 的上下文或任务说明中。CleanText Studio 负责整理文档，Agent 仍由你单独运行。
 
-### 高级公式支持
+<!-- topic:download -->
+## 下载与安装
 
-公式处理是故意结构化的，而不是显示文本替换的集合。
+请从 [最新 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) 下载：
 
-- 检测散文、列表和表格单元格中的 `$...$`、`$$...$$`、`\(...\)`、`\[...]` 和有界裸公式候选。
-- 将安全的 LaTeX 子集解析为预览和 DOCX 导出共享的一个 AST。
-- 支持分数、索引根、脚本、分隔符、重音、常见样式、希腊符号、函数、积分、总和、乘积、限制和支持的矩阵。
-- 将支持的公式导出为可编辑的 Word OMML 而不是可见的 LaTeX 源。
-- 将支持的 Word OMML 导入公式 AST，而不是因文本扁平化而丢失本机方程。
+- **Windows x64：** 安装程序适合常规安装；Portable ZIP 解压后即可运行，无需安装。
+- **macOS Apple Silicon：** 适用于 Apple Silicon Mac 的 ZIP。
+- **Linux x86_64：** tar.gz 压缩包。
+- **Web：** 离线 ZIP 包含 Web 运行文件，但部分浏览器能力或集成仍可能需要网络。
 
-**检测边界。**
+桌面发行包已包含运行环境，无需另装 Python。当前应用版本为 **2.5.5**；修订发行 **v2.5.5-r1** 有独立资产，与原始 `v2.5.5` 标签下的文件不同。请通过“最新发行版”入口选择，不要凭旧文件名下载。
 
-在普通清理之前，候选配方受到保护。检测器会拒绝明显的 URL、Windows 路径、类似代码的文本和类似货币的美元值，以避免将普通文本转换为方程式。
+Windows 包未签名；macOS 包未签名且未经公证，系统可能显示安全提醒。请确认来源为官方 Release 并核对校验值，不要关闭系统安全保护。Windows 安装版可从系统设置卸载；便携版删除解压目录即可。macOS 解压后按系统的正常安全流程操作。Linux 若提示缺少系统库，请查看 Release 说明。
 
-**公式标准化。**
+下载同一发行页面中的 `SHA256SUMS.txt`，将其校验值与安装包计算结果比较。Windows PowerShell 示例：
 
-空格和明显的分隔符问题可以在受保护的公式运行中标准化。内联公式周围的源文本保留普通文本并保留其标点符号。
+```powershell
+Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+```
 
-**Word OMML.**
+哈希校验用于确认文件与发布校验值一致，并不代表代码签名。更多信息见[构建与发行指南](docs/RELEASE.md)。
 
-支持的公式成为本机 Office Math 元素，例如分数、根、脚本、重音符号、分隔符、矩阵和 n 元运算符。它们旨在在 Word 中保持可编辑状态。
+<!-- topic:privacy -->
+## 隐私与数据控制
 
-**OMML 导入。**当 DOCX 已包含本机 Office Math 时，适配器会保留公式
-边界并将支持的结构解析为共享 AST。不支持
-OMML 在文本投影中保持可见，并标有警告，并且永远不会
-默默地被一个偏方程取代。
+基础文本清理、预览和文档转换均在本地运行。Web Worker 在浏览器中处理选中的文件；清理和转换流程不会上传文件内容。访问在线工作台仍需向托管站点发出常规网页请求，且不承诺离线可用。
 
-### 导出和审核
+AI 优化是桌面版可选功能。用户配置服务商、选中文本、查看请求并确认后，所选文本才会发送给配置的服务。对方如何保留或使用数据，以其自身政策为准。支持的平台会将 API Key 存入操作系统凭据库；也可以只保留在当前会话，不写入普通设置 JSON。敏感信息扫描只是尽力检查，并非安全保证。发送前请核对文本及服务商。
 
-|能力|你得到什么 |
-| --- | --- |
-| **DOCX 导出** |原生 Word 标题、列表、表格和支持的可编辑方程。 |
-| **TXT 导出** |干净的 UTF-8 文本传递，没有丰富的文档对象。 |
-| **Markdown 输入** |清理 Markdown/MD 源，同时保留有意义的结构。 |
-| **文本和预览模式** |导出前查看规范化文本或面向文档的预览。 |
+参阅[隐私说明](docs/PRIVACY.md)、[AI 数据处理](docs/AI_PRIVACY.md)、[API 配置](docs/API_CONFIGURATION.md)和[安全政策](SECURITY.md)。
 
-### DOCX 导出
+<!-- topic:scenarios -->
+## 适用人群
 
-当收件人需要包含标题、列表、本机表格和支持的方程的可编辑文档时，请使用 DOCX。导出器报告结构限制，而不是默默地压平已识别的对象。
+| 使用者 | 常见任务 | 建议操作 |
+| --- | --- | --- |
+| 普通电脑用户 | 清理网页或聊天中复制来的断行文字 | 粘贴文本、检查预览，再复制或下载 |
+| 学生 | 整理课堂笔记和复习资料 | 保留标题与列表，导出可继续编辑的 DOCX |
+| 科研人员 | 将受支持的公式和表格放入 Word | 使用桌面版转换，并检查公式及表格诊断 |
+| 办公人员 | 整理会议记录、报告和工作文档 | 打开 TXT、Markdown 或 DOCX，检查后导出 |
+| 写作者 | 在常见文档格式间整理草稿 | 对照结构预览后再分享 |
+| AI 工具使用者 | 准备任务说明和项目上下文 | 导出 Agent-ready Markdown，并检查代码与路径 |
+| 开发者 | 整理规格说明和仓库文档 | 保持标题、链接、列表和代码块清晰可读 |
 
-### TXT 导出
+<!-- topic:conversion -->
+## 格式支持矩阵
 
-使用 TXT 进行便携式 UTF-8 切换。它保留规范化的文本语义，但故意无法对本机 Word 表或 OMML 对象进行编码。
+下表列出可用的来源格式与目标格式。二进制 `.doc` 是较旧的 Word 格式，并非 DOCX 的另一种叫法。
 
-**交付前预览。**
+| 来源 | 桌面版目标格式 | Web 版目标格式 | 说明 |
+| --- | --- | --- | --- |
+| Markdown | Markdown、TXT、DOCX | Markdown、TXT、DOCX | 可解析并预览文档结构 |
+| TXT | Markdown、TXT、DOCX | Markdown、TXT、DOCX | 结构识别受内容和预设影响 |
+| DOCX | Markdown、TXT、DOCX | Markdown、TXT、DOCX | Web 版可能简化 Word 专有对象 |
+| 二进制 `.doc` | Markdown、TXT、DOCX，需本机 LibreOffice | 不支持 | 需另行安装 LibreOffice |
 
-预览模式渲染导出时使用的相同块和公式模型。它是一个审查界面，而不是一个单独的重写引擎。
+桌面转换使用结构化文档树处理受支持内容，可保留原生表格、部分合并单元格及可识别的公式。页眉页脚、文本框、批注、域、脚注、图片、复杂表格布局或不受支持的公式可能无法完整往返；Markdown 本身也无法表达所有 Word 版式。请查看诊断，并在目标编辑器中打开重要文件。格式转换不保证无损或像素级一致。更多边界见[转换指南](docs/DOCUMENT_CONVERSION.md)。
 
-### 隐私第一
+<!-- topic:examples -->
+## 可复现的效果示例
 
-- 基本清理、预览和 DOCX/TXT 导出在本地执行。
-- 文本不会仅仅因为粘贴、清理、预览或导出而被上传。
-- AI 增强是可选的，并使用您选择的提供商、端点、模型和 API 密钥。
-- API 键永远不会包含在导出的文档配置中。
+Agent-ready Markdown 预设可按规则识别常见编号步骤并整理结构；它不会让模型改写内容。
 
-**本地处理。**
+**输入文本**
 
-本地清理不需要帐户。该应用程序没有共享公钥，并且不会在普通粘贴、预览、清理或导出过程中上传文档。
+```text
+1. 项目目标
+说明受众和范围。
+2. 约束条件
+保持源文件不变。
+```
 
-**用户拥有的人工智能访问权限。**
-
-当使用人工智能细化时，选定的提供商仅接收用户发起的请求所需的材料。提供商条款和您组织的共享政策仍然适用。
-
-## 截图
-
-以下候选图来自 v3.0.0 源码树，平台验证待完成。
-
-<p align="center">
-  <img src="assets/screenshots/v3.0.0/cleanup-light.png" alt="CleanText Studio v3.0.0 候选版浅色文本清理工作区" width="48%">
-  <img src="assets/screenshots/v3.0.0/ai-writing-dark.png" alt="CleanText Studio v3.0.0 候选版深色 AI 写作工作区" width="48%">
-</p>
-
-<a id="download"></a>
-
-## 下载 Windows、macOS、Linux 和 Web
-
-当前 v3.0.0 是未发布的源码候选版。平台构建和安装验证待完成。已发布软件包请使用 [GitHub 最新 Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)。
-
-| 平台 | v3.0.0 候选构建产物 |
-| --- | --- |
-| Windows x64 | Inno Setup 安装程序, `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` |
-| macOS arm64 | DMG 磁盘映像, `CleanText-Studio-v3.0.0-macOS-arm64.dmg` |
-| Linux x86_64（Ubuntu 24.04） | Debian 安装包, `CleanText-Studio-v3.0.0-Linux-x86_64.deb` |
-| Web | 离线 Web 压缩包, `CleanText-Studio-v3.0.0-Web.zip` |
-
-候选文件名仅表示计划格式，不代表已发布文件。已发布版本请使用 [GitHub 最新 Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) 下载。当前候选版尚未发布，因此没有专属的 v3.0.0 下载链接。
-
-## 快速开始
-
-1. **粘贴或打开文本。** 添加复制的文本、Markdown、TXT 或支持的文档。
-2. **选择清理规则。** 选择预设，然后调整 Markdown、链接、段落、标题/列表、表格和公式选项。
-3. **处理和检查。** 单击**清理**，在文本和预览模式之间切换，并检查结果。
-4. **导出。** 选择 Word 用于恢复的文档结构，或选择 TXT 用于便携式规范化文本文件。
-
-### 导入文本
-
-直接粘贴到源面板或打开支持的文本/文档输入。使用档案、合同或出版材料时，请保留原始来源。
-
-### 选择规则
-
-从预设开始，然后仅更改当前文档所需的设置。清洁选择是稳定值而不是翻译标签。
-
-### 查看输出
-
-使用文本模式检查规范化文本，使用预览模式在提交导出之前检查标题、列表、表格和公式。
-
-## 一个简短的前后示例
-
-**输入**
+**桌面转换器的实际输出**
 
 ```markdown
-### **Research notes** ✨
----
-
-Read the **draft** first.
-
-- Keep the main conclusion
-- Remove decorative labels
-
-| Item | Value |
-| --- | --- |
-| Formula | \( E = mc^2 \) |
-
-https://example.com/reference
+# 项目目标
+说明受众和范围。
+## 约束条件
+保持源文件不变。
 ```
 
-**结果**
+预设也会保留普通操作列表的内容：
 
 ```text
-Research notes
+- 检查来源
+- 查看警告
+- 导出结果
+```
+此列表在 Markdown 中仍保持原样，不会改写成标题，也不会交由模型重写。
 
-Read the draft first.
+对于 `$x^2 + y^2 = z^2$` 这类受支持的公式，桌面 DOCX 流程可能将其导出为可编辑的 Word 公式。请以转换诊断和实际输出为准；这不代表完整支持 LaTeX，Web 版会将公式表示为文本。
 
-• Keep the main conclusion
-• Remove decorative labels
+<!-- topic:architecture -->
+## 技术架构概览
 
-The table and supported formula remain structured in Preview and DOCX export.
+桌面端和浏览器端是各自独立的处理管线；两者共享产品概念和本地化工作，但不是同一套跨平台运行时。
+
+```mermaid
+flowchart LR
+  U["用户"] --> D["桌面端：Python / PySide6"]
+  U --> W["Web：TypeScript / Vite"]
+  D --> DC["清理与文档转换"]
+  DC --> DT["文档树 / 导入 / 导出 / 公式"]
+  DT --> DP["预览与诊断"]
+  D --> AI["可选 Provider 接口"]
+  AI --> EXT["用户确认后发送请求"]
+  W --> WW["浏览器 Web Worker"]
+  WW --> WC["浏览器清理与格式转换"]
+  WC --> WP["预览与下载"]
 ```
 
-## 表格、公式和 Word 导出
-
-Markdown 表成为结构化表块。预览模式显示一个表格，DOCX 导出写入一个带有标题行和内容感知宽度的本机 Word 表。
-
-对于公式，CleanText Studio 会保护支持的数学，同时清理周围的散文。 v2.1.0 特别改进了嵌入散文、列表和表格单元格中的表达式。意见动态回归将 172 个源数学节点映射到 172 个预览和 DOCX 节点，没有删除、重复、移动、失败标记或受支持的原始 LaTeX 节点。
-
-### 表工作流程
-
-在预览模式下查看表格标题、单元格和布局。 DOCX 结果是本机表，而不是粘贴的 Markdown 分隔符网格。
-
-### 公式工作流程
-
-将公式保留在文本上下文中。对于支持的语法，将 Word 方程导出为 OMML；对于未知的宏，请在交付前查看整个公式的后备警告。
-
-## 可选的 AI 细化 (BYOK)
-
-AI 细化是可选的。本地清理不需要帐户、网络连接或 API 密钥。当您有意使用 AI 优化时，您需要提供自己的提供程序配置和 API 密钥。 DeepSeek 和已安装配置公开的其他提供程序显示在 AI 设置对话框中；在发送敏感材料之前查看所选提供商的数据条款。
-
-### 提供者配置
-
-提供程序、端点、模型、API 样式和密钥存储在应用程序中配置。技术 ID 独立于本地化显示标签。
-
-### 数据流
-
-该应用程序不运行共享代理API。当您明确请求 AI 优化时，请求仅传输到您配置的提供商端点。
-
-## 本地化和主题
-
-桌面UI支持简体中文、繁体中文、英语、日语、韩语、西班牙语、法语、德语、巴西葡萄牙语、俄语、阿拉伯语和印地语。语言更改在运行时发生并保留源、结果、选择和撤消状态。阿拉伯语使用 RTL 布局，而 URL、代码和技术值仍然可读。
-
-浅色和深色主题共享一个圆形组件系统。该项目不会重新分发 Apple PingFang 字体。
-
-### 语言
-
-检查 12 个官方 UI 目录的关键完整性和运行时文本一致性。欢迎社区对翻译进行审查。
-
-### 主题
-
-浅色和深色调色板使用相同的卡片、焦点、复选框和滚动表面规则，因此视觉层次结构保持一致。
-
-## 系统要求
-
-- Windows / macOS / Linux
-- 当前支持的 Windows、macOS 或 Linux 桌面环境
-- 发布包没有单独的 Python 运行时
-- 互联网仅用于 GitHub 下载、外部链接或您明确提出的 AI 请求
-
-Windows SmartScreen 可以警告新的未签名或低信誉版本。从存储库发布页面下载，验证 SHA256 校验和，并遵循您组织的安装策略。
-
-### 离线使用
-
-安装后本地清理、预览或 DOCX/TXT 导出不需要网络连接。
-
-## 从源代码运行
-
-```powershell
-git clone https://github.com/SiriZhao/CleanText-Studio.git
-cd CleanText-Studio
-py -3.12 -m venv .venv
-.\.venv\Scripts\pip install -e ".[dev]"
-$env:PYTHONPATH = "src"
-.\.venv\Scripts\python -m cleantext_studio.main
-```
-
-### 开发环境
-
-使用 Python 3.12 和开发附加功能。该项目的所有平台工具由 CI 在真实的 Windows、macOS 和 Linux 运行器上执行。
-
-## 测试和构建
-
-```powershell
-$env:PYTHONPATH = "src"
-.\.venv\Scripts\ruff check .
-.\.venv\Scripts\mypy src/cleantext_studio
-.\.venv\Scripts\python -m pytest -q
-.\.venv\Scripts\python scripts/check_translations.py
-.\.venv\Scripts\python scripts/audit_user_visible_strings.py
-.\.venv\Scripts\pip-audit -r requirements.lock
-.\.venv\Scripts\python scripts/verify_cleaning_freeze.py
-.\scripts\build_windows.ps1
-```
-
-该构建写入可移植和安装程序工件、校验和、SBOM 以及
-`dist/` 的发行说明。有意不提交构建输出。
-
-### 质量门
-
-Ruff、mypy、pytest、包覆盖门、翻译检查、
-用户可见的字符串审核、依赖性审核、屏幕截图检查以及
-清洁防冻装置在本地和 CI 中运行。影响稳定的变化
-清理输出必须解释并测试兼容性影响。
-
-## 项目架构
+桌面端将清理器、文档模型与适配器、转换器、导入导出、公式处理、PySide6 界面及可选 AI Provider 分层组织。静态 Web 端拥有独立的 TypeScript Worker 管线和浏览器依赖，不使用桌面版 LibreOffice 桥接或 AI Provider 层。
 
 ```text
-src/cleantext_studio/
-├── cleaners/    stable cleanup pipeline and document blocks
-├── math/        detection, parsing, preview, and Word OMML rendering
-├── exporters/   DOCX and TXT export
-├── i18n/        runtime locale service and catalogs
-├── ui/          themes, cards, and desktop widgets
-└── llm/         optional user-configured AI providers
+src/cleantext_studio/  桌面应用及文档处理管线
+web/src/               浏览器工作区、Worker、转换与本地化
+tests/                 单元、文档、集成、回归和界面测试
+docs/                  用户、转换、隐私、架构和开发文档
 ```
 
-### 表示层
-
-桌面UI、主题系统和i18n服务提供稳定的数据和消息ID。切换语言或主题不应重新运行清理或更改文档状态。
-
-### 核心层
-
-清理器、公式解析、表处理和导出器使用结构化文档块。这种分离可以防止 UI 工作默默地改变内容语义。
-
-## 路线图
-
-### v1.5 — 已完成
-
-- 运行时多语言用户界面
-- 配方检测和Word OMML导出
-- 原生 Word 表、DOCX 导出和 Windows 打包
-
-### 未来探索
-
-- Linux支持
-- macOS 支持
-- 插件系统
-- 更多可选的AI提供商
-
-路线图项目不是承诺或当前发布的平台。
-
-### 社区优先事项
-
-高质量的错误报告、翻译审查、文档改进和可复制的导出装置都是特别有用的贡献。
-
+<!-- topic:limitations -->
 ## 已知限制
 
-- 未知的自定义 LaTeX 宏可能需要可读的整个公式后备，而不是本机 Word 方程。
-- DOCX 导入保留受支持的结构、合并的单元格和 OMML，但它无法保留每个原始 Word 布局、嵌入对象、页面设置或样式。
-- 不受支持的 Word OMML 仍然可见且可审查，但它不会默默地转换为猜测的公式。
-- TXT 无法携带本机 Word 表或可编辑方程。
-- 支持 Markdown、TXT 和 DOCX 格式互转。二进制 DOC 输入仅桌面版支持，且需要本地 LibreOffice；Web 端支持最大 20 MiB 的 Markdown、TXT 和 DOCX 文件。
-- Windows x64 安装包未签名。macOS arm64 ZIP 未签名且未经公证，首次打开时系统可能要求确认。
+- 结构化转换不保证无损，也不保证版式像素级一致。
+- Web 版一次处理一个文件，单文件上限 20 MiB；不支持 `.doc` 和 AI 优化。
+- Web 版导入 DOCX 时可能简化 Word 专有对象；公式导出为文本，不是可编辑 OMML 公式。
+- 桌面版转换二进制 `.doc` 需要本机安装 LibreOffice。
+- 只有受支持的公式可被解析并导出为可编辑的 Word 公式；异常或不支持的公式需要人工检查。
+- 某些文档对象可能被简化或省略；请查看诊断，并在目标应用中检查重要结果。
+- 可选 AI 优化需要用户自行配置服务，可能产生服务商费用；项目不提供公共 API Key。
 
-## 常见问题解答
+<!-- topic:faq -->
+## 常见问题
 
-**我需要在线吗？** 不需要。本地清理、预览和本地导出可以离线工作。仅当您选择的操作（例如 AI 优化或打开外部链接）时才需要联网。
+**CleanText Studio 免费吗？需要注册吗？**
 
-### 我的文字会自动上传吗？
+项目采用 MIT 许可证。使用 Web 工作台或桌面版无需注册 CleanText Studio 账号。
 
-**我的文档会被上传吗？** 不适用于正常的本地处理。仅当您通过自己的提供商显式调用 AI 优化时，才会发生第三方请求。
+**一定要使用 AI 或填写 API Key 吗？**
 
-### 是否需要 API 密钥？
+不需要。基础清理和转换均可独立使用。只有主动启用桌面 AI 优化时，才需要配置自己的服务。
 
-**我需要 API 密钥吗？** 不需要。只有可选的 AI 优化才需要密钥。
+**我的文件会被上传吗？**
 
-### 支持哪些文档？
+清理和转换流程在本地执行，Web 版也由浏览器 Worker 处理。如果你确认 AI 优化请求，所选文本会发送给配置的服务商。
 
-**为什么建议使用 Word 导出？** DOCX 比 TXT 更忠实地保留恢复的层次结构、本机表和支持的可编辑方程。
+**支持 Word 文件和公式吗？**
 
-### 方程可以编辑吗？
+桌面版和 Web 版都支持 DOCX，但保真能力不同。桌面版可保留受支持的结构，并将可识别公式导出为可编辑的 Word 公式；Web 版可能简化 Word 对象，公式以文本表示。二进制 `.doc` 需桌面版和本机 LibreOffice。
 
-**公式是否可编辑？** 支持的公式导出为 Word OMML 方程。在发布文档之前检查未知的自定义宏。
+**为什么导出的 Word 版式变了？**
 
-### 如何切换语言或主题？
+Word 中有些布局和对象无法由 Markdown 或浏览器转换器表达。请查看诊断与[格式说明](docs/DOCUMENT_CONVERSION.md)，并用 DOCX 编辑器检查导出文件。
 
-使用桌面 UI 中的语言和主题控件。运行时切换保留当前文档和清理选择。
+**为什么系统提示安装包有风险？**
 
-### 我怎样才能做出贡献？
+当前 Windows 包未签名，macOS 包未签名且未经公证。请从官方 Release 下载并核对校验值，遵循系统提示，不要关闭安全保护。
 
-**如何报告问题？** 使用问题模板并包含最小的非敏感示例以及预期结果。
+**如何切换语言和主题？**
 
-## 贡献
+打开 **Settings**，选择界面语言或 **Light**、**Dark**、**System**。两个客户端均支持 12 种语言及这三种主题选项。
 
-欢迎贡献：错误报告、重点修复、测试、文档、翻译和平台研究。在打开拉取请求之前阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，在报告漏洞之前阅读 [SECURITY.md](SECURITY.md)。
+<!-- topic:contribute -->
+## 参与贡献
 
-如果 CleanText Studio 可以节省您的时间，**星** 可以帮助其他开发人员发现它并支持持续维护。 ⭐
+不写代码也能帮助项目。你可以试用并分享实际场景、报告可复现的问题，或指出不自然的翻译。完善文档和本地化同样有价值。
 
-## 展示和发布材料
+1. 先查看[现有 Issues](https://github.com/SiriZhao/CleanText-Studio/issues) 和 Pull Requests；较大的改动请先讨论。
+2. 提交 Bug 时，请在[问题报告](https://github.com/SiriZhao/CleanText-Studio/issues/new?template=bug_report.yml)中写明软件版本、操作系统、复现步骤、预期结果和实际结果。
+3. 开发者可 Fork 仓库，创建聚焦的分支，补充或更新测试，再提交 Pull Request。
+4. 开始前请阅读[贡献指南](CONTRIBUTING.md)、[开发指南](docs/DEVELOPMENT.md)和[翻译指南](docs/TRANSLATION_GUIDE.md)。
 
-- [为什么 CleanText Studio？](docs/showcase.md)
-- [GitHub 启动副本](docs/launch/github-launch.md)
-- [开源启动套件](docs/launch/README.md)
-- [翻译词汇表](docs/TRANSLATION_GLOSSARY.md)
+请勿在公开 Issue 中上传私人文件、API Key、个人信息或未脱敏日志。安全漏洞请通过 [SECURITY.md](SECURITY.md) 私下报告。如果项目对你有帮助，欢迎在 [GitHub 点亮 Star](https://github.com/SiriZhao/CleanText-Studio)，帮助更多人找到它。
 
-## 许可证
+<!-- topic:developer -->
+## 开发者入口
 
-CleanText Studio 可在 [MIT License]（许可证）下使用。请参阅 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) 了解依赖项和字体声明。
+桌面端使用 Python 3.12 和 PySide6；静态 Web 端使用 TypeScript、Vite 与浏览器 Web Worker，CI 固定使用 Node.js 24.14.0。可从[开发指南](docs/DEVELOPMENT.md)、[架构说明](docs/ARCHITECTURE.md)、[文档转换说明](docs/DOCUMENT_CONVERSION.md)和[贡献指南](CONTRIBUTING.md)开始。
 
-> 欢迎社区协助审校本 README 的中文表述。
+Windows 下创建环境并运行桌面程序：
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+$env:PYTHONPATH = "src"
+python -m cleantext_studio.main
+```
+
+在仓库根目录启动 Web 开发服务器：
+
+```sh
+cd web
+npm ci
+npm run dev
+```
+
+主要检查命令为 `ruff check .`、`mypy src` 和 `python -m pytest`。在 `web/` 中运行 `npm test`、`npm run build` 和 `npm run e2e`。CI 还会检查本地化、冻结的清理行为、格式转换回归、依赖安全和支持平台的打包。具体矩阵和门槛以工作流为准；本机通过不代表已在其他操作系统验证。
+
+<!-- topic:license -->
+## 项目信息
+
+CleanText Studio 采用 [MIT 许可证](LICENSE)。项目历史见[更新日志](CHANGELOG.md)，漏洞报告方式见[安全政策](SECURITY.md)，依赖归属见[第三方许可证](THIRD_PARTY_LICENSES.md)和[第三方声明](THIRD_PARTY_NOTICES.md)，已发布的软件包见 [GitHub Releases](https://github.com/SiriZhao/CleanText-Studio/releases)。维护者：SiriZhao。欢迎提交聚焦的问题报告、文档改进和本地化贡献。

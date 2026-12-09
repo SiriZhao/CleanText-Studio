@@ -19,12 +19,10 @@ web/playwright-report/
 web/.tmp/
 web/web.SBOM.cdx.json
 /Copyright_Preparation/
+Copyright_Preparation.zip
 /.tmp/
 /build/
 /dist/*
-/dist/release/v1.6.0/
-/dist/release/v2.0.0/
-/dist/release/v2.0.1/
 /.pytest_cache/
 /.coverage
 /.ruff_cache/

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "cleantext-studio"
 dynamic = ["version"]
-description = "Local-first text cleaning and document formatting desktop app"
+description = "Local-first document and Markdown workspace for people and AI agents"
 readme = "README.md"
 requires-python = ">=3.12"
 license = {text = "MIT"}
