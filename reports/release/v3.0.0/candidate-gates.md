@@ -8,19 +8,38 @@ Status: `CANDIDATE`. No formal tag or Stable Release has been created.
 | --- | --- |
 | Web TypeScript typecheck | PASS |
 | Web production build | PASS |
-| Vitest | PASS, 55 tests across 7 files |
+| Vitest with one worker thread | PASS, 55 tests across 7 files |
 | Release version consistency | PASS, Python, Web, Tauri, Cargo locks, installers, and 12 READMEs |
 | Localized README quality | PASS, 12 pages |
 | Translation catalogs | PASS, 12 catalogs and 897 base keys |
 | Deterministic Prompt Studio evaluation | PASS, 152 of 152 cases |
-| Linux and macOS verifier shell syntax | PASS, `bash -n` |
-| Release, CI, and desktop-preview workflow YAML | PASS, parsed with the Web dependency `yaml` |
+| Linux and macOS verifier shell syntax | PASS, `bash -n` on both scripts |
+| Windows lifecycle scripts | PASS, PowerShell AST parsing |
+| Release, CI, and desktop-preview workflow YAML | PASS, parsed with the Web `yaml` dependency |
 | AI Writing resize browser flow | NOT RUN locally, Playwright process creation returned `spawn EPERM` |
 | Full Python suite and coverage | NOT VERIFIED locally, the available Python environments have missing or incompatible compiled dependencies |
-| Screenshot quality check | NOT RUN locally, Pillow is absent in system Python and its copied virtual-environment extension cannot import |
+| Screenshot quality check | NOT RUN locally, system Python has no `PIL` module |
 | Native installer build and install lifecycle | NOT RUN locally |
 
-The Python collection errors came from the available environment, including an incompatible `pydantic_core` extension, missing `lxml` and Hypothesis extensions, and an unavailable `pytest-cov` in system Python. GitHub Actions must provide the authoritative clean-environment result.
+## Exact local command evidence
+
+- `npm.cmd run typecheck` and `npm.cmd run build` passed.
+- `npm.cmd test -- --pool=threads --maxWorkers=1` passed 55 tests. The default process pool command `npm.cmd test -- --reporter=dot` could not start workers because the local environment returned `spawn EPERM`.
+- `python scripts/check_release_versions.py`, `python scripts/check_readme_quality.py`, and `python scripts/check_translations.py` passed.
+- `$env:PYTHONPATH='src'; python scripts/evaluate_intelligence.py` passed 152 of 152 cases.
+- `bash -n web/scripts/verify-linux-deb.sh` and `bash -n web/scripts/verify-macos-dmg.sh` passed. The macOS verifier's `<<<` checks were changed to portable `printf | grep` after the local Bash parser rejected here-string syntax.
+- PowerShell AST parsing passed for `verify-installer-lifecycle.ps1` and `verify-installer-relocation-safety.ps1`.
+- Workflow YAML parsing passed for `ci.yml`, `release.yml`, and `unified-desktop-preview.yml` from the Web dependency environment.
+- `python scripts/check_screenshot_quality.py` could not run because Pillow is absent. The shipped screenshots were visually inspected.
+
+The full Python collection errors included an incompatible `pydantic_core` extension, missing `lxml` and Hypothesis extensions, and unavailable `pytest-cov` in system Python. GitHub Actions must provide the authoritative clean-environment result.
+
+## Remote publication status
+
+- Local candidate commit: `5713ca8` on `codex/v3.0.0-final`.
+- GitHub `main` was read at `f9820cbb6d8d304ec05a658f6f0d46932f60c7a6`. The `v3.0.0` tag and release were absent at the last successful read.
+- The network push approval review timed out twice. The authenticated GitHub Git Data write review also timed out. No remote candidate branch, pull request, or Actions run was created.
+- No formal tag or Stable Release has been created.
 
 ## Required remote gates
 
@@ -29,6 +48,12 @@ The Python collection errors came from the available environment, including an i
 - macOS acceptance must inspect the installed app and sidecar architectures, run the installed sidecar cleanup smoke, mount and install the DMG, launch and remove the app, preserve the data fixture, and pass the signing and notarization gate.
 - Linux acceptance must inspect the DEB and installed x86_64 binaries, run the installed sidecar cleanup smoke, install and launch the package, preserve the data fixture, and remove the package.
 - Release workflow execution remains tag-triggered. It creates a draft and publishes Stable only after its platform build, test, provenance, and Web jobs succeed. Create no `v3.0.0` tag until candidate review and the final default-branch gates pass.
+
+## Remote recheck on 2026-12-09
+
+- The repository default branch is protected `main`, currently at `f9820cbb6d8d304ec05a658f6f0d46932f60c7a6`, with the required `test` check.
+- The connected GitHub account has repository admin and push permissions.
+- No `codex/v3.0.0-final` branch, matching v3.0.0 pull request, `v3.0.0` tag, or `v3.0.0` release exists. No Actions run is associated with the candidate branch.
 
 ## Candidate implementation evidence
 
