@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import platform
+import sys
 import zipfile
 from pathlib import Path
 
@@ -340,8 +342,24 @@ def test_recommendation_is_advisory_and_considers_gpu_and_available_memory() -> 
     )
 
 
-def test_runtime_release_page_fallback_extracts_verified_asset_metadata() -> None:
-    filename = f"llama-{LLAMA_CPP_RELEASE}-bin-win-cpu-x64.zip"
+@pytest.mark.parametrize(
+    ("system", "machine", "expected_name"),
+    [
+        ("win32", "AMD64", f"llama-{LLAMA_CPP_RELEASE}-bin-win-cpu-x64.zip"),
+        ("darwin", "arm64", f"llama-{LLAMA_CPP_RELEASE}-bin-macos-arm64.tar.gz"),
+        ("linux", "x86_64", f"llama-{LLAMA_CPP_RELEASE}-bin-ubuntu-x64.tar.gz"),
+    ],
+)
+def test_runtime_release_page_fallback_extracts_verified_asset_metadata(
+    monkeypatch: pytest.MonkeyPatch,
+    system: str,
+    machine: str,
+    expected_name: str,
+) -> None:
+    monkeypatch.setattr(sys, "platform", system)
+    monkeypatch.setattr(platform, "machine", lambda: machine)
+    filename = _asset_names("cpu", system, machine)[0]
+    assert filename == expected_name
     digest = "a" * 64
 
     def handler(request: httpx.Request) -> httpx.Response:

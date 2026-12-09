@@ -122,6 +122,96 @@ var
   ConflictingInstallRecords: Boolean;
   InvalidInstallRecord: Boolean;
 
+const
+  WebView2ClientGuid = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}';
+  WebView2BootstrapperUrl = 'https://go.microsoft.com/fwlink/p/?LinkId=2124703';
+
+function WebView2RuntimeVersion: String;
+var
+  Version: String;
+begin
+  Result := '';
+  Version := '';
+  if RegQueryStringValue(HKLM, 'SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\' + WebView2ClientGuid, 'pv', Version) then
+    if (Version <> '') and (Version <> '0.0.0.0') then
+    begin
+      Result := Version;
+      Exit;
+    end;
+  Version := '';
+  if RegQueryStringValue(HKLM, 'SOFTWARE\Microsoft\EdgeUpdate\Clients\' + WebView2ClientGuid, 'pv', Version) then
+    if (Version <> '') and (Version <> '0.0.0.0') then
+    begin
+      Result := Version;
+      Exit;
+    end;
+  Version := '';
+  if RegQueryStringValue(HKCU, 'Software\Microsoft\EdgeUpdate\Clients\' + WebView2ClientGuid, 'pv', Version) then
+    if (Version <> '') and (Version <> '0.0.0.0') then
+      Result := Version;
+end;
+
+procedure ReportWebView2RuntimeProblem(Detail: String);
+begin
+  Log('WebView2 Runtime preparation failed: ' + Detail);
+  if not WizardSilent then
+    MsgBox(
+      'CleanText Studio requires the Microsoft Edge WebView2 Runtime, which could not be installed automatically.' + #13#10 + #13#10 +
+      Detail + #13#10 + #13#10 +
+      'Setup will continue. Install the WebView2 Runtime from https://developer.microsoft.com/microsoft-edge/webview2/ before starting CleanText Studio.',
+      mbInformation, MB_OK);
+end;
+
+procedure EnsureWebView2Runtime;
+var
+  Version: String;
+  Bootstrapper: String;
+  ResultCode: Integer;
+begin
+  Version := WebView2RuntimeVersion;
+  if Version <> '' then
+  begin
+    Log('WebView2 Runtime is already installed, version ' + Version + '.');
+    Exit;
+  end;
+
+  Log('WebView2 Runtime was not detected. Downloading the Microsoft bootstrapper.');
+  Bootstrapper := ExpandConstant('{tmp}\MicrosoftEdgeWebview2Setup.exe');
+  DeleteFile(Bootstrapper);
+  if not Exec('curl.exe',
+       '-L --fail --silent --show-error --retry 3 -o "' + Bootstrapper + '" "' + WebView2BootstrapperUrl + '"',
+       '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+  begin
+    ReportWebView2RuntimeProblem('The download helper curl.exe could not be started.');
+    Exit;
+  end;
+  if (ResultCode <> 0) or (not FileExists(Bootstrapper)) then
+  begin
+    ReportWebView2RuntimeProblem('The WebView2 bootstrapper download failed with exit code ' + IntToStr(ResultCode) + '.');
+    Exit;
+  end;
+
+  Log('Installing the WebView2 Runtime silently.');
+  if not Exec(Bootstrapper, '/silent /install', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+  begin
+    ReportWebView2RuntimeProblem('The WebView2 bootstrapper could not be started.');
+    Exit;
+  end;
+  if (ResultCode <> 0) and (ResultCode <> 3010) then
+  begin
+    ReportWebView2RuntimeProblem('The WebView2 bootstrapper exited with code ' + IntToStr(ResultCode) + '.');
+    Exit;
+  end;
+
+  Version := WebView2RuntimeVersion;
+  if Version = '' then
+  begin
+    ReportWebView2RuntimeProblem('The WebView2 Runtime is still not registered after installation.');
+    Exit;
+  end;
+  Log('WebView2 Runtime installed, version ' + Version + '.');
+end;
+
 function DefaultInstallDir(Param: String): String;
 var
   LocalAppData: String;
@@ -335,6 +425,7 @@ end;
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   Result := '';
+  EnsureWebView2Runtime;
   ReadPreviousInstall;
   if ConflictingInstallRecords then
   begin

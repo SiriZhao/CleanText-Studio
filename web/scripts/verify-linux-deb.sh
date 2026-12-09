@@ -79,9 +79,22 @@ fi
 
 failure_stage=install_deb
 sudo apt-get install --yes "$deb_path"
-binary_path=$(dpkg -L "$package" | awk 'index($0, "/usr/bin/") == 1 && $0 !~ /\/$/ { print; exit }')
+desktop_entry=$(dpkg -L "$package" | awk 'index($0, "/usr/share/applications/") == 1 && $0 ~ /\.desktop$/ { print; exit }')
+[[ -n "$desktop_entry" && -f "$desktop_entry" ]] || {
+  echo "The installed package ships no .desktop entry." >&2
+  exit 1
+}
+desktop_exec=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$desktop_entry" | head -1)
+[[ -n "$desktop_exec" ]] || {
+  echo "The installed .desktop entry has no Exec target." >&2
+  exit 1
+}
+case "$desktop_exec" in
+  /*) binary_path="$desktop_exec" ;;
+  *) binary_path=$(command -v "$desktop_exec" || true) ;;
+esac
 [[ -n "$binary_path" && -x "$binary_path" ]] || {
-  echo "The installed package has no executable under /usr/bin." >&2
+  echo "The .desktop Exec target is not an installed executable: $desktop_exec" >&2
   exit 1
 }
 binary_format=$(file -b "$binary_path")
@@ -97,6 +110,10 @@ engine_path=$(dpkg -L "$package" | awk '/\/cleantext-engine(-[^/]*)?$/ { print; 
 engine_format=$(file -b "$engine_path")
 [[ "$engine_format" == *"ELF 64-bit"* && "$engine_format" == *"x86-64"* ]] || {
   echo "The installed sidecar is not an x86_64 ELF executable: $engine_format" >&2
+  exit 1
+}
+[[ "$binary_path" != "$engine_path" ]] || {
+  echo "The application executable must differ from the bundled sidecar: $binary_path" >&2
   exit 1
 }
 install_status=passed

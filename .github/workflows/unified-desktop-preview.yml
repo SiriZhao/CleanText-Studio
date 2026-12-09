@@ -126,6 +126,19 @@ jobs:
             -StablePayload $stableExecutable.Directory.FullName `
             -ReleaseEvidencePath ../reports/evidence/v3.0.0-windows-installer-acceptance.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Report Windows WebView2 runtime state
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $keys = @(
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+            'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+            'HKCU:\Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          )
+          foreach ($key in $keys) {
+            $value = (Get-ItemProperty -Path $key -ErrorAction SilentlyContinue).pv
+            if ($value) { Write-Output "$key -> $value" } else { Write-Output "$key -> not installed" }
+          }
       - name: Build macOS installer image
         if: runner.os == 'macOS'
         env:

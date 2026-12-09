@@ -104,11 +104,28 @@ const app = spawn(executable, [], {
       "--remote-debugging-address=127.0.0.1 --remote-debugging-port=" + port + " --lang=en-US",
   },
   windowsHide: true,
-  stdio: "ignore",
+  stdio: ["ignore", "pipe", "pipe"],
 });
 
 let spawnError;
 app.once("error", (error) => { spawnError = error; });
+
+const appOutputLimit = 16_384;
+let appOutput = "";
+
+function recordAppOutput(chunk) {
+  appOutput = (appOutput + chunk.toString("utf8")).slice(-appOutputLimit);
+}
+
+app.stdout.on("data", recordAppOutput);
+app.stderr.on("data", recordAppOutput);
+
+function appOutputTail() {
+  const trimmed = appOutput.trim();
+  if (trimmed === "") return "The installed application produced no console output.";
+  return "Application output:\n" + trimmed;
+}
+
 let browser;
 
 async function readPromptAsset(page, title) {
@@ -148,7 +165,7 @@ async function waitForDebugEndpoint() {
   while (Date.now() < deadline) {
     if (spawnError) throw spawnError;
     if (app.exitCode !== null || app.signalCode !== null) {
-      throw new Error("Installed application exited before WebView2 started.");
+      throw new Error("Installed application exited before WebView2 started. " + appOutputTail());
     }
     try {
       const response = await fetch(cdpBase + "/json/version", { signal: AbortSignal.timeout(500) });
@@ -158,7 +175,7 @@ async function waitForDebugEndpoint() {
     }
     await delay(250);
   }
-  throw new Error("Timed out waiting for the installed application's WebView2 debugging endpoint.");
+  throw new Error("Timed out waiting for the installed application's WebView2 debugging endpoint. " + appOutputTail());
 }
 
 async function stopApplicationTree() {
