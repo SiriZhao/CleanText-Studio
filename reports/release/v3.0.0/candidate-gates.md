@@ -61,6 +61,11 @@ The full Python collection errors included an incompatible `pydantic_core` exten
 - Two non-forced GitHub push attempts through the elevated command path timed out in automatic permission review before Git ran. A default-sandbox retry could not connect to `github.com:443` through the configured local proxy. No remote ref was created or changed.
 - The local candidate branch and verified recovery bundle remain available for a later authorized push. The candidate source commit is `5713ca8`, with subsequent local commits limited to release-gate evidence updates.
 
+## Current public status on 2026-12-10
+
+- The public [repository page](https://github.com/SiriZhao/CleanText-Studio) still shows version 2.5.5 on `main`. The [latest-release route](https://github.com/SiriZhao/CleanText-Studio/releases/latest) resolves to v2.5.5-r1, and the [pull request list](https://github.com/SiriZhao/CleanText-Studio/pulls) shows only the older PR #10. The v3.0.0 candidate has not been published.
+- An attempted removal of the clean intelligence worktree removed its `.git` pointer but could not delete ignored files. The root repository now marks that directory `prunable`. `git worktree repair` cannot write `.git/worktrees` under the current read-only permission profile. An elevated repair attempt was not executed because automatic approval returned a 502 review-service error. The worktree directory contents remain present; do not manually recreate Git metadata or prune it without permission to write the common Git directory.
+
 ## Candidate implementation evidence
 
 - Shared splitter implementation: `web/src/product/ResizableSeparator.tsx`.
