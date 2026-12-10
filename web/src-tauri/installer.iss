@@ -125,6 +125,9 @@ var
 const
   WebView2ClientGuid = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}';
   WebView2BootstrapperUrl = 'https://go.microsoft.com/fwlink/p/?LinkId=2124703';
+  { The bundled Python runtime contains directory trees up to about 92 characters deep. }
+  { Inno Setup 6 cannot extract past MAX_PATH, so deep targets must be rejected early. }
+  MaxPayloadRelativePathLength = 96;
 
 function WebView2RuntimeVersion: String;
 var
@@ -423,8 +426,19 @@ begin
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  SelectedLength: Integer;
 begin
   Result := '';
+  SelectedLength := Length(RemoveBackslashUnlessRoot(ExpandFileName(WizardDirValue)));
+  if SelectedLength + MaxPayloadRelativePathLength > 259 then
+  begin
+    Result :=
+      'The selected installation folder is too deep in the file system for the bundled CleanText runtime.' + #13#10 +
+      WizardDirValue + #13#10#13#10 +
+      'Choose a shorter folder, for example C:\Apps\CleanText. No files were changed.';
+    Exit;
+  end;
   EnsureWebView2Runtime;
   ReadPreviousInstall;
   if ConflictingInstallRecords then

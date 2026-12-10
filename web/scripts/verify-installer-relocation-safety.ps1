@@ -61,6 +61,19 @@ function Get-ComparableRegistrationPath([string]$Value) {
     return [IO.Path]::GetFullPath($Value.Trim('"')).TrimEnd('\')
 }
 
+function Get-RegistrationUninstallerPath([string]$Value) {
+    if ([string]::IsNullOrWhiteSpace($Value)) { return '' }
+    $Trimmed = $Value.Trim()
+    if ($Trimmed.StartsWith('"')) {
+        $Closing = $Trimmed.IndexOf('"', 1)
+        if ($Closing -gt 1) {
+            return [IO.Path]::GetFullPath($Trimmed.Substring(1, $Closing - 1)).TrimEnd('\')
+        }
+    }
+    $FirstToken = ($Trimmed -split '\s+')[0]
+    return [IO.Path]::GetFullPath($FirstToken.Trim('"')).TrimEnd('\')
+}
+
 function Remove-FixtureRegistration([string]$Path, [string]$Root) {
     if (!(Test-Path -LiteralPath $Path)) { return }
     $Location = Get-RegistrationLocation $Path
@@ -238,17 +251,19 @@ try {
         throw 'Accepted recovery created or replaced files in the previous protected installation directory.'
     }
     $RecoveredRegistration = Get-ItemProperty -LiteralPath $CurrentUserRegistration -ErrorAction Stop
-    Write-Output ("Recovered InstallLocation raw: '" + $RecoveredRegistration.InstallLocation + "'")
-    Write-Output ("Recovered UninstallString raw: '" + $RecoveredRegistration.UninstallString + "'")
-    Write-Output ("Recovered DisplayVersion raw: '" + $RecoveredRegistration.DisplayVersion + "'")
-    Write-Output ("Expected recovery target: '" + $RecoveryTarget + "'")
-    if (Test-Path -LiteralPath $RecoveryLogPath) {
-        Write-Output '--- recovery installer log tail ---'
-        Get-Content -LiteralPath $RecoveryLogPath -Tail 80 | ForEach-Object { Write-Output $_ }
-    }
     if ((Get-ComparableRegistrationPath $RecoveredRegistration.InstallLocation) -cne (Get-ComparableRegistrationPath $RecoveryTarget) -or
-        (Get-ComparableRegistrationPath $RecoveredRegistration.UninstallString) -cne (Get-ComparableRegistrationPath (Join-Path $RecoveryTarget 'unins000.exe'))) {
-        throw 'The accepted recovery did not register the new installation directory for uninstall.'
+        (Get-RegistrationUninstallerPath $RecoveredRegistration.UninstallString) -cne (Get-ComparableRegistrationPath (Join-Path $RecoveryTarget 'unins000.exe'))) {
+        $diagnostics = @(
+            'Registration mismatch after accepted recovery.'
+            ('InstallLocation raw: [' + $RecoveredRegistration.InstallLocation + ']')
+            ('UninstallString raw: [' + $RecoveredRegistration.UninstallString + ']')
+            ('Expected install directory: [' + $RecoveryTarget + ']')
+        )
+        if (Test-Path -LiteralPath $RecoveryLogPath) {
+            $diagnostics += '--- recovery installer log tail ---'
+            $diagnostics += (Get-Content -LiteralPath $RecoveryLogPath -Tail 40)
+        }
+        throw ($diagnostics -join [Environment]::NewLine)
     }
 
     [ordered]@{
