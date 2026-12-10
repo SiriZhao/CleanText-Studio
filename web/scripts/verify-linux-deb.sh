@@ -91,7 +91,7 @@ desktop_exec=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$desktop_entry" | head -1)
 }
 case "$desktop_exec" in
   /*) binary_path="$desktop_exec" ;;
-  *) binary_path=$(command -v "$desktop_exec" || true) ;;
+  *) binary_path=$(dpkg -L "$package" | awk -v name="$desktop_exec" -F/ '$NF == name { print; exit }') ;;
 esac
 [[ -n "$binary_path" && -x "$binary_path" ]] || {
   echo "The .desktop Exec target is not an installed executable: $desktop_exec" >&2
