@@ -46,7 +46,13 @@ def main() -> None:
     if not re.fullmatch(rf"{re.escape(base_tag)}(?:-r[1-9][0-9]*)?", tag):
         raise SystemExit("Release tag does not match the software version.")
     if not args.local_candidate:
-        if dirty or git("cat-file", "-t", f"refs/tags/{tag}") != "tag":
+        tag_exists = bool(git("rev-parse", "-q", "--verify", f"refs/tags/{tag}"))
+        tag_type = git("cat-file", "-t", f"refs/tags/{tag}") if tag_exists else "missing"
+        if dirty or tag_type != "tag":
+            print(f"provenance check failed: dirty={dirty} tag_type={tag_type}", file=sys.stderr)
+            if dirty:
+                print("modified tracked files:", file=sys.stderr)
+                print(git("status", "--porcelain", "--untracked-files=no") or "(none)", file=sys.stderr)
             raise SystemExit("Formal build provenance requires a clean worktree and annotated tag.")
         if git("rev-parse", f"refs/tags/{tag}^{{commit}}") != commit:
             raise SystemExit("The checked-out commit does not match the release tag.")
