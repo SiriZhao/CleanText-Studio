@@ -139,6 +139,15 @@ jobs:
             $value = (Get-ItemProperty -Path $key -ErrorAction SilentlyContinue).pv
             if ($value) { Write-Output "$key -> $value" } else { Write-Output "$key -> not installed" }
           }
+      - name: Report Windows session and desktop state
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Write-Output ("SessionId=" + [System.Environment]::SessionId)
+          $explorer = Get-Process explorer -ErrorAction SilentlyContinue
+          Write-Output ("explorer_processes=" + @($explorer).Count)
+          query session 2>$null | ForEach-Object { Write-Output $_ }
+          query user 2>$null | ForEach-Object { Write-Output $_ }
       - name: Build macOS installer image
         if: runner.os == 'macOS'
         env:

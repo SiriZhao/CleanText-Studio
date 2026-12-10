@@ -1,7 +1,7 @@
 import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
 import { createServer } from "node:net";
-import { lstat, realpath } from "node:fs/promises";
+import { lstat, readdir, realpath } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
@@ -126,6 +126,27 @@ function appOutputTail() {
   return "Application output:\n" + trimmed;
 }
 
+async function collectLaunchDiagnostics() {
+  const sections = [];
+  try {
+    const listing = await runFile("tasklist", ["/FO", "CSV", "/NH"]);
+    const relevant = listing.stdout
+      .split(/\r?\n/)
+      .filter((line) => /cleantext|msedgewebview|msedge/i.test(line))
+      .join("\n");
+    sections.push("Relevant processes:\n" + (relevant || "none"));
+  } catch (error) {
+    sections.push("Process listing failed: " + error.message);
+  }
+  try {
+    const entries = await readdir(installRoot);
+    sections.push("Install directory entries:\n" + entries.join("\n"));
+  } catch (error) {
+    sections.push("Install directory listing failed: " + error.message);
+  }
+  return sections.join("\n\n");
+}
+
 let browser;
 
 async function readPromptAsset(page, title) {
@@ -175,7 +196,12 @@ async function waitForDebugEndpoint() {
     }
     await delay(250);
   }
-  throw new Error("Timed out waiting for the installed application's WebView2 debugging endpoint. " + appOutputTail());
+  throw new Error(
+    "Timed out waiting for the installed application's WebView2 debugging endpoint. " +
+      appOutputTail() +
+      "\n" +
+      (await collectLaunchDiagnostics()),
+  );
 }
 
 async function stopApplicationTree() {
