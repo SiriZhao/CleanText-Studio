@@ -56,6 +56,11 @@ function Get-RegistrationLocation([string]$Path) {
     return [string]$Registration.InstallLocation
 }
 
+function Get-ComparableRegistrationPath([string]$Value) {
+    if ([string]::IsNullOrWhiteSpace($Value)) { return '' }
+    return [IO.Path]::GetFullPath($Value.Trim('"')).TrimEnd('\')
+}
+
 function Remove-FixtureRegistration([string]$Path, [string]$Root) {
     if (!(Test-Path -LiteralPath $Path)) { return }
     $Location = Get-RegistrationLocation $Path
@@ -208,9 +213,9 @@ try {
         throw 'Setup created or replaced files in the protected prior-install directory.'
     }
     $Registration = Get-ItemProperty -LiteralPath $CurrentUserRegistration -ErrorAction Stop
-    if ($Registration.InstallLocation -cne $ProtectedDirectory -or
+    if ((Get-ComparableRegistrationPath $Registration.InstallLocation) -cne (Get-ComparableRegistrationPath $ProtectedDirectory) -or
         $Registration.DisplayVersion -cne '2.5.5-fixture' -or
-        $Registration.UninstallString -cne (Join-Path $ProtectedDirectory 'unins000.exe')) {
+        (Get-ComparableRegistrationPath $Registration.UninstallString) -cne (Get-ComparableRegistrationPath (Join-Path $ProtectedDirectory 'unins000.exe'))) {
         throw 'The old uninstall registration changed during the refused installation.'
     }
     if (Test-Path -LiteralPath $MachineRegistration) {
@@ -233,8 +238,8 @@ try {
         throw 'Accepted recovery created or replaced files in the previous protected installation directory.'
     }
     $RecoveredRegistration = Get-ItemProperty -LiteralPath $CurrentUserRegistration -ErrorAction Stop
-    if ($RecoveredRegistration.InstallLocation -cne $RecoveryTarget -or
-        $RecoveredRegistration.UninstallString -cne (Join-Path $RecoveryTarget 'unins000.exe')) {
+    if ((Get-ComparableRegistrationPath $RecoveredRegistration.InstallLocation) -cne (Get-ComparableRegistrationPath $RecoveryTarget) -or
+        (Get-ComparableRegistrationPath $RecoveredRegistration.UninstallString) -cne (Get-ComparableRegistrationPath (Join-Path $RecoveryTarget 'unins000.exe'))) {
         throw 'The accepted recovery did not register the new installation directory for uninstall.'
     }
 

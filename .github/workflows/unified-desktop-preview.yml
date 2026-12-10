@@ -148,6 +148,7 @@ jobs:
           Write-Output ("explorer_processes=" + @($explorer).Count)
           query session 2>$null | ForEach-Object { Write-Output $_ }
           query user 2>$null | ForEach-Object { Write-Output $_ }
+          Write-Output "session diagnostics complete"
       - name: Build macOS installer image
         if: runner.os == 'macOS'
         env:
