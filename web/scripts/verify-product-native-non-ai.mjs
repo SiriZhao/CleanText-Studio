@@ -208,6 +208,9 @@ try {
     await activate(button("Prompt Studio"));
     const activeStudio = page.locator(".studio-page");
     await activeStudio.locator(".prompt-task-actions").getByRole("button", { name: "Save version", exact: true }).click();
+    // saveVersion awaits the IndexedDB commit and only then switches to the versions
+    // panel; waiting for that panel guarantees the write flushed before reload.
+    await expect(activeStudio.locator(".product-fields input").first()).toBeVisible({ timeout: 20_000 });
     await page.reload();
     await activate(button("Prompt Studio"));
     const reopened = page.locator(".studio-page");
