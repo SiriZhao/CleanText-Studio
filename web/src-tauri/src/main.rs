@@ -560,6 +560,48 @@ async fn cancel_request(
     .map(|()| true)
 }
 
+/// wry always supplies its own default browser arguments, which makes WebView2
+/// ignore WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS. The verification scripts need a
+/// debugging endpoint, so when a port is requested through the environment the
+/// main window is created with those arguments appended to the same defaults
+/// wry would otherwise use. Without the environment variable the window keeps
+/// the default arguments and exposes no debugging endpoint.
+const WEBVIEW_DEFAULT_BROWSER_ARGS: &str =
+    "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection";
+
+fn requested_e2e_browser_args() -> Option<String> {
+    if let Ok(port) = std::env::var("CLEANTEXT_E2E_CDP_PORT") {
+        let port = port.trim();
+        if !port.is_empty() {
+            return Some(format!(
+                "--remote-debugging-address=127.0.0.1 --remote-debugging-port={port}"
+            ));
+        }
+    }
+    let args = std::env::var("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS").ok()?;
+    if args.contains("--remote-debugging-port=") {
+        Some(args)
+    } else {
+        None
+    }
+}
+
+fn create_main_window(app: &mut tauri::App) -> tauri::Result<()> {
+    let mut builder =
+        tauri::WebviewWindowBuilder::new(app, "main", tauri::WebviewUrl::App("index.html".into()))
+            .title("CleanText Studio")
+            .inner_size(1260.0, 820.0)
+            .min_inner_size(360.0, 560.0)
+            .center();
+    if let Some(extra_args) = requested_e2e_browser_args() {
+        builder = builder.additional_browser_args(&format!(
+            "{WEBVIEW_DEFAULT_BROWSER_ARGS} {extra_args}"
+        ));
+    }
+    builder.build()?;
+    Ok(())
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_shell::init())
@@ -573,6 +615,7 @@ fn main() {
                 running: Mutex::new(HashMap::new()),
                 approved_documents: SyncMutex::new(HashMap::new()),
             });
+            create_main_window(app)?;
             Ok(())
         })
         .on_window_event(|window, event| {
