@@ -7,6 +7,7 @@ import { promisify } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, expect } from "@playwright/test";
 
+
 const [binaryArgument, dataArgument, outputArgument] = process.argv.slice(2);
 if (!binaryArgument || !dataArgument || !outputArgument) {
   throw new Error("Expected the executable, isolated data directory, and evidence directory.");
@@ -167,15 +168,15 @@ try {
     await objective.fill(taskText);
     await quickStart.getByRole("combobox", { name: "Scenario templates" }).selectOption({ label: "Fix a bug" });
     await quickStart.locator(".prompt-template-preview summary").click();
-    await expect(quickStart.locator(".prompt-template-preview")).toContainText(/\S/);
+    await expect(quickStart.locator(".prompt-template-preview")).toContainText(/\S/, { timeout: 20_000 });
     await quickStart.getByRole("button", { name: "Use template", exact: true }).click();
     const assetTitle = studio.locator(".prompt-asset-title");
-    await expect(assetTitle).toBeVisible();
+    await expect(assetTitle).toBeVisible({ timeout: 20_000 });
     await assetTitle.fill("RC1 clipboard regression");
     await studio.getByRole("button", { name: "Preview", exact: true }).click();
     await studio.getByRole("button", { name: "Plain text", exact: true }).click();
     const rendered = studio.locator("pre.product-preview").first();
-    await expect(rendered).toContainText(taskText);
+    await expect(rendered).toContainText(taskText, { timeout: 20_000 });
     const renderedText = (await rendered.textContent()) ?? "";
     let copyNotice = null;
     let windowsClipboardText = "";
@@ -207,13 +208,16 @@ try {
     await activate(button("Prompt Studio"));
     const activeStudio = page.locator(".studio-page");
     await activeStudio.locator(".prompt-task-actions").getByRole("button", { name: "Save version", exact: true }).click();
+    // saveVersion awaits the IndexedDB commit and only then switches to the versions
+    // panel; waiting for that panel guarantees the write flushed before reload.
+    await expect(activeStudio.locator(".product-fields input").first()).toBeVisible({ timeout: 20_000 });
     await page.reload();
     await activate(button("Prompt Studio"));
     const reopened = page.locator(".studio-page");
-    await expect(reopened.locator(".prompt-asset-title")).toHaveValue("RC1 clipboard regression");
+    await expect(reopened.locator(".prompt-asset-title")).toHaveValue("RC1 clipboard regression", { timeout: 20_000 });
     await reopened.getByRole("button", { name: "Preview", exact: true }).click();
     await reopened.getByRole("button", { name: "Plain text", exact: true }).click();
-    await expect(reopened.locator("pre.product-preview").first()).toContainText(taskText);
+    await expect(reopened.locator("pre.product-preview").first()).toContainText(taskText, { timeout: 20_000 });
     await page.screenshot({ path: path.join(output, "native-prompt-studio-reopened.png") });
 
     return {

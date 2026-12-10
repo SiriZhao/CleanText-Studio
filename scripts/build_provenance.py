@@ -22,6 +22,16 @@ def git(*args: str) -> str:
     ).strip()
 
 
+def worktree_is_dirty() -> bool:
+    """Return True only when tracked source has uncommitted changes.
+
+    Build steps emit untracked artifacts (dist/, web/dist/, reports/evidence/*.json).
+    Those are not source dirt and must not fail formal provenance, so untracked
+    files are excluded from the check.
+    """
+    return bool(git("status", "--porcelain", "--untracked-files=no"))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", choices=("windows", "macos", "linux", "web"), required=True)
@@ -30,7 +40,7 @@ def main() -> None:
     parser.add_argument("--local-candidate", action="store_true")
     args = parser.parse_args()
     commit = git("rev-parse", "HEAD")
-    dirty = bool(git("status", "--porcelain"))
+    dirty = worktree_is_dirty()
     base_tag = f"v{args.version}"
     tag = os.environ.get("CLEANTEXT_RELEASE_TAG", base_tag)
     if not re.fullmatch(rf"{re.escape(base_tag)}(?:-r[1-9][0-9]*)?", tag):
