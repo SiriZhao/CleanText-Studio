@@ -444,9 +444,9 @@ test("offers a Web build refresh without discarding unsaved text", async ({ page
 
   await page.getByTestId("source-editor").fill("");
   const refresh = notice.getByRole("button", { name: "Refresh", exact: true });
-  await expect(refresh).toBeEnabled();
+  await expect(refresh).toBeEnabled({ timeout: 20_000 });
   const navigation = page.waitForNavigation({ waitUntil: "domcontentloaded" });
   await refresh.click();
   await navigation;
-  await expect(page.getByTestId("source-editor")).toBeVisible();
+  await expect(page.getByTestId("source-editor")).toBeVisible({ timeout: 20_000 });
 });

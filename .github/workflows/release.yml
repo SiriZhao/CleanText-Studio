@@ -248,6 +248,10 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
         working-directory: web
       - shell: bash
+        # Write Playwright evidence to a gitignored temp dir so the release build
+        # never overwrites the committed canonical screenshots and dirties the tree.
+        env:
+          CLEANTEXT_SCREENSHOT_DIR: "${{ runner.temp }}/cts-e2e-screenshots"
         run: VITE_CLEANTEXT_VERSION="${CLEANTEXT_RELEASE_TAG#v}" npm run e2e
         working-directory: web
       - name: Build Web SBOM, source manifest, and offline archive
