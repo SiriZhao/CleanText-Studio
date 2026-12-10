@@ -1,286 +1,414 @@
-<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="CleanText Studio 로고"></p>
+<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="CleanText Studio"></p>
 
 <h1 align="center">CleanText Studio</h1>
 
-<p align="center"><strong>문서를 정리하고, 다음 작업으로.</strong></p>
+<p align="center"><strong>텍스트, 문서, AI 글쓰기, 프롬프트 엔지니어링을 위한 로컬 우선 오픈소스 작업 공간입니다.</strong></p>
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">MIT 라이선스</a> · Tauri 2 · React · Rust · Python sidecar · Windows · macOS · Linux</p>
+<p align="center">
+  <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI 상태"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio" alt="최신 릴리스"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/SiriZhao/CleanText-Studio" alt="MIT 라이선스"></a>
+</p>
 
-<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web 버전 사용해 보기</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">데스크톱 앱 다운로드</a> · <a href="docs/USER_GUIDE.md">사용 안내</a></p>
+<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">웹 작업 공간 열기</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">데스크톱 버전 다운로드</a> · <a href="docs/USER_GUIDE.md">사용 가이드</a></p>
 
 <!-- release:begin -->
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
-![CleanText Studio 텍스트 정리 작업 공간](assets/screenshots/current/v3-cleanup-light.png)
 
-CleanText Studio는 복사한 글과 업무 문서를 구조가 살아 있는 Markdown, TXT, Word 파일로 정리하는 오픈 소스 문서 작업 공간입니다. 텍스트 정리, 형식 변환, 미리 보기와 구조 확인을 한곳에서 할 수 있습니다. 데스크톱 앱은 여러 파일 처리와 폭넓은 Word 문서 작업에 적합하고, Web 앱은 설치 없이 브라우저에서 파일 하나를 간편하게 다룹니다.
+![v3.0.0의 텍스트 정리 작업 공간: 원문과 구조화된 문서 미리보기](assets/screenshots/current/v3-cleanup-light.png)
 
-[**Web에서 바로 사용하기**](https://sirizhao.github.io/CleanText-Studio/) · [**데스크톱 앱 다운로드**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [사용 안내 읽기](docs/USER_GUIDE.md)
+CleanText Studio는 붙여넣은 텍스트와 작업 문서를 깔끔하고 구조화된 Markdown, TXT, Word 파일로 정리하는 데서 멈추지 않습니다. 다섯 개의 연결된 작업 공간이 기기에 직접 설치되어 동작합니다: 규칙 제어와 나란히 비교를 갖춘 **텍스트 정리**, Word 표와 수식을 보존하는 **파일 변환**, 교열·윤문·삭필·Diff 검수를 제공하는 **AI 글쓰기(AI Writing)**, 구조화된 프롬프트를 만들고 시험하며 버전 관리하는 **프롬프트 스튜디오(Prompt Studio)**, 모델·제공자·언어·테마·저장소·업데이트를 모으는 **설정**.
 
-학습이나 업무, 개발에 도움이 되었다면 [GitHub에서 Star](https://github.com/SiriZhao/CleanText-Studio)를 눌러 필요한 사람에게 프로젝트를 알려 주세요.
+클라우드 요청은 직접 제공자를 구성하고매번 전송을 확인한 뒤에 발생합니다. 주요 워크플로에는 계정, API 키, 모델 다운로드가 필요하지 않습니다.
+
+[**브라우저에서 사용해 보기**](https://sirizhao.github.io/CleanText-Studio/) · [**데스크톱 앱 다운로드**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [사용 가이드 읽기](docs/USER_GUIDE.md)
+
+CleanText Studio가 도움이 되었다면 [프로젝트에 스타](https://github.com/SiriZhao/CleanText-Studio)를 눌러 다른 사람도 찾을 수 있도록 도와주세요.
 
 <!-- topic:toc -->
-## 목차
 
-[사용하는 이유](#cleantext-studio를-사용하는-이유) · [주요 기능](#주요-기능) · [데스크톱과-web](#데스크톱과-web-비교) · [빠른 시작](#5분-안에-시작하기) · [사용 사례](#누구에게-도움이-될까요) · [형식 지원](#형식-지원-표) · [예시](#재현-가능한-처리-예시) · [구조](#아키텍처-한눈에-보기) · [개인정보](#개인정보와-데이터-관리) · [FAQ](#자주-묻는-질문) · [참여](#프로젝트에-참여하기)
+## 이 페이지의 구성
+
+[신규 기능](#v300의-새로운-기능) · [작업 공간](#주요-작업-공간) · [제품 둘러보기](#제품-둘러보기) · [데스크톱과 웹](#데스크톱과-웹) · [다운로드와 설치](#다운로드와-설치) · [빠른 시작](#빠른-시작) · [개인정보](#개인정보와-로컬-우선) · [아키텍처](#아키텍처) · [품질](#품질과-엔지니어링) · [FAQ](#자주-묻는-질문) · [기여](#기여하기) · [개발자](#개발자를-위한-안내)
+
+<!-- topic:whats-new -->
+
+## v3.0.0의 새로운 기능
+
+v3.0.0은 2.5.5에서 도입한 작업 공간 골격 위에 AI 글쓰기와 프롬프트 엔지니어링 제품을 정식 구축했습니다. 코드로 검증된 추가 기능은 다음과 같습니다.
+
+- **AI 글쓰기(AI Writing)** — 교열, 윤문, 단축, 확장, 스타일 변환, 번역, 사용자 지시. 도구별 세부 제어, 콘텐츠 보호, 선택 영역만 처리, 변경 사항이 본문에 적용되기 전의 Diff 검수를 지원합니다.
+- **프롬프트 스튜디오(Prompt Studio)** — 구조화된 프롬프트 작업대: 9개 카테고리 90종 기본 템플릿, 섹션과 변수, 행 범위를 지정한 첨부, 토큰 예산, 정적 리뷰, 단언(assertion), 두 번째 모델 비교, 리비전 관리, 애셋 가져오기/내보내기.
+- **로컬 모델 관리** — 하드웨어를 고려한 권장 사양, Qwen3.5-2B와 Qwen3.5-4B GGUF의 SHA-256 고정 검증 다운로드, 진행률과 취소, 저장 디렉터리 선택, 동봉된 llama.cpp 런타임 추론.
+- **클라우드 제공자(BYOK)** — OpenAI, DeepSeek, Anthropic, Gemini와 OpenAI 호환 엔드포인트. 키는 운영체제 자격 증명 저장소 또는 세션에만 보관하며 설정 파일에는 기록하지 않습니다.
+- **네트워크 일괄 스위치** — 네트워크 옵션을 끄면 모델 다운로드와 모든 클라우드 요청이 함께 멈춥니다.
+- **업데이트 채널** — stable과 beta 두 채널로 GitHub Releases를 확인하고, 플랫폼에 맞는 자산과 체크섬을 검증합니다.
+- **가볍워진 작업 공간 골격** — 모든 분할 패널에 공통 적용된 얇은 너비 조절 바, 작업 공간 전환 시 유지되는 초안, 재설치를 견디는 Prompt Studio 데이터(Windows 인수 검증 기록으로 확인).
+- **3개 플랫폼 정식 릴리스** — Windows x64 설치 프로그램, macOS arm64 DMG, Linux x86_64 DEB, 오프라인 웹 ZIP. 모든 패키지에 빌드 매니페스트를 담고 CI에서 설치·실행·업그레이드·제거 실기 검수를 완료했습니다.
 
 <!-- topic:why -->
-## CleanText Studio를 사용하는 이유
 
-웹페이지, 채팅, AI 도구에서 복사한 글에는 어색한 줄바꿈, 불필요한 Markdown 기호, 일관성 없는 목록이 섞여 있을 수 있습니다. Word 문서의 제목, 표 셀, 수식도 단순한 문자열이 아닙니다. 찾기·바꾸기만으로는 유용한 구조와 서식 흔적을 구분하기 어렵습니다.
+## 이런 구조로 만든 이유
 
-CleanText Studio에서는 문서를 정리하고 형식을 바꾼 뒤, 구조화된 미리 보기와 진단 정보를 확인하고 내보낼 수 있습니다. Markdown은 제목, 목록, 링크, 코드, 표를 간단한 기호로 표현하는 텍스트 형식이고 DOCX는 Word에서 편집할 수 있는 문서 형식입니다. 서로 변환하면 문서를 계속 편집하거나 공유하고, AI 작업에 필요한 맥락을 정리하기 편합니다.
+브라우저, 채팅, AI 도구에서 복사한 텍스트는 어긋난 줄바꿈, 불필요한 Markdown 기호, 제각각인 목록을 데려옵니다. Word에서 제목, 표 셀, 수식은 단순한 문자열 덩어리가 아니기 때문에검색·치환만으로는 쓸모 있는 구조와 형식 소음을 확실히 구분할 수 없습니다. CleanText Studio는 문서를 모델로 다룹니다: 제목, 목록, 표, 링크, 코드, 지원되는 수식은 미리보기에서 구조로 표시되고, 형식이 허락하는 범위까지 변환을 통과하며, 내보낼 때는 Word 기본 표와 편집 가능한 OMML 수식이 됩니다.
 
-Web 버전은 설치 없이 시험해 볼 수 있습니다. 어느 버전이든 CleanText Studio 계정이 필요하지 않습니다. 프로젝트는 MIT 라이선스로 공개되며, 기본 정리와 변환에는 AI 서비스나 API 키, 모델 사용료가 필요 없습니다.
+구조 우선의 관점은 AI 작업에도 이어집니다. 글쓰기 요청은 전송 내용을 미리 보여 주고 결과를 검수 가능한 Diff로 돌려줍니다. 프롬프트는 섹션, 변수, 선택한 컨텍스트로 조립되고 토큰 예산을 항상 눈으로 확인할 수 있습니다. 제공자를 설정하고 전송을 확정하지 않는 한 텍스트가 기기를 벗어나지 않습니다.
 
 <!-- topic:features -->
-## 주요 기능
 
-- **텍스트 정리:** Markdown 기호, 문단과 줄바꿈, URL, 잘게 나뉜 작업 레이블을 원하는 방식으로 다룹니다. 결과를 확인한 뒤 복사하거나 내보낼 수 있습니다.
-- **문서 구조 보존:** 제목, 문단, 목록, 링크, 코드, 표, 지원되는 수식을 문서 요소로 처리하며 기호를 무조건 지우지 않습니다.
-- **Markdown·TXT·Word 변환:** Markdown, UTF-8 텍스트, DOCX를 가져오고 내보냅니다. 변환 후 확인이 필요한 요소는 진단에 표시됩니다.
-- **표와 수식:** 데스크톱 버전은 Word 표, 지원되는 병합 셀, 인식 가능한 LaTeX 계열 또는 Word OMML 수식을 처리합니다. 지원되는 수식은 편집 가능한 Word 수식으로 내보낼 수 있지만 LaTeX 전체를 지원한다는 뜻은 아닙니다.
-- **Agent-ready Markdown:** 규칙 기반 프리셋이 인식 가능한 단계와 목록을 정리하면서 코드 펜스, 경로, 지시문을 보존합니다. Codex, Claude Code 등의 Agent를 호출하거나 제어하거나 공식 연동하지 않습니다.
-- **선택형 AI 다듬기:** 데스크톱에서 제공자와 본인의 키를 설정하고, 선택한 텍스트와 요청 정보를 검토한 뒤 확인하면 전송됩니다. 제안은 검토 후 적용합니다.
-- **다국어 인터페이스:** 두 클라이언트 모두 아랍어 RTL을 포함한 12개 언어와 라이트·다크·시스템 테마를 제공합니다.
+## 주요 작업 공간
 
+### 텍스트 정리
 
+Markdown 기호, 이모지, 쪼개진 동작 라벨, 단독 URL, 문단 구분, 수식의 처리 방식을 선택할 수 있습니다. 원문과 결과를 텍스트 또는 구조화된 미리보기로 비교한 뒤 복사하거나 TXT, Markdown, DOCX로 내보냅니다. `Ctrl + Enter`로 실행합니다. 정리는 결정적(deterministic) 처리이며 AI 서비스가 필요 없습니다.
 
-- **AI Writing 및 Prompt Studio:** v3.0.0 후보 버전에는 교정, 다듬기, 다시 쓰기와 제안 변경 검토를 위한 데스크톱 작업 공간이 포함됩니다. 프롬프트 편집은 데스크톱과 Web에서 사용할 수 있습니다. 모델 설정과 추론에는 데스크톱 앱이 필요하며, 클라우드 제공업체는 사용자가 직접 자격 증명을 설정해야 합니다.
+### 파일 변환
+
+Markdown, TXT, DOCX는 양쪽 클라이언트에서 모든 방향으로 변환됩니다. 데스크톱에서는 파일 대기열, 로컬 LibreOffice 브리지를 통한 전통 바이너리 `.doc`, 병합 셀을 포함한 Word 기본 표, 인식된 LaTeX·OMML 수식의 편집 가능한 Word 수식 내보내기가 추가됩니다. 확인이 필요한 내용은 진단 정보가 표시하며, 변환이 픽셀 단위로 같은 레이아웃을 보장하지는 않습니다. 자세한 내용은 [변환 가이드](docs/DOCUMENT_CONVERSION.md)를 참고하세요.
+
+### AI 글쓰기(AI Writing)
+
+- **도구:** 교열, 윤문, 단축, 확장, 스타일 변환, 번역, 언어 교정, 사용자 지시. 고급 설정에서 도구별 강도, 독자, 목표, 분량, 출력 구조를 지정할 수 있습니다.
+- **보호:** 제목, 목록, Markdown, 표, 고유명사를 고정해 삭제·삭필이 구조를 뭉개지 못하게 합니다.
+- **선택 우선:** *선택 텍스트만 처리*를 켜면 강조한 부분만 전송합니다. 요청 미리보기에서 제공자, 모델, 크기를 확인한 후 전송합니다.
+- **덮어쓰지 않고 검수:** 결과는 별도 결과 패널에 표시되고 비교·Diff 뷰로 각 변경을 승인 또는 거절하거나 원문에 적용하거나 내보낼 수 있습니다.
+- **상태 유지:** 작업 공간을 바꿔도 초안이 보존되고, 포커스 모드와 공통 얇은 분할 바가 긴 집필 세션을 지탱합니다.
+- **웹과 데스크톱:** 편집·정리·내보내기는 브라우저에서 동작합니다. 모델 설정과 추론은 데스크톱 전용 기능입니다.
+
+### 프롬프트 스튜디오(Prompt Studio)
+
+- **애셋 라이브러리:** 프롬프트, 템플릿, 프로젝트, 프로필, 정책, 테스트, 워크플로를 검색, 즐겨찾기, 정렬, 가져오기, 애셋 팩 내보내기로 관리합니다.
+- **구조화 빌드:** 목표를 입력하면 퀵 빌더가 목표·진행 순서·요구 사항·인수 기준 섹션을 배치하고, 13가지 변수 유형이 조립 시 플레이스홀더를 채웁니다.
+- **9개 카테고리 90종 템플릿:** 코딩(기능 구현, 버그 수정, 아키텍처 리뷰, 리팩터링, 테스트, 코드 리뷰), 리서치(문헌 리뷰, 논문 주제, 심사 답변, 방법론 검토), 멀티 에이전트 위임, Codex·Claude Code형 개발 작업, 이미지 생성, 토큰 최적화, 일반 어시스턴트, 사용자 템플릿. 템플릿은 외부 코딩 에이전트에 보낼 지시문을 준비하는 용도이며, 이 앱은 Codex, Claude Code 등을 호출·제어하거나 공식 통합하지 않습니다.
+- **첨부와 컨텍스트:** 텍스트나 파일을 행 범위·요약과 함께 첨부하고 프로젝트 컨텍스트를 묶어 모델에 들어갈 내용을 정밀하게 제어합니다.
+- **토큰 예산:** 기본값 8192. 조립 중 추정치를 섹션별 내역으로 보여 주고 초과 시 단계별로 경고합니다.
+- **품질 관문:** 정적 리뷰가 문제점을 제시하고 원클릭 수정할 수 있습니다. 단언(`contains:`, `json`, `maxLength:`), 테스트 입력, 온도, 두 번째 모델 비교로 조립 결과를 검증합니다.
+- **버전과 재사용:** 리비전 이력은 필드 단위 Diff와 복원을 지원하고, 프로필·정책·워크플로 노드로 팀 관례를 자산화합니다.
+- **결정적 조립은 양쪽 클라이언트에서:** 조립, 내보내기, 단언 검증은 웹과 데스크톱 모두에서 동작합니다. 두 번째 모델 비교와 실시간 추론은 데스크톱이 필요합니다.
+
+### 설정과 모델 관리
+
+- **화면:** 시스템/라이트/다크 테마, 12개 인터페이스 언어(아라비아어는 RTL 배치).
+- **AI 및 모델(데스크톱):** 로컬 모델 카탈로그와 다운로드, 진행률과 취소, 저장 디렉터리, 기본 모델 선택. 추론은 동봉된 llama.cpp 런타임으로 수행합니다.
+- **제공자(데스크톱):** OpenAI, DeepSeek, Anthropic, Gemini, OpenAI 호환 엔드포인트의 BYOK 설정. 키는 OS 자격 증명 저장소에 보관합니다.
+- **개인정보 보호:** 네트워크 마스터 스위치와 데이터 경계 안내.
+- **저장소:** 작업 공간 백업 내보내기/가져오기, 캐시 비우기.
+- **정보와 업데이트:** 버전, 릴리스 노트, 업데이트 채널(stable/beta), 수동 확인.
+
+<!-- topic:showcase -->
+
+## 제품 둘러보기
+
+정식으로 출시된 v3.0.0 작업 공간에서 촬영한 화면입니다(웹 빌드; 데스크톱 앱도 같은 인터페이스를 사용합니다).
+
+| AI 글쓰기 | 프롬프트 스튜디오 |
+| --- | --- |
+| ![교열·윤문·단축·확장·삭필 도구가 놓인 AI Writing 작업 공간](assets/screenshots/current/v3-ai-writing.png) | ![구조화된 섹션, 토큰 예산, 온도 설정을 보여주는 Prompt Studio 애셋 라이브러리](assets/screenshots/current/v3-prompt-studio.png) |
+
+| 모델 관리 | 텍스트 정리(다크 테마) |
+| --- | --- |
+| ![로컬 모델 다운로드와 제공자 설정 화면](assets/screenshots/current/v3-model-settings.png) | ![다크 테마의 텍스트 정리 작업 공간](assets/screenshots/current/v3-cleanup-dark.png) |
+
+<details>
+<summary>추가 화면: 파일 변환, 설정, 모바일, 우측에서 좌측으로</summary>
+
+![원본 파일과 문서 미리보기를 보여주는 파일 변환 작업 공간](assets/screenshots/current/v3-conversion.png)
+
+![화면과 언어 옵션을 표시하는 설정 작업 공간](assets/screenshots/current/v3-settings.png)
+
+![스마트폰 뷰포트에서 본 웹 작업 공간](assets/screenshots/current/v3-mobile.png)
+
+![스마트폰 화면의 아라비아어 RTL 인터페이스](assets/screenshots/current/v3-arabic-rtl.png)
+
+</details>
 
 <!-- topic:desktop -->
 <!-- topic:web -->
-## 데스크톱과 Web 비교
 
-| 기능 | 데스크톱 | Web |
+## 데스크톱과 웹
+
+| 기능 | 데스크톱 | 웹 |
 | --- | --- | --- |
-| Markdown, TXT, DOCX 입력·출력 | 지원 | 지원 |
-| 구형 바이너리 `.doc` | 로컬 LibreOffice 필요 | 지원 안 함 |
-| 여러 파일 처리 | 파일 대기열 | 한 번에 한 파일 |
-| 파일 크기 제한 | 시스템 가용 리소스에 따름 | 파일당 20 MiB |
-| Word 표와 병합 셀 | 기본 표와 지원되는 병합 구조 | 가져오는 과정에서 구조가 정규화될 수 있음 |
-| Word 수식 | 지원되는 OMML은 편집 가능한 형태로 유지 가능 | 수식은 텍스트로 표현 |
-| 선택형 AI 다듬기 | 사용자 설정 제공자 지원 | 제공 안 함 |
-| 언어와 테마 | 12개, 라이트·다크·시스템 | 12개, 라이트·다크·시스템 |
+| 규칙 제어와 미리보기를 갖춘 텍스트 정리 | 지원 | 지원 |
+| Markdown, TXT, DOCX 입출력 | 지원 | 지원 |
+| 전통 바이너리 `.doc` | 지원(로컬 LibreOffice 필요) | 미지원 |
+| 다중 파일 | 파일 대기열 | 파일 단위 처리 |
+| 파일 크기 제한 | 시스템 자원 좌우 | 20 MiB |
+| Word 표와 병합 셀 | 기본 표와 지원되는 병합 | 가져온 구조가 정규화될 수 있음 |
+| Word 수식 | 지원되는 OMML은 내보내기 후에도 편집 가능 | 수식 내용은 텍스트로 표현 |
+| AI Writing 편집·초안·Diff 검수·내보내기 | 지원 | 지원 |
+| AI Writing 모델 실행 | 지원(자체 모델 또는 제공자) | 미지원 |
+| Prompt Studio 작성과 결정적 조립 | 지원 | 지원 |
+| 두 번째 모델 테스트, 실시간 추론 | 지원 | 미지원 |
+| 로컬 모델 다운로드와 관리 | 지원 | 미지원 |
+| 클라우드 제공자(BYOK) 구성 | 지원 | 미지원 |
+| 작업 공간 데이터 | 앱 로컬 저장, 재설치 후 유지(검증됨) | 이 기기의 브라우저 저장 |
+| 클립보드와 네이티브 파일 대화상자 | 지원 | 브라우저 권한을 따름 |
+| 업데이트 확인과 채널 | 지원 | 유지보수자가 배포 |
+| 언어와 테마 | 12개; 라이트, 다크, 시스템 | 12개; 라이트, 다크, 시스템 |
 
-Web 앱은 정적 브라우저 앱입니다. Web Worker가 선택한 파일을 브라우저 안에서 처리하므로 정리·변환 과정에서 파일 내용을 업로드하지 않습니다. 호스팅 사이트를 열 때 일반적인 사이트 요청은 발생하며 오프라인 사용은 보장되지 않습니다. 설치 없이 파일 하나를 처리하려면 Web을, 파일 대기열·구형 `.doc`·더 많은 Word 구조 처리·선택형 AI 기능이 필요하면 데스크톱을 이용하세요.
-
-![CleanText Studio 문서 변환 작업 공간](assets/screenshots/current/desktop-conversion.png)
-
-<!-- topic:getting-started -->
-## 5분 안에 시작하기
-
-### Web 버전 사용해 보기
-
-1. [CleanText Studio Web 작업 공간](https://sirizhao.github.io/CleanText-Studio/)을 엽니다. 계정이나 API 키가 필요하지 않습니다.
-2. 사이드바에서 **Text Cleaning** 또는 **Document Conversion**을 선택합니다.
-3. 입력란에 텍스트를 붙여 넣거나 **Open file**을 선택해 20 MiB 이하의 Markdown, TXT, DOCX 파일을 엽니다.
-4. 변환할 때는 출력 형식과 필요에 따라 **Agent-ready Markdown** 같은 프리셋을 선택합니다.
-5. **Clean text** 또는 **Convert**를 실행하고 미리 보기와 진단을 확인한 뒤 **Copy** 또는 **Download**를 선택합니다.
-
-굵게 표시한 이름은 현재 영어 인터페이스의 실제 메뉴입니다. 앱은 12개 언어를 지원합니다. Web은 바이너리 `.doc`, 일괄 처리, AI 다듬기를 지원하지 않습니다. Word 전용 개체가 단순화될 수 있고 수식은 네이티브 Word 수식이 아닌 텍스트로 출력됩니다. 자세한 내용은 [문서 변환 안내](docs/DOCUMENT_CONVERSION.md)를 확인하세요.
-
-### 튜토리얼 1: AI 도구에서 복사한 글 정리
-
-**Text Cleaning**을 열고 초안을 붙여 넣은 다음, 원문에 맞는 정리 옵션을 선택해 실행합니다. 텍스트 보기나 문서 미리 보기에서 제목, 목록, 링크, 수식을 원문과 비교합니다. 확인이 끝나면 Markdown, TXT, DOCX로 복사하거나 내보냅니다. 결과를 확인하기 전까지 원본 문서를 보관하세요.
-
-### 튜토리얼 2: Markdown을 편집 가능한 Word 파일로 변환
-
-**Document Conversion**에서 `.md` 파일을 열고 대상 형식을 DOCX로 지정한 뒤 문서에 맞는 구조 프리셋을 선택합니다. 변환 후 미리 보기, 진단, 표와 수식을 확인하고 파일을 내려받아 Word 또는 다른 DOCX 편집기에서 검토합니다. 페이지 레이아웃까지 완전히 같아지는 것은 아닙니다.
-
-### 튜토리얼 3: Agent 작업용 Markdown 준비
-
-데스크톱 **Document Conversion**에서 TXT 또는 DOCX를 열고 Markdown 출력과 **Agent-ready Markdown** 프리셋을 선택합니다. 내보내기 전에 제목, 단계, 목록, 코드 블록, 경로, 진단을 확인한 뒤 결과를 사용하는 Agent의 맥락이나 지시문에 추가합니다. 문서를 정리하는 것은 CleanText Studio이며 Agent는 별도로 실행합니다.
+웹 클라이언트는 정적 앱으로, 워커가 선택한 파일을 브라우저 안에서 처리하며 정리·변환 워크플로는 내용을 업로드하지 않습니다. 다만 호스팅된 페이지를 불러오는 동작 자체는 해당 호스트에 연결하므로 완전 오프라인 동작은 보장하지 않습니다. 가벼운 단건 작업은 웹으로, 대기열, 전통 `.doc`, 높은 Word 충실도, 모델과 추론은 데스크톱으로 선택하세요.
 
 <!-- topic:download -->
+
 ## 다운로드와 설치
 
-최신 패키지는 [GitHub Releases](https://github.com/SiriZhao/CleanText-Studio/releases/latest)에서 받을 수 있습니다.
+[v3.0.0 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0)는 표준 설치 프로그램만 배포합니다.
 
-- **Windows x64:** 일반 설치를 위한 Inno Setup 설치 프로그램 `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe`.
-- **macOS Apple Silicon(arm64):** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`.
-- **Linux x86_64(Ubuntu 24.04):** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`.
-- **Web:** 브라우저 작업 공간의 오프라인 사본 `CleanText-Studio-v3.0.0-Web.zip`. 완전한 오프라인 동작은 보장하지 않습니다.
+| 플랫폼 | 릴리스 자산 | 설치 방법 |
+| --- | --- | --- |
+| Windows x64 | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` | Setup 실행 후 사용자별 또는 전체 사용자 선택; 제거는 Windows 설정에서 |
+| macOS Apple Silicon(arm64) | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` | DMG를 열어 앱을 애플리케이션 폴더로 드래그; 삭제하면 제거 완료 |
+| Linux x86_64(Ubuntu 24.04) | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.0.0-Linux-x86_64.deb`; 제거는 패키지 관리자로 |
+| 오프라인 웹 아카이브 | `CleanText-Studio-v3.0.0-Web.zip` | 압축을 풀어 로컬에서 정적 파일 배포 |
 
-v3.0.0부터 데스크톱 배포는 표준 설치 프로그램만 제공하며, Portable ZIP, macOS ZIP, Linux tar.gz는 더 이상 포함하지 않습니다. 이전 형식은 릴리스 기록에서 확인할 수 있습니다. 각 패키지에는 정확한 소스 커밋과 태그를 담은 `BUILD_MANIFEST.json`이 포함됩니다.
+v3.0.0부터 데스크톱 배포에는 포터블 ZIP, macOS ZIP, Linux tar.gz가 포함되지 않습니다. 이전 빌드는 [릴리스 이력](https://github.com/SiriZhao/CleanText-Studio/releases)에서 확인할 수 있습니다. 각 패키지에는 정확한 소스 커밋과 태그를 기록한 `BUILD_MANIFEST.json`이 들어 있습니다.
 
-Windows 패키지는 서명되지 않았습니다. macOS 패키지도 서명과 공증이 되어 있지 않아 운영체제에서 경고할 수 있습니다. 공식 Release에서 받은 파일인지와 체크섬을 확인하고 시스템 보호 기능은 끄지 마세요. Windows 설치판은 시스템 설정에서 제거하고, Portable판은 압축을 푼 폴더를 삭제하면 됩니다. macOS는 압축을 푼 뒤 일반적인 보안 안내를 따르세요. Linux에서 시스템 라이브러리 누락이 표시되면 Release 설명을 확인하세요.
+Windows 패키지는 서명되지 않았습니다. macOS 패키지는 ad-hoc 서명이며 공증(notarization)을 받지 않아 시스템 경고가 표시될 수 있습니다. 공식 릴리스 페이지에서 내려받은 것인지 확인하고 체크섬을 검증하세요. 시스템 보호 기능을 끄지 마십시오. 첫 실행 시에는 모델 다운로드나 클라우드 제공자 사용 계획이 있을 때에만 네트워크 접근을 허용하세요.
 
-같은 Release의 `SHA256SUMS.txt`를 내려받아 패키지 해시와 비교하세요. Windows PowerShell 예시:
+같은 릴리스의 `SHA256SUMS.txt`로 무결성을 확인할 수 있습니다. Windows PowerShell 예시:
 
 ```powershell
 Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
-해시 비교는 게시된 체크섬과 파일이 일치하는지 확인하는 것이며 코드 서명은 아닙니다. 자세한 내용은 [빌드 및 릴리스 안내](docs/RELEASE.md)를 참고하세요.
+해시로 공개된 체크섬과의 일치를 확인할 수 있지만 이는 코드 서명이 아닙니다. [릴리스·빌드 가이드](docs/RELEASE.md)를 참고하세요.
 
-<!-- topic:privacy -->
-## 개인정보와 데이터 관리
+<!-- topic:getting-started -->
 
-기본 텍스트 정리, 미리 보기, 문서 변환은 로컬에서 실행됩니다. Web Worker가 선택한 파일을 브라우저에서 처리하므로 정리·변환 과정에서 내용을 업로드하지 않습니다. 호스팅된 Web 페이지를 열 때 일반적인 웹 요청은 발생하며 오프라인 사용은 보장되지 않습니다.
+## 빠른 시작
 
-AI 다듬기는 데스크톱에서 선택적으로 사용할 수 있습니다. 제공자를 설정하고 텍스트를 선택한 뒤 요청 내용을 검토하고 전송을 확인하면 해당 텍스트가 설정한 서비스로 전달됩니다. 이후 보관과 처리는 서비스 제공자의 정책을 따릅니다. 지원되는 환경에서는 API 키를 운영체제 자격 증명 저장소에 보관하며 현재 세션에만 유지할 수도 있습니다. 일반 설정 JSON에는 키를 기록하지 않습니다. 민감정보 검사는 최선을 다할 뿐 보증이 아닙니다. 전송 전에 텍스트와 제공자를 확인하세요.
+### 브라우저에서 시작하기
 
-[개인정보 안내](docs/PRIVACY.md), [AI 데이터 처리](docs/AI_PRIVACY.md), [API 설정](docs/API_CONFIGURATION.md), [보안 정책](SECURITY.md)을 확인하세요.
+1. [CleanText Studio 웹 작업 공간](https://sirizhao.github.io/CleanText-Studio/)을 엽니다. 계정과 API 키가 필요 없습니다.
+2. 사이드바에서 **텍스트 정리** 또는 **파일 변환**을 고릅니다.
+3. 텍스트를 붙여넣거나 20 MiB 이하의 Markdown, TXT, DOCX 파일을 엽니다.
+4. **정리 시작** 또는 **문서 변환**을 누르고 미리보기와 진단을 확인한 뒤 복사하거나 다운로드합니다.
+
+굵게 쓴 이름은 실제 화면 라벨입니다. 앱은 12개 언어를 지원합니다.
+
+### AI 도구에서 복사한 텍스트 정리
+
+**텍스트 정리**를 열고 초안을 붙여넣은 뒤 출처에 맞는 규칙을 골라 실행합니다. 미리보기에서 제목, 목록, URL, 수식을 확인하고 복사하거나 내보냅니다. 내보낸 파일을 검수할 때까지 원본을 보관하세요.
+
+### Markdown을 편집 가능한 Word 파일로
+
+**파일 변환**에 `.md`를 추가하고 대상 형식을 DOCX로 지정해 구조 프리셋을 고른 뒤 변환합니다. 요약과 경고를 검토하고 내보낸 뒤 Word에서 확인하세요. 표와 수식이 단순화된 경우 진단 정보에 표시됩니다.
+
+### AI 글쓰기로 교열
+
+**AI 글쓰기**에서 텍스트를 선택하고 *선택 텍스트만 처리*를 켜 뒤 **교열**을 선택해 **생성**을 실행합니다. 데스크톱에서 모델을 구성하면 전송 내용을 먼저 확인하고, 결과는 Diff 뷰에서 검토해 승인한 부분만 적용할 수 있습니다.
+
+### Prompt Studio에서 프롬프트 만들기
+
+템플릿(예: 코딩 카테고리의 *버그 수정*)을 고르고 목표와 변수를 채우고 관련 코드 범위를 첨부하고, 토큰 추정치를 예산과 대조하고, 정적 리뷰를 실행한 뒤 조립된 프롬프트를 내보냅니다. 프롬프트가 발전하면 버전을 저장하세요.
+
+### 에이전트 작업 컨텍스트 준비
+
+파일 변환의 **AI 에이전트용 Markdown**(Agent-ready) 프리셋을 사용하면 코드 펜스, 경로, 지시문을 보존한 채 번호가 매겨진 단계를 재구성할 수 있고 결과를 코딩 에이전트에 그대로 붙여넣을 수 있습니다. 이 프리셋은 결정적으로 동작하며 에이전트를 호출하거나 제어하지 않습니다.
+
+### 모델 설정(데스크톱)
+
+**설정 → AI 및 모델**에서 로컬 Qwen3.5 모델을 다운로드하거나(사용 환경 고려 권장 사양 포함), **제공자**에서 자신의 OpenAI, DeepSeek, Anthropic, Gemini 또는 OpenAI 호환 키를 추가하세요. 두 경로 모두 네트워크 스위치의 제한을 받습니다.
 
 <!-- topic:scenarios -->
-## 누구에게 도움이 될까요
 
-| 사용자 | 흔한 작업 | 시작 방법 |
+## 이런 분께 유용합니다
+
+| 이런 상황에 | 대표적인 작업 | 다음 한 걸음 |
 | --- | --- | --- |
-| 일반 사용자 | 웹이나 채팅에서 복사한 줄바꿈 정리 | 붙여 넣고 미리 보기를 확인한 뒤 복사 또는 다운로드 |
-| 학생 | 강의 노트와 복습 자료 정리 | 제목과 목록을 유지하고 편집 가능한 DOCX로 내보내기 |
-| 연구자 | 지원되는 수식과 표를 Word로 옮기기 | 데스크톱에서 변환하고 수식·표 진단 확인 |
-| 사무직 사용자 | 회의록이나 보고서 정리 | TXT, Markdown, DOCX를 열어 구조 확인 후 내보내기 |
-| 작가 | 초안을 다른 형식으로 정리 | 미리 보기와 내보내기 결과를 비교한 뒤 공유 |
-| AI 도구 사용자 | 작업 지시와 프로젝트 맥락 준비 | Agent-ready Markdown으로 내보내고 코드·경로 확인 |
-| 개발자 | 사양서와 저장소 메모 정리 | 제목, 링크, 목록, 코드 블록을 읽기 쉽게 유지 |
+| 문서 도구가 처음 | 복사 특유의 어색한 줄바꿈 제거 | 붙여넣기 → 미리보기 확인 → 검수된 결과 복사 |
+| 학생 | 수업 노트·학습 자료 정리 | 제목과 목록을 보존해 편집 가능한 DOCX로 내보내기 |
+| 연구자 | 지원되는 수식과 표를 Word로 이동 | 데스크톱에서 변환하고 수식·표 진단 확인 |
+| 사무 업무 | 회의록과 보고서 단장 | TXT·Markdown·DOCX를 열고 구조 확인 후 내보내기 |
+| 집필·출판 | 초안을 주요 형식 사이로 이동 | 공유 전 문서 미리보기로 비교 |
+| AI 보조 편집 | 단락을 안전하게 교열·수정 | Diff를 보고 변경 선택적 승인 |
+| 프롬프트 엔지니어링 | 재사용 태스크 프롬프트 제작·시험 | 전송 전 정적 리뷰와 단언 실행 |
+| 코딩 에이전트 사용 | 작업 지시문과 프로젝트 컨텍스트 준비 | 에이전트용 Markdown 내보내고 코드·경로 확인 |
+| 소프트웨어 개발 | 사양서와 저장소 노트 정리 | 제목·링크·목록·코드 블록 가독성 유지 |
+| 로컬 모델 운영 | 텍스트를 외부로 보내지 않고 교열 | 데스크톱에서 Qwen3.5 다운로드, 네트워크는 끄기 |
 
 <!-- topic:conversion -->
-## 형식 지원 표
 
-표에 나온 원본은 표시된 출력 형식으로 변환할 수 있습니다. 바이너리 `.doc`는 구형 Word 형식이며 DOCX의 다른 이름이 아닙니다.
+## 형식 매트릭스
 
-| 원본 | 데스크톱 출력 | Web 출력 | 참고 |
+지원되는 각 소스는 표시된 클라이언트에서 나열한 대상으로 변환됩니다. 바이너리 `.doc`은 더 오래된 Word 형식이며 DOCX의 다른 이름이 아닙니다.
+
+| 소스 | 데스크톱 대상 | 웹 대상 | 비고 |
 | --- | --- | --- | --- |
-| Markdown | Markdown, TXT, DOCX | Markdown, TXT, DOCX | 구조를 분석해 미리 보기와 내보내기에 사용 |
-| TXT | Markdown, TXT, DOCX | Markdown, TXT, DOCX | 구조 인식은 내용과 선택한 프리셋에 따라 달라짐 |
-| DOCX | Markdown, TXT, DOCX | Markdown, TXT, DOCX | Web은 Word 전용 요소를 단순화할 수 있음 |
-| 바이너리 `.doc` | Markdown, TXT, DOCX, 로컬 LibreOffice 필요 | 지원 안 함 | LibreOffice를 별도로 설치해야 함 |
+| Markdown | Markdown, TXT, DOCX | Markdown, TXT, DOCX | 구조화 미리보기와 내보내기를 위해 파싱 |
+| TXT | Markdown, TXT, DOCX | Markdown, TXT, DOCX | 구조 인식은 내용과 프리셋에 좌우 |
+| DOCX | Markdown, TXT, DOCX | Markdown, TXT, DOCX | 브라우저 가져오기는 Word 고유 개체를 단순화할 수 있음 |
+| 바이너리 `.doc` | 로컬 LibreOffice로 Markdown, TXT, DOCX | 미지원 | 별도로 로컬 LibreOffice 설치 필요 |
 
-데스크톱 변환은 구조화된 문서 트리로 지원되는 내용을 다루며 기본 표, 지원되는 병합 셀, 인식 가능한 수식을 보존할 수 있습니다. 머리글·바닥글, 텍스트 상자, 주석, 필드, 각주, 이미지, 복잡한 표 레이아웃, 미지원 수식은 완전히 변환되지 않을 수 있습니다. Markdown으로 표현할 수 없는 Word 레이아웃도 있습니다. 진단을 확인하고 중요한 결과는 대상 편집기에서 열어 보세요. 손실 없는 변환이나 픽셀 단위의 동일한 모양을 보장하지 않습니다. 자세한 범위는 [문서 변환 안내](docs/DOCUMENT_CONVERSION.md)를 참고하세요.
+데스크톱 변환은 구조화된 문서 트리를 사용합니다. 기본 표, 지원되는 병합, 인식된 수식을 보존할 수 있지만 헤더, 푸터, 텍스트 상자, 댓글, 필드, 각주, 이미지, 복잡한 표 레이아웃, 비지원 수식은 왕복에서 유실될 수 있습니다. 어떤 형식 조합도 픽셀 동일 변환을 보장하지 않습니다.
 
 <!-- topic:examples -->
-## 재현 가능한 처리 예시
 
-Agent-ready Markdown 프리셋은 인식 가능한 번호 단계의 구조를 규칙에 따라 정리합니다. 모델이 문장을 다시 쓰는 기능은 아닙니다.
+## 동작 예시
 
-**입력**
+결정적인 에이전트용 프리셋은 의미를 바꾸지 않고 인식 가능한 번호 단계를 재배열합니다.
 
 ```text
 1. 프로젝트 목표
-대상과 범위를 설명한다.
-2. 제약 조건
-원본 파일은 변경하지 않는다.
+대상 독자와 범위를 기술한다.
+2. 제약
+소스 파일은 변경하지 않는다.
 ```
-
-**데스크톱 변환기의 실제 출력**
 
 ```markdown
 # 프로젝트 목표
-대상과 범위를 설명한다.
-## 제약 조건
-원본 파일은 변경하지 않는다.
+대상 독자와 범위를 기술한다.
+## 제약
+소스 파일은 변경하지 않는다.
 ```
 
-일반 작업 목록은 내용 그대로 보존됩니다.
+단순 동작 목록은 목록으로 남습니다. `$x^2 + y^2 = z^2$` 같은 지원 수식은 데스크톱 DOCX 경로에서 편집 가능한 Word 수식으로 내보내질 수 있습니다. 웹 출력에서는 수식이 텍스트가 됩니다.
 
-```text
-- 원본 확인
-- 경고 검토
-- 결과 내보내기
-```
-Markdown에서도 목록 그대로 유지되며 제목으로 바뀌거나 모델이 다시 작성하지 않습니다.
+Prompt Studio에서는 *버그 수정* 템플릿이 목표·진행 순서·요구 사항·인수 기준을 변수에서 조립하고, 선택한 코드 범위를 첨부하고, 예산 대비 토큰 추정치를 알리고, `contains:재현 절차` 같은 단언을 전송 전에 실행합니다.
 
-`$x^2 + y^2 = z^2$` 같은 지원 수식은 데스크톱 DOCX 변환에서 편집 가능한 Word 수식으로 출력될 수 있습니다. 진단과 실제 결과를 확인하세요. 이 예시가 모든 LaTeX 지원을 뜻하지는 않으며 Web에서는 수식이 텍스트로 표현됩니다.
+<!-- topic:privacy -->
+
+## 개인정보와 로컬 우선
+
+- **기본은 기기 내부에서 완결:** 정리, 구조 미리보기, 변환, 결정적 프롬프트 조립, 정적 리뷰, 내보내기에 계정·키·네트워크가 필요 없습니다.
+- **브라우저는 파일을 브라우저에 둡니다:** 웹 워커가 선택 파일을 로컬에서 처리하고 워크플로가 내용을 업로드하지 않습니다. 다만 호스팅 페이지를 여는 동작은 그 호스트에 연결합니다.
+- **네트워크는 옵트인이며 명시적:** 데스크톱 네트워크 스위치가 모델 다운로드와 모든 클라우드 요청을 묶어 제어합니다. 제공자 요청은 선택 텍스트, 제공자, 모델, 크기를 표시하고 확정 뒤에 전송합니다.
+- **키는 OS에 보관:** API 키는 지원 환경에서 OS 자격 증명 저장소로 들어가고, 아니면 세션 안에만 존재합니다. 설정 JSON에는 절대 저장하지 않습니다.
+- **클라우드 제공자의 데이터 보유**는 각 제공자의 약관과 개인정보 처리방침을 따릅니다. 민감 내용 검사는 최선(best-effort)이므로 전송 전 직접 확인하세요.
+- **로컬 모델**은 사용자의 컴퓨터에서 추론합니다. 가중치는 별도로 다운로드하고 고정 SHA-256으로 검증하며, 각자의 Apache-2.0 조건을 따릅니다.
+- **데이터는 로컬에:** 데스크톱 작업 공간 데이터는 앱 저장 영역에 유지되고(재설치 경유 동작 검증 완료), 웹 데이터는 해당 브라우저의 저장 영역에 있습니다. 텔레메트리 없음, CleanText Studio 계정 없음.
+
+관련 문서: [개인정보 보호](docs/PRIVACY.md), [AI 데이터 처리](docs/AI_PRIVACY.md), [API 설정](docs/API_CONFIGURATION.md).
 
 <!-- topic:architecture -->
 
-## 아키텍처 한눈에 보기
+## 아키텍처
 
-데스크톱 UI는 Tauri 2, React, TypeScript로 구성됩니다. Rust 호스트가 버전이 지정된 JSON Lines Python sidecar와 연결되어 문서 처리와 모델 기능을 제공합니다. Web 클라이언트는 정적 React/Vite 앱이며 TypeScript worker가 브라우저 안에서 텍스트 정리와 지원되는 형식 변환을 수행합니다. 프롬프트 편집은 Web에서도 가능하고 모델 설정과 추론은 데스크톱 전용입니다.
+하나의 React 작업 공간 UI가 두 셸에서 동작합니다. 데스크톱은 UI를 Tauri 2에 심고 Rust 호스트와 JSON Lines 사이드카로 Python 엔진에 도달합니다. 웹 클라이언트는 정리와 지원 변환을 TypeScript 워커로 실행합니다.
 
-```text
-web/src/                 React UI, TypeScript workers, localization
-web/src-tauri/           Rust/Tauri desktop host
-web/src-tauri/python/    JSON Lines bridge to the Python sidecar
-src/cleantext_studio/    Python document and intelligence modules
+```mermaid
+flowchart LR
+    UI[React 작업 공간 UI<br/>TypeScript + Vite] --> SHELL{실행 셸}
+    SHELL -->|데스크톱| TAURI[Tauri 2 Rust 호스트]
+    TAURI -->|JSON Lines| SIDECAR[Python 3.12 사이드카<br/>cleaners · document · math · intelligence · llm]
+    SHELL -->|웹| WORKERS[Web Worker<br/>브라우저 내 정리와 변환]
+    SIDECAR --> MODELS[llama.cpp 로컬 추론<br/>GGUF + SHA-256 고정]
+    SIDECAR --> CLOUD[BYOK 제공자<br/>OpenAI · DeepSeek · Anthropic · Gemini · 호환]
 ```
 
-<!-- topic:limitations -->
-## 알려진 제한
+```text
+web/src/                 React UI, TypeScript 워커, 로컬라이제이션
+web/src-tauri/           Rust/Tauri 2 데스크톱 호스트
+web/src-tauri/python/    Python 사이드카와의 JSON Lines 브리지
+src/cleantext_studio/    Python 엔진: cleaners, document, math, intelligence, llm
+evaluation/              Prompt Studio 결정적 평가 케이스
+```
 
-- 구조를 고려한 변환도 완전한 무손실이나 픽셀 단위의 레이아웃 일치를 보장하지 않습니다.
-- Web은 파일 하나씩 처리하며 20 MiB 제한이 있습니다. `.doc`와 AI 다듬기는 지원하지 않습니다.
-- Web의 DOCX 가져오기는 Word 전용 요소를 단순화할 수 있습니다. 수식은 편집 가능한 OMML이 아닌 텍스트로 출력됩니다.
-- 데스크톱에서 바이너리 `.doc`를 변환하려면 로컬 LibreOffice가 필요합니다.
-- 지원되는 수식만 분석해 편집 가능한 Word 수식으로 출력할 수 있습니다. 잘못된 형식이나 미지원 수식은 직접 확인해야 합니다.
-- 일부 문서 요소는 단순화되거나 빠질 수 있으므로 진단과 대상 앱에서 중요한 결과를 확인하세요.
-- 선택형 AI 다듬기는 본인의 제공자 설정이 필요하며 비용이 발생할 수 있습니다. 공용 API 키는 제공하지 않습니다.
+레거시 PySide6 데스크톱(`python -m cleantext_studio.main`)은 v2.x 역사용 앱으로, 핵심 회귀 보장을 위해 남아 있습니다. 출시된 v3.0.0 데스크톱의 진입점이 아닙니다.
+
+<!-- topic:quality -->
+
+## 품질과 엔지니어링
+
+아래 수치는 v3.0.0 릴리스 파이프라인의 실제 기록에 근거합니다.
+
+- Python 스위트는 게이트 적용 엔진 모듈에서 커버리지 91.5%(요구 90%)로 통과. Vitest 55건. Playwright E2E는 Chromium, Firefox, WebKit과 모바일 뷰포트를 포괄.
+- Prompt Studio 결정적 평가: 152/152 통과(`evaluation/intelligence_cases.json`). 규칙 동작 측정이며 실제 모델 출력 품질 평가가 아닙니다.
+- 12개 번역 카탈로그 897개 키. UI 언어 일관성, 사용자 노출 문자열 감사, 동결 정리 동작 회귀, 의존성 보안 검토를 CI에서 실행.
+- 릴리스 관문: 3개 플랫폼 실기 설치 인수(설치·실행·업그레이드·제거), Release Manifest, SHA256SUMS, SBOM, 빌드 추적성.
 
 <!-- topic:faq -->
+
 ## 자주 묻는 질문
 
-**무료인가요? 계정을 만들어야 하나요?**
+**모델이나 API 키가 반드시 필요한가요?**
 
-프로젝트는 MIT 라이선스로 공개되어 있습니다. Web과 데스크톱 앱 모두 CleanText Studio 계정이 필요하지 않습니다.
+아닙니다. 정리, 변환, 미리보기, 내보내기는 로컬에서 결정적으로 동작합니다. AI 추론에만 로컬 모델 또는 클라우드 키가 필요합니다.
 
-**AI나 API 키가 꼭 필요한가요?**
+**웹 버전이 문서를 업로드하나요?**
 
-아니요. 정리와 변환은 AI 없이 사용할 수 있습니다. 데스크톱 AI 다듬기를 설정할 때만 본인의 키가 필요합니다.
+문서 내용은 전송하지 않습니다. 처리는 브라우저 워커 안에서 끝납니다. 다만 GitHub Pages에서 페이지를 여는 동작 자체는 그 호스트에 연결하므로, 완전 오프라인 운영은 데스크톱 버전 또는 다운로드한 웹 아카이브를 사용하세요.
 
-**파일을 업로드하나요?**
+**웹과 데스크톱 변환 품질이 동일한가요?**
 
-정리와 변환은 로컬에서 처리하며 Web은 브라우저 Worker를 사용합니다. AI 요청을 확인해 전송하면 선택한 텍스트는 설정한 제공자에게 전달됩니다.
+둘 다 구조를 파싱하되 충실도가 다릅니다. 데스크톱은 지원 구조를 보존하고 인식된 수식을 편집 가능한 Word 수식으로 내보냅니다. 웹은 Word 개체를 단순화할 수 있고 수식은 텍스트로 출력합니다. 바이너리 `.doc`은 데스크톱과 로컬 LibreOffice가 필요합니다.
 
-**Word 문서와 수식을 지원하나요?**
+**내보낸 Word 문서가 다르게 보이는 이유는?**
 
-두 버전 모두 DOCX를 지원하지만 보존 범위는 다릅니다. 데스크톱은 지원 구조를 유지하고 인식 가능한 수식을 편집 가능한 Word 수식으로 내보낼 수 있습니다. Web은 Word 요소를 단순화할 수 있고 수식은 텍스트입니다. 바이너리 `.doc`에는 데스크톱과 로컬 LibreOffice가 필요합니다.
+Word에는 Markdown이나 변환기가 표현할 수 없는 레이아웃과 개체가 있을 수 있습니다. 진단 정보와 [형식 노트](docs/DOCUMENT_CONVERSION.md)를 확인하고 DOCX 편집기에서 결과를 점검하세요.
 
-**Word 레이아웃이 달라지는 이유는 무엇인가요?**
+**시스템이 설치 프로그램에 경고하는 이유는?**
 
-Word에는 Markdown이나 브라우저 변환기가 표현하지 못하는 레이아웃과 개체가 있습니다. 진단과 [변환 참고 사항](docs/DOCUMENT_CONVERSION.md)을 확인하고 DOCX 편집기에서 결과를 검토하세요.
+Windows 패키지는 서명되지 않았고, macOS 패키지는 ad-hoc 서명이자 공증이 없습니다. 공식 릴리스에서 다운로드했는지 확인하고 체크섬을 검증하세요. 보호 기능을 끄는 일은 없어야 합니다.
 
-**운영체제에서 다운로드를 경고하는 이유는 무엇인가요?**
+**언어, 테마, 업데이트는 어디서 바꾸나요?**
 
-Windows 패키지는 서명되지 않았고 macOS 패키지도 서명·공증되지 않았습니다. 공식 Release에서 내려받아 체크섬을 확인하고 운영체제 안내를 따르세요. 보안 기능을 끄지 마세요.
-
-**언어와 테마는 어디서 바꾸나요?**
-
-**Settings**에서 언어 또는 **Light**, **Dark**, **System**을 선택하세요. 두 클라이언트 모두 12개 언어와 세 가지 테마를 지원합니다.
+**설정** 화면에 테마(시스템/라이트/다크)와 12개 언어가 있습니다. 데스크톱 업데이트 확인은 stable 또는 beta 채널로 동작하며, 대상 플랫폼 자산과 체크섬으로 연결합니다.
 
 <!-- topic:contribute -->
-## 프로젝트에 참여하기
 
-코드를 작성하지 않아도 참여할 수 있습니다. 실제 사용 경험이나 구체적인 사례를 공유하고, 재현 가능한 문제를 보고하거나 어색한 번역을 알려 주세요. 문서와 현지화 개선도 좋은 기여입니다.
+## 기여하기
 
-1. [기존 Issues](https://github.com/SiriZhao/CleanText-Studio/issues)와 Pull Request를 살펴보세요. 큰 변경은 시작 전에 논의해 주세요.
-2. 버그를 보고할 때는 버전, 운영체제, 재현 절차, 기대한 동작과 실제 동작을 [버그 제보 양식](https://github.com/SiriZhao/CleanText-Studio/issues/new?template=bug_report.yml)에 적어 주세요.
-3. 개발자는 저장소를 Fork하고 범위가 분명한 브랜치에서 변경과 테스트를 진행한 뒤 Pull Request를 보낼 수 있습니다.
-4. [기여 안내](CONTRIBUTING.md), [개발 안내](docs/DEVELOPMENT.md), [번역 안내](docs/TRANSLATION_GUIDE.md)를 읽어 주세요.
+코드를 쓰지 않아도 도움이 됩니다. 워크플로를 시험하고, 실제 사용 사례를 나누고, 재현 가능한 문제를 신고하고, 어색한 번역을 짚어 주세요. 문서와 로컬라이제이션도 기여입니다.
 
-공개 Issue에 개인 문서, API 키, 개인정보, 가리지 않은 로그를 첨부하지 마세요. 보안 취약점은 [SECURITY.md](SECURITY.md)의 절차로 비공개 제보해 주세요. 프로젝트가 도움이 되었다면 [GitHub Star](https://github.com/SiriZhao/CleanText-Studio)로 필요한 사람에게 알려 주세요.
+1. 기존 [이슈](https://github.com/SiriZhao/CleanText-Studio/issues)와 풀 리퀘스트를 확인하고, 큰 변경은 시작 전 논의하세요.
+2. 버그 신고에는 앱 버전, 운영체제, 재현 절차, 기대 결과와 실제 결과를 [버그 리포트 템플릿](https://github.com/SiriZhao/CleanText-Studio/issues/new?template=bug_report.yml)에 담아 주세요.
+3. 번역 개선은 [번역 가이드](docs/TRANSLATION_GUIDE.md)와 [용어집](docs/TRANSLATION_GLOSSARY.md)을 따르고, 제품명·형식명·명령어·URL은 바꾸지 마세요.
+4. 개발자는 포크 → 브랜치 → 테스트 추가 → 풀 리퀘스트 순서로 진행하세요. [CONTRIBUTING.md](CONTRIBUTING.md)와 [개발 가이드](docs/DEVELOPMENT.md)를 먼저 읽어 주세요.
+
+공개 이슈에 개인 문서, API 키, 개인정보, 마스킹되지 않은 로그를 첨부하지 마세요. 보안 취약점은 [SECURITY.md](SECURITY.md)의 절차에 따라 비공개로 신고해 주세요. [GitHub 스타](https://github.com/SiriZhao/CleanText-Studio)는 더 많은 사람이 프로젝트를 찾는 데 도움이 됩니다.
 
 <!-- topic:developer -->
+
 ## 개발자를 위한 안내
 
-데스크톱은 Python 3.12와 PySide6, 정적 Web 앱은 TypeScript, Vite, 브라우저 Web Worker를 사용합니다. CI는 Node.js 24.14.0을 고정해 사용합니다. [개발 안내](docs/DEVELOPMENT.md), [아키텍처](docs/ARCHITECTURE.md), [문서 변환](docs/DOCUMENT_CONVERSION.md), [기여 안내](CONTRIBUTING.md)부터 살펴보세요.
+출시된 데스크톱 앱은 React/TypeScript 작업 공간 UI를 호스트하는 Tauri 2(Rust)와 JSON Lines로 연결된 Python 3.12 사이드카로 구성됩니다. CI는 Node.js 24.14.0과 Rust stable을 고정합니다.
 
-Windows에서 환경을 만들고 데스크톱 앱 실행:
+웹 개발(`web/` 디렉터리):
+
+```sh
+npm ci
+npm run dev        # Vite 개발 서버, 웹 모드
+npm run typecheck && npm test && npm run build
+npm run e2e        # Playwright, Chromium/Firefox/WebKit
+```
+
+데스크톱 개발(저장소 루트에서 시작해 `web/`로 이동):
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-$env:PYTHONPATH = "src"
-python -m cleantext_studio.main
-```
-
-저장소 루트에서 Web 개발 서버를 시작합니다.
-
-```sh
 cd web
-npm ci
-npm run dev
+python src-tauri/build_sidecar.py   # 사용 중인 OS용 네이티브 빌드
+npm run tauri:dev                    # 데스크톱 앱 실행
+npm run tauri:build                  # 설치 프로그램 패키징
 ```
 
-주요 검사는 `ruff check .`, `mypy src`, `python -m pytest`입니다. `web/`에서 `npm test`, `npm run build`, `npm run e2e`를 실행합니다. CI는 현지화, 고정된 정리 동작, 변환 회귀, 의존성 보안, 지원 플랫폼 패키징도 확인합니다. 플랫폼 매트릭스와 기준은 워크플로를 확인하세요. 한 운영체제에서 실행한 결과로 다른 운영체제 검증을 주장할 수는 없습니다.
+Windows 데스크톱 빌드는 WebView2와 MSVC를 요구하고, 설치 프로그램에는 Inno Setup이 필요합니다. 핵심 점검은 `ruff check .`, `mypy src`, `python -m pytest`입니다. CI에서는 로컬라이제이션, 동결 정리, 변환 회귀, 의존성 보안, 플랫폼 패키징 게이트가 추가됩니다. 레거시 PySide6 앱(`python -m cleantext_studio.main`)은 핵심 회귀용으로 남아 있으며 v3.0.0 제품의 진입점이 아닙니다.
+
+<!-- topic:limitations -->
+
+## 알려진 한계
+
+- 구조 기반 변환은 무손실·픽셀 동일 왕복을 보장하지 않습니다. 진단을 확인하고 중요한 내보내기는 대상 앱에서 열어 점검하세요.
+- 웹은 파일 단위로 20 MiB까지 처리하며 `.doc`, 모델 관리, 추론을 지원하지 않습니다.
+- 브라우저의 DOCX 가져오기는 Word 개체를 단순화할 수 있습니다. 수식 출력은 편집 가능한 OMML이 아닌 텍스트입니다.
+- 데스크톱의 `.doc` 변환에는 로컬에 설치된 LibreOffice가 필요합니다.
+- 지원되는 수식만 편집 가능한 Word 수식으로 변환되며, 잘못되거나 비지원 식은 검수가 필요합니다.
+- 로컬 추론은 동봉 llama.cpp 런타임이 관리하는 Qwen3.5-2B/4B GGUF 모델까지이며 다른 모델 파일은 관리하지 않습니다.
+- 클라우드 요청은 사용 중인 제공자의 가용성, 약관, 요금에 좌우됩니다.
+- Windows 패키지는 무서명, macOS 패키지는 ad-hoc 서명에 공증 미완료입니다.
+- Prompt Studio 결정적 평가는 규칙 동작을 측정하며 실제 모델 출력 품질을 측정하지 않습니다.
 
 <!-- topic:license -->
+
 ## 프로젝트 정보
 
-CleanText Studio는 [MIT 라이선스](LICENSE)로 배포됩니다. 프로젝트 기록은 [변경 내역](CHANGELOG.md), 취약점 보고는 [보안 정책](SECURITY.md), 의존성 표기는 [제3자 라이선스](THIRD_PARTY_LICENSES.md)와 [제3자 고지](THIRD_PARTY_NOTICES.md), 배포 파일은 [GitHub Releases](https://github.com/SiriZhao/CleanText-Studio/releases)를 참고하세요. 메인테이너: SiriZhao. 구체적인 버그 보고와 문서·현지화 개선을 환영합니다.
+CleanText Studio는 [MIT 라이선스](LICENSE)로 배포됩니다. 프로젝트 이력은 [체인지로그](CHANGELOG.md), 취약점 신고 절차는 [보안 정책](SECURITY.md), 의존성 귀속 표기는 [서드파티 라이선스](THIRD_PARTY_LICENSES.md)와 [고지 사항](THIRD_PARTY_NOTICES.md), 공개 빌드는 [GitHub 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases)에서 확인할 수 있습니다. 모델 가중치는 Apache-2.0 라이선스이며 별도로 다운로드됩니다. 유지보수자: SiriZhao. 초점을 좁힌 버그 신고, 문서 개선, 로컬라이제이션 기여를 환영합니다.

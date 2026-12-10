@@ -3,7 +3,7 @@
 All twelve product landing pages are maintained as independent reviewed
 source files. Automation checks file inventory, language navigation, local
 links, screenshot references, Markdown fences, and the release facts source.
-These checks do not claim native-speaker review.
+These checks do not claim native-speaker review. All twelve pages were rewritten in the December 2026 v3.0.0 documentation overhaul to the shared information architecture defined in docs/readme/product-facts.md; further changes stay independent per language.
 
 | Locale | File | Status |
 | --- | --- | --- |

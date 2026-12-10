@@ -14,25 +14,30 @@ SCREENSHOTS = ROOT / "assets" / "screenshots" / "current"
 README_FILES = sorted(ROOT.glob("README*.md"))
 MIN_BYTES = 20_000
 IMAGE_RE = re.compile(r"assets/screenshots/([^\"')>\s]+\.png)")
+# Authentic v3.0.0 workspace captures promoted from the release verification
+# artifact (scripts/promote_readme_screenshots.py). Desktop-width views are
+# 1440x900; the narrow captures document mobile and Arabic RTL rendering.
 EXPECTED_SIZES = {
-    **{f"locale-main-{locale}.png": (2880, 1760) for locale in (
-        "en", "zh-CN", "zh-TW", "ja", "ko", "es", "fr", "de",
-        "pt-BR", "ru", "ar", "hi",
-    )},
-    "desktop-dark.png": (2880, 1760),
-    "desktop-collapsed.png": (2880, 1760),
-    "desktop-about.png": (1040, 1130),
-    "desktop-conversion.png": (2880, 1760),
-    "desktop-settings-language.png": (2880, 1760),
-    "desktop-settings-theme.png": (2880, 1760),
-    "web-light.png": (1440, 900),
     "v3-cleanup-light.png": (1440, 900),
-    "web-dark.png": (1440, 900),
-    "web-collapsed.png": (1440, 900),
-    "web-conversion.png": (1440, 900),
-    "web-about.png": (1440, 900),
-    "web-export.png": (1440, 900),
-    "web-mobile.png": (390, 844),
+    "v3-cleanup-dark.png": (1440, 900),
+    "v3-conversion.png": (1440, 900),
+    "v3-ai-writing.png": (1440, 900),
+    "v3-ai-writing-dark.png": (1440, 900),
+    "v3-prompt-studio.png": (1440, 900),
+    "v3-model-settings.png": (1440, 900),
+    "v3-settings.png": (1440, 900),
+    "v3-about.png": (1440, 900),
+    "v3-mobile.png": (390, 850),
+    "v3-arabic-rtl.png": (390, 844),
+}
+# Every localized README must show the same core product tour (Phase 5 of the
+# v3.0.0 documentation overhaul: equal information across languages).
+REQUIRED_REFERENCES = {
+    "v3-cleanup-light.png",
+    "v3-conversion.png",
+    "v3-ai-writing.png",
+    "v3-prompt-studio.png",
+    "v3-mobile.png",
 }
 
 
@@ -91,7 +96,7 @@ def main() -> int:
                 errors.append(f"{readme.name}: stale screenshot path {relative}")
             references.add(Path(relative).name)
         product_sections = re.findall(
-            r"<!-- topic:product -->(.*?)(?=<!-- topic:why -->)",
+            r"<!-- topic:product -->(.*?)(?=<!-- topic:)",
             content,
             flags=re.DOTALL,
         )
@@ -101,14 +106,7 @@ def main() -> int:
             errors.append(f"{readme.name}: v3.0.0 hero screenshot must appear in product section")
     if unexpected := references - EXPECTED_SIZES.keys():
         errors.append(f"README references unknown screenshots: {sorted(unexpected)}")
-    required_references = {
-        "v3-cleanup-light.png",
-        "desktop-conversion.png",
-        "web-conversion.png",
-        "web-dark.png",
-        "web-mobile.png",
-    }
-    if missing := required_references - references:
+    if missing := REQUIRED_REFERENCES - references:
         errors.append(f"missing essential screenshot references: {sorted(missing)}")
     if errors:
         raise SystemExit("Screenshot quality check failed:\n- " + "\n- ".join(errors))

@@ -1,8 +1,13 @@
 # Architecture
 
-CleanText Studio has a Python/PySide6 desktop client and a static
-TypeScript/Vite browser client. They share product concepts and translation
-catalogs while keeping platform-specific file handling separate.
+Since v3.0.0 the shipped product is one React/TypeScript workspace UI running
+in two shells: the desktop app embeds it in a Tauri 2 (Rust) host that reaches
+the Python engine through a JSON Lines sidecar, and the Web client runs the
+same interface against browser workers alone. The historical PySide6 desktop
+(python -m cleantext_studio.main) remains in the tree for core regression
+coverage and is not the shipped desktop entry. Both shells share product
+concepts and translation catalogs while keeping platform-specific file
+handling separate.
 
 ## Desktop processing
 
@@ -24,8 +29,10 @@ table spans are represented by coordinates and merge state. Supported OMML is
 imported into the formula AST and can be exported as native Word equations;
 unsupported content remains visible with diagnostics.
 
-The Qt interface dispatches longer work to workers and returns results through
-signals. Workers do not update widgets directly. Theme and localization
+The legacy Qt interface dispatches longer work to workers and returns results
+through signals; workers do not update widgets directly. In the shipped desktop
+app the Tauri host owns the sidecar process, streams JSON Lines requests, and
+pushes results into the React UI. Theme and localization
 services are in `ui`, `ui/theme`, and `i18n`.
 
 ## Browser processing

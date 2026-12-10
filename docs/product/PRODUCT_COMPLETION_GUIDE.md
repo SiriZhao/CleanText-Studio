@@ -1,4 +1,4 @@
-# CleanText Studio 3.0 candidate
+# CleanText Studio 3.0.0 (released)
 
 The React workspace runs in the browser and in the Tauri desktop app. The desktop app uses separate native Python processes for document operations and intelligence. Editing, templates, static checks, version history, project assets and workflow exports are available offline.
 
@@ -8,7 +8,7 @@ From the repository root, prepare the locked Python and npm dependencies using t
 
 From `web`, build the native sidecar with `python src-tauri/build_sidecar.py`, build the desktop executable with `npm run tauri:build -- --no-bundle`, and package it with `./scripts/build-installer.ps1`. The installer contains the executable, sidecar, templates, locales and notices. Model weights and llama.cpp are fetched through model management when needed. The installer uses the existing Windows application ID and places user assets in the application profile. Its isolated test mode assigns a distinct application ID and shortcut group.
 
-Build the browser workspace with `npm run build`. Its deployable files are in `web/dist`. Run `python web/scripts/package_preview.py` from the repository root to produce a verified ZIP for a preview build. The archive is for browser deployment. The desktop candidate uses the installer.
+Build the browser workspace with `npm run build`. Its deployable files are in `web/dist`. Run `python web/scripts/package_preview.py` from the repository root to produce a verified ZIP for a preview build. The archive is for browser deployment. The desktop release ships standard installers.
 
 ## Local intelligence
 

@@ -21,6 +21,9 @@ REQUIRED_TOPICS = {
     "faq",
     "contribute",
     "limitations",
+    "whats-new",
+    "showcase",
+    "quality",
 }
 
 

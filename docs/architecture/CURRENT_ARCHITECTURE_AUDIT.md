@@ -1,5 +1,9 @@
 # Current Architecture Audit
 
+> **Status note (2026-12):** This audit describes the v2.5.5-r1 baseline and is kept
+> as a migration record. The shipped v3.0.0 architecture is documented in
+> [ARCHITECTURE.md](../ARCHITECTURE.md).
+
 **Audit baseline** `35ac288e037f76d446a0372d8d6b6a449b771707` (`v2.5.5-r1`)
 
 **Audit date** 2026-12-01

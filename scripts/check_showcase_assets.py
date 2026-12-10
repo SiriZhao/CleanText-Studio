@@ -8,32 +8,20 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 SCREENSHOTS = ROOT / "assets" / "screenshots" / "current"
 EXPECTED = {
-    "desktop-about.png",
-    "desktop-collapsed.png",
-    "desktop-conversion.png",
-    "desktop-dark.png",
-    "desktop-settings-language.png",
-    "desktop-settings-theme.png",
-    "locale-main-ar.png",
-    "locale-main-de.png",
-    "locale-main-en.png",
-    "locale-main-es.png",
-    "locale-main-fr.png",
-    "locale-main-hi.png",
-    "locale-main-ja.png",
-    "locale-main-ko.png",
-    "locale-main-pt-BR.png",
-    "locale-main-ru.png",
-    "locale-main-zh-CN.png",
-    "locale-main-zh-TW.png",
-    "web-about.png",
-    "web-collapsed.png",
-    "web-conversion.png",
-    "web-dark.png",
-    "web-export.png",
-    "web-light.png",
-    "web-mobile.png",
+    "v3-about.png",
+    "v3-ai-writing-dark.png",
+    "v3-ai-writing.png",
+    "v3-arabic-rtl.png",
+    "v3-cleanup-dark.png",
+    "v3-cleanup-light.png",
+    "v3-conversion.png",
+    "v3-mobile.png",
+    "v3-model-settings.png",
+    "v3-prompt-studio.png",
+    "v3-settings.png",
 }
+# Narrow device captures (phone viewport) instead of full desktop windows.
+TALL_EXCEPTIONS = {"v3-mobile.png", "v3-arabic-rtl.png"}
 
 
 def png_size(path: Path) -> tuple[int, int]:
@@ -58,11 +46,16 @@ def main() -> int:
         except ValueError as exc:
             errors.append(f"{name}: {exc}")
             continue
-        # The settings asset is an intentional tall panel crop; every other
-        # capture is a full 1600×960 window.
-        valid_size = (width >= 300 and height >= 600) if name == "web-mobile.png" else (width >= 900 and height >= 500)
+        valid_size = (
+            (width >= 300 and height >= 600)
+            if name in TALL_EXCEPTIONS
+            else (width >= 900 and height >= 500)
+        )
         if not valid_size:
             errors.append(f"{name}: insufficient size {width}x{height}")
+    found = {path.name for path in SCREENSHOTS.glob("*.png")}
+    if unexpected := found - EXPECTED:
+        errors.append(f"unlisted current screenshots: {sorted(unexpected)}")
     if errors:
         raise SystemExit("Showcase asset check failed:\n- " + "\n- ".join(errors))
     print(f"Showcase assets OK: {len(EXPECTED)} current PNG files")

@@ -1,10 +1,10 @@
 # 发布
 
-v3.0.0 是未发布的源码候选版，三个桌面安装包的完整原生验收均待完成。已发布版本的资产见 [GitHub 最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)。
+v3.0.0 已正式发布，三个桌面安装包与 Web 归档的原生安装、启动、升级与卸载验收在 GitHub Actions 的 Windows、macOS 与 Ubuntu 原生 runner 上通过。发行资产见 [GitHub 最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)。
 
-## v3.0.0 桌面安装包计划
+## v3.0.0 桌面安装包
 
-| 平台 | 候选格式 | 计划文件名 |
+| 平台 | 发行格式 | 资产文件名 |
 | --- | --- | --- |
 | Windows x64 | Inno Setup EXE | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` |
 | macOS arm64 | DMG | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` |
@@ -12,17 +12,17 @@ v3.0.0 是未发布的源码候选版，三个桌面安装包的完整原生验�
 
 从 v3.0.0 起，桌面发行仅提供标准安装包。旧版的便携包和归档可在 [GitHub 历史发行版](https://github.com/SiriZhao/CleanText-Studio/releases) 中查找。
 
-Web 工作台继续在线提供，计划另有离线 Web 归档 `CleanText-Studio-v3.0.0-Web.zip`。候选文件名供发布前核对。参阅 [中文发行说明](../release-notes.md) 或 [English release notes](release/v3.0.0.en.md)。
+Web 工作台继续在线提供，发行同时附离线 Web 归档 `CleanText-Studio-v3.0.0-Web.zip`。以上即 v3.0.0 的实际发行资产名。参阅 [中文发行说明](../release-notes.md) 或 [English release notes](release/v3.0.0.en.md)。
 
 ## 发布前验收
 
 - 运行 `python scripts/check_release_versions.py`，核对 Python、Web、Tauri 和安装器的版本元数据。
 - 在目标系统上验证三个正式安装包的全新安装、启动、升级、卸载和重装，检查旧数据迁移、用户数据与模型保留、快捷方式、文件关联和权限。
-- 验证在线 Web 工作台和离线 Web 归档。文本清理和文档转换先做离线验证，模型下载和候选原生二进制上的 AI 推理另行验收。
+- 验证在线 Web 工作台和离线 Web 归档。文本清理和文档转换先做离线验证，模型下载与原生二进制上的 AI 推理另行验收。
 - 核对真实浏览器截图和引用路径，运行 `python scripts/check_readme_quality.py` 和 `python scripts/check_screenshot_quality.py`。
 - 从最终 CI 或构建记录核对测试数、覆盖率、SHA256 和资产清单，并记录 Windows 签名与 macOS 签名和公证状态。
 
-本地已编译未签名的 Windows 正式安装器。此前使用随机诊断 AppId 的测试覆盖隔离 fixture。正式包的完整原生验收仍待完成。
+Windows 发行包为未签名的 Inno Setup 安装器，由 CI 在原生 runner 上构建并完成安装生命周期验收；测试覆盖使用随机诊断 AppId 的隔离 fixture。
 
 发布维护者按现有工作流核对最终资产和验收记录后发布。
 
