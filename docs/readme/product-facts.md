@@ -220,3 +220,6 @@ product information, expressed idiomatically.
 
 Action-button labels: zh-CN 开始清洗 / 开始转换; ja クリーニング開始 / 文書を変換;
 ko 정리 시작 / 문서 변환; use the catalog values for the other locales.
+
+Preset and toggle labels (conversion.agent / product.writing.selection):
+ar: Markdown لوكلاء الذكاء الاصطناعي / نص مختارة من العملية; de_DE: Markdown für KI-Agenten / Ausgewählter Prozesstext; en_US: Agent-ready Markdown / Process selected text; es_ES: Markdown para agentes de IA / Proceso de texto seleccionado; fr_FR: Markdown pour agents IA / Traitement du texte sélectionné; hi_IN: AI एजेंट के लिए Markdown / प्रक्रिया चयनित पाठ; ja_JP: AI エージェント向け Markdown / 選択したテキストの処理; ko_KR: AI 에이전트용 Markdown / 선택된 텍스트; pt_BR: Markdown para agentes de IA / Processar o texto seleccionado; ru_RU: Markdown для ИИ-агентов / Выбранный текст; zh_CN: 面向 AI 代理的 Markdown / 处理选区; zh_TW: 適用於 AI 代理的 Markdown / 處理選區
