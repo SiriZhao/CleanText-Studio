@@ -15,15 +15,47 @@ IMAGE_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)|<img\b[^>]*\bsrc=[\"']([^\"']+)")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)|<a\b[^>]*\bhref=[\"']([^\"']+)")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 TOPICS = (
-    "product", "why", "features", "desktop", "web", "download", "privacy",
-    "developer", "license", "toc", "getting-started", "scenarios",
-    "conversion", "examples", "architecture", "faq", "contribute", "limitations",
+    "product", "toc", "whats-new", "why", "features", "showcase", "desktop",
+    "web", "download", "getting-started", "scenarios", "conversion", "examples",
+    "privacy", "architecture", "quality", "faq", "contribute", "developer",
+    "limitations", "license",
 )
+BADGE_PREFIXES = (
+    "https://github.com/SiriZhao/CleanText-Studio/actions/",
+    "https://img.shields.io/github/",
+)
+# Every localized page must present the same core product tour (the v3.0.0
+# documentation overhaul kept equal information across all twelve languages).
+REQUIRED_SHOTS = (
+    "v3-cleanup-light.png",
+    "v3-conversion.png",
+    "v3-ai-writing.png",
+    "v3-prompt-studio.png",
+    "v3-mobile.png",
+)
+ASSET_KEYS = ("windows_setup", "macos_arm64", "linux_x86_64", "web")
 README_NAMES = (
     "README.md", "README.zh-CN.md", "README.zh-TW.md", "README.ja.md",
     "README.ko.md", "README.es.md", "README.fr.md", "README.de.md",
     "README.pt-BR.md", "README.ru.md", "README.ar.md", "README.hi.md",
 )
+
+
+def _section(content: str, topic: str) -> str:
+    marker = f"<!-- topic:{topic} -->"
+    start = content.find(marker)
+    if start < 0:
+        return ""
+    rest = content[start + len(marker) :]
+    end = rest.find("<!-- topic:")
+    return rest if end < 0 else rest[:end]
+
+
+def _release_assets() -> dict[str, str]:
+    parts = RELEASE_CONFIG.read_text(encoding="utf-8").split("assets:", 1)
+    if len(parts) != 2:
+        raise ValueError("missing assets block in release.yml")
+    return dict(re.findall(r"(?m)^\s+(\w+):\s*(\S.*?)\s*$", parts[1]))
 
 
 def _scalar(path: Path, key: str) -> str:
@@ -73,7 +105,7 @@ def _slug(text: str) -> str:
         char for char in text
         if char in " -_" or unicodedata.category(char)[0] in {"L", "M", "N"}
     )
-    return re.sub(r"\s+", "-", text).strip("-")
+    return text.replace(" ", "-").strip("-")
 
 
 def _heading_slugs(content: str) -> set[str]:
@@ -163,7 +195,7 @@ def _errors_for(
     for destination in image_targets:
         parsed = urlsplit(html.unescape(destination))
         if parsed.scheme or parsed.netloc:
-            if not destination.startswith("https://github.com/SiriZhao/CleanText-Studio/actions/"):
+            if not destination.startswith(BADGE_PREFIXES):
                 errors.append(f"{name}: unexpected remote image {destination}")
             continue
         image_path = (path.parent / unquote(parsed.path)).resolve()
@@ -238,6 +270,51 @@ def _errors_for(
     ):
         if not present:
             errors.append(f"{name}: missing core product fact: {fact}")
+    errors.extend(_stale_content_errors(name, content, facts))
+    return errors
+
+
+def _stale_content_errors(name: str, content: str, facts: dict[str, str]) -> list[str]:
+    """Detect v2-era leftovers that structural checks alone cannot see."""
+    errors: list[str] = []
+    candidate = next(item["candidate_label"] for item in _languages() if item["file"] == name)
+    if facts["release_status"] == "stable":
+        prose = re.sub(
+            r"(?ms)^<!-- release:begin -->.*?^<!-- release:end -->\s*$", "", content
+        )
+        prose = _body_without_code(prose)
+        if candidate.casefold() in prose.casefold():
+            errors.append(f"{name}: stable release keeps candidate wording {candidate!r}")
+
+    features = _section(content, "features")
+    if len(re.findall(r"(?m)^### ", features)) < 5:
+        errors.append(f"{name}: core workspaces need at least five labelled subsections")
+    for module in ("AI Writing", "Prompt Studio"):
+        if content.count(module) < 2:
+            errors.append(f"{name}: {module} needs repeated coverage across sections")
+
+    matrix = _section(content, "desktop") + _section(content, "web")
+    if len(re.findall(r"(?m)^\s*\|.*\|\s*$", matrix)) < 12:
+        errors.append(f"{name}: desktop/web capability matrix looks incomplete")
+
+    developer = _section(content, "developer")
+    if "npm run tauri:dev" not in developer:
+        errors.append(f"{name}: developer section lacks the Tauri desktop entry")
+    for line in content.splitlines():
+        if "cleantext_studio.main" in line and "PySide6" not in line:
+            errors.append(f"{name}: legacy PySide6 entry must stay labelled as legacy")
+
+    referenced = set(re.findall(r"assets/screenshots/current/([\w.-]+\.png)", content))
+    if len(referenced) < 5:
+        errors.append(f"{name}: README shows fewer than five product screenshots")
+    if missing_shots := set(REQUIRED_SHOTS) - referenced:
+        errors.append(f"{name}: missing core screenshot coverage {sorted(missing_shots)}")
+
+    assets = _release_assets()
+    if missing_assets := [
+        assets[k] for k in ASSET_KEYS if k in assets and assets[k] not in content
+    ]:
+        errors.append(f"{name}: missing current release asset names {sorted(missing_assets)}")
     return errors
 
 
