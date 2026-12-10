@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import html
+import weakref
 from collections.abc import Callable, Iterable, Sequence
 from contextlib import suppress
 from datetime import datetime
@@ -189,9 +190,17 @@ class UpdateWorker(QThread):
         self.completed.emit(result)
 
 
+_LIVE_MAIN_WINDOWS: weakref.WeakSet[MainWindow] = weakref.WeakSet()
+
+
+def live_main_windows() -> tuple[MainWindow, ...]:
+    return tuple(_LIVE_MAIN_WINDOWS)
+
+
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
+        _LIVE_MAIN_WINDOWS.add(self)
         self.session = DocumentSession()
         self.provider_store = ProviderConfigStore()
         self.credential_store = CredentialStore()
@@ -1854,6 +1863,13 @@ class MainWindow(QMainWindow):
     def about(self) -> None:
         AboutDialog(self.i18n, self).exec()
 
+    def stop_background_workers(self) -> None:
+        for worker in (self.worker, self.ai_worker, self.update_worker):
+            if worker is not None and worker.isRunning():
+                worker.requestInterruption()
+                worker.wait(9000)
+        self.theme_watcher.stop()
+
     def closeEvent(self, event: QCloseEvent) -> None:
         if not self.sidebar_compact and self.settings_panel.isVisible():
             self.settings_store.setValue("workspace_document_sizes_v2", self.splitter.sizes())
@@ -1868,10 +1884,7 @@ class MainWindow(QMainWindow):
         ):
             event.ignore()
             return
-        if self.update_worker and self.update_worker.isRunning():
-            self.update_worker.requestInterruption()
-            self.update_worker.wait(9000)
-        self.theme_watcher.stop()
+        self.stop_background_workers()
         self.credential_store.clear_session()
         event.accept()
 
