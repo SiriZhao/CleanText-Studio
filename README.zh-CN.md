@@ -11,7 +11,7 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">立即在线试用</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">下载桌面版</a> · <a href="docs/USER_GUIDE.md">用户指南</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.0.0 候选版** · [最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
@@ -101,19 +101,19 @@ Web 版是静态浏览器应用，使用 Web Worker 在浏览器本地处理所�
 
 请从 [最新 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) 下载：
 
-- **Windows x64：** 安装程序适合常规安装；Portable ZIP 解压后即可运行，无需安装。
-- **macOS Apple Silicon：** 适用于 Apple Silicon Mac 的 ZIP。
-- **Linux x86_64：** tar.gz 压缩包。
-- **Web：** 离线 ZIP 包含 Web 运行文件，但部分浏览器能力或集成仍可能需要网络。
+- **Windows x64：** `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe`，用于标准安装的 Inno Setup 安装程序。
+- **macOS Apple Silicon（arm64）：** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`。
+- **Linux x86_64（Ubuntu 24.04）：** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`。
+- **Web：** `CleanText-Studio-v3.0.0-Web.zip`，Web 工作台的离线副本；不保证完全离线运行。
 
-CleanText Studio v3.0.0 当前是尚未发布的源码候选版，“最新发行版”入口仍提供当前已发布的稳定版。v3 计划提供 Windows x64 Setup EXE、macOS arm64 DMG、适用于 Ubuntu 24.04 的 Linux x86_64 DEB，以及离线 Web ZIP。三平台安装、启动、升级和卸载验证通过后，才会发布 v3.0.0 下载。
+自 v3.0.0 起，桌面发行仅提供标准安装包，不再提供便携 ZIP、macOS ZIP 或 Linux tar.gz；旧版便携包与归档仍可在发行历史中获取。每个安装包都附带 `BUILD_MANIFEST.json`，标明精确的源码提交与标签。
 
 Windows 包未签名；macOS 包未签名且未经公证，系统可能显示安全提醒。请确认来源为官方 Release 并核对校验值，不要关闭系统安全保护。Windows 安装版可从系统设置卸载；便携版删除解压目录即可。macOS 解压后按系统的正常安全流程操作。Linux 若提示缺少系统库，请查看 Release 说明。
 
 下载同一发行页面中的 `SHA256SUMS.txt`，将其校验值与安装包计算结果比较。Windows PowerShell 示例：
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 哈希校验用于确认文件与发布校验值一致，并不代表代码签名。更多信息见[构建与发行指南](docs/RELEASE.md)。

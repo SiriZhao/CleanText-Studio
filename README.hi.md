@@ -11,7 +11,7 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web कार्यक्षेत्र आज़माएँ</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">डेस्कटॉप ऐप डाउनलोड करें</a> · <a href="docs/USER_GUIDE.md">उपयोगकर्ता मार्गदर्शिका</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.0.0 उम्मीदवार संस्करण** · [नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
@@ -101,19 +101,19 @@ Web क्लाइंट एक static browser app है। Web Worker चु�
 
 पैकेज [नवीनतम GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) में उपलब्ध हैं:
 
-- **Windows x64:** सामान्य इंस्टॉल के लिए Setup installer या extract करके चलाने के लिए Portable ZIP।
-- **macOS Apple Silicon:** Apple Silicon Mac के लिए ZIP।
-- **Linux x86_64:** tar.gz पैकेज।
-- **Web:** offline ZIP; कुछ browser सुविधाओं या integrations को फिर भी नेटवर्क की आवश्यकता हो सकती है।
+- **Windows x64:** मानक इंस्टॉल के लिए Inno Setup इंस्टॉलर `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe`।
+- **macOS Apple Silicon (arm64):** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`।
+- **Linux x86_64 (Ubuntu 24.04):** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`।
+- **Web:** वर्कस्पेस की ऑफ़लाइन प्रति `CleanText-Studio-v3.0.0-Web.zip`; पूर्ण ऑफ़लाइन संचालन की गारंटी नहीं।
 
-CleanText Studio 3.0.0 अभी अप्रकाशित स्रोत उम्मीदवार है। नवीनतम रिलीज़ लिंक पर वर्तमान प्रकाशित स्थिर संस्करण उपलब्ध रहेगा। v3 के लिए Windows x64 Setup EXE, macOS arm64 DMG, Ubuntu 24.04 के लिए Linux x86_64 DEB और ऑफ़लाइन Web ZIP की योजना है। तीनों सिस्टम पर इंस्टॉल, लॉन्च, अपग्रेड और अनइंस्टॉल जाँच पास होने के बाद ही v3.0.0 डाउनलोड प्रकाशित होंगे।
+v3.0.0 से, डेस्कटॉप वितरण में केवल मानक इंस्टॉलर शामिल होते हैं; Portable ZIP, macOS ZIP और Linux tar.gz अब नहीं दिए जाते। ये पुराने स्वरूप रिलीज़ इतिहास में उपलब्ध रहते हैं। हर पैकेज में स्रोत commit और tag दर्शाने वाला `BUILD_MANIFEST.json` होता है।
 
 Windows पैकेज हस्ताक्षरित नहीं हैं। macOS पैकेज भी हस्ताक्षरित और notarized नहीं है, इसलिए सिस्टम सुरक्षा चेतावनी दिखा सकता है। आधिकारिक रिलीज़ स्रोत और checksum जाँचें; सिस्टम सुरक्षा बंद न करें। Windows installer को सिस्टम सेटिंग से हटाएँ। Portable संस्करण हटाने के लिए extract किया हुआ फ़ोल्डर मिटाएँ। macOS पर ZIP खोलने के बाद सामान्य सुरक्षा निर्देशों का पालन करें। Linux में सिस्टम लाइब्रेरी की कमी बताए तो रिलीज़ नोट देखें।
 
 उसी रिलीज़ से `SHA256SUMS.txt` डाउनलोड करें और पैकेज का hash मिलाएँ। Windows PowerShell उदाहरण:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 Hash का मिलान यह बताता है कि फ़ाइल प्रकाशित checksum से मेल खाती है; यह code signature नहीं है। अधिक जानकारी के लिए [build और release मार्गदर्शिका](docs/RELEASE.md) देखें।

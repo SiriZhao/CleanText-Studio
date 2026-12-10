@@ -13,7 +13,7 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">جرّب مساحة Web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">نزّل تطبيق سطح المكتب</a> · <a href="docs/USER_GUIDE.md">دليل الاستخدام</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.0.0 إصدار مرشح** · [أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
@@ -103,19 +103,19 @@ CleanText Studio مساحة عمل مفتوحة المصدر لتنظيم الن
 
 تتوفر الحزم في [أحدث إصدار على GitHub](https://github.com/SiriZhao/CleanText-Studio/releases/latest):
 
-- **Windows x64:** مثبّت Setup للتثبيت المعتاد أو Portable ZIP لفك الضغط والتشغيل.
-- **macOS Apple Silicon:** ملف ZIP لأجهزة Mac المزودة بـ Apple Silicon.
-- **Linux x86_64:** حزمة tar.gz.
-- **Web:** ملف ZIP للاستخدام دون اتصال؛ وقد تتطلب بعض ميزات المتصفح أو عمليات التكامل اتصالاً بالشبكة.
+- **Windows x64:** برنامج التثبيت Inno Setup ‏`CleanText-Studio-v3.0.0-Windows-x64-Setup.exe`‏ للتثبيت القياسي.
+- **macOS Apple Silicon (arm64):** ‏`CleanText-Studio-v3.0.0-macOS-arm64.dmg`‏.
+- **Linux x86_64 (Ubuntu 24.04):** ‏`CleanText-Studio-v3.0.0-Linux-x86_64.deb`‏.
+- **Web:** نسخة دون اتصال من مساحة العمل ‏`CleanText-Studio-v3.0.0-Web.zip`‏؛ لا يُضمَن العمل الكامل دون اتصال.
 
-لا يزال CleanText Studio 3.0.0 مرشحاً للمصدر غير منشور. يواصل رابط أحدث إصدار توفير النسخة المستقرة المنشورة حالياً. تشمل الحزم المخططة لـ v3 مُثبّت Setup EXE لـ Windows x64، وصورة DMG لـ macOS arm64، وحزمة DEB لـ Linux x86_64 على Ubuntu 24.04، وملف Web ZIP للاستخدام دون اتصال. لن يُنشر v3.0.0 إلا بعد اجتياز التثبيت والتشغيل والترقية وإلغاء التثبيت على الأنظمة الثلاثة.
+ابتداءً من الإصدار 3.0.0، يقتصر توزيع سطح المكتب على برامج التثبيت القياسية فقط؛ لم تُعد حِزم ZIP المحمولة وZIP الخاص بـ macOS وtar.gz الخاص بـ Linux مشمولة. تبقى هذه الصيغ السابقة ضمن سجل الإصدارات. تتضمن كل حزمة ملف ‏`BUILD_MANIFEST.json`‏ يحدّد الالتزام والوسم الدقيقين للمصدر.
 
 حزم Windows غير موقّعة. وحزمة macOS غير موقّعة وغير موثّقة، لذلك قد يعرض النظام تحذيراً. تحقّق من المصدر الرسمي ومن قيمة SHA256، ولا توقف وسائل حماية النظام. أزل تثبيت إصدار Windows من إعدادات النظام؛ وللنسخة المحمولة احذف المجلد الذي فككت ضغطه. على macOS اتبع إرشادات الأمان المعتادة بعد فك الضغط. إذا أشار Linux إلى مكتبة نظام مفقودة، راجع ملاحظات الإصدار.
 
 نزّل `SHA256SUMS.txt` من صفحة الإصدار نفسها وقارن قيمة الحزمة. مثال PowerShell على Windows:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 تؤكد مطابقة التجزئة توافق الملف مع القيمة المنشورة، لكنها ليست توقيعاً رقمياً للبرنامج. راجع [دليل البناء والإصدار](docs/RELEASE.md).

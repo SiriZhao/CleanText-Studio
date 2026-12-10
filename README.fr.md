@@ -11,7 +11,7 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Essayer l’espace Web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Télécharger l’application de bureau</a> · <a href="docs/USER_GUIDE.md">Guide d’utilisation</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.0.0 candidat** · [Dernière version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Dernière version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
@@ -101,19 +101,19 @@ Dans **Document Conversion** de la version de bureau, ouvrez un TXT ou DOCX, cho
 
 Les paquets sont publiés dans la [dernière version GitHub](https://github.com/SiriZhao/CleanText-Studio/releases/latest) :
 
-- **Windows x64 :** installateur Setup ou ZIP portable à extraire et exécuter.
-- **macOS Apple Silicon :** ZIP destiné aux Mac Apple Silicon.
-- **Linux x86_64 :** archive tar.gz.
-- **Web :** ZIP hors ligne ; certaines fonctions du navigateur ou intégrations peuvent toutefois nécessiter le réseau.
+- **Windows x64 :** installateur Inno Setup `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` pour une installation standard.
+- **macOS Apple Silicon (arm64) :** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`.
+- **Linux x86_64 (Ubuntu 24.04) :** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`.
+- **Web :** copie hors ligne de l'espace de travail `CleanText-Studio-v3.0.0-Web.zip` ; le fonctionnement entièrement hors ligne n'est pas garanti.
 
-CleanText Studio 3.0.0 est un candidat source qui n’est pas encore publié. Le lien vers la dernière version continue de proposer la version stable actuellement publiée. Pour v3, les paquets prévus sont un Setup EXE Windows x64, une image DMG macOS arm64, un paquet DEB Linux x86_64 pour Ubuntu 24.04 et un ZIP Web hors ligne. v3.0.0 ne sera publié qu’après validation de l’installation, du démarrage, de la mise à niveau et de la désinstallation sur les trois systèmes.
+À partir de la v3.0.0, la distribution de bureau ne propose plus que des installateurs standards ; le ZIP portable, le ZIP macOS et l'archive tar.gz Linux ne sont plus fournis. Ces anciens formats restent disponibles dans l'historique des versions. Chaque paquet contient un `BUILD_MANIFEST.json` indiquant son commit et son étiquette exacts.
 
 Les paquets Windows ne sont pas signés. Le paquet macOS n’est ni signé ni notarié ; le système peut donc afficher un avertissement. Vérifiez la provenance officielle et l’empreinte du fichier, sans désactiver les protections. Désinstallez l’application Windows depuis les paramètres système ; pour la version portable, supprimez le dossier extrait. Sur macOS, suivez les consignes de sécurité habituelles après extraction. Sous Linux, consultez les notes de version si une bibliothèque système manque.
 
 Téléchargez `SHA256SUMS.txt` depuis la même version et comparez l’empreinte calculée du paquet. Exemple PowerShell sous Windows :
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 La comparaison d’empreinte vérifie la concordance avec la valeur publiée ; ce n’est pas une signature de code. Consultez le [guide de compilation et de publication](docs/RELEASE.md).

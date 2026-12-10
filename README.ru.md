@@ -11,7 +11,7 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Открыть Web-версию</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Скачать приложение</a> · <a href="docs/USER_GUIDE.md">Руководство пользователя</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.0.0 кандидат** · [Последний выпуск](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Последний выпуск](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
@@ -101,19 +101,19 @@ Web-клиент — статическое браузерное приложе�
 
 Пакеты доступны на странице [последнего выпуска GitHub](https://github.com/SiriZhao/CleanText-Studio/releases/latest):
 
-- **Windows x64:** установщик Setup или Portable ZIP, который можно распаковать и запустить.
-- **macOS Apple Silicon:** ZIP для компьютеров Mac на Apple Silicon.
-- **Linux x86_64:** архив tar.gz.
-- **Web:** ZIP для автономного запуска; некоторым функциям браузера и интеграциям всё же может потребоваться сеть.
+- **Windows x64:** установщик Inno Setup `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` для стандартной установки.
+- **macOS Apple Silicon (arm64):** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`.
+- **Linux x86_64 (Ubuntu 24.04):** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`.
+- **Web:** автономная копия рабочей области `CleanText-Studio-v3.0.0-Web.zip`; полностью автономная работа не гарантируется.
 
-CleanText Studio 3.0.0 пока является неопубликованным кандидатом исходного кода. Ссылка на последний выпуск по-прежнему ведёт к опубликованной стабильной версии. Для v3 планируются установщик Setup EXE для Windows x64, образ DMG для macOS arm64, пакет DEB для Linux x86_64 на Ubuntu 24.04 и автономный Web ZIP. v3.0.0 выйдет после проверки установки, запуска, обновления и удаления во всех трёх системах.
+Начиная с v3.0.0 настольная поставка включает только стандартные установщики; Portable ZIP, ZIP для macOS и tar.gz для Linux больше не входят в выпуск. Эти прежние форматы остаются в истории релизов. Каждый пакет содержит `BUILD_MANIFEST.json` с точным коммитом и тегом исходного кода.
 
 Пакеты Windows не подписаны. Пакет macOS также не подписан и не нотариально заверен, поэтому ОС может показать предупреждение. Убедитесь, что файл получен из официального выпуска, и проверьте контрольную сумму; не отключайте защиту системы. Установленную Windows-версию удаляйте через настройки системы, портативную — удалением распакованной папки. В macOS следуйте обычным рекомендациям безопасности. Если Linux сообщает об отсутствующей системной библиотеке, обратитесь к примечаниям выпуска.
 
 Скачайте `SHA256SUMS.txt` с той же страницы и сравните контрольную сумму пакета. Пример для Windows PowerShell:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 Сверка хеша подтверждает соответствие опубликованному значению, но не является цифровой подписью кода. Подробнее — в [руководстве по сборке и выпуску](docs/RELEASE.md).

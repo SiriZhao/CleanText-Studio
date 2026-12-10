@@ -11,7 +11,7 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web 版を試す</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">デスクトップ版を入手</a> · <a href="docs/USER_GUIDE.md">ユーザーガイド</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.0.0 候補版** · [最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
@@ -101,19 +101,19 @@ Web 版は静的なブラウザーアプリです。Web Worker が選択した�
 
 デスクトップ版は[最新の GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)から入手できます。
 
-- **Windows x64：** 通常のインストーラー、または展開して使う Portable ZIP。
-- **macOS Apple Silicon：** Apple Silicon Mac 向け ZIP。
-- **Linux x86_64：** tar.gz パッケージ。
-- **Web：** オフライン用 ZIP。ただしブラウザー機能や一部連携がオフラインで動くとは限りません。
+- **Windows x64：** 標準インストール用の Inno Setup インストーラー `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe`。
+- **macOS Apple Silicon（arm64）：** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`。
+- **Linux x86_64（Ubuntu 24.04）：** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`。
+- **Web：** ブラウザーワークスペースのオフラインコピー `CleanText-Studio-v3.0.0-Web.zip`。完全なオフライン動作は保証されません。
 
-CleanText Studio 3.0.0 は未公開のソース候補版です。「最新リリース」リンクでは、現在公開中の安定版を引き続き提供します。v3 では Windows x64 Setup EXE、macOS arm64 DMG、Ubuntu 24.04 向け Linux x86_64 DEB と、オフライン用 Web ZIP を予定しています。3 つの OS でインストール、起動、アップグレード、アンインストールを検証した後に v3.0.0 を公開します。
+v3.0.0 以降、デスクトップ版は標準インストーラーのみを提供し、Portable ZIP、macOS ZIP、Linux tar.gz は同梱しません。これらの旧形式はリリース履歴に残ります。各パッケージには正確なソースコミットとタグを示す `BUILD_MANIFEST.json` が含まれます。
 
 Windows 版は署名されていません。macOS 版も署名・公証されていないため、OS が警告を出す場合があります。公式 Release から取得したこととチェックサムを確認し、OS の保護機能を無効にしないでください。Windows インストーラーはシステム設定からアンインストールできます。Portable 版は展開したフォルダーを削除します。macOS は展開後、通常のセキュリティ手順に従ってください。Linux でシステムライブラリー不足の表示が出た場合は Release の説明を確認してください。
 
 同じ Release の `SHA256SUMS.txt` をダウンロードし、パッケージのハッシュと照合します。Windows PowerShell の例：
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 ハッシュ照合は公開された値との一致確認であり、コード署名ではありません。詳しくは[ビルドとリリース](docs/RELEASE.md)をご覧ください。

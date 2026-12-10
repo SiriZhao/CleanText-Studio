@@ -11,7 +11,7 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">立即線上試用</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">下載桌面版</a> · <a href="docs/USER_GUIDE.md">使用指南</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.0.0 候選版** · [最新發行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [最新發行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
@@ -101,19 +101,19 @@ Web 版是靜態瀏覽器應用程式，使用 Web Worker 在瀏覽器本機處�
 
 請從[最新 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)下載：
 
-- **Windows x64：** 安裝程式適合一般安裝；Portable ZIP 解壓後即可執行，不必安裝。
-- **macOS Apple Silicon：** 適用於 Apple Silicon Mac 的 ZIP。
-- **Linux x86_64：** tar.gz 套件。
-- **Web：** 離線 ZIP 含 Web 執行檔案，但部分瀏覽器功能或整合仍可能需要網路。
+- **Windows x64：** `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe`，用於標準安裝的 Inno Setup 安裝程式。
+- **macOS Apple Silicon（arm64）：** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`。
+- **Linux x86_64（Ubuntu 24.04）：** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`。
+- **Web：** `CleanText-Studio-v3.0.0-Web.zip`，Web 工作台的離線複本；不保證完全離線執行。
 
-CleanText Studio v3.0.0 目前是尚未發佈的原始碼候選版，「最新發行版」入口仍提供目前已發佈的穩定版。v3 預計提供 Windows x64 Setup EXE、macOS arm64 DMG、適用於 Ubuntu 24.04 的 Linux x86_64 DEB，以及離線 Web ZIP。三平台安裝、啟動、升級與解除安裝驗證通過後，才會發佈 v3.0.0 下載。
+自 v3.0.0 起，桌面發行僅提供標準安裝包，不再提供免安裝 ZIP、macOS ZIP 或 Linux tar.gz；舊版便攜包與封存仍可在發行歷史中取得。每個安裝包都附帶 `BUILD_MANIFEST.json`，標示精確的原始碼提交與標籤。
 
 Windows 套件未簽署；macOS 套件未簽署且未經公證，因此系統可能顯示安全提醒。請確認檔案來自官方 Release 並核對雜湊值，不要關閉系統安全保護。Windows 安裝版可在系統設定中解除安裝；免安裝版刪除解壓資料夾即可。macOS 解壓後請遵循系統正常安全流程。Linux 若提示缺少系統程式庫，請查看 Release 說明。
 
 從同一發行頁下載 `SHA256SUMS.txt`，比對套件計算出的雜湊值。Windows PowerShell 範例：
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 雜湊比對可確認檔案是否符合發布的校驗值，但不等同程式碼簽署。更多資訊請見[建置與發行指南](docs/RELEASE.md)。

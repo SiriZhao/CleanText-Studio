@@ -11,7 +11,7 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web-Arbeitsbereich ausprobieren</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Desktop-App herunterladen</a> · <a href="docs/USER_GUIDE.md">Benutzerhandbuch</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.0.0 Kandidat** · [Neueste Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Neueste Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
@@ -101,19 +101,19 @@ Die fett markierten Namen sind die tatsächlichen Bezeichnungen der englischen O
 
 Die Pakete stehen in der [neuesten GitHub-Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest) bereit:
 
-- **Windows x64:** Setup-Installer für die reguläre Installation oder Portable-ZIP zum Entpacken und Starten.
-- **macOS Apple Silicon:** ZIP für Macs mit Apple-Silicon-Prozessor.
-- **Linux x86_64:** tar.gz-Paket.
-- **Web:** Offline-ZIP; einzelne Browserfunktionen oder Integrationen können dennoch eine Netzwerkverbindung erfordern.
+- **Windows x64:** Inno-Setup-Installationsprogramm `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` für die Standardinstallation.
+- **macOS Apple Silicon (arm64):** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`.
+- **Linux x86_64 (Ubuntu 24.04):** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`.
+- **Web:** Offline-Kopie des Arbeitsbereichs `CleanText-Studio-v3.0.0-Web.zip`; vollständiger Offline-Betrieb ist nicht garantiert.
 
-CleanText Studio 3.0.0 ist ein noch unveröffentlichter Quellcode-Kandidat. Der Link zur neuesten Version führt weiterhin zur aktuell veröffentlichten stabilen Version. Für v3 sind ein Setup-EXE für Windows x64, ein DMG für macOS arm64, ein DEB-Paket für Linux x86_64 unter Ubuntu 24.04 und ein Offline-Web-ZIP vorgesehen. v3.0.0 wird erst veröffentlicht, wenn Installation, Start, Aktualisierung und Deinstallation auf allen drei Systemen geprüft wurden.
+Ab v3.0.0 enthält die Desktop-Version nur noch Standard-Installateuren; Portable-ZIP, macOS-ZIP und Linux-tar.gz werden nicht mehr ausgeliefert. Ältere Formate bleiben in der Versionshistorie verfügbar. Jedes Paket enthält eine `BUILD_MANIFEST.json` mit exaktem Quell-Commit und Tag.
 
 Windows-Pakete sind unsigniert. Das macOS-Paket ist weder signiert noch notarisiert und kann daher eine Systemwarnung auslösen. Prüfen Sie die offizielle Quelle und die Prüfsumme; schalten Sie den Systemschutz nicht aus. Den Windows-Installer entfernen Sie über die Systemeinstellungen. Bei der portablen Version genügt es, den entpackten Ordner zu löschen. Folgen Sie unter macOS nach dem Entpacken den üblichen Sicherheitshinweisen. Fehlt unter Linux eine Systembibliothek, lesen Sie die Hinweise zur Version.
 
 Laden Sie `SHA256SUMS.txt` aus derselben Version herunter und vergleichen Sie die Prüfsumme des Pakets. Beispiel für Windows PowerShell:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 Der Hash-Vergleich bestätigt die Übereinstimmung mit dem veröffentlichten Wert, ersetzt jedoch keine Codesignatur. Weitere Informationen stehen in der [Build- und Release-Anleitung](docs/RELEASE.md).

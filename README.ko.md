@@ -11,7 +11,7 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web 버전 사용해 보기</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">데스크톱 앱 다운로드</a> · <a href="docs/USER_GUIDE.md">사용 안내</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.0.0 후보 버전** · [최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
@@ -101,19 +101,19 @@ Web 앱은 정적 브라우저 앱입니다. Web Worker가 선택한 파일을 �
 
 최신 패키지는 [GitHub Releases](https://github.com/SiriZhao/CleanText-Studio/releases/latest)에서 받을 수 있습니다.
 
-- **Windows x64:** 일반 설치용 Setup 또는 압축을 풀어 실행하는 Portable ZIP.
-- **macOS Apple Silicon:** Apple Silicon Mac용 ZIP.
-- **Linux x86_64:** tar.gz 패키지.
-- **Web:** 오프라인 ZIP. 일부 브라우저 기능이나 연동은 네트워크가 필요할 수 있습니다.
+- **Windows x64:** 일반 설치를 위한 Inno Setup 설치 프로그램 `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe`.
+- **macOS Apple Silicon(arm64):** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`.
+- **Linux x86_64(Ubuntu 24.04):** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`.
+- **Web:** 브라우저 작업 공간의 오프라인 사본 `CleanText-Studio-v3.0.0-Web.zip`. 완전한 오프라인 동작은 보장하지 않습니다.
 
-CleanText Studio 3.0.0은 아직 공개되지 않은 소스 후보 버전입니다. 최신 릴리스 링크에서는 현재 공개된 안정 버전을 계속 제공합니다. v3 데스크톱 패키지는 Windows x64 Setup EXE, macOS arm64 DMG, Ubuntu 24.04용 Linux x86_64 DEB이며 오프라인 Web ZIP도 계획되어 있습니다. 세 운영체제에서 설치, 실행, 업그레이드, 제거 검증을 통과한 뒤 v3.0.0을 공개합니다.
+v3.0.0부터 데스크톱 배포는 표준 설치 프로그램만 제공하며, Portable ZIP, macOS ZIP, Linux tar.gz는 더 이상 포함하지 않습니다. 이전 형식은 릴리스 기록에서 확인할 수 있습니다. 각 패키지에는 정확한 소스 커밋과 태그를 담은 `BUILD_MANIFEST.json`이 포함됩니다.
 
 Windows 패키지는 서명되지 않았습니다. macOS 패키지도 서명과 공증이 되어 있지 않아 운영체제에서 경고할 수 있습니다. 공식 Release에서 받은 파일인지와 체크섬을 확인하고 시스템 보호 기능은 끄지 마세요. Windows 설치판은 시스템 설정에서 제거하고, Portable판은 압축을 푼 폴더를 삭제하면 됩니다. macOS는 압축을 푼 뒤 일반적인 보안 안내를 따르세요. Linux에서 시스템 라이브러리 누락이 표시되면 Release 설명을 확인하세요.
 
 같은 Release의 `SHA256SUMS.txt`를 내려받아 패키지 해시와 비교하세요. Windows PowerShell 예시:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 해시 비교는 게시된 체크섬과 파일이 일치하는지 확인하는 것이며 코드 서명은 아닙니다. 자세한 내용은 [빌드 및 릴리스 안내](docs/RELEASE.md)를 참고하세요.
