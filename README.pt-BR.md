@@ -1,286 +1,414 @@
-<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="Logotipo do CleanText Studio"></p>
+<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="CleanText Studio"></p>
 
 <h1 align="center">CleanText Studio</h1>
 
-<p align="center"><strong>Documentos claros, prontos para o próximo passo.</strong></p>
+<p align="center"><strong>Um espaço de trabalho local e de código aberto para textos, documentos, escrita com IA e engenharia de prompts.</strong></p>
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">Licença MIT</a> · Tauri 2 · React · Rust · Python sidecar · Windows · macOS · Linux</p>
+<p align="center">
+  <a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="Status da CI"></a>
+  <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><img src="https://img.shields.io/github/v/release/SiriZhao/CleanText-Studio" alt="Versão mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/SiriZhao/CleanText-Studio" alt="Licença MIT"></a>
+</p>
 
-<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Experimentar a versão Web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Baixar o aplicativo para desktop</a> · <a href="docs/USER_GUIDE.md">Guia do usuário</a></p>
+<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Abrir o espaço de trabalho na web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Baixar para desktop</a> · <a href="docs/USER_GUIDE.md">Guia do usuário</a></p>
 
 <!-- release:begin -->
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Versão mais recente](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
-![Área de limpeza de texto do CleanText Studio](assets/screenshots/current/v3-cleanup-light.png)
 
-CleanText Studio é um espaço de trabalho de código aberto para organizar textos copiados e documentos do dia a dia em arquivos Markdown, TXT e Word bem estruturados. Você pode limpar o texto, converter formatos, visualizar o resultado e conferir a estrutura do documento. O aplicativo para desktop atende a filas de arquivos e documentos Word mais completos; a versão Web processa um arquivo no navegador sem exigir instalação.
+![O espaço de trabalho Limpeza de texto na v3.0.0, com o texto original e a pré-visualização estruturada do documento](assets/screenshots/current/v3-cleanup-light.png)
 
-[**Experimentar a versão Web**](https://sirizhao.github.io/CleanText-Studio/) · [**Baixar o aplicativo para desktop**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Ler o guia do usuário](docs/USER_GUIDE.md)
+O CleanText Studio transforma textos colados e documentos de trabalho em Markdown, TXT e Word limpos e estruturados — e vai além do que um limpador comum faz. Cinco espaços de trabalho interligados rodam no seu dispositivo: **Limpeza de texto** com controle de regras e comparação lado a lado, **Conversão de arquivos** que preserva tabelas e fórmulas do Word, **Escrita com IA (AI Writing)** com revisão, polimento, reescrita e conferência por diff, **Estúdio de prompts (Prompt Studio)** para criar, testar e versionar prompts estruturados e **Configurações e sobre** para modelos, provedores, idiomas, temas, armazenamento e atualizações.
 
-Se o CleanText Studio ajuda nos estudos, no trabalho ou no desenvolvimento, [deixe uma estrela no GitHub](https://github.com/SiriZhao/CleanText-Studio) para que mais pessoas encontrem o projeto.
+Requisições à nuvem acontecem apenas quando você configura seu próprio provedor e confirma cada envio. Os fluxos principais não exigem conta, chave de API nem download de modelo.
+
+[**TESTE NO NAVEGADOR**](https://sirizhao.github.io/CleanText-Studio/) · [**BAIXE O APLICATIVO PARA DESKTOP**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Leia o guia do usuário](docs/USER_GUIDE.md)
+
+Se o CleanText Studio ajuda no seu trabalho, [dê uma estrela ao projeto](https://github.com/SiriZhao/CleanText-Studio) para que outras pessoas o encontrem.
 
 <!-- topic:toc -->
+
 ## Nesta página
 
-[Por que usar](#por-que-usar-o-cleantext-studio) · [Recursos](#recursos) · [Desktop ou Web](#desktop-ou-web) · [Primeiros passos](#comece-em-cinco-minutos) · [Para quem serve](#para-quem-é-útil) · [Formatos](#matriz-de-formatos) · [Exemplos](#exemplos-reproduzíveis) · [Arquitetura](#arquitetura-em-resumo) · [Privacidade](#privacidade-e-controle-dos-dados) · [Perguntas frequentes](#perguntas-frequentes) · [Contribuir](#participe-do-projeto)
+[Novidades](#novidades-da-v300) · [Espaços de trabalho](#espaços-de-trabalho) · [Tour pelo produto](#tour-pelo-produto) · [Desktop e web](#desktop-e-web) · [Download e instalação](#download-e-instalação) · [Primeiros passos](#primeiros-passos) · [Privacidade](#privacidade-e-prioridade-local) · [Arquitetura](#arquitetura) · [Qualidade](#qualidade-e-engenharia) · [FAQ](#perguntas-frequentes) · [Contribuir](#contribuir) · [Desenvolvedores](#para-desenvolvedores)
+
+<!-- topic:whats-new -->
+
+## Novidades da v3.0.0
+
+A v3.0.0 constrói o produto de escrita com IA e engenharia de prompts sobre a estrutura de espaço de trabalho introduzida na 2.5.5. Adições verificadas:
+
+- **Escrita com IA (AI Writing)** — revisar, polir, encurtar, expandir, reescrever em um estilo, traduzir e instruções personalizadas, com controles por ferramenta, proteções de conteúdo, processamento apenas da seleção e conferência em diff antes de qualquer alteração chegar ao seu texto.
+- **Estúdio de prompts (Prompt Studio)** — uma bancada estruturada de prompts: 90 modelos prontos em nove categorias, seções e variáveis, anexos com trechos selecionados, orçamento de tokens, revisão estática, asserções, comparação com um segundo modelo, revisões e importação/exportação de ativos.
+- **Gerenciamento de modelos locais** — recomendações conscientes do hardware, download dos GGUF Qwen3.5-2B e Qwen3.5-4B com SHA-256 fixo verificado, progresso e cancelamento, diretório de armazenamento escolhível e inferência pelo runtime llama.cpp incluído.
+- **Provedores em nuvem, BYOK** — OpenAI, DeepSeek, Anthropic, Gemini e qualquer endpoint compatível com OpenAI. As chaves ficam no cofre de credenciais do sistema operacional ou apenas na sessão atual, nunca em arquivos de configuração.
+- **Um interruptor para todo o acesso à rede** — desligar a opção de rede encerra downloads de modelos e todas as requisições à nuvem.
+- **Canais de atualização** — estável e beta, conferindo o GitHub Releases com o asset da plataforma e o checksum correspondentes.
+- **Uma interface mais leve** — a barra fina de largura compartilhada entre painéis redimensionáveis, rascunhos preservados ao trocar de espaço de trabalho e dados do Prompt Studio que sobrevivem à reinstalação (verificado nas evidências de aceite do Windows).
+- **Lançamento para três plataformas** — instalador Windows x64, DMG para macOS arm64 e DEB para Linux x86_64, além do arquivo web offline; cada pacote traz o manifesto de compilação e recebe aceite nativo de instalação, inicialização, atualização e desinstalação na CI.
 
 <!-- topic:why -->
-## Por que usar o CleanText Studio
 
-Um texto copiado de uma página, conversa ou ferramenta de IA pode vir com quebras de linha estranhas, marcas Markdown desnecessárias e listas inconsistentes. Em um documento do Word, título, célula de tabela e fórmula não são apenas uma sequência de caracteres. Uma simples busca e substituição não consegue distinguir com segurança a estrutura útil do ruído de formatação.
+## Por que assim
 
-O CleanText Studio permite limpar e converter o documento, conferir uma prévia estruturada e analisar os avisos antes de exportar. Markdown é um formato de texto com marcações simples para títulos, listas, links, código e tabelas; DOCX é o formato editável de documentos do Word. Converter entre eles facilita continuar a edição, compartilhar o arquivo ou organizar o contexto de um fluxo com IA.
+Texto copiado do navegador, de um chat ou de uma ferramenta de IA chega com quebras quebradas, marcas de Markdown indevidas e listas inconsistentes. No Word, um título, uma célula de tabela ou uma equação é mais do que uma sequência de caracteres, e um simples localizar-e-substituir não distingue estrutura útil de ruído de formatação. O CleanText Studio modela o documento: títulos, listas, tabelas, links, código e fórmulas suportadas permanecem visíveis na pré-visualização, sobrevivem à conversão quando o formato permite e saem como tabelas nativas do Word e equações OMML editáveis.
 
-Você pode testar a versão Web sem instalar o aplicativo para desktop. Nenhuma das versões exige uma conta do CleanText Studio. O projeto usa a licença MIT; a limpeza e a conversão básicas não precisam de serviço de IA, chave de API ou pagamento a um provedor de modelos.
+A mesma visão estruturada atravessa o trabalho com IA: as solicitações de escrita mostram o que será enviado e devolvem o resultado como diff revisável. Os prompts são montados a partir de seções, variáveis e contexto selecionado, com um orçamento de tokens sempre à vista. Nada sai do dispositivo a menos que você configure um provedor e confirme a requisição.
 
 <!-- topic:features -->
-## Recursos
 
-- **Limpeza de texto:** configure o tratamento de marcações Markdown, parágrafos, quebras de linha, URLs e rótulos de ação fragmentados. Confira a origem e o resultado antes de copiar ou exportar.
-- **Estrutura do documento:** títulos, parágrafos, listas, links, blocos de código, tabelas e fórmulas compatíveis são tratados como conteúdo estruturado, em vez de terem os símbolos removidos indiscriminadamente.
-- **Conversão entre Markdown, TXT e Word:** importe e exporte Markdown, texto UTF-8 e DOCX. Os diagnósticos indicam o que pode precisar de revisão.
-- **Tabelas e fórmulas:** a versão para desktop processa tabelas nativas do Word, células mescladas compatíveis e fórmulas reconhecidas no estilo LaTeX ou OMML do Word. Fórmulas compatíveis podem ser exportadas como equações editáveis do Word; isso não significa suporte completo a LaTeX.
-- **Agent-ready Markdown:** uma predefinição determinística organiza etapas e listas reconhecíveis e preserva blocos de código, caminhos e instruções. Ela não chama, controla nem oferece integração oficial com Codex, Claude Code ou outros agentes.
-- **Aprimoramento opcional com IA:** no desktop, configure seu provedor e sua chave, revise o texto selecionado e os detalhes da solicitação e confirme antes do envio. Confira a sugestão antes de aceitá-la.
-- **Interface localizada:** os dois clientes oferecem doze idiomas, incluindo árabe RTL, e temas claro, escuro ou conforme o sistema.
+## Espaços de trabalho
 
+### Limpeza de texto
 
+Escolha como marcas de Markdown, emojis, rótulos de ação fragmentados, URLs soltas, quebras de parágrafo e matemática serão tratados. Compare original e resultado em texto ou na pré-visualização estruturada e copie ou exporte TXT, Markdown ou DOCX. `Ctrl + Enter` executa o processamento. A limpeza é determinística e não depende de serviço de IA.
 
-- **AI Writing e Prompt Studio:** a v3.0.0 adiciona ferramentas desktop para revisar, aprimorar, reescrever e conferir alterações sugeridas. A edição de prompts funciona no desktop e na Web. A configuração de modelos e a inferência exigem o aplicativo desktop; provedores em nuvem exigem credenciais próprias.
+### Conversão de arquivos
+
+Markdown, TXT e DOCX convertem em todas as direções nos dois clientes. O desktop acrescenta fila de arquivos, `.doc` binário clássico por meio de uma ponte com o LibreOffice local, tabelas nativas do Word com células mescladas suportadas e equações reconhecidas (estilo LaTeX ou OMML) exportadas como equações editáveis do Word. O diagnóstico sinaliza conteúdo que pode exigir revisão; a conversão nunca promete layout pixel-idêntico. Detalhes no [guia de conversão](docs/DOCUMENT_CONVERSION.md).
+
+### Escrita com IA (AI Writing)
+
+- **Ferramentas:** revisar, polir, encurtar, expandir, reescrever em um estilo, traduzir, corrigir idioma e instrução personalizada. Controles avançados definem intensidade, público, objetivo, tamanho e estrutura da saída por ferramenta.
+- **Proteções:** títulos, listas, Markdown, tabelas e nomes podem ser fixados para que uma reescrita não os achate.
+- **Seleção primeiro:** ative *Processar texto selecionado* para enviar apenas o que você destacou; a prévia da requisição mostra provedor, modelo e tamanho antes de confirmar.
+- **Revisar, não sobrescrever:** os resultados chegam em um painel separado com visualizações Comparar e Diff; aceite ou rejeite alterações, aplique ao original ou exporte.
+- **Estado que persiste:** rascunhos sobrevivem à troca de espaços de trabalho; o modo Foco e a barra leve compartilhada mantêm longas sessões legíveis.
+- **Web e desktop:** edição, organização e exportação funcionam no navegador; configuração de modelos e inferência são recursos do desktop.
+
+### Estúdio de prompts (Prompt Studio)
+
+- **Biblioteca de ativos:** prompts, modelos, projetos, perfis, políticas, testes e fluxos de trabalho, com busca, favoritos, ordenação, importação e exportação de pacotes de ativos.
+- **Construção estruturada:** comece por um objetivo e deixe o construtor rápido montar as seções Objetivo, Fluxo, Requisitos e Critérios de aceite; 13 tipos de variável preenchem os espaços na montagem.
+- **90 modelos em nove categorias:** código (implementar recurso, corrigir bug, revisar arquitetura, refatorar, testes, revisão de código), pesquisa (revisão de literatura, artigo com tese, resposta a revisores, revisão de método), delegação multiagente, tarefas de desenvolvimento no estilo Codex e Claude Code, geração de imagens, otimização de tokens, assistentes gerais e modelos personalizados. Os modelos preparam instruções para agentes de código externos; o aplicativo não chama, não controla e não possui integração oficial com Codex, Claude Code ou qualquer agente.
+- **Anexos e contexto:** anexe textos ou arquivos com intervalos de linhas selecionados e contexto do projeto para controlar exatamente o que vai ao modelo.
+- **Orçamento de tokens:** padrão de 8192, estimativa durante a montagem, repartição por seção e avisos escalonados acima do orçamento.
+- **Portões de qualidade:** a revisão estática lista problemas e corrige com um clique; asserções (`contains:`, `json`, `maxLength:`), entradas de teste, temperatura e comparação com um segundo modelo validam a montagem.
+- **Versões e reaproveitamento:** histórico de revisões com diff por campo e restauração; perfis, políticas e nós de fluxo guardam as convenções do time.
+- **Montagem determinística em qualquer cliente:** montagem, exportação e asserções rodam na web e no desktop; comparação com segundo modelo e inferência ao vivo exigem o desktop.
+
+### Configurações e gerenciamento de modelos
+
+- **Aparência:** tema sistema/claro/escuro e doze idiomas de interface (árabe com layout RTL).
+- **IA e modelos (desktop):** catálogo e download de modelos locais, progresso e cancelamento, diretório de armazenamento e modelo padrão; inferência pelo llama.cpp incluído.
+- **Provedores (desktop):** configuração BYOK de OpenAI, DeepSeek, Anthropic, Gemini ou endpoints compatíveis com OpenAI, com chaves no cofre do sistema.
+- **Privacidade:** interruptor-mestre de rede e notas sobre os limites de dados.
+- **Armazenamento:** exportação e importação do backup do espaço de trabalho e limpeza de cache.
+- **Sobre e atualizações:** versão, notas da versão, canal de atualização (estável/beta) e verificação manual.
+
+<!-- topic:showcase -->
+
+## Tour pelo produto
+
+Capturas do espaço de trabalho v3.0.0 já lançado (compilação web; o aplicativo desktop usa a mesma interface).
+
+| Escrita com IA | Estúdio de prompts |
+| --- | --- |
+| ![Espaço de trabalho da AI Writing com ferramentas de revisar, polir, encurtar, expandir e reescrever](assets/screenshots/current/v3-ai-writing.png) | ![Biblioteca de ativos do Prompt Studio com seções estruturadas, orçamento de tokens e temperatura](assets/screenshots/current/v3-prompt-studio.png) |
+
+| Gerenciamento de modelos | Limpeza de texto, tema escuro |
+| --- | --- |
+| ![Gerenciamento de modelos com download de modelos locais e configuração de provedores](assets/screenshots/current/v3-model-settings.png) | ![Espaço de Limpeza de texto no tema escuro](assets/screenshots/current/v3-cleanup-dark.png) |
+
+<details>
+<summary>Mais telas: conversão, configurações, celular, direita-para-esquerda</summary>
+
+![Espaço de conversão de arquivos com o original e a pré-visualização do documento](assets/screenshots/current/v3-conversion.png)
+
+![Espaço de configurações com opções de aparência e idioma](assets/screenshots/current/v3-settings.png)
+
+![Espaço de trabalho web em uma janela de celular](assets/screenshots/current/v3-mobile.png)
+
+![Interface em árabe da direita para a esquerda em uma janela de celular](assets/screenshots/current/v3-arabic-rtl.png)
+
+</details>
 
 <!-- topic:desktop -->
 <!-- topic:web -->
-## Desktop ou Web
+
+## Desktop e web
 
 | Recurso | Desktop | Web |
 | --- | --- | --- |
-| Entrada e saída Markdown, TXT e DOCX | Sim | Sim |
-| `.doc` binário antigo | Sim, com LibreOffice local | Não |
+| Limpeza de texto com regras e pré-visualização | Sim | Sim |
+| Entrada e saída de Markdown, TXT e DOCX | Sim | Sim |
+| `.doc` binário clássico | Sim, com LibreOffice local | Não |
 | Vários arquivos | Fila de arquivos | Um arquivo por vez |
-| Limite por arquivo | Depende dos recursos disponíveis no sistema | 20 MiB |
-| Tabelas Word e células mescladas | Tabelas nativas e mesclagens compatíveis | A estrutura importada pode ser normalizada |
-| Equações do Word | OMML compatível pode continuar editável | Fórmulas são representadas como texto |
-| Aprimoramento opcional com IA | Sim, com provedor configurado por você | Não disponível |
+| Limite de tamanho por arquivo | Depende dos recursos do sistema | 20 MiB |
+| Tabelas do Word e células mescladas | Tabelas nativas e mesclagens suportadas | Estruturas importadas podem ser normalizadas |
+| Equações do Word | OMML suportado continua editável na exportação | O conteúdo das fórmulas é representado como texto |
+| Escrita com IA: edição, rascunhos, diff, exportação | Sim | Sim |
+| Escrita com IA: execução de modelos | Sim, com seu modelo ou provedor | Não |
+| Prompt Studio: autoria e montagem determinística | Sim | Sim |
+| Teste de prompts com segundo modelo, inferência ao vivo | Sim | Não |
+| Download e gerenciamento de modelos locais | Sim | Não |
+| Configuração de provedor em nuvem (BYOK) | Sim | Não |
+| Dados do espaço de trabalho | Armazenamento local do aplicativo, sobrevivem à reinstalação (verificado) | Armazenamento do navegador neste dispositivo |
+| Área de transferência e diálogos nativos de arquivo | Sim | Permissões do navegador se aplicam |
+| Verificação de atualizações e canais | Sim | Implantado pelo mantenedor |
 | Idiomas e temas | 12; claro, escuro, sistema | 12; claro, escuro, sistema |
 
-O cliente Web é um aplicativo estático. Um Web Worker processa localmente no navegador o arquivo selecionado; o fluxo de limpeza e conversão não envia o conteúdo do arquivo. Abrir o site hospedado ainda gera as solicitações normais ao serviço de hospedagem, e o uso offline não é garantido. Para uma tarefa rápida com um arquivo, use a versão Web. Para fila de arquivos, `.doc` antigo, mais recursos de estrutura Word ou IA opcional, prefira o aplicativo para desktop.
-
-![Área de conversão de documentos do CleanText Studio](assets/screenshots/current/desktop-conversion.png)
-
-<!-- topic:getting-started -->
-## Comece em cinco minutos
-
-### Experimente a versão Web
-
-1. Abra o [espaço de trabalho Web do CleanText Studio](https://sirizhao.github.io/CleanText-Studio/). Não é preciso criar conta nem informar chave de API.
-2. Na barra lateral, selecione **Text Cleaning** ou **Document Conversion**.
-3. Cole o texto na área de origem ou escolha **Open file** para abrir um Markdown, TXT ou DOCX de até 20 MiB.
-4. Para converter, selecione o formato de saída e, se fizer sentido, uma predefinição como **Agent-ready Markdown**.
-5. Clique em **Clean text** ou **Convert**, confira a prévia e os diagnósticos e depois escolha **Copy** ou **Download**.
-
-Os nomes em negrito são os rótulos atuais da interface em inglês; o app oferece doze idiomas. A Web não aceita `.doc` binário, processamento em lote ou aprimoramento com IA. Alguns objetos específicos do Word podem ser simplificados, e as fórmulas são exportadas como texto, não como equações nativas do Word. Consulte o [guia de conversão](docs/DOCUMENT_CONVERSION.md).
-
-### Tutorial 1: limpar texto copiado de uma ferramenta de IA
-
-Abra **Text Cleaning**, cole o rascunho, escolha as opções adequadas à origem e execute a limpeza. Compare a origem e o resultado na visualização de texto ou documento. Confira títulos, listas, links e fórmulas; então copie ou exporte em Markdown, TXT ou DOCX. Mantenha o original até revisar o arquivo exportado.
-
-### Tutorial 2: converter Markdown em um documento Word editável
-
-Em **Document Conversion**, abra um arquivo `.md`, defina DOCX como destino e escolha a predefinição de estrutura adequada ao conteúdo. Depois da conversão, revise a prévia, os diagnósticos, as tabelas e as fórmulas. Baixe o DOCX e abra-o no Word ou em outro editor compatível. A paginação e o layout podem mudar.
-
-### Tutorial 3: preparar Markdown para um fluxo com agente
-
-No **Document Conversion** do desktop, abra um TXT ou DOCX, escolha Markdown como saída e selecione **Agent-ready Markdown**. Antes de exportar, confira títulos, etapas, listas, blocos de código, caminhos e diagnósticos. Inclua o Markdown no contexto ou nas instruções do agente que você utiliza. O CleanText Studio organiza o documento; o agente é executado separadamente.
+O cliente web é um aplicativo estático: seu worker processa o arquivo selecionado dentro do navegador, e o fluxo de limpeza e conversão não envia conteúdo para fora. Carregar a página hospedada ainda contata o host dela, e o funcionamento offline não é garantido. Prefira a web para uma tarefa rápida com um arquivo; prefira o desktop para filas, `.doc` clássico, maior fidelidade em Word, modelos e inferência.
 
 <!-- topic:download -->
+
 ## Download e instalação
 
-Os pacotes mais recentes estão em [GitHub Releases](https://github.com/SiriZhao/CleanText-Studio/releases/latest):
+A [versão v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) traz apenas instaladores padrão:
 
-- **Windows x64:** instalador Inno Setup `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` para instalação padrão.
-- **macOS Apple Silicon (arm64):** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`.
-- **Linux x86_64 (Ubuntu 24.04):** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`.
-- **Web:** cópia offline do espaço de trabalho `CleanText-Studio-v3.0.0-Web.zip`; a operação totalmente offline não é garantida.
+| Plataforma | Asset | Instalação |
+| --- | --- | --- |
+| Windows x64 | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` | Execute o Setup; escolha por usuário ou para todos; desinstale pelas configurações do Windows |
+| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` | Abra o DMG e arraste o aplicativo para Aplicativos; para remover, apague-o |
+| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.0.0-Linux-x86_64.deb`; remova pelo gerenciador de pacotes |
+| Arquivo web offline | `CleanText-Studio-v3.0.0-Web.zip` | Extraia e sirva os arquivos estáticos localmente |
 
-A partir da v3.0.0, a distribuição para desktop traz apenas instaladores padrão; o ZIP portátil, o ZIP do macOS e o tar.gz do Linux deixam de ser incluídos. Esses formatos anteriores continuam no histórico de releases. Cada pacote traz um `BUILD_MANIFEST.json` com o commit e a tag exatos do código-fonte.
+A partir da v3.0.0, o lançamento para desktop não inclui mais os pacotes ZIP portátil, ZIP para macOS ou tar.gz para Linux; versões antigas permanecem no [histórico de lançamentos](https://github.com/SiriZhao/CleanText-Studio/releases). Cada pacote traz um `BUILD_MANIFEST.json` com o commit e a tag exatos do código-fonte.
 
-Os pacotes de Windows não são assinados. O pacote de macOS também não é assinado nem notarizado, então o sistema pode exibir um alerta. Confirme que o download veio da publicação oficial e verifique o hash; não desative as proteções do sistema. Remova o instalador do Windows pelas configurações do sistema. Para a versão portátil, apague a pasta extraída. No macOS, siga o procedimento de segurança habitual após extrair. No Linux, consulte as notas da versão se faltar alguma biblioteca do sistema.
+Os pacotes do Windows não são assinados. O pacote do macOS tem assinatura ad hoc e não passou pela notarização, então o sistema pode exibir um alerta de segurança. Confirme que o download veio da página oficial e verifique o checksum; não desative as proteções do sistema. Na primeira execução, libere o acesso à rede apenas se você pretende baixar um modelo ou usar um provedor em nuvem.
 
-Baixe `SHA256SUMS.txt` na mesma publicação e compare o hash do pacote. Exemplo no Windows PowerShell:
+Confira a integridade com o `SHA256SUMS.txt` da mesma versão. No Windows PowerShell:
 
 ```powershell
 Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
-A comparação do hash confirma que o arquivo corresponde ao valor publicado; não equivale a uma assinatura de código. Consulte o [guia de build e publicação](docs/RELEASE.md).
+O hash confirma que o arquivo bate com o checksum publicado; isso não é assinatura de código. Veja o [guia de lançamento e compilação](docs/RELEASE.md).
 
-<!-- topic:privacy -->
-## Privacidade e controle dos dados
+<!-- topic:getting-started -->
 
-A limpeza básica, a prévia e a conversão de documentos são executadas localmente. O Web Worker processa no navegador o arquivo escolhido; o fluxo de limpeza e conversão não envia seu conteúdo. Acessar o site hospedado envolve as solicitações Web normais, e o funcionamento offline não é garantido.
+## Primeiros passos
 
-O aprimoramento com IA é opcional e exclusivo do desktop. Depois de configurar um provedor, selecionar o texto, revisar a solicitação e confirmar o envio, o trecho escolhido é encaminhado ao serviço configurado. O tratamento e a retenção seguem as políticas desse provedor. Quando há suporte, a chave de API fica no gerenciador de credenciais do sistema; também pode permanecer apenas na sessão atual. Ela não é gravada no JSON normal de configurações. A verificação de informações sensíveis é uma tentativa, não uma garantia. Confira o texto e o provedor antes de enviar.
+### Experimente no navegador
 
-Leia [privacidade](docs/PRIVACY.md), [dados e IA](docs/AI_PRIVACY.md), [configuração da API](docs/API_CONFIGURATION.md) e a [política de segurança](SECURITY.md).
+1. Abra o [espaço de trabalho web do CleanText Studio](https://sirizhao.github.io/CleanText-Studio/). Sem conta e sem chave de API.
+2. Na barra lateral, escolha **Limpeza de texto** ou **Conversão de arquivos**.
+3. Cole um texto ou abra um arquivo Markdown, TXT ou DOCX de até 20 MiB.
+4. Clique em **Limpar** ou **Converter documento**, examine a pré-visualização e os diagnósticos e copie ou baixe.
+
+Os nomes em negrito são os rótulos reais da interface; o aplicativo oferece doze idiomas.
+
+### Limpe um texto copiado de uma ferramenta de IA
+
+Abra a **Limpeza de texto**, cole o rascunho, escolha as regras adequadas à origem e execute a limpeza. Confira títulos, listas, URLs e fórmulas na pré-visualização e então copie ou exporte. Guarde o original até revisar a exportação.
+
+### Transforme Markdown em um arquivo Word editável
+
+Na **Conversão de arquivos**, adicione um `.md`, defina o destino como DOCX, escolha um preset de estrutura e converta. Revise o resumo e os avisos, exporte e abra o resultado no Word; se algo foi simplificado, o diagnóstico reporta tabelas e equações.
+
+### Revise com a Escrita com IA
+
+Selecione o texto na **Escrita com IA**, ative *Processar texto selecionado*, escolha **Revisar** e execute **Gerar**. No desktop com um modelo configurado, a prévia da requisição mostra o que será enviado; confirme, revise o resultado no diff e aplique apenas o que aceitar.
+
+### Monte um prompt no Estúdio de prompts
+
+Escolha um modelo (por exemplo, *Corrigir um bug* em código), preencha o objetivo e as variáveis, anexe o trecho relevante do código, confira a estimativa de tokens contra o orçamento, rode a revisão estática e exporte o prompt montado. Salve versões conforme o prompt evolui.
+
+### Prepare contexto para fluxos com agentes
+
+Use o preset **Markdown para agentes de IA** na conversão de arquivos para reorganizar passos numerados preservando cercas de código, caminhos e instruções, e cole o resultado no seu agente de código. O preset é determinístico; ele não chama nem controla nenhum agente.
+
+### Configure um modelo (desktop)
+
+Abra **Configurações e sobre → IA e modelos** para baixar um Qwen3.5 local (com recomendação consciente do seu hardware) ou **Provedores** para adicionar sua própria chave OpenAI, DeepSeek, Anthropic, Gemini ou compatível com OpenAI. O interruptor de rede vale para os dois caminhos.
 
 <!-- topic:scenarios -->
-## Para quem é útil
 
-| Perfil | Tarefa comum | Como começar |
+## Para quem é
+
+| Se você é… | Tarefa típica | Próximo passo útil |
 | --- | --- | --- |
-| Usuário iniciante | Corrigir quebras ao copiar de uma página ou conversa | Colar, revisar a prévia e copiar ou baixar |
-| Estudante | Organizar anotações e material de estudo | Manter títulos e listas e exportar um DOCX editável |
-| Pesquisador | Levar fórmulas e tabelas compatíveis para o Word | Converter no desktop e revisar os diagnósticos |
-| Profissional de escritório | Organizar atas, relatórios e documentos | Abrir TXT, Markdown ou DOCX, conferir e exportar |
-| Redator | Reaproveitar um rascunho em outro formato | Comparar a prévia antes de compartilhar |
-| Usuário de IA | Preparar instruções e contexto de projeto | Exportar Agent-ready Markdown e revisar códigos e caminhos |
-| Desenvolvedor | Organizar especificações e notas do repositório | Manter títulos, links, listas e blocos de código legíveis |
+| iniciante em ferramentas de documentos | remover quebras estranhas de texto copiado | colar, inspecionar a pré-visualização e copiar o resultado conferido |
+| estudante | organizar anotações e material de estudo | preservar títulos e listas e exportar um DOCX editável |
+| pesquisador | levar fórmulas e tabelas suportadas para o Word | converter no desktop e revisar o diagnóstico de fórmulas/tabelas |
+| profissional de escritório | limpar atas e relatórios | abrir TXT, Markdown ou DOCX e exportar após conferir a estrutura |
+| escritor ou editor | migrar rascunhos entre formatos comuns | comparar a pré-visualização antes de compartilhar a exportação |
+| editor com IA | revisar ou reescrever um parágrafo com segurança | olhar o diff e aceitar alterações seletivamente |
+| engenheiro de prompts | criar e testar um prompt reaproveitável | rodar revisão estática e asserções antes de enviar |
+| usuário de agentes de código | preparar instruções e contexto do projeto | exportar o Markdown para agentes e conferir código e caminhos |
+| desenvolvedor | organizar especificações e notas do repositório | manter títulos, links, listas e blocos de código legíveis |
+| usuário de modelos locais | revisar sem enviar o texto para fora | baixar o Qwen3.5 no desktop e manter a rede desligada |
 
 <!-- topic:conversion -->
+
 ## Matriz de formatos
 
-As fontes listadas podem ser convertidas para os formatos de destino indicados. O `.doc` binário é um formato antigo do Word, não outro nome para DOCX.
+Cada origem suportada converte para os destinos listados no cliente indicado. O `.doc` binário é um formato Word mais antigo; não é outro nome para DOCX.
 
-| Origem | Destinos no desktop | Destinos na Web | Observações |
+| Origem | Destinos no desktop | Destinos na web | Observações |
 | --- | --- | --- | --- |
-| Markdown | Markdown, TXT, DOCX | Markdown, TXT, DOCX | Estrutura analisada para prévia e exportação |
-| TXT | Markdown, TXT, DOCX | Markdown, TXT, DOCX | O reconhecimento depende do conteúdo e da predefinição |
-| DOCX | Markdown, TXT, DOCX | Markdown, TXT, DOCX | A Web pode simplificar objetos específicos do Word |
-| `.doc` binário | Markdown, TXT, DOCX com LibreOffice local | Não compatível | É preciso instalar o LibreOffice separadamente |
+| Markdown | Markdown, TXT, DOCX | Markdown, TXT, DOCX | Analisado para pré-visualização estruturada e exportação |
+| TXT | Markdown, TXT, DOCX | Markdown, TXT, DOCX | O reconhecimento de estrutura depende do conteúdo e do preset |
+| DOCX | Markdown, TXT, DOCX | Markdown, TXT, DOCX | A importação pelo navegador pode simplificar objetos do Word |
+| `.doc` binário | Markdown, TXT, DOCX com LibreOffice local | Não suportado | Exige instalação local separada do LibreOffice |
 
-A conversão desktop usa uma árvore documental para o conteúdo compatível e pode preservar tabelas nativas, mesclagens suportadas e fórmulas reconhecidas. Cabeçalhos, rodapés, caixas de texto, comentários, campos, notas de rodapé, imagens, tabelas complexas ou fórmulas não compatíveis podem não ser mantidos por completo. Markdown também não representa todo layout do Word. Confira os diagnósticos e abra documentos importantes no aplicativo de destino. Nenhuma conversão garante ausência de perdas ou aparência idêntica. Veja os limites no [guia de conversão](docs/DOCUMENT_CONVERSION.md).
+A conversão no desktop usa uma árvore de documento estruturada. Ela pode preservar tabelas nativas, mesclagens suportadas e equações reconhecidas; cabeçalhos, rodapés, caixas de texto, comentários, campos, notas de rodapé, imagens, layouts de tabela complexos ou fórmulas não suportadas podem não sobreviver ao ciclo completo. Nenhum par de formatos garante conversão pixel-idêntica.
 
 <!-- topic:examples -->
-## Exemplos reproduzíveis
 
-A predefinição Agent-ready Markdown organiza de forma determinística etapas numeradas que consegue reconhecer; ela não pede a um modelo para reescrever o conteúdo.
+## Exemplos na prática
 
-**Texto de entrada**
+O preset determinístico para agentes reorganiza passos numerados reconhecíveis sem reescrever o sentido:
 
 ```text
 1. Objetivo do projeto
-Descrever o público e o escopo.
+Descreva o público e o escopo.
 2. Restrições
-Manter os arquivos de origem inalterados.
+Mantenha os arquivos-fonte inalterados.
 ```
-
-**Saída real do conversor desktop**
 
 ```markdown
 # Objetivo do projeto
-Descrever o público e o escopo.
+Descreva o público e o escopo.
 ## Restrições
-Manter os arquivos de origem inalterados.
+Mantenha os arquivos-fonte inalterados.
 ```
 
-Uma lista comum de ações mantém o conteúdo:
+Uma lista simples de ações continua lista. Para uma fórmula suportada como `$x^2 + y^2 = z^2$`, o caminho DOCX do desktop pode exportar uma equação editável do Word; na web as fórmulas saem como texto.
 
-```text
-- Conferir a origem
-- Verificar avisos
-- Exportar o resultado
-```
-Em Markdown, ela continua sendo uma lista; não vira título nem é reescrita por um modelo.
+No Estúdio de prompts, o modelo *Corrigir um bug* monta Objetivo, Fluxo, Requisitos e Critérios de aceite a partir das suas variáveis, anexa o trecho de código selecionado, informa a estimativa de tokens contra o orçamento e roda asserções como `contains:passos de reprodução` antes do envio.
 
-No fluxo DOCX do desktop, uma fórmula compatível como `$x^2 + y^2 = z^2$` pode ser exportada como equação editável do Word. Confira o diagnóstico e o arquivo resultante: o exemplo não indica suporte completo a LaTeX, e a Web representa fórmulas como texto.
+<!-- topic:privacy -->
+
+## Privacidade e prioridade local
+
+- **Roda no seu dispositivo por padrão:** limpeza, pré-visualização estruturada, conversão, montagem determinística de prompts, revisão estática e exportações dispensam conta, chave e rede.
+- **O navegador guarda o arquivo no navegador:** o worker web processa localmente o arquivo escolhido; o fluxo não envia conteúdo. Carregar a página hospedada ainda contata o host dela.
+- **A rede é opcional e explícita:** o interruptor de rede do desktop segura os downloads de modelos e todas as requisições à nuvem. A requisição a um provedor mostra o texto selecionado, o provedor, o modelo e o tamanho, e só envia após sua confirmação.
+- **As chaves ficam no sistema:** chaves de API vão para o cofre de credenciais do sistema operacional onde há suporte, ou vivem apenas na sessão atual. Nunca são gravadas no JSON de configurações.
+- **O que os provedores em nuvem retêm** segue os termos e as políticas de privacidade deles; a varredura de conteúdo sensível é assistida, então revise o texto antes de enviar.
+- **Modelos locais** fazem inferência na sua máquina; os pesos são baixados separadamente, verificados por SHA-256 fixo e permanecem sob os termos Apache-2.0 respectivos.
+- **Os dados ficam locais:** os dados do espaço de trabalho no desktop persistem no armazenamento do aplicativo (verificado através de reinstalação) e, na web, no armazenamento deste navegador. Sem telemetria, sem conta CleanText Studio.
+
+Leia também [privacidade](docs/PRIVACY.md), [tratamento de dados pela IA](docs/AI_PRIVACY.md) e [configuração de API](docs/API_CONFIGURATION.md).
 
 <!-- topic:architecture -->
 
-## Arquitetura em resumo
+## Arquitetura
 
-A interface desktop usa Tauri 2, React e TypeScript. Um host Rust se conecta a um sidecar Python com protocolo JSON Lines versionado para processamento de documentos e recursos baseados em modelos. O cliente Web é um aplicativo estático React/Vite. Workers TypeScript executam a limpeza e as conversões compatíveis no navegador. A edição de prompts também funciona na Web, enquanto a configuração de modelos e a inferência ficam no desktop.
+Uma única interface React roda nos dois invólucros. O aplicativo desktop a embute no Tauri 2 e alcança o motor Python por um host em Rust e um sidecar em JSON Lines. O cliente web executa a limpeza e a conversão suportada em workers TypeScript.
 
-```text
-web/src/                 React UI, TypeScript workers, localization
-web/src-tauri/           Rust/Tauri desktop host
-web/src-tauri/python/    JSON Lines bridge to the Python sidecar
-src/cleantext_studio/    Python document and intelligence modules
+```mermaid
+flowchart LR
+    UI[Interface React do espaço de trabalho<br/>TypeScript + Vite] --> SHELL{Invólucro de execução}
+    SHELL -->|desktop| TAURI[Host Rust do Tauri 2]
+    TAURI -->|JSON Lines| SIDECAR[Sidecar Python 3.12<br/>cleaners · document · math · intelligence · llm]
+    SHELL -->|web| WORKERS[Web Workers<br/>limpeza e conversão no navegador]
+    SIDECAR --> MODELS[Modelos locais via llama.cpp<br/>GGUF com SHA-256 fixo]
+    SIDECAR --> CLOUD[Provedores BYOK<br/>OpenAI · DeepSeek · Anthropic · Gemini · compatíveis]
 ```
 
-<!-- topic:limitations -->
-## Limitações conhecidas
+```text
+web/src/                 interface React, workers TypeScript, localização
+web/src-tauri/           host desktop Rust/Tauri 2
+web/src-tauri/python/    ponte JSON Lines para o sidecar Python
+src/cleantext_studio/    motor Python: cleaners, document, math, intelligence, llm
+evaluation/              casos determinísticos do Prompt Studio
+```
 
-- A conversão que considera a estrutura não garante ausência de perdas nem fidelidade visual pixel a pixel.
-- A Web processa um arquivo por vez, até 20 MiB; não oferece suporte a `.doc` nem a aprimoramento com IA.
-- A importação DOCX na Web pode simplificar objetos específicos do Word. As fórmulas saem como texto, não como equações OMML editáveis.
-- Converter `.doc` binário no desktop exige o LibreOffice instalado localmente.
-- Somente fórmulas compatíveis podem ser transformadas em equações editáveis do Word. Expressões inválidas ou não compatíveis precisam de revisão.
-- Alguns elementos do documento podem ser simplificados ou omitidos; confira os diagnósticos e os resultados importantes no aplicativo de destino.
-- O aprimoramento opcional com IA exige configurar seu próprio provedor e pode gerar cobranças. O projeto não fornece uma chave API pública.
+O aplicativo desktop legado em PySide6 (`python -m cleantext_studio.main`) é a versão histórica 2.x, mantida para cobertura de regressão do núcleo. Ele não é o ponto de entrada do desktop v3.0.0.
+
+<!-- topic:quality -->
+
+## Qualidade e engenharia
+
+Os números abaixo têm lastro no pipeline de lançamento da v3.0.0:
+
+- A suíte Python passa com 91,5 % de cobertura nos módulos do motor sob o portão (exigido: 90 %); 55 casos Vitest; ponta a ponta com Playwright em Chromium, Firefox e WebKit, incluindo janelas de celular.
+- Avaliação determinística do Prompt Studio: 152 de 152 casos (`evaluation/intelligence_cases.json`). Ela mede o comportamento das regras, não a qualidade de saída de modelos reais.
+- Doze catálogos de tradução com 897 chaves; consistência do idioma da interface, auditoria de strings visíveis ao usuário, limpeza de comportamento congelado e segurança de dependências rodam na CI.
+- Portões de lançamento: aceite de instalação nativa nas três plataformas (instalar, iniciar, atualizar, desinstalar), manifesto da versão, SHA256SUMS, SBOM e rastreabilidade da compilação.
 
 <!-- topic:faq -->
+
 ## Perguntas frequentes
 
-**É gratuito? Preciso criar uma conta?**
+**Preciso obrigatoriamente de um modelo ou de uma chave de API?**
 
-O projeto usa a licença MIT. A versão Web e o app desktop não exigem conta do CleanText Studio.
+Não. Limpeza, conversão, pré-visualização e exportação são locais e determinísticos; apenas a inferência com IA exige um modelo local ou sua chave em nuvem.
 
-**Preciso usar IA ou informar uma chave API?**
+**A versão web envia meus documentos para algum servidor?**
 
-Não. A limpeza e a conversão funcionam sem IA. Sua chave só é necessária se você configurar o aprimoramento com IA no desktop.
+O conteúdo não é enviado: o processamento ocorre no worker do navegador. Carregar a página hospedada, porém, contata o GitHub Pages; para operação totalmente offline, use o desktop ou o arquivo web baixado.
 
-**Meus arquivos são enviados para algum servidor?**
+**A conversão web é igual à do desktop?**
 
-Os fluxos de limpeza e conversão processam o conteúdo localmente; a Web usa um Worker no navegador. Se você confirmar uma solicitação de IA, o texto selecionado será enviado ao provedor configurado.
+Ambos analisam a estrutura, com fidelidades diferentes. O desktop preserva a estrutura suportada e exporta as equações reconhecidas como equações editáveis do Word; a web pode simplificar objetos do Word e representa fórmulas como texto. O `.doc` binário exige desktop e LibreOffice local.
 
-**O programa aceita documentos do Word e fórmulas?**
+**Por que o documento Word exportado ficou diferente do esperado?**
 
-As duas versões aceitam DOCX, com níveis diferentes de preservação. O desktop mantém estruturas compatíveis e exporta fórmulas reconhecidas como equações editáveis do Word. A Web pode simplificar objetos e representa fórmulas como texto. O `.doc` binário exige o desktop e o LibreOffice local.
+O Word pode conter layout e objetos que o Markdown ou o conversor não representam. Revise o diagnóstico e as [notas de formato](docs/DOCUMENT_CONVERSION.md) e abra a exportação em um editor DOCX.
 
-**Por que a aparência do Word mudou?**
+**Por que o sistema avisa sobre o instalador?**
 
-O Word permite layouts e objetos que o Markdown ou o conversor do navegador não consegue representar. Confira os diagnósticos e as [notas de conversão](docs/DOCUMENT_CONVERSION.md) e abra o arquivo em um editor DOCX.
+Os pacotes do Windows não são assinados e o pacote do macOS tem assinatura ad hoc, sem notarização. Baixe da página oficial, verifique o checksum e siga as orientações do sistema sem desativar proteções.
 
-**Por que o sistema exibe um alerta ao baixar?**
+**Como troco idioma e tema e recebo atualizações?**
 
-Os pacotes atuais de Windows não são assinados; o pacote de macOS também não é assinado nem notarizado. Baixe pela página oficial de Releases, confira o hash e siga as orientações do sistema. Não desative as proteções.
-
-**Como altero o idioma ou o tema?**
-
-Abra **Settings** e escolha um idioma ou **Light**, **Dark** ou **System**. Os dois clientes oferecem doze idiomas e essas três opções de tema.
+Em **Configurações e sobre** ficam o tema (sistema/claro/escuro) e os doze idiomas; as verificações de atualização no desktop seguem o canal estável ou beta e apontam o asset da plataforma com seu checksum.
 
 <!-- topic:contribute -->
-## Participe do projeto
 
-Não é preciso programar para colaborar. Experimente um fluxo, compartilhe um caso real, relate um problema reproduzível ou aponte uma tradução pouco natural. Melhorias na documentação e na localização também são bem-vindas.
+## Contribuir
 
-1. Consulte as [Issues existentes](https://github.com/SiriZhao/CleanText-Studio/issues) e os Pull Requests; converse antes de iniciar mudanças maiores.
-2. Ao relatar um bug, informe versão, sistema operacional, etapas para reproduzir, comportamento esperado e resultado observado no [formulário de bug](https://github.com/SiriZhao/CleanText-Studio/issues/new?template=bug_report.yml).
-3. Quem desenvolve pode fazer um Fork, criar uma branch focada, adicionar ou atualizar testes e abrir um Pull Request.
-4. Leia as orientações de [contribuição](CONTRIBUTING.md), o [guia de desenvolvimento](docs/DEVELOPMENT.md) e o [guia de tradução](docs/TRANSLATION_GUIDE.md).
+Você não precisa escrever código para ajudar. Experimente um fluxo, conte um caso de uso real, relate um problema reproduzível ou aponte uma tradução que soa estranha — documentação e localização também são contribuições.
 
-Não publique documentos privados, chaves API, dados pessoais ou logs sem anonimização em Issues públicos. Relate vulnerabilidades em particular conforme a [SECURITY.md](SECURITY.md). Se o projeto for útil, uma [estrela no GitHub](https://github.com/SiriZhao/CleanText-Studio) ajuda outras pessoas a conhecê-lo.
+1. Consulte as [issues](https://github.com/SiriZhao/CleanText-Studio/issues) e pull requests existentes; discuta mudanças maiores antes de começá-las.
+2. Para erros, informe versão do aplicativo, sistema operacional, passos de reprodução e resultado esperado versus obtido no [modelo de bug report](https://github.com/SiriZhao/CleanText-Studio/issues/new?template=bug_report.yml).
+3. Melhorias de tradução seguem o [guia de tradução](docs/TRANSLATION_GUIDE.md) e o [glossário](docs/TRANSLATION_GLOSSARY.md); mantenha nomes de produto, formatos, comandos e URLs inalterados.
+4. Desenvolvedores podem fazer fork, criar branch, adicionar testes e abrir pull request; leia [CONTRIBUTING.md](CONTRIBUTING.md) e o [guia de desenvolvimento](docs/DEVELOPMENT.md).
+
+Não anexe documentos privados, chaves de API, informações pessoais ou logs sem redação a issues públicas. Reporte vulnerabilidades de segurança em particular por [SECURITY.md](SECURITY.md). Uma [estrela no GitHub](https://github.com/SiriZhao/CleanText-Studio) ajuda outras pessoas a descobrirem o projeto.
 
 <!-- topic:developer -->
+
 ## Para desenvolvedores
 
-O cliente desktop usa Python 3.12 e PySide6. O cliente Web estático usa TypeScript, Vite e Web Workers; a CI fixa Node.js 24.14.0. Comece pelos guias de [desenvolvimento](docs/DEVELOPMENT.md), [arquitetura](docs/ARCHITECTURE.md), [conversão de documentos](docs/DOCUMENT_CONVERSION.md) e [contribuição](CONTRIBUTING.md).
+O aplicativo desktop lançado é Tauri 2 (Rust) hospedando o espaço de trabalho React/TypeScript com um sidecar Python 3.12 em JSON Lines. A CI fixa Node.js 24.14.0 e Rust stable.
 
-No Windows, crie o ambiente e execute o app desktop:
+Desenvolvimento web, a partir de `web/`:
+
+```sh
+npm ci
+npm run dev        # servidor de desenvolvimento Vite, modo web
+npm run typecheck && npm test && npm run build
+npm run e2e        # Playwright, Chromium/Firefox/WebKit
+```
+
+Desenvolvimento desktop, primeiro na raiz do repositório e depois em `web/`:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-$env:PYTHONPATH = "src"
-python -m cleantext_studio.main
-```
-
-Para iniciar o servidor de desenvolvimento Web a partir da raiz do repositório:
-
-```sh
 cd web
-npm ci
-npm run dev
+python src-tauri/build_sidecar.py   # compilação nativa para o seu SO
+npm run tauri:dev                    # executa o aplicativo desktop
+npm run tauri:build                  # empacota os instaladores
 ```
 
-As verificações principais são `ruff check .`, `mypy src` e `python -m pytest`. Em `web/`, execute `npm test`, `npm run build` e `npm run e2e`. A CI também verifica localização, comportamento de limpeza congelado, regressões de conversão, segurança das dependências e pacotes das plataformas compatíveis. Consulte o workflow para conhecer a matriz e os limites; uma execução local não comprova testes em outros sistemas.
+As compilações desktop para Windows usam WebView2 e MSVC; o instalador exige Inno Setup. As verificações centrais são `ruff check .`, `mypy src` e `python -m pytest`; a CI soma os portões de localização, limpeza congelada, regressão de conversão, segurança de dependências e empacotamento por plataforma. O aplicativo legado em PySide6 (`python -m cleantext_studio.main`) continua disponível para regressão do núcleo, não como entrada do produto v3.0.0.
+
+<!-- topic:limitations -->
+
+## Limites conhecidos
+
+- A conversão estruturada não garante idas e voltas sem perda nem pixel-idênticas; revise o diagnóstico e abra exportações importantes no aplicativo de destino.
+- A web processa um arquivo por vez, com limite de 20 MiB, sem `.doc`, sem gerenciamento de modelos e sem inferência.
+- A importação de DOCX no navegador pode simplificar objetos do Word; a saída de fórmulas é texto, não OMML editável.
+- A conversão de `.doc` no desktop exige LibreOffice instalado localmente.
+- Apenas fórmulas suportadas viram equações editáveis do Word; expressões malformadas ou sem suporte pedem revisão.
+- A inferência local cobre os modelos GGUF Qwen3.5-2B/4B fornecidos, pelo runtime llama.cpp fixo; outros arquivos de modelo não são gerenciados.
+- As requisições à nuvem dependem da disponibilidade, dos termos e dos custos do seu provedor.
+- Os pacotes do Windows não são assinados; o pacote do macOS tem assinatura ad hoc e sem notarização.
+- A avaliação determinística do Prompt Studio mede o comportamento das regras, não a qualidade da saída de modelos reais.
 
 <!-- topic:license -->
+
 ## Informações do projeto
 
-O CleanText Studio é distribuído sob a [Licença MIT](LICENSE). O [histórico de alterações](CHANGELOG.md) registra a evolução; a [SECURITY.md](SECURITY.md) explica como relatar vulnerabilidades; as [licenças de terceiros](THIRD_PARTY_LICENSES.md) e os [avisos](THIRD_PARTY_NOTICES.md) atribuem as dependências; os pacotes publicados ficam em [GitHub Releases](https://github.com/SiriZhao/CleanText-Studio/releases). Mantenedor: SiriZhao. Relatos objetivos, melhorias de documentação e contribuições de localização são bem-vindos.
+O CleanText Studio é distribuído sob a [Licença MIT](LICENSE). Veja o histórico no [changelog](CHANGELOG.md), reporte vulnerabilidades pela [política de segurança](SECURITY.md), confira atribuições em [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) e [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e os builds publicados no [GitHub Releases](https://github.com/SiriZhao/CleanText-Studio/releases). Os pesos dos modelos são licenciados Apache-2.0 e baixados à parte. Mantenedor: SiriZhao. Relatos de erros objetivos, melhorias de documentação e contribuições de localização são bem-vindas.
