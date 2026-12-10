@@ -10,7 +10,7 @@ Instead of flattening everything into plain text, the application keeps headings
 
 ## Local-first by default
 
-Basic cleanup, preview, and export stay on the device. Optional AI refinement is a deliberate BYOK action: the user chooses the provider, model, endpoint, and key. This distinction makes the data flow understandable before text leaves the machine.
+Basic cleanup, preview, and export stay on the device. Optional AI Writing and Prompt Studio runs are deliberate BYOK actions: the user chooses the provider, model, endpoint, and key. This distinction makes the data flow understandable before text leaves the machine.
 
 ## Professional delivery
 

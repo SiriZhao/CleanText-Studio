@@ -12,7 +12,7 @@ $guiRun = Get-Date -Format "yyyyMMdd-HHmmss"
 .\.venv\Scripts\python scripts/run_gui_tests_isolated.py --output-dir ".tmp\gui-tests-$guiRun"
 ```
 
-## React Web 与 Tauri 候选端
+## React Web 与 Tauri 2 桌面端
 
 使用 Node.js 24、Rust stable、Windows WebView2 和 MSVC。浏览器项目位于 `web/`，桌面壳位于 `web/src-tauri/`，Python Sidecar 仍调用仓库内已有的清理和文档转换核心。
 
@@ -25,7 +25,7 @@ npm run build
 npm run e2e
 ```
 
-在仓库根目录的 Python 虚拟环境安装开发依赖后，从 `web/` 构建目标平台的 Sidecar，再运行桌面候选端。
+在仓库根目录的 Python 虚拟环境安装开发依赖后，从 `web/` 构建目标平台的 Sidecar，再运行桌面端。
 
 ```powershell
 python src-tauri/build_sidecar.py
@@ -33,4 +33,4 @@ npm run tauri:dev
 npm run tauri:build
 ```
 
-Sidecar 必须在目标操作系统的原生 runner 上构建。macOS 和 Linux 候选构建由 `.github/workflows/unified-desktop-preview.yml` 运行，不能用 Windows 构建结果代替跨平台验证。Windows v3.0.0 候选安装包使用 Inno Setup 的 x64 配置。源码候选版在原生构建和安装生命周期通过前保持待验证状态。
+Sidecar 必须在目标操作系统的原生 runner 上构建。macOS 和 Linux 发行构建由 `.github/workflows/unified-desktop-preview.yml` 运行，不能用 Windows 构建结果代替跨平台验证。Windows v3.0.0 安装包使用 Inno Setup 的 x64 配置。v3.0.0 的原生构建与安装生命周期验收已通过，证据随发行记录存档。
