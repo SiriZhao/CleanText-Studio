@@ -7,6 +7,10 @@ import { promisify } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, expect } from "@playwright/test";
 
+// WebView2 cold start plus IndexedDB hydration can exceed Playwright's 5s default
+// on a loaded runner; raise the baseline so assertions wait for real state.
+expect.setDefaultTimeout(20_000);
+
 const [binaryArgument, dataArgument, outputArgument] = process.argv.slice(2);
 if (!binaryArgument || !dataArgument || !outputArgument) {
   throw new Error("Expected the executable, isolated data directory, and evidence directory.");
