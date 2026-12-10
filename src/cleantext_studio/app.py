@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import html
+import weakref
 from collections.abc import Callable, Iterable, Sequence
 from contextlib import suppress
+from datetime import datetime
 from pathlib import Path
 from typing import cast
 
-from PySide6.QtCore import QEvent, QObject, QSettings, QSize, Qt, QThread, QTimer, Signal
+from PySide6.QtCore import QEvent, QObject, QPoint, QSettings, QSize, Qt, QThread, QTimer, Signal
 from PySide6.QtGui import (
     QAction,
     QCloseEvent,
@@ -19,6 +21,7 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QApplication,
+    QCheckBox,
     QComboBox,
     QFileDialog,
     QFrame,
@@ -39,6 +42,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from cleantext_studio import __version__
 from cleantext_studio.about_dialog import AboutDialog
 from cleantext_studio.ai_dialogs import AIDiffDialog, ProviderDialog, SendConfirmationDialog
 from cleantext_studio.cleaners import clean_text
@@ -77,6 +81,7 @@ from cleantext_studio.models import (
     TextBlock,
 )
 from cleantext_studio.platform import open_path, resource_path, shortcut_sequence
+from cleantext_studio.support import SupportPopover
 from cleantext_studio.system_theme import SystemThemeWatcher
 from cleantext_studio.theme import DARK, LIGHT, Theme, stylesheet
 from cleantext_studio.ui.workspace import (
@@ -90,6 +95,8 @@ from cleantext_studio.ui.workspace import (
     line_icon,
     row,
 )
+from cleantext_studio.update_dialog import UpdateDialog
+from cleantext_studio.update_service import UpdateResult, UpdateService, UpdateStatus
 
 
 def _iter_nodes(node: DocumentNode) -> Iterable[DocumentNode]:
@@ -164,9 +171,36 @@ class AIWorker(QThread):
             self.failed.emit(str(exc))
 
 
+class UpdateWorker(QThread):
+    completed = Signal(object)
+
+    def __init__(self, current_version: str, *, force: bool, include_prerelease: bool) -> None:
+        super().__init__()
+        self.current_version = current_version
+        self.force = force
+        self.include_prerelease = include_prerelease
+
+    def run(self) -> None:
+        settings = QSettings("CleanText Studio", "CleanText Studio")
+        result = UpdateService(settings, self.current_version).check(
+            force=self.force,
+            include_prerelease=self.include_prerelease,
+            cancelled=self.isInterruptionRequested,
+        )
+        self.completed.emit(result)
+
+
+_LIVE_MAIN_WINDOWS: weakref.WeakSet[MainWindow] = weakref.WeakSet()
+
+
+def live_main_windows() -> tuple[MainWindow, ...]:
+    return tuple(_LIVE_MAIN_WINDOWS)
+
+
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
+        _LIVE_MAIN_WINDOWS.add(self)
         self.session = DocumentSession()
         self.provider_store = ProviderConfigStore()
         self.credential_store = CredentialStore()
@@ -174,6 +208,11 @@ class MainWindow(QMainWindow):
         self.ai_worker: AIWorker | None = None
         self.settings_store = QSettings("CleanText Studio", "CleanText Studio")
         self.i18n = I18nService(self.settings_store)
+        self.update_service = UpdateService(self.settings_store, __version__)
+        self.update_worker: UpdateWorker | None = None
+        self.update_dialog: UpdateDialog | None = None
+        self.support_popover: SupportPopover | None = None
+        self.update_result: UpdateResult | None = None
         self.i18n.language_changed.connect(self._language_changed)
         try:
             self.theme_preference = Theme(
@@ -196,10 +235,18 @@ class MainWindow(QMainWindow):
         QApplication.instance().setFont(FontManager(locale=self.i18n.active).application_font())  # type: ignore[union-attr]
         self.apply_theme(self.theme_preference)
         saved = self.settings_store.value("workspace_document_sizes_v2")
-        self.splitter.setSizes(
-            [int(x) for x in saved] if isinstance(saved, list) else [470, 470, 240]
-        )
+        rules_visible = str(self.settings_store.value("workspace_rules_visible", "false")).lower() in {
+            "1", "true", "yes",
+        }
+        self._set_rules_visible(rules_visible)
+        if rules_visible and isinstance(saved, list) and len(saved) == 3:
+            self.splitter.setSizes([int(value) for value in saved])
+        elif rules_visible:
+            self.splitter.setSizes([470, 470, 240])
+        else:
+            self.splitter.setSizes([1, 1, 0])
         self.statusBar().showMessage(self.tr("status.ready"))
+        QTimer.singleShot(1200, self._maybe_auto_check_updates)
 
     def tr(self, key: str, /, **values: object) -> str:  # type: ignore[override]
         return self.i18n.tr(key, **values)
@@ -345,9 +392,14 @@ class MainWindow(QMainWindow):
         title_column.addWidget(self.breadcrumb)
         title_column.addWidget(self._local_label("pageTitle", "workspace.cleanup"))
         layout.addWidget(title, 1)
+        self.support_button = self._tool("sponsor.open", icon="coffee", callback=self.show_support)
+        layout.addWidget(self.support_button)
+        self.notifications_button = self._tool("update.open", icon="bell", callback=self.show_updates)
+        self.notifications_button.setProperty("updateAvailable", False)
+        layout.addWidget(self.notifications_button)
         self.rules_toggle = self._tool("workspace.rules", icon="rules", callback=self.toggle_settings_panel, text=True)
         self.rules_toggle.setCheckable(True)
-        self.rules_toggle.setChecked(True)
+        self.rules_toggle.setChecked(False)
         layout.addWidget(self.rules_toggle)
         return header
 
@@ -1352,9 +1404,11 @@ class MainWindow(QMainWindow):
             self.rules_overlay_on = True
         elif not self.sidebar_compact and self.rules_overlay_on:
             self.splitter.addWidget(self.settings_panel)
-            self.splitter.setSizes([470, 470, 240])
             self.rules_overlay_on = False
+        if visible and not self.sidebar_compact:
+            self.splitter.setSizes([470, 470, 240])
         self.settings_panel.setVisible(visible)
+        self.settings_store.setValue("workspace_rules_visible", visible)
         if visible and self.rules_overlay_on:
             self._position_rules_overlay()
         self.rules_toggle.setChecked(visible)
@@ -1434,10 +1488,190 @@ class MainWindow(QMainWindow):
         theme_layout.addWidget(self.theme_selector)
         theme_layout.addStretch()
 
+        update_page = QWidget()
+        update_layout = box(update_page, (20, 20, 20, 20), 12)
+        self.update_settings_heading = self._local_label("paneTitle", "update.settings")
+        update_layout.addWidget(self.update_settings_heading)
+        self.auto_update_checkbox = QCheckBox()
+        saved_auto = self.settings_store.value("updates/automatic", True)
+        self.auto_update_checkbox.setChecked(str(saved_auto).lower() in {"1", "true", "yes"})
+        self.auto_update_checkbox.toggled.connect(self._save_auto_update)
+        update_layout.addWidget(self.auto_update_checkbox)
+        self.update_channel_label = self._local_label("muted", "update.channel")
+        update_layout.addWidget(self.update_channel_label)
+        self.update_channel_selector = QComboBox()
+        self.update_channel_selector.addItem(self.tr("update.channel.stable"), "stable")
+        self.update_channel_selector.addItem(self.tr("update.channel.beta"), "beta")
+        current_channel = str(self.settings_store.value("updates/channel", "stable"))
+        self.update_channel_selector.setCurrentIndex(self.update_channel_selector.findData(current_channel))
+        self.update_channel_selector.setMaximumWidth(360)
+        self.update_channel_selector.currentIndexChanged.connect(self._save_update_channel)
+        update_layout.addWidget(self.update_channel_selector)
+        self.update_settings_note = self._local_label("muted", "update.privacy")
+        self.update_settings_note.setWordWrap(True)
+        update_layout.addWidget(self.update_settings_note)
+        self.update_last_checked = label("muted")
+        update_layout.addWidget(self.update_last_checked)
+        self.update_check_button = QPushButton(self.tr("update.check"))
+        self.update_check_button.clicked.connect(lambda: self.check_for_updates(manual=True))
+        update_layout.addWidget(self.update_check_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        update_layout.addStretch()
+
         self.settings_tabs.addTab(language_page, self.tr("settings.interface_language"))
         self.settings_tabs.addTab(theme_page, self.tr("settings.theme"))
+        self.settings_tabs.addTab(update_page, self.tr("update.settings"))
         layout.addWidget(self.settings_tabs, 1)
+        self._refresh_update_settings_labels()
         return page
+
+    def _save_auto_update(self, enabled: bool) -> None:
+        self.settings_store.setValue("updates/automatic", enabled)
+        if enabled:
+            QTimer.singleShot(100, self._maybe_auto_check_updates)
+
+    def _save_update_channel(self, _index: int = -1) -> None:
+        if not hasattr(self, "update_channel_selector"):
+            return
+        self.settings_store.setValue("updates/channel", self.update_channel_selector.currentData())
+
+    def _refresh_update_settings_labels(self) -> None:
+        if not hasattr(self, "update_last_checked"):
+            return
+        raw = str(self.settings_store.value("updates/lastSuccess", ""))
+        try:
+            checked_at = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            date = checked_at.astimezone().strftime("%Y-%m-%d %H:%M")
+            self.update_last_checked.setText(self.tr("update.last_checked", date=date))
+        except ValueError:
+            self.update_last_checked.setText(self.tr("update.never_checked"))
+
+    def _maybe_auto_check_updates(self) -> None:
+        automatic = self.settings_store.value("updates/automatic", True)
+        if str(automatic).lower() in {"1", "true", "yes"}:
+            self.check_for_updates(manual=False)
+
+    def show_support(self) -> None:
+        if self.support_popover and self.support_popover.isVisible():
+            self.support_popover.close()
+            return
+        self.support_popover = SupportPopover(self.i18n, self)
+        self.support_popover.adjustSize()
+        anchor = self.support_button.mapToGlobal(QPoint(0, self.support_button.height()))
+        screen = self.screen()
+        if screen is not None:
+            bounds = screen.availableGeometry()
+            x = max(bounds.left() + 8, min(anchor.x() - self.support_popover.width() + self.support_button.width(), bounds.right() - self.support_popover.width() - 8))
+            y = max(bounds.top() + 8, min(anchor.y(), bounds.bottom() - self.support_popover.height() - 8))
+            self.support_popover.move(x, y)
+        else:
+            self.support_popover.move(anchor)
+        self.support_popover.show()
+
+    def _ensure_update_dialog(self) -> UpdateDialog:
+        if self.update_dialog is None:
+            self.update_dialog = UpdateDialog(self.i18n, __version__, self)
+            self.update_dialog.check_requested.connect(lambda: self.check_for_updates(manual=True))
+            self.update_dialog.cancel_requested.connect(self.cancel_update_check)
+            self.update_dialog.skip_requested.connect(self._skip_current_update)
+            self.update_dialog.remind_later_requested.connect(self._remind_later)
+        return self.update_dialog
+
+    def show_updates(self) -> None:
+        dialog = self._ensure_update_dialog()
+        if self.update_result is not None:
+            dialog.show_result(self.update_result)
+        dialog.show()
+        dialog.raise_()
+        dialog.activateWindow()
+        if self.update_result is None and not (self.update_worker and self.update_worker.isRunning()):
+            self.check_for_updates(manual=True)
+
+    def check_for_updates(self, *, manual: bool) -> None:
+        if self.update_worker and self.update_worker.isRunning():
+            if manual:
+                self.show_updates()
+                self._ensure_update_dialog().set_checking(True)
+            return
+        if manual:
+            dialog = self._ensure_update_dialog()
+            dialog.show()
+            dialog.set_checking(True)
+        channel = str(self.settings_store.value("updates/channel", "stable"))
+        worker = UpdateWorker(
+            __version__,
+            force=manual,
+            include_prerelease=channel == "beta",
+        )
+        self.update_worker = worker
+        worker.completed.connect(self._update_check_completed)
+        worker.finished.connect(worker.deleteLater)
+        worker.start()
+
+    def cancel_update_check(self) -> None:
+        if self.update_worker and self.update_worker.isRunning():
+            self.update_worker.requestInterruption()
+
+    def _update_check_completed(self, result: UpdateResult) -> None:
+        worker = cast(UpdateWorker, self.sender())
+        manual = worker.force
+        if self.update_worker is worker:
+            self.update_worker = None
+        self.settings_store.sync()
+        self.update_result = result
+        available = result.status == UpdateStatus.AVAILABLE
+        self.notifications_button.setProperty("updateAvailable", available)
+        self.notifications_button.setAccessibleDescription(
+            self.tr("update.available_accessible", version=result.release.version)
+            if available and result.release
+            else self.tr("update.open")
+        )
+        self.notifications_button.style().unpolish(self.notifications_button)
+        self.notifications_button.style().polish(self.notifications_button)
+        if self.update_dialog is not None:
+            self.update_dialog.set_checking(False)
+            self.update_dialog.show_result(result)
+        self._refresh_update_settings_labels()
+        if manual and result.status != UpdateStatus.CANCELLED:
+            status_keys = {
+                UpdateStatus.AVAILABLE: "update.available",
+                UpdateStatus.LATEST: "update.latest",
+                UpdateStatus.SKIPPED: "update.skipped",
+                UpdateStatus.SNOOZED: "update.snoozed",
+                UpdateStatus.OFFLINE: "update.offline",
+                UpdateStatus.RATE_LIMITED: "update.rate_limited",
+                UpdateStatus.FAILED: "update.failed",
+            }
+            self.statusBar().showMessage(self.tr(status_keys[result.status]), 7000)
+
+    def _skip_current_update(self) -> None:
+        if self.update_result is None or self.update_result.release is None:
+            return
+        release = self.update_result.release
+        self.update_service.skip(release)
+        self.update_result = UpdateResult(
+            UpdateStatus.SKIPPED,
+            self.update_result.current_version,
+            release,
+            self.update_result.recommended_asset,
+            self.update_result.checksum_asset,
+        )
+        self.notifications_button.setProperty("updateAvailable", False)
+        self._ensure_update_dialog().show_result(self.update_result)
+
+    def _remind_later(self) -> None:
+        if self.update_result is None or self.update_result.release is None:
+            return
+        release = self.update_result.release
+        self.update_service.remind_later(release)
+        self.update_result = UpdateResult(
+            UpdateStatus.SNOOZED,
+            self.update_result.current_version,
+            release,
+            self.update_result.recommended_asset,
+            self.update_result.checksum_asset,
+        )
+        self.notifications_button.setProperty("updateAvailable", False)
+        self._ensure_update_dialog().show_result(self.update_result)
 
     def _language_changed(self, _code: str) -> None:
         """Refresh the visible shell without touching session or cleaning options."""
@@ -1473,6 +1707,12 @@ class MainWindow(QMainWindow):
         self.language_selector.blockSignals(False)
         self.settings_tabs.setTabText(0, self.tr("settings.interface_language"))
         self.settings_tabs.setTabText(1, self.tr("settings.theme"))
+        self.settings_tabs.setTabText(2, self.tr("update.settings"))
+        self.auto_update_checkbox.setText(self.tr("update.auto_check"))
+        self.update_channel_selector.setItemText(0, self.tr("update.channel.stable"))
+        self.update_channel_selector.setItemText(1, self.tr("update.channel.beta"))
+        self.update_check_button.setText(self.tr("update.check"))
+        self._refresh_update_settings_labels()
         self.conversion_page.retranslate()
         self._retranslate_combo(self.result_mode, RESULT_VIEWS)
         self._retranslate_combo(self.preset, PRESETS)
@@ -1623,11 +1863,16 @@ class MainWindow(QMainWindow):
     def about(self) -> None:
         AboutDialog(self.i18n, self).exec()
 
+    def stop_background_workers(self) -> None:
+        for worker in (self.worker, self.ai_worker, self.update_worker):
+            if worker is not None and worker.isRunning():
+                worker.requestInterruption()
+                worker.wait(9000)
+        self.theme_watcher.stop()
+
     def closeEvent(self, event: QCloseEvent) -> None:
         if not self.sidebar_compact and self.settings_panel.isVisible():
             self.settings_store.setValue("workspace_document_sizes_v2", self.splitter.sizes())
-        self.theme_watcher.stop()
-        self.credential_store.clear_session()
         if (
             self.session.result_modified
             and QMessageBox.question(
@@ -1639,6 +1884,8 @@ class MainWindow(QMainWindow):
         ):
             event.ignore()
             return
+        self.stop_background_workers()
+        self.credential_store.clear_session()
         event.accept()
 
 

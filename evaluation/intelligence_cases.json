@@ -1,0 +1,1678 @@
+{
+  "schema_version": 1,
+  "case_count": 152,
+  "cases": [
+    {
+      "id": "PI-001",
+      "scenario": "general",
+      "language": "en",
+      "input": "Write a friendly two-paragraph welcome note for new volunteers at a community garden.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-002",
+      "scenario": "general",
+      "language": "en",
+      "input": "Turn these rough meeting notes into a concise update for a non-technical manager.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-003",
+      "scenario": "general",
+      "language": "en",
+      "input": "Explain why backups matter to a first-year student using one concrete example.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-004",
+      "scenario": "general",
+      "language": "en",
+      "input": "Draft a neutral reply to a customer who reports a delayed package and asks for an update.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-005",
+      "scenario": "general",
+      "language": "en",
+      "input": "Rewrite this announcement for a neighborhood newsletter and keep the Saturday date visible.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-006",
+      "scenario": "general",
+      "language": "en",
+      "input": "Create a checklist for preparing a small workshop with 12 attendees and two presenters.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-007",
+      "scenario": "general",
+      "language": "en",
+      "input": "Summarize the attached policy excerpt for employees who have five minutes to read it.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-008",
+      "scenario": "general",
+      "language": "en",
+      "input": "Make this product description clearer for a reader who has never used a standing desk.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-009",
+      "scenario": "general",
+      "language": "en",
+      "input": "Turn the supplied ideas into three decision options with one tradeoff for each.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-010",
+      "scenario": "general",
+      "language": "en",
+      "input": "Write a short explanation of the new library opening hours in plain language.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-011",
+      "scenario": "general",
+      "language": "en",
+      "input": "Organize this travel note into preparation, transport, and arrival sections.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-012",
+      "scenario": "general",
+      "language": "en",
+      "input": "Draft a respectful request to a landlord about a leaking kitchen tap reported on 2026-12-01.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-013",
+      "scenario": "general",
+      "language": "en",
+      "input": "Polish this thank-you message while keeping its warm, personal tone.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-014",
+      "scenario": "general",
+      "language": "en",
+      "input": "Convert the supplied list of household tasks into a weekly plan with realistic sequencing.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-015",
+      "scenario": "general",
+      "language": "en",
+      "input": "Explain the difference between a draft and a final approval to a new project member.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-016",
+      "scenario": "general",
+      "language": "en",
+      "input": "Create a compact FAQ from the supplied questions about a local language class.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-017",
+      "scenario": "general",
+      "language": "en",
+      "input": "Rewrite this introduction so the audience and purpose are clear within the first sentence.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-018",
+      "scenario": "general",
+      "language": "en",
+      "input": "Turn the notes into a short event reminder that includes the 18:30 start time.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-019",
+      "scenario": "general",
+      "language": "en",
+      "input": "Make this feedback more actionable without making it harsher.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-020",
+      "scenario": "general",
+      "language": "en",
+      "input": "Prepare a clear handoff note for the colleague covering the support inbox tomorrow.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-021",
+      "scenario": "coding",
+      "language": "en",
+      "input": "In E:\\Projects\\Atlas, update src/api/client.ts for version v4.2.1, preserve --timeout=30, and run the focused tests.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-022",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Fix the parser in services\\parser.py without changing tests/, keep Python 3.12 support, and report the changed files.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-023",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Add a Rust CLI subcommand called `inspect` that emits JSON, update Cargo tests, and document the exit codes.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-024",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Refactor the React settings form to preserve existing validation and add a test for an empty API URL.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-025",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Diagnose the flaky Windows CI job, inspect the current workflow before editing, and keep the artifact name `report.zip`.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-026",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Implement a SQLite migration from schema 7 to schema 8 without losing user preferences or changing the public API.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-027",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Add retry handling around the HTTP client with a maximum of 3 attempts and tests for 429 responses.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-028",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Update the Docker health check to call /healthz on port 8080 and verify the image build locally.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-029",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Create a TypeScript type guard for the webhook payload and preserve the existing unknown-event behavior.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-030",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Replace the deprecated logging call in src/worker.py and run pytest tests/unit/test_worker.py.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-031",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Add a command-line flag `--dry-run` that never writes files, then update the help text and integration tests.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-032",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Fix the DOCX table export for merged cells while preserving formula text and the current Markdown serializer.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-033",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Review the authentication middleware for a missing tenant check, change only the server middleware, and add regression coverage.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-034",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Make the batch importer process 10,000 records without loading all rows into memory and report its peak-memory test.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-035",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Upgrade the Vite build to the pinned 8.4.0 version without changing the public route names.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-036",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Add a migration-safe index for `events.created_at` and prove the query plan with an explain test.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-037",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Implement graceful cancellation for the background export worker and ensure partial output is not published.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-038",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Move the CSS token definitions into ui/tokens.css while preserving the dark theme and keyboard focus ring.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-039",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Add a GitHub Actions matrix for Python 3.12 and 3.13, but keep the release job on Python 3.12.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-040",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Update the package metadata to version 3.0.0-rc1 and generate a SHA256SUMS.txt file for the release artifacts.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-041",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Fix the API pagination loop so it stops on an empty page and add a test for a response with no next cursor.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-042",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Implement an OpenAI-compatible streaming adapter with cancellation and ensure API keys never enter logs.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-043",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Add a pre-commit check for Ruff and keep generated files under build/ ignored by Git.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-044",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Reduce the image processing queue concurrency to 2 on low-memory systems while preserving user-selected order.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-045",
+      "scenario": "coding",
+      "language": "en",
+      "input": "Audit the web worker boundary for unsafe HTML and add a regression test for a javascript: link.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-046",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Compare the 2024 and 2025 public transit plans for accessibility commitments and cite primary sources.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-047",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Investigate the current evidence for heat pumps in cold climates, separating measured results from vendor claims.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-048",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Research the history of open standards for document conversion and identify the strongest interoperability evidence.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-049",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Assess three password-manager options for a small nonprofit using current pricing and published security documentation.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-050",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Map the evidence on urban tree canopy and summer heat, stating geographic limits and research dates.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-051",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Review official guidance on preserving digital records for a five-year community archive project.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-052",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Compare battery recycling policies in the EU, United States, and Japan using legislation or agency sources.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-053",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Investigate whether the proposed 2027 education rule has been enacted and distinguish proposal from final text.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-054",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Research the reliability of browser-based local inference for 2B language models and report benchmark caveats.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-055",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Analyze the supply-chain risks of a single-source component and list independent evidence for each risk.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-056",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Compare public APIs for weather history, including licensing, freshness, and rate limits as of 2026-12-01.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-057",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Investigate the causes of a documented river pollution event and cross-check agency and independent reporting.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-058",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Research best practices for accessible PDF forms and provide a source-backed implementation checklist.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-059",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Evaluate the evidence behind a claim that shorter meetings improve project delivery, including contrary findings.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-060",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Compare three open-source OCR engines for mixed Chinese and English pages using reproducible criteria.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-061",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Investigate how software supply-chain attestations are verified and identify what they do not prove.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-062",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Research the legal status of electronic signatures in two jurisdictions and keep each claim jurisdiction-specific.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-063",
+      "scenario": "deep_research",
+      "language": "en",
+      "input": "Build a dated source map for a public-health claim and flag evidence that cannot be independently verified.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-064",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Design a reproducible study of how heading structure affects comprehension of technical instructions.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-065",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Formulate research questions and a coding scheme for analyzing 100 public climate-policy speeches.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-066",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Draft a literature-review outline on bilingual terminology management without inventing references.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-067",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Propose an experiment comparing two note-taking formats while stating confounds and limitations.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-068",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Turn the supplied observations into a results section that distinguishes data from interpretation.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-069",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Create a preregistration checklist for a survey of graduate students' tool-use habits.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-070",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Explain how to report missing data in a small observational dataset with transparent assumptions.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-071",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Develop a reproducible annotation protocol for identifying claims and evidence in research abstracts.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-072",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Outline a mixed-methods study of translation quality and specify how qualitative disagreements are resolved.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-073",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Rewrite this thesis paragraph in formal academic English without adding sources or findings.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-074",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Design a replication plan for a published usability study and list the information still needed.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-075",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Create a table shell for reporting regression results with placeholders instead of fabricated numbers.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-076",
+      "scenario": "academic",
+      "language": "en",
+      "input": "State three testable hypotheses about document structure and define measurable outcomes for each.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-077",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Organize a methods section for a corpus study that uses a fixed tokenizer and a public dataset.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-078",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Summarize the supplied article while preserving hedging, attribution, and stated limitations.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-079",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Draft an ethics and data-management section for interviews with adult volunteers.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-080",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Compare two citation styles in a formatting guide without generating nonexistent references.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-081",
+      "scenario": "academic",
+      "language": "en",
+      "input": "Build an analysis plan for multilingual text data and distinguish language support from model quality.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-082",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Coordinate a planner, implementer, tester, and auditor to update a repository without conflicting edits.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-083",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Define roles for a researcher, source checker, and editor producing a cited policy brief.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-084",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Split a migration into schema, application, test, and rollback agents with explicit handoffs.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-085",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Create a multi-agent workflow for reviewing a DOCX conversion while preserving the original file.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-086",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Assign parallel tasks for UI accessibility, localization, and regression testing, then specify integration order.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-087",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Design a coordinator protocol for three agents sharing a read-only evidence directory.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-088",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Generate role instructions for a coding agent and an independent security auditor working on auth middleware.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-089",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Plan a research team that separates discovery, verification, synthesis, and citation review.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-090",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Create a conflict-resolution rule for two agents editing adjacent sections of one Markdown document.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-091",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Define an agent handoff artifact containing changed files, tests, risks, and unresolved questions.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-092",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Orchestrate a release audit with build, license, checksum, and documentation owners.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-093",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Set up a serial workflow in which a requirements agent feeds a bounded implementation agent and then a test agent.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-094",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Create independent acceptance criteria for a local model download worker and a runtime lifecycle worker.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-095",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Design a multi-agent process for translating UI strings with a native-language review gate.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-096",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Assign agents to inspect CPU, CUDA, and Web capability evidence without merging unsupported claims.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-097",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Define how agents should pause when they find user changes in a dirty worktree.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-098",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Create a review protocol for comparing deterministic Prompt Studio output with model-enhanced output.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-099",
+      "scenario": "multi_agent",
+      "language": "en",
+      "input": "Specify a final auditor that checks every requested path, version, parameter, and deliverable.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-100",
+      "scenario": "image",
+      "language": "en",
+      "input": "Describe a calm editorial illustration of a person organizing notes beside a laptop in morning light.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-101",
+      "scenario": "image",
+      "language": "en",
+      "input": "Create a product-photo prompt for a matte black notebook on a warm neutral desk with clean shadows.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-102",
+      "scenario": "image",
+      "language": "en",
+      "input": "Design a square icon showing a folded page, subtle blue accent, and transparent background.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-103",
+      "scenario": "image",
+      "language": "en",
+      "input": "Write an image prompt for a research library with tall shelves, daylight, and no visible text.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-104",
+      "scenario": "image",
+      "language": "en",
+      "input": "Describe a wide hero image of a quiet local-first workspace with restrained colors and generous negative space.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-105",
+      "scenario": "image",
+      "language": "en",
+      "input": "Create a technical diagram prompt showing a desktop app, local model, and user-controlled data flow.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-106",
+      "scenario": "image",
+      "language": "en",
+      "input": "Generate a portrait prompt for a friendly software maintainer in a natural studio setting, 4:5 ratio.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-107",
+      "scenario": "image",
+      "language": "en",
+      "input": "Describe a flat illustration of three text cards labeled Clean, Convert, and Create with consistent spacing.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-108",
+      "scenario": "image",
+      "language": "en",
+      "input": "Write a cinematic scene prompt for a researcher reviewing a highlighted document at dusk.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-109",
+      "scenario": "image",
+      "language": "en",
+      "input": "Create a transparent cutout prompt for a stack of papers with one blue bookmark and crisp edges.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-110",
+      "scenario": "image",
+      "language": "en",
+      "input": "Describe a minimal app-store screenshot composition with a text editor as the focal point and no fake metrics.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-111",
+      "scenario": "image",
+      "language": "en",
+      "input": "Generate a watercolor scene of a student planning a thesis with paper notes and a small desk lamp.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-112",
+      "scenario": "image",
+      "language": "en",
+      "input": "Design a dark-mode interface mood image using charcoal, cream, and one muted teal accent.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-113",
+      "scenario": "image",
+      "language": "en",
+      "input": "Describe an isometric workspace with a document, conversion arrows, and a privacy lock symbol.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-114",
+      "scenario": "image",
+      "language": "en",
+      "input": "Write a poster prompt for an open-source text workshop with legible hierarchy and no invented logos.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-115",
+      "scenario": "image",
+      "language": "en",
+      "input": "Create a macro texture prompt for recycled paper fibers in soft daylight, 3:2 ratio.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-116",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Compress a release brief while retaining E:\\Repo, v3.0.0-rc1, --dry-run, 8192 tokens, and the test command.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-117",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Shorten a research request without deleting the date 2026-12-01 or the requirement for primary sources.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-118",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Reduce repeated wording in a UI specification while keeping 44px touch targets and keyboard navigation.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-119",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Optimize this coding task but preserve src/api/client.ts, Python 3.12, and the 30-second timeout.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-120",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Compress a prompt for a 150-case evaluation while retaining all eight scenarios and JSON output.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-121",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Shorten these instructions without losing the exception that imported templates cannot execute code.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-122",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Remove redundancy from a migration plan while keeping schema 7, schema 8, and the rollback requirement.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-123",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Token-optimize this model benchmark brief while preserving Qwen3.5-2B, Q4_K_M, and SHA256 verification.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-124",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Condense a document-conversion request without dropping DOCX, Markdown, equations, or the review step.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-125",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Compress a privacy note while keeping local-only cleanup and explicit user confirmation before BYOK.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-126",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Shorten this agent handoff but retain the owned path, branch name feature/v3.0.0-intelligence, and test evidence.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-127",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Optimize a translation request while preserving the distinction between UI language and output language.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-128",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Reduce this image brief while keeping 16:9, soft daylight, no visible text, and transparent subject edges.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-129",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Compress a support response template without deleting the ticket number CT-2048 or the escalation deadline.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-130",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Shorten a performance plan while retaining CPU, CUDA, first-token latency, and peak memory measurements.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-131",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Token-optimize a release checklist while keeping installer, Web build, SBOM, and SHA256SUMS.txt.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-132",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Remove repeated sentences from this academic prompt while preserving the prohibition on invented citations.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-133",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Compress a multi-agent protocol while keeping handoff format, conflict resolution, and final audit ownership.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-134",
+      "scenario": "token_optimization",
+      "language": "en",
+      "input": "Shorten this custom workflow while preserving the variable {{workspace}} and the required Markdown output.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-135",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Create a weekly review workflow for my personal research notes with a fixed Markdown structure.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-136",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Build a reusable checklist for reviewing vendor proposals with fields for cost, risk, and evidence.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-137",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Turn this recurring editorial task into a template with variables for audience, tone, and deadline.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-138",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Design a workflow for converting interview notes into an anonymized summary and open questions.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-139",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Create a personal study workflow that turns a chapter into questions, a summary, and a recall quiz.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-140",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Make a template for checking a release candidate before sharing it with a small beta group.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-141",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Create an instruction workflow for comparing two drafts and returning a change log plus an editable final.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-142",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Design a review template for website copy with separate checks for facts, links, tone, and accessibility.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-143",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Turn my monthly project retrospective into a repeatable prompt with wins, risks, and next actions.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-144",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Create a workflow for cleaning a bibliography while leaving uncertain entries marked for manual review.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-145",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Build a prompt template for planning a lesson with objectives, activities, timing, and assessment.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-146",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Design an instruction for preparing a concise executive brief from supplied evidence and known unknowns.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-147",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Create a reusable workflow for triaging bug reports by reproduction, impact, scope, and next step.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-148",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Turn these personal writing preferences into a variable-driven editing template.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-149",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Build a workflow that extracts action items from a transcript without assigning owners that were not stated.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-150",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Create a review template for a translation that preserves names, numbers, links, and formatting.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-151",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Design a custom prompt for checking an image brief against subject, composition, lighting, and exclusions.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    },
+    {
+      "id": "PI-152",
+      "scenario": "custom",
+      "language": "en",
+      "input": "Make a reusable workflow for summarizing long documents in sections and then checking global consistency.",
+      "expected": {
+        "source_verbatim": true,
+        "protected_constraints": true,
+        "markdown": true
+      }
+    }
+  ]
+}

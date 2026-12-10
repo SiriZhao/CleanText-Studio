@@ -1,0 +1,202 @@
+name: Unified desktop preview
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Tauri preview on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            python: "3.12"
+          - os: macos-15
+            python: "3.12"
+          - os: ubuntu-24.04
+            python: "3.12"
+    runs-on: ${{ matrix.os }}
+    env:
+      REQUIRE_MACOS_NOTARIZATION: "false"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24.14.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install Linux Tauri prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev patchelf xvfb
+      - name: Install Rust stable toolchain
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - name: Resolve macOS notarization requirement
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+        run: |
+          if [[ -n "$APPLE_CERTIFICATE" ]]; then
+            echo "REQUIRE_MACOS_NOTARIZATION=true" >> "$GITHUB_ENV"
+          else
+            echo "REQUIRE_MACOS_NOTARIZATION=false" >> "$GITHUB_ENV"
+            echo "::warning::APPLE_CERTIFICATE is not configured. macOS acceptance verifies install, architecture, sidecar smoke, launch, and data preservation with ad-hoc signing; notarization is recorded as not stapled."
+          fi
+      - name: Import Apple Developer certificate
+        if: runner.os == 'macOS' && env.REQUIRE_MACOS_NOTARIZATION == 'true'
+        continue-on-error: true
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$APPLE_CERTIFICATE" || { echo "::error::APPLE_CERTIFICATE is not configured."; exit 1; }
+          test -n "$APPLE_CERTIFICATE_PASSWORD" || { echo "::error::APPLE_CERTIFICATE_PASSWORD is not configured."; exit 1; }
+          test -n "$KEYCHAIN_PASSWORD" || { echo "::error::KEYCHAIN_PASSWORD is not configured."; exit 1; }
+          keychain="$RUNNER_TEMP/cts-release-signing.keychain-db"
+          certificate="$RUNNER_TEMP/cts-release-signing.p12"
+          printf '%s' "$APPLE_CERTIFICATE" | base64 -D > "$certificate"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
+          security default-keychain -s "$keychain"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security import "$certificate" -k "$keychain" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$keychain"
+          rm -f "$certificate"
+          identity="$APPLE_SIGNING_IDENTITY"
+          if [[ -z "$identity" ]]; then
+            identity=$(security find-identity -v -p codesigning "$keychain" | awk -F '"' '/Developer ID Application/ { print $2; exit }')
+          fi
+          test -n "$identity" || { echo "::error::No Developer ID Application identity was imported."; exit 1; }
+          echo "APPLE_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"
+      - run: python -m pip install -e ".[dev]" -c requirements.lock
+      - run: npm ci
+        working-directory: web
+      - name: Build target native Python sidecar
+        run: python src-tauri/build_sidecar.py
+        working-directory: web
+      - name: Build Windows x64 installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: web
+        run: |
+          choco install innosetup -y
+          npm run tauri:build -- --no-bundle
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & ./scripts/build-installer.ps1
+      - name: Install and exercise the Windows release package
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: web
+        run: |
+          $setup = Get-ChildItem ../dist/candidates/v*/CleanText-Studio-v*-Windows-x64-Setup.exe | Select-Object -First 1
+          if (!$setup) { throw 'The Windows release installer was not produced.' }
+          $fixtureParent = Join-Path (Resolve-Path ..).Path '.tmp\installer-fixtures'
+          $stableRoot = Join-Path $fixtureParent ('stable-v2.5.5-r1-' + $env:GITHUB_RUN_ID)
+          New-Item -ItemType Directory -Path $stableRoot -Force | Out-Null
+          $stableArchive = Join-Path $env:RUNNER_TEMP ('CleanText-Studio-v2.5.5-r1-Windows-x64-Portable-' + $env:GITHUB_RUN_ID + '.zip')
+          Invoke-WebRequest -Uri 'https://github.com/SiriZhao/CleanText-Studio/releases/download/v2.5.5-r1/CleanText-Studio-v2.5.5-r1-Windows-x64-Portable.zip' -OutFile $stableArchive
+          $stableHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $stableArchive).Hash.ToLowerInvariant()
+          if ($stableHash -cne 'c23db4ed26ab51fae8a536491f51a2b6ac17528b957dfab3d3ad8e99968dce63') {
+            throw 'The downloaded v2.5.5-r1 portable package does not match its published SHA-256.'
+          }
+          Expand-Archive -LiteralPath $stableArchive -DestinationPath $stableRoot
+          $stableExecutable = Get-ChildItem -LiteralPath $stableRoot -Filter 'CleanText Studio.exe' -File -Recurse | Select-Object -First 1
+          if (!$stableExecutable) { throw 'The verified v2.5.5-r1 package has no CleanText Studio.exe payload.' }
+          & ./scripts/verify-installer-lifecycle.ps1 `
+            -Compiler (Get-Command ISCC.exe -ErrorAction Stop).Source `
+            -ReleaseInstaller $setup.FullName `
+            -StablePayload $stableExecutable.Directory.FullName `
+            -ReleaseEvidencePath ../reports/evidence/v3.0.0-windows-installer-acceptance.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Report Windows WebView2 runtime state
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $keys = @(
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+            'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+            'HKCU:\Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          )
+          foreach ($key in $keys) {
+            $value = (Get-ItemProperty -Path $key -ErrorAction SilentlyContinue).pv
+            if ($value) { Write-Output "$key -> $value" } else { Write-Output "$key -> not installed" }
+          }
+      - name: Report Windows session and desktop state
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Write-Output ("SessionId=" + [System.Environment]::SessionId)
+          $explorer = Get-Process explorer -ErrorAction SilentlyContinue
+          Write-Output ("explorer_processes=" + @($explorer).Count)
+          query session 2>$null | ForEach-Object { Write-Output $_ }
+          query user 2>$null | ForEach-Object { Write-Output $_ }
+          Write-Output "session diagnostics complete"
+          # query session/user return a non-zero code on the runner; this step is diagnostic only.
+          exit 0
+      - name: Build macOS installer image
+        if: runner.os == 'macOS'
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: npm run tauri:build -- --bundles dmg
+        working-directory: web
+      - name: Install and launch the macOS release package
+        if: runner.os == 'macOS'
+        shell: bash
+        working-directory: web
+        run: |
+          dmg="$(find src-tauri/target/release/bundle/dmg -type f -name '*.dmg' -print -quit)"
+          test -n "$dmg"
+          version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          bash ./scripts/verify-macos-dmg.sh "$dmg" "$version" ../reports/evidence/v3.0.0-macos-dmg-acceptance.json "$REQUIRE_MACOS_NOTARIZATION"
+      - name: Remove temporary Apple signing keychain
+        if: always() && runner.os == 'macOS' && env.REQUIRE_MACOS_NOTARIZATION == 'true'
+        shell: bash
+        run: |
+          security delete-keychain "$RUNNER_TEMP/cts-release-signing.keychain-db" >/dev/null 2>&1 || true
+          rm -f "$RUNNER_TEMP/cts-release-signing.p12"
+      - name: Build Linux installation package
+        if: runner.os == 'Linux'
+        run: npm run tauri:build -- --bundles deb
+        working-directory: web
+      - name: Install, launch, and remove the Linux release package
+        if: runner.os == 'Linux'
+        shell: bash
+        working-directory: web
+        run: |
+          deb="$(find src-tauri/target/release/bundle/deb -type f -name '*.deb' -print -quit)"
+          test -n "$deb"
+          version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          bash ./scripts/verify-linux-deb.sh "$deb" "$version" ../reports/evidence/v3.0.0-linux-deb-acceptance.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: tauri-preview-${{ runner.os }}
+          path: |
+            dist/candidates/v*/CleanText-Studio-*-Setup.exe
+            dist/candidates/v*/SHA256SUMS.txt
+            reports/evidence/v3.0.0-windows-installer-acceptance.json
+            reports/evidence/v3.0.0-macos-dmg-acceptance.json
+            reports/evidence/v3.0.0-linux-deb-acceptance.json
+            web/src-tauri/target/release/bundle/dmg/*.dmg
+            web/src-tauri/target/release/bundle/deb/*.deb
+          if-no-files-found: warn

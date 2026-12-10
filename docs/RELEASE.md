@@ -1,23 +1,34 @@
-# Release process
+# 发布
 
-Formal releases are built from annotated version tags by
-`.github/workflows/release.yml`. The application version is maintained in
-`src/cleantext_studio/version.py` and `web/package.json`; release tags may use
-a revision suffix while the application version stays the same.
+v3.0.0 是未发布的源码候选版，三个桌面安装包的完整原生验收均待完成。已发布版本的资产见 [GitHub 最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)。
 
-Before proposing a release:
+## v3.0.0 桌面安装包计划
 
-1. Update the version and `CHANGELOG.md` only when a product release is intended.
-2. Run the full CI checks and inspect each platform build on its native runner.
-3. Confirm package names, provenance manifests, SBOMs, and SHA256 checksums.
-4. Publish the tag and review the GitHub Release assets and generated notes.
-5. Verify downloads against the checksum file from that same release.
+| 平台 | 候选格式 | 计划文件名 |
+| --- | --- | --- |
+| Windows x64 | Inno Setup EXE | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` |
+| macOS arm64 | DMG | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` |
+| Linux amd64（Ubuntu 24.04） | Debian 安装包 | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` |
 
-Local candidate builds and hosted release builds are separate artifacts and
-may have different hashes. Do not replace or relabel an already published
-asset. Windows installers are currently unsigned; macOS packages are unsigned
-and not notarized.
+从 v3.0.0 起，桌面发行仅提供标准安装包。旧版的便携包和归档可在 [GitHub 历史发行版](https://github.com/SiriZhao/CleanText-Studio/releases) 中查找。
 
-GitHub Pages builds the Web workspace from the published release tag using
-`web/` and deploys `web/dist`. See [the Pages workflow](../.github/workflows/pages.yml)
-and [the Windows build guide](BUILD_WINDOWS.md).
+Web 工作台继续在线提供，计划另有离线 Web 归档 `CleanText-Studio-v3.0.0-Web.zip`。候选文件名供发布前核对。参阅 [中文发行说明](../release-notes.md) 或 [English release notes](release/v3.0.0.en.md)。
+
+## 发布前验收
+
+- 运行 `python scripts/check_release_versions.py`，核对 Python、Web、Tauri 和安装器的版本元数据。
+- 在目标系统上验证三个正式安装包的全新安装、启动、升级、卸载和重装，检查旧数据迁移、用户数据与模型保留、快捷方式、文件关联和权限。
+- 验证在线 Web 工作台和离线 Web 归档。文本清理和文档转换先做离线验证，模型下载和候选原生二进制上的 AI 推理另行验收。
+- 核对真实浏览器截图和引用路径，运行 `python scripts/check_readme_quality.py` 和 `python scripts/check_screenshot_quality.py`。
+- 从最终 CI 或构建记录核对测试数、覆盖率、SHA256 和资产清单，并记录 Windows 签名与 macOS 签名和公证状态。
+
+本地已编译未签名的 Windows 正式安装器。此前使用随机诊断 AppId 的测试覆盖隔离 fixture。正式包的完整原生验收仍待完成。
+
+发布维护者按现有工作流核对最终资产和验收记录后发布。
+
+## 发布一致性记录
+
+- Release 文案中的测试数和覆盖率必须以最终 GitHub Actions CI 日志为准；v2.1.0 最终为 `465 passed` / `89.12%`。
+- local build 与 GitHub Actions release build 的 Setup/Portable SHA256 可能不同，因为二者是独立 PyInstaller/Inno Setup 构建，包含宿主路径、时间戳等非确定性元数据；应分别用各自 `SHA256SUMS.txt` 校验，不代表 checksum failure。v2.1.0 不承诺 bit-for-bit reproducible build。
+- SBOM 由 `scripts/build_sbom.py` 从 `requirements.lock` 生成，并在序列化前把 `cleantext-studio` root component 的 direct dependencies 写入 CycloneDX dependency graph；脚本会执行 schema 校验和引用校验，不 suppress CycloneDX warning。
+- v2.1.0 的三平台构建由 `.github/workflows/ci.yml` 和 `.github/workflows/release.yml` 在真实 Windows、macOS、Linux runner 上执行。macOS 产物由 `scripts/package_posix.py` 打包为 `.zip`，Linux 产物为 `scripts/package_posix.py` 生成的 `.tar.gz`。

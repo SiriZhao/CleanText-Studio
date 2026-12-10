@@ -1,21 +1,7 @@
-# Privacy
+# 隐私
 
-CleanText Studio does not require an account. The default text-cleaning and
-document-conversion workflows process content locally and do not use
-advertising or telemetry. The application does not automatically read the
-clipboard or scan the filesystem; files are opened when the user selects them.
-Logs do not intentionally record the full document text.
+基础清洗与导出默认仅在本机内存中处理，没有广告、遥测、账户或设备标识收集，不自动读取剪贴板或扫描文件系统，不在日志中记录用户全文。桌面版默认异步检查公开的 GitHub Release 信息，不要求登录，且不上传用户文本、文件、文件路径、模型或 API Key。网页版会定时请求同站点 `version.json`，发现新构建时只提示用户手动刷新。输入框有未导出的文本时不会自动刷新。
 
-The static Web workspace processes selected files in the browser and does not
-upload them as part of cleanup or conversion. It has no AI refinement feature.
-Using the hosted site still requires requesting the site from its hosting
-provider.
+可选 AI 功能只在用户配置第三方 API 并确认发送范围后联网。API Key 存入操作系统凭据服务或仅保留于会话内存，不写入普通配置。候选版的本地模型和运行时下载是单独的用户主动网络操作，模型加载后的本地推理不把文本发送给云端服务。
 
-Desktop AI refinement is optional. After the user selects text and confirms a
-request, that text is sent to the configured third-party API. Provider
-retention and processing follow its policies. API keys are stored in the
-operating-system credential store where supported, or kept only for the
-session; they are not written to ordinary application settings.
-
-Read [AI privacy](AI_PRIVACY.md) and [API configuration](API_CONFIGURATION.md)
-for request and credential details.
+AI Writing 和 Prompt Studio 的云端请求只发送用户在当前操作中选定的内容。Web 版可在本地编辑内容、运行静态检查并导出资产，模型配置和推理属于桌面候选端。v3.0.0 源码候选版尚未完成所有平台隐私和安装验收。

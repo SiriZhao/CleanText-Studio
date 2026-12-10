@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "command": "node .tmp/v3rc1-playwright-r32.mjs",
+  "runner": "reports/evidence/v3-rc1-validation-20261207-r33/playwright-runner.mjs",
+  "server": "single-process Vite preview and Playwright runner, 127.0.0.1:4173",
+  "browser": {
+    "channel": "chrome",
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "version": "158.0.8127.108"
+  },
+  "exit_code": 0,
+  "tests": 19,
+  "passed": 19,
+  "failed": 0,
+  "result": "PASS",
+  "scope": "Chromium production browser suite"
+}

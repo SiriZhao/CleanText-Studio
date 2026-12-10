@@ -1,0 +1,11 @@
+{
+  "web_unit_tests": "55 passed across 7 files",
+  "python_non_gui": "493 passed",
+  "python_coverage": "91.38%",
+  "chromium": "19 passed, exit 0",
+  "rust_release": "5 passed",
+  "gui": "40 pass markers emitted, pytest summary absent, process exited -1073740791 with --no-cov; isolated module runs previously reported 40 passed",
+  "native_r33": "PARTIAL, exit 2",
+  "native_ai": "NOT_RUN",
+  "installer_lifecycle": "BLOCKED"
+}

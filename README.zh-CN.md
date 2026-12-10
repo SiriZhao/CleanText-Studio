@@ -6,16 +6,16 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">MIT 许可证</a> · Python 3.12 · Windows · macOS · Linux</p>
+<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">MIT 许可证</a> · Tauri 2 · React · Rust · Python sidecar · Windows · macOS · Linux</p>
 
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">立即在线试用</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">下载桌面版</a> · <a href="docs/USER_GUIDE.md">用户指南</a></p>
 
 <!-- release:begin -->
-**CleanText Studio 2.5.5** · [v2.5.5-r1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5-r1) · [最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
-![CleanText Studio 桌面工作区](assets/screenshots/current/locale-main-zh-CN.png)
+![CleanText Studio 文本清理工作区](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio 是一款开源文本与文档工作台，可将复制来的内容和日常文档整理为清晰、有结构的 Markdown、TXT 和 Word 文件。清理文本、转换格式、预览结果，并检查文档结构。桌面版适合批量处理及更完整的 Word 文档工作流；Web 版无需安装，可在浏览器中完成单文件处理。
 
@@ -47,6 +47,10 @@ Web 版可直接试用，无需安装桌面软件；两个版本都不要求注�
 - **Agent-ready Markdown：** 确定性预设可整理可识别的步骤和列表，并保留围栏代码、路径和指令。它不会调用、控制或官方集成 Codex、Claude Code 等 Agent。
 - **可选 AI 优化：** 桌面版可由用户配置服务商和自己的密钥；查看所选文本与请求信息并确认后才会发送。AI 建议需经检查后才会采纳。
 - **多语言界面：** 桌面版和 Web 版均支持 12 种语言（含阿拉伯语 RTL），并提供浅色、深色和跟随系统主题。
+
+
+
+- **AI 写作与提示词工作室：** v3.0.0 候选版加入桌面端校对、润色、改写和修改审阅工作区，并提供可在桌面端与 Web 使用的提示词编辑。模型设置和推理需要桌面应用；云端服务需要配置你自己的服务商凭据。
 
 <!-- topic:desktop -->
 <!-- topic:web -->
@@ -97,19 +101,19 @@ Web 版是静态浏览器应用，使用 Web Worker 在浏览器本地处理所�
 
 请从 [最新 GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) 下载：
 
-- **Windows x64：** 安装程序适合常规安装；Portable ZIP 解压后即可运行，无需安装。
-- **macOS Apple Silicon：** 适用于 Apple Silicon Mac 的 ZIP。
-- **Linux x86_64：** tar.gz 压缩包。
-- **Web：** 离线 ZIP 包含 Web 运行文件，但部分浏览器能力或集成仍可能需要网络。
+- **Windows x64：** `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe`，用于标准安装的 Inno Setup 安装程序。
+- **macOS Apple Silicon（arm64）：** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`。
+- **Linux x86_64（Ubuntu 24.04）：** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`。
+- **Web：** `CleanText-Studio-v3.0.0-Web.zip`，Web 工作台的离线副本；不保证完全离线运行。
 
-桌面发行包已包含运行环境，无需另装 Python。当前应用版本为 **2.5.5**；修订发行 **v2.5.5-r1** 有独立资产，与原始 `v2.5.5` 标签下的文件不同。请通过“最新发行版”入口选择，不要凭旧文件名下载。
+自 v3.0.0 起，桌面发行仅提供标准安装包，不再提供便携 ZIP、macOS ZIP 或 Linux tar.gz；旧版便携包与归档仍可在发行历史中获取。每个安装包都附带 `BUILD_MANIFEST.json`，标明精确的源码提交与标签。
 
 Windows 包未签名；macOS 包未签名且未经公证，系统可能显示安全提醒。请确认来源为官方 Release 并核对校验值，不要关闭系统安全保护。Windows 安装版可从系统设置卸载；便携版删除解压目录即可。macOS 解压后按系统的正常安全流程操作。Linux 若提示缺少系统库，请查看 Release 说明。
 
 下载同一发行页面中的 `SHA256SUMS.txt`，将其校验值与安装包计算结果比较。Windows PowerShell 示例：
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 哈希校验用于确认文件与发布校验值一致，并不代表代码签名。更多信息见[构建与发行指南](docs/RELEASE.md)。
@@ -185,31 +189,16 @@ Agent-ready Markdown 预设可按规则识别常见编号步骤并整理结构�
 对于 `$x^2 + y^2 = z^2$` 这类受支持的公式，桌面 DOCX 流程可能将其导出为可编辑的 Word 公式。请以转换诊断和实际输出为准；这不代表完整支持 LaTeX，Web 版会将公式表示为文本。
 
 <!-- topic:architecture -->
+
 ## 技术架构概览
 
-桌面端和浏览器端是各自独立的处理管线；两者共享产品概念和本地化工作，但不是同一套跨平台运行时。
-
-```mermaid
-flowchart LR
-  U["用户"] --> D["桌面端：Python / PySide6"]
-  U --> W["Web：TypeScript / Vite"]
-  D --> DC["清理与文档转换"]
-  DC --> DT["文档树 / 导入 / 导出 / 公式"]
-  DT --> DP["预览与诊断"]
-  D --> AI["可选 Provider 接口"]
-  AI --> EXT["用户确认后发送请求"]
-  W --> WW["浏览器 Web Worker"]
-  WW --> WC["浏览器清理与格式转换"]
-  WC --> WP["预览与下载"]
-```
-
-桌面端将清理器、文档模型与适配器、转换器、导入导出、公式处理、PySide6 界面及可选 AI Provider 分层组织。静态 Web 端拥有独立的 TypeScript Worker 管线和浏览器依赖，不使用桌面版 LibreOffice 桥接或 AI Provider 层。
+桌面端使用 Tauri 2、React 和 TypeScript 构建界面，由 Rust 宿主连接版本化 JSON Lines Python sidecar，提供文档处理和模型能力。Web 端是静态 React/Vite 应用，使用 TypeScript Web Worker 在浏览器本地执行文本清理与支持的格式转换。提示词编辑可在 Web 使用，模型设置和推理仅在桌面端提供。
 
 ```text
-src/cleantext_studio/  桌面应用及文档处理管线
-web/src/               浏览器工作区、Worker、转换与本地化
-tests/                 单元、文档、集成、回归和界面测试
-docs/                  用户、转换、隐私、架构和开发文档
+web/src/                 React UI, TypeScript workers, localization
+web/src-tauri/           Rust/Tauri desktop host
+web/src-tauri/python/    JSON Lines bridge to the Python sidecar
+src/cleantext_studio/    Python document and intelligence modules
 ```
 
 <!-- topic:limitations -->

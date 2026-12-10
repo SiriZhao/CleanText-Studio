@@ -1,0 +1,22 @@
+{
+  "diagnostic": true,
+  "build_label": "3.0.0-rc.1",
+  "file_version": "3.0.0.1",
+  "app_id": "{DDA1A9E4-3B5B-4303-8DC0-5EEA0B277392}",
+  "compiled_app_id_identity": "CTS AppId={DDA1A9E4-3B5B-4303-8DC0-5EEA0B277392}",
+  "app_id_compile_define": "/DAppGuid={DDA1A9E4-3B5B-4303-8DC0-5EEA0B277392}",
+  "diagnostic_app_id_compile_define": "/DDiagnosticAppGuid={DDA1A9E4-3B5B-4303-8DC0-5EEA0B277392}",
+  "shortcut_group": "CleanText Studio Test DDA1A9E4",
+  "native_executable": "cleantext-studio.exe",
+  "native_executable_size_bytes": 15536640,
+  "native_executable_sha256": "b569ddca83fed5ba7b37d4490afe6de5e8b8388589beeed1d3f853a5650768fc",
+  "setup_file": "CleanText-Studio-v3.0.0-rc.1-DIAGNOSTIC-Windows-x64-Setup.exe",
+  "setup_sha256": "d609f549776d329d847736e7263a3167cf0e48a0127bf6195daa0c03f92a3dc0",
+  "compiler": "C:\\Users\\YOGA Pro16\\AppData\\Local\\Programs\\Inno Setup 6\\ISCC.exe",
+  "installer_path": "E:\\CSDIY\\Vibe Coding Project\\CleanText-Studio\\.worktrees\\v3.0.0-product-experience\\.tmp\\v3rc1-diagnostic-r33-20261207\\CleanText-Studio-v3.0.0-rc.1-DIAGNOSTIC-Windows-x64-Setup.exe",
+  "installer_sha256_file": "E:\\CSDIY\\Vibe Coding Project\\CleanText-Studio\\.worktrees\\v3.0.0-product-experience\\.tmp\\v3rc1-diagnostic-r33-20261207\\SHA256SUMS.txt",
+  "signed": false,
+  "installed": false,
+  "official_rc1_candidate": false,
+  "reason_withheld": "Formal-AppId lifecycle acceptance is unavailable and current-binary AI inference remains unverified."
+}

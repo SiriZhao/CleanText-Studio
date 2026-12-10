@@ -1,5 +1,7 @@
 export type ThemePreference = "system" | "light" | "dark";
 
+import { applyDesignTokens, type DesignTheme } from "./design-system";
+
 export function readTheme(): ThemePreference {
   try {
     const value = localStorage.getItem("cleantext-theme");
@@ -10,8 +12,10 @@ export function readTheme(): ThemePreference {
 
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 export function applyTheme(preference: ThemePreference): void {
-  document.documentElement.dataset.theme = preference === "system"
+  const theme = preference === "system"
     ? (systemTheme.matches ? "dark" : "light") : preference;
+  document.documentElement.dataset.theme = theme;
+  applyDesignTokens(theme as DesignTheme);
 }
 
 applyTheme(readTheme());

@@ -47,6 +47,16 @@ PRESETS = {
         ("claude-sonnet-4-5",),
         help_url="https://docs.anthropic.com",
     ),
+    "gemini": ProviderPreset(
+        "gemini",
+        "Google Gemini",
+        ProviderType.GEMINI,
+        "https://generativelanguage.googleapis.com/v1beta",
+        "Google Generative Language API",
+        ("gemini-2.5-flash", "gemini-2.5-pro"),
+        supports_model_listing=True,
+        help_url="https://ai.google.dev/gemini-api/docs",
+    ),
     "openai_compatible": ProviderPreset(
         "openai_compatible",
         "OpenAI 兼容接口",

@@ -76,7 +76,7 @@ docstring-parser==0.18.0
     # via anthropic
 emoji==2.15.0
     # via cleantext-studio (pyproject.toml)
-filelock==4.2.1
+filelock==4.3.0
     # via cachecontrol
 fqdn==1.5.1
     # via jsonschema

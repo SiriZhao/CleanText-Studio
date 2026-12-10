@@ -3,7 +3,9 @@ from PySide6.QtCore import Qt
 from cleantext_studio.app import MainWindow
 
 
-def test_narrow_sidebar_and_inspector_overlay_keep_document_width(qtbot) -> None:
+def test_narrow_sidebar_and_inspector_overlay_keep_document_width(
+    qtbot, isolated_main_window_environment
+) -> None:
     window = MainWindow()
     qtbot.addWidget(window)
     window.resize(720, 680)
@@ -26,7 +28,9 @@ def test_narrow_sidebar_and_inspector_overlay_keep_document_width(qtbot) -> None
     assert window.input.toPlainText() == "Independent document state"
 
 
-def test_language_switch_keeps_options_and_translates_chrome(qtbot) -> None:
+def test_language_switch_keeps_options_and_translates_chrome(
+    qtbot, isolated_main_window_environment
+) -> None:
     window = MainWindow()
     qtbot.addWidget(window)
     previous = window.i18n.preference

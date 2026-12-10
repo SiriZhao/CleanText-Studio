@@ -1,68 +1,66 @@
 # Document conversion
 
-CleanText Studio separates text cleanup from format conversion. Conversion
-uses a structured document representation so headings, lists, links, tables,
-and supported formulas are not needlessly flattened between input and output.
+CleanText Studio v3.0.0 keeps two explicit workflows. The current tree is an
+unreleased source candidate and platform verification is pending.
 
-## Supported formats
+## Text Cleaning
 
-| Input | Markdown | TXT | DOCX |
+Text Cleaning removes presentation residue from copied or AI-assisted text. It
+keeps formulas, code, tables, and the recovered structure protected while
+producing a readable text projection.
+
+## Document Conversion
+
+Document Conversion preserves semantic structure and chooses a target format.
+The Python API is available through `cleantext_studio.converters.DocumentConverter`.
+
+| Source | Markdown | TXT | DOCX |
 | --- | --- | --- | --- |
 | TXT | Yes | Yes | Yes |
 | Markdown | Yes | Yes | Yes |
 | DOCX | Yes | Yes | Yes |
-| Binary DOC | Desktop only, via local LibreOffice | Desktop only, via local LibreOffice | Desktop only, via local LibreOffice |
+| DOC | Yes, via LibreOffice | Yes, via LibreOffice | Yes, via LibreOffice |
 
-Markdown and TXT files use UTF-8. The Python API entry point is
-`cleantext_studio.converters.DocumentConverter`. Conversion does not send
-document content to a model or external conversion service.
+The converter never sends document content to a model or external service.
+Markdown and TXT output is UTF-8. Complex merged tables use an HTML table
+fallback in Markdown and produce a diagnostic warning. Unsupported Word
+features such as some headers, text boxes, comments, fields, and footnotes are
+reported as limitations instead of being silently discarded.
 
-## Desktop and Web
+### Legacy `.doc`
 
-| Capability | Desktop | Web |
+`.doc` is detected as an OLE Compound File binary document. It is not treated
+as a renamed `.docx`. Desktop conversion uses a local `soffice` or
+`libreoffice` executable in headless mode. Macros and external links are never
+executed or fetched. Install LibreOffice using your platform package manager
+when legacy Word input is needed. The browser workspace labels `.doc` as
+desktop-only because a static site has no safe local Office converter.
+
+## Desktop and browser workspace
+
+| Capability | Desktop | Browser |
 | --- | --- | --- |
-| Markdown, TXT, DOCX input and output | Supported | Supported |
-| Binary `.doc` | Local LibreOffice required | Not supported |
-| Batch conversion | File queue | One file at a time |
-| File size | Available system resources | 20 MiB per file |
-| DOCX tables | Native tables and supported merged cells | Imported tables are normalized; export uses Markdown table structure |
-| Word equations | Supported OMML is imported and exported as editable equations | Browser conversion represents formulas as text |
-| Unsupported Word features | Diagnostics identify content that may not round-trip | Browser parsing may simplify Word-specific objects |
-| AI refinement | Separate, optional, user-configured provider | Not available |
-| Interface languages | 12, including Arabic RTL | 12, including Arabic RTL |
-| Theme | Light, dark, or system | Light, dark, or system |
+| Markdown, TXT, DOCX input | Supported | Supported, up to 20 MiB per file |
+| Markdown, TXT, DOCX output | Supported | Supported |
+| Legacy Word binary DOC input | Local LibreOffice bridge | Desktop only |
+| Markdown presets | Faithful, smart structure, Agent-ready | Faithful, smart structure, Agent-ready |
+| Text cleaning | Full structured cleaner | Basic Markdown cleanup |
+| Batch conversion | File queue | One document at a time |
+| Word equations | Supported OMML through the shared formula AST | Import may flatten equations. Export preserves LaTeX as text |
+| Word tables | Native tables and supported merged cells | Pipe tables and sanitized HTML fallbacks on import. Export supports Markdown pipe tables |
+| Images | Conversion may omit image resources and report a diagnostic | Available descriptions with export diagnostics |
+| Interface languages | Twelve, including Arabic with RTL | Twelve, including Arabic with RTL |
+| Processing | Local conversion. Separate AI refinement and model actions are explicit | Local browser processing. Model setup and inference use the desktop candidate |
 
-The Web app parses and exports documents in browser workers. The browser file
-limit is enforced before import. Files are not uploaded by the conversion
-workflow.
+The desktop uses the Python DocumentTree and math pipeline. The browser builds
+with Vite and runs document parsing and Word generation in a Web Worker.
+Mammoth reads Word, Marked parses Markdown, and DOMPurify sanitizes preview
+HTML. The browser bundles its runtime dependencies with the site.
 
-## Conversion behavior and limits
+Review conversion diagnostics for unsupported Word objects, images, and
+equations. For instructions with paths and commands, put literal examples in
+fenced code blocks and use a language identifier where available.
 
-DOCX import reads the document structure into a shared tree. If the text
-projection remains unchanged, cleaning can retain the source tree for preview
-and Word export. Editing that projection invalidates the imported tree; the
-edited text then follows the regular parsing path.
-
-Supported merged cells are represented in the document model and exported as
-Word grid and vertical merge properties. Markdown cannot express every merged
-table shape; complex tables can use an HTML table fallback and include a
-diagnostic. Images and unsupported Word objects, including some headers, text
-boxes, comments, fields, and footnotes, may not round-trip. Review diagnostics
-and the exported document before relying on those elements.
-
-Supported LaTeX and Word OMML expressions use the formula parser and editable
-Word equation export. Unsupported or malformed expressions remain readable
-and are reported; they may need manual review. The Web client does not provide
-the desktop OMML round-trip path.
-
-## Legacy binary `.doc`
-
-The desktop app recognizes `.doc` as a binary OLE document rather than a
-renamed `.docx`. Conversion uses a locally installed `soffice` or `libreoffice`
-executable in headless mode. Macros are not run and external links are not
-fetched. Install LibreOffice separately when this input format is needed. A
-static browser app cannot provide this local desktop bridge.
-
-For user workflows, see the [user guide](USER_GUIDE.md). Implementation
-details are in [architecture](ARCHITECTURE.md); privacy boundaries are in
-[AI privacy](AI_PRIVACY.md) and [privacy](PRIVACY.md).
+Candidate package names and download formats are recorded in the
+[Chinese-first release notes](../release-notes.md). Published downloads use the
+[latest GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest).

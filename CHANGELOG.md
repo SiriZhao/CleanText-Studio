@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.0.0 - 2026-12-10
+
+Stable release. Native install, launch, upgrade, and uninstall acceptance passed for all three desktop installers on GitHub Actions' Windows, macOS 15, and Ubuntu 24.04 runners.
+
+### Added
+
+- Shared Cleanup, Document Conversion, AI Writing, Prompt Studio, and Settings & About workspaces.
+- AI Writing adopts the same lightweight width separator as the other workspaces, preserving full drag behavior and editor state.
+- Browser screenshots of the light Cleanup workspace and dark AI Writing workspace under `assets/screenshots/v3.0.0/`.
+
+### Distribution
+
+- Standard desktop installers only: Windows x64 Inno Setup EXE, macOS arm64 DMG, and Linux x86_64 DEB for Ubuntu 24.04.
+- The online Web workspace continues, with a separate offline Web ZIP archive.
+- Portable ZIP, macOS ZIP, and Linux tar.gz packages are no longer shipped for v3; earlier builds remain in the release history.
+
+### Verification status
+
+- Windows acceptance covers fresh install, custom and spaced paths, explicit recovery from a protected prior install, upgrade from a SHA-256-verified v2.5.5-r1 payload, launch and smoke, uninstall, reinstall, and Prompt Studio IndexedDB persistence.
+- macOS and Linux acceptance cover package structure, installed sidecar architecture, cleanup smoke, launch, data retention, and removal.
+- Windows packages are unsigned; the macOS package is unsigned and not notarized. Model downloads and real cloud inference depend on the user's own provider and key and are outside automated CI acceptance.
+
 ## 2.5.5, revision 1
 
 - Embed format conversion, AI refinement, and settings in the desktop workbench without discarding document state.

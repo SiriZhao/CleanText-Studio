@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-07T11:48:33.410Z",
+  "executableSha256": "b569ddca83fed5ba7b37d4490afe6de5e8b8388589beeed1d3f853a5650768fc",
+  "runtime": "Windows WebView2 with isolated data, config, and profile",
+  "startupMs": 964,
+  "aiInferenceOrModelLoadOperations": 0,
+  "stages": [
+    {
+      "name": "clean the structured-text sample in the packaged desktop app",
+      "elapsedMs": 2327,
+      "result": {
+        "structuredTable": true,
+        "renderedMathBlocks": 3
+      }
+    },
+    {
+      "name": "resize AI Writing panes with pointer and keyboard",
+      "elapsedMs": 1266,
+      "result": {
+        "pointerResize": true,
+        "keyboardResize": true,
+        "draftPreserved": true
+      }
+    },
+    {
+      "name": "create, copy, save, and reopen a Prompt Studio task",
+      "elapsedMs": 4022,
+      "result": {
+        "templatePreview": true,
+        "renderedObjective": true,
+        "copyNoticeText": "Saved locally · 52 estimated tokens",
+        "copyNotice": false,
+        "windowsClipboardMatches": false,
+        "windowsClipboardCharacters": 0,
+        "windowsClipboardError": "Command failed: powershell.exe -NoProfile -STA -Command Get-Clipboard -Raw\nGet-Clipboard : ������ļ��������ʧ�ܡ�\r\n����λ�� ��:1 �ַ�: 1\r\n+ Get-Clipboard -Raw\r\n+ ~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (:) [Get-Clipboard], ExternalException\r\n    + FullyQualifiedErrorId : System.Runtime.InteropServices.ExternalException,Microsoft.PowerShell.Commands.GetClipbo \r\n   ardCommand\r\n \r\n",
+        "aiWritingPasteRoundTripMatches": false,
+        "savedPromptReopened": true
+      }
+    }
+  ],
+  "diagnostics": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "clipboardWarnings": [
+      "Tauri clipboard write failed The native clipboard is not accessible due to being held by another party.",
+      "Tauri clipboard read failed The native clipboard is not accessible due to being held by another party."
+    ],
+    "failedRequests": [
+      {
+        "url": "http://ipc.localhost/engine_request",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://ipc.localhost/engine_request",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://ipc.localhost/engine_request",
+        "error": "net::ERR_ABORTED"
+      }
+    ]
+  },
+  "status": "PARTIAL"
+}

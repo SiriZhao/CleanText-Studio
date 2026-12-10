@@ -36,6 +36,8 @@ class MathDetector:
     """Detect bounded math without treating currency, paths, code or versions as formulae."""
 
     def detect_inline(self, text: str, offset: int = 0) -> list[MathRegion]:
+        if not any(marker in text for marker in ("$", "\\", "=")) and not _UNICODE_MATH.search(text):
+            return []
         regions = [
             MathRegion(
                 item.source_start - offset,

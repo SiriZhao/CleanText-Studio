@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Iterator
+from urllib.parse import urlsplit
+
 import openai
 
 from .base import LLMProvider
@@ -22,11 +25,14 @@ from .schemas import OptimizationResponse
 class OpenAIProvider(LLMProvider):
     def __init__(self, config: ProviderConfig, api_key: str) -> None:
         super().__init__(config, api_key)
+        direct_loopback = urlsplit(config.base_url).hostname in {"127.0.0.1", "::1", "localhost"}
+        http_client = openai.DefaultHttpxClient(trust_env=False) if direct_loopback else None
         self.client = openai.OpenAI(
             api_key=api_key,
             base_url=config.base_url,
             timeout=config.timeout,
             default_headers=config.custom_headers,
+            http_client=http_client,
         )
 
     def _translate(self, exc: Exception) -> Exception:
@@ -79,6 +85,39 @@ class OpenAIProvider(LLMProvider):
         except Exception as exc:
             if isinstance(exc, (AuthenticationError, UserCancelledError)):
                 raise
+            if exc.__class__.__module__.startswith("openai"):
+                raise self._translate(exc) from exc
+            raise
+
+    def generate_text(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None = None,
+        temperature: float | None = None,
+    ) -> Iterator[str]:
+        if self._cancelled.is_set():
+            raise UserCancelledError("Operation cancelled")
+        try:
+            stream = self.client.chat.completions.create(
+                model=self.config.model,
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                max_tokens=max_tokens or self.config.max_output_tokens,
+                temperature=self.config.temperature if temperature is None else temperature,
+                stream=True,
+            )
+            try:
+                for chunk in stream:
+                    if self._cancelled.is_set():
+                        raise UserCancelledError("Operation cancelled")
+                    if chunk.choices and chunk.choices[0].delta.content:
+                        yield str(chunk.choices[0].delta.content)
+            finally:
+                stream.close()
+        except UserCancelledError:
+            raise
+        except Exception as exc:
             if exc.__class__.__module__.startswith("openai"):
                 raise self._translate(exc) from exc
             raise

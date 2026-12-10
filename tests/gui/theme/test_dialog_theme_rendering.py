@@ -56,7 +56,10 @@ def _assert_render_contract(image: QImage, token: DesignToken) -> None:
     [(Theme.LIGHT, LIGHT), (Theme.DARK, DARK)],
 )
 def test_real_application_dialogs_render_opaque_and_readable(
-    qtbot: object, theme: Theme, token: DesignToken
+    qtbot: object,
+    theme: Theme,
+    token: DesignToken,
+    isolated_main_window_environment: object,
 ) -> None:
     app = QApplication.instance()
     assert isinstance(app, QApplication)

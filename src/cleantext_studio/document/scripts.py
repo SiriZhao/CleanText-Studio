@@ -6,6 +6,7 @@ import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from enum import StrEnum
+from functools import lru_cache
 
 
 class Script(StrEnum):
@@ -25,6 +26,7 @@ def _between(value: int, *ranges: tuple[int, int]) -> bool:
     return any(start <= value <= end for start, end in ranges)
 
 
+@lru_cache(maxsize=4096)
 def classify_script(character: str) -> Script:
     if not character:
         return Script.UNKNOWN
@@ -59,6 +61,14 @@ OPENING_PUNCTUATION = frozenset("'\"‘“«‹「『【（《〈〔［{(")
 NO_SPACE_AROUND = frozenset("-/‐‑‒–—'’\\")
 
 
+def script_counts(text: str) -> Counter[Script]:
+    return Counter(
+        script
+        for character in text
+        if (script := classify_script(character)) not in {Script.COMMON, Script.UNKNOWN}
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class ScriptContext:
     dominant_scripts: tuple[Script, ...]
@@ -68,7 +78,10 @@ class ScriptContext:
 
     @classmethod
     def analyze(cls, text: str) -> ScriptContext:
-        counts = Counter(script for character in text if (script := classify_script(character)) not in {Script.COMMON, Script.UNKNOWN})
+        return cls.from_counts(script_counts(text))
+
+    @classmethod
+    def from_counts(cls, counts: Counter[Script]) -> ScriptContext:
         total = sum(counts.values())
         if not total:
             return cls((), 0.0, False)

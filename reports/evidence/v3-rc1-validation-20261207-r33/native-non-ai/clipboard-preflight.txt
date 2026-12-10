@@ -1,0 +1,5 @@
+Command: powershell.exe -NoProfile -STA -Command Get-Clipboard -Raw
+Exit code: 1
+Result: Get-Clipboard raised ExternalException: Requested Clipboard operation did not succeed.
+The probe ran after Chromium E2E completed and before the serial native WebView2 run.
+Native runner exit code: 2 (acceptance PARTIAL)

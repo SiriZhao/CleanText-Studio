@@ -6,16 +6,16 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">MIT-Lizenz</a> · Python 3.12 · Windows · macOS · Linux</p>
+<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a> · <a href="LICENSE">MIT-Lizenz</a> · Tauri 2 · React · Rust · Python sidecar · Windows · macOS · Linux</p>
 
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web-Arbeitsbereich ausprobieren</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Desktop-App herunterladen</a> · <a href="docs/USER_GUIDE.md">Benutzerhandbuch</a></p>
 
 <!-- release:begin -->
-**CleanText Studio 2.5.5** · [v2.5.5-r1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5-r1) · [Neueste Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Neueste Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
-![CleanText Studio Desktop-Arbeitsbereich](assets/screenshots/current/locale-main-de.png)
+![Textbereinigung in CleanText Studio](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio ist ein quelloffener Arbeitsbereich, der kopierte Texte und Dokumente in übersichtliche, strukturierte Markdown-, TXT- und Word-Dateien überführt. Hier lassen sich Inhalte bereinigen und konvertieren, in der Vorschau prüfen und strukturelle Hinweise lesen. Die Desktop-App eignet sich für Dateiwarteschlangen und umfangreichere Word-Dokumente; die Web-Version verarbeitet eine Datei direkt im Browser und benötigt keine Installation.
 
@@ -47,6 +47,10 @@ Die Web-Version lässt sich ohne Desktop-Installation ausprobieren. Für keine d
 - **Agent-ready Markdown:** Eine deterministische Voreinstellung strukturiert erkennbare Schritte und Listen und erhält Codeblöcke, Pfade und Anweisungen. Sie ruft Codex, Claude Code oder andere Agenten weder auf noch steuert oder integriert sie diese offiziell.
 - **Optionale KI-Überarbeitung:** Auf dem Desktop konfigurieren Sie Ihren Anbieter und Schlüssel, prüfen den ausgewählten Text und die Anfrage und bestätigen den Versand. Übernehmen Sie einen Vorschlag erst nach eigener Prüfung.
 - **Mehrsprachige Oberfläche:** Beide Clients unterstützen zwölf Sprachen, darunter Arabisch mit RTL-Schreibrichtung, sowie helle, dunkle und systemabhängige Designs.
+
+
+
+- **AI Writing und Prompt Studio:** v3.0.0 ergänzt Desktop-Werkzeuge zum Korrekturlesen, Überarbeiten, Umschreiben und Prüfen vorgeschlagener Änderungen. Prompts lassen sich auf dem Desktop und im Web bearbeiten. Modelleinstellungen und Inferenz erfordern die Desktop-App; Cloud-Anbieter benötigen eigene Zugangsdaten.
 
 <!-- topic:desktop -->
 <!-- topic:web -->
@@ -97,19 +101,19 @@ Die fett markierten Namen sind die tatsächlichen Bezeichnungen der englischen O
 
 Die Pakete stehen in der [neuesten GitHub-Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest) bereit:
 
-- **Windows x64:** Setup-Installer für die reguläre Installation oder Portable-ZIP zum Entpacken und Starten.
-- **macOS Apple Silicon:** ZIP für Macs mit Apple-Silicon-Prozessor.
-- **Linux x86_64:** tar.gz-Paket.
-- **Web:** Offline-ZIP; einzelne Browserfunktionen oder Integrationen können dennoch eine Netzwerkverbindung erfordern.
+- **Windows x64:** Inno-Setup-Installationsprogramm `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` für die Standardinstallation.
+- **macOS Apple Silicon (arm64):** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`.
+- **Linux x86_64 (Ubuntu 24.04):** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`.
+- **Web:** Offline-Kopie des Arbeitsbereichs `CleanText-Studio-v3.0.0-Web.zip`; vollständiger Offline-Betrieb ist nicht garantiert.
 
-Die Desktop-Pakete enthalten ihre Laufzeitumgebung; Python muss nicht separat installiert werden. Die aktuelle Anwendungsversion ist **2.5.5**. Die Revision **v2.5.5-r1** besitzt eigene Pakete, getrennt von den Dateien des ursprünglichen Tags `v2.5.5`. Verwenden Sie den Link zur neuesten Version und nicht veraltete Dateinamen.
+Ab v3.0.0 enthält die Desktop-Version nur noch Standard-Installateuren; Portable-ZIP, macOS-ZIP und Linux-tar.gz werden nicht mehr ausgeliefert. Ältere Formate bleiben in der Versionshistorie verfügbar. Jedes Paket enthält eine `BUILD_MANIFEST.json` mit exaktem Quell-Commit und Tag.
 
 Windows-Pakete sind unsigniert. Das macOS-Paket ist weder signiert noch notarisiert und kann daher eine Systemwarnung auslösen. Prüfen Sie die offizielle Quelle und die Prüfsumme; schalten Sie den Systemschutz nicht aus. Den Windows-Installer entfernen Sie über die Systemeinstellungen. Bei der portablen Version genügt es, den entpackten Ordner zu löschen. Folgen Sie unter macOS nach dem Entpacken den üblichen Sicherheitshinweisen. Fehlt unter Linux eine Systembibliothek, lesen Sie die Hinweise zur Version.
 
 Laden Sie `SHA256SUMS.txt` aus derselben Version herunter und vergleichen Sie die Prüfsumme des Pakets. Beispiel für Windows PowerShell:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 Der Hash-Vergleich bestätigt die Übereinstimmung mit dem veröffentlichten Wert, ersetzt jedoch keine Codesignatur. Weitere Informationen stehen in der [Build- und Release-Anleitung](docs/RELEASE.md).
@@ -185,31 +189,16 @@ In Markdown bleibt sie eine Liste; sie wird weder in Überschriften umgewandelt 
 Eine unterstützte Formel wie `$x^2 + y^2 = z^2$` kann im Desktop-DOCX-Ablauf als bearbeitbare Word-Gleichung ausgegeben werden. Prüfen Sie Diagnose und Ergebnis: Das Beispiel bedeutet keine vollständige LaTeX-Unterstützung; Web gibt Formeln als Text aus.
 
 <!-- topic:architecture -->
+
 ## Architektur im Überblick
 
-Desktop- und Browser-Clients besitzen getrennte Verarbeitungspfade. Sie teilen Produktkonzepte und Lokalisierungsarbeit, aber keine gemeinsame plattformübergreifende Laufzeit.
-
-```mermaid
-flowchart LR
-  U["Nutzer"] --> D["Desktop: Python / PySide6"]
-  U --> W["Web: TypeScript / Vite"]
-  D --> DC["Bereinigung und Dokumentkonvertierung"]
-  DC --> DT["Dokumentbaum / Import / Export / Formeln"]
-  DT --> DP["Vorschau und Diagnose"]
-  D --> AI["Optionale Provider-Schnittstelle"]
-  AI --> EXT["Vom Nutzer bestätigte Anfrage"]
-  W --> WW["Browser-Web-Worker"]
-  WW --> WC["Bereinigung und Konvertierung im Browser"]
-  WC --> WP["Vorschau und Download"]
-```
-
-Die Desktop-App trennt Bereiniger, Dokumentmodelle und Adapter, Konverter, Import/Export, Formelverarbeitung, PySide6-Oberfläche und optionale KI-Provider. Die statische Web-App hat eine eigene TypeScript-Worker-Pipeline und Browserbibliotheken; sie nutzt weder die LibreOffice-Anbindung noch die KI-Provider-Schicht der Desktop-App.
+Die Desktop-Oberfläche basiert auf Tauri 2, React und TypeScript. Ein Rust-Host verbindet sie über ein versioniertes JSON-Lines-Protokoll mit einem Python-Sidecar für Dokumentverarbeitung und modellgestützte Funktionen. Der Web-Client ist eine statische React/Vite-App. TypeScript-Worker erledigen die Bereinigung und unterstützte Konvertierungen lokal im Browser. Prompts lassen sich auch im Web bearbeiten; Modelleinstellungen und Inferenz sind der Desktop-App vorbehalten.
 
 ```text
-src/cleantext_studio/  Desktop-App und Dokumentverarbeitung
-web/src/               Browser-Arbeitsbereich, Worker, Konvertierung, Lokalisierung
-tests/                 Unit-, Dokument-, Integrations-, Regressions- und UI-Tests
-docs/                  Benutzer-, Konvertierungs-, Datenschutz-, Architektur- und Dev-Guides
+web/src/                 React UI, TypeScript workers, localization
+web/src-tauri/           Rust/Tauri desktop host
+web/src-tauri/python/    JSON Lines bridge to the Python sidecar
+src/cleantext_studio/    Python document and intelligence modules
 ```
 
 <!-- topic:limitations -->

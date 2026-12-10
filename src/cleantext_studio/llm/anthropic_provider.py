@@ -1,3 +1,5 @@
+from collections.abc import Iterator
+
 import anthropic
 
 from .base import LLMProvider
@@ -54,10 +56,42 @@ class AnthropicProvider(LLMProvider):
                 system=system,
                 messages=[{"role": "user", "content": user}],
                 max_tokens=self.config.max_output_tokens,
-                temperature=self.config.temperature,
             )
             content = "".join(str(getattr(block, "text", "")) for block in response.content)
             return parse_response(content)
+        except Exception as exc:
+            if exc.__class__.__module__.startswith("anthropic"):
+                raise self._translate(exc) from exc
+            raise
+
+    def generate_text(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None = None,
+        temperature: float | None = None,
+    ) -> Iterator[str]:
+        if self._cancelled.is_set():
+            raise UserCancelledError("Operation cancelled")
+        try:
+            stream = self.client.messages.create(
+                model=self.config.model,
+                system=system,
+                messages=[{"role": "user", "content": user}],
+                max_tokens=max_tokens or self.config.max_output_tokens,
+                stream=True,
+            )
+            try:
+                for event in stream:
+                    if self._cancelled.is_set():
+                        raise UserCancelledError("Operation cancelled")
+                    if event.type == "content_block_delta" and event.delta.type == "text_delta":
+                        yield event.delta.text
+            finally:
+                stream.close()
+        except UserCancelledError:
+            raise
         except Exception as exc:
             if exc.__class__.__module__.startswith("anthropic"):
                 raise self._translate(exc) from exc

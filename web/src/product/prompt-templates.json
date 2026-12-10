@@ -1,0 +1,1175 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "coding-feature",
+      "category": "coding",
+      "name": "Implement a feature",
+      "body": "Describe the target behavior, API compatibility and migration. Add a regression test at the normal entry point.",
+      "zhName": "实现功能",
+      "zhBody": "说明目标行为、接口兼容性和迁移要求，在正常入口补充回归测试。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-bug",
+      "category": "coding",
+      "name": "Fix a bug",
+      "body": "Record reproduction, determine the root cause, fix it and verify affected callers.",
+      "zhName": "修复缺陷",
+      "zhBody": "重现缺陷、定位根因、修复并验证受影响的调用方。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-architecture",
+      "category": "coding",
+      "name": "Design or refactor architecture",
+      "body": "Document existing boundaries and responsibilities. Preserve behavior while splitting changes into testable steps.",
+      "zhName": "设计或重构架构",
+      "zhBody": "记录现有职责和边界，将改动拆成可验证步骤并保留既有行为。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-front-end",
+      "category": "coding",
+      "name": "Improve UI and UX",
+      "body": "Determine the key user flow, keyboard and accessibility states, responsive breakpoints and screenshot evidence.",
+      "zhName": "改进界面交互",
+      "zhBody": "明确核心使用流程、键盘和无障碍状态、布局断点与截图证据。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-back-end",
+      "category": "coding",
+      "name": "Build or change an API",
+      "body": "Specify input, output, errors, retries and authorization. Exercise contract and migration cases.",
+      "zhName": "开发后端接口",
+      "zhBody": "明确输入、输出、错误、重试和权限，验证契约及迁移场景。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-database",
+      "category": "coding",
+      "name": "Migrate a database",
+      "body": "Map schemas and compatibility, verify representative data and specify recovery after partial failure.",
+      "zhName": "数据库迁移",
+      "zhBody": "明确架构映射和兼容性，验证代表性数据并说明部分失败的恢复方式。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-review",
+      "category": "coding",
+      "name": "Review a change",
+      "body": "Prioritize reproducible regressions and include file, impact, evidence and what remains unverified.",
+      "zhName": "审查代码变更",
+      "zhBody": "优先报告可复现回归，记录文件、影响、证据和未验证事项。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-security",
+      "category": "coding",
+      "name": "Defensive security review",
+      "body": "Review authorization, input validation and secret handling. Recommend remediation and defensive verification.",
+      "zhName": "防御性安全审查",
+      "zhBody": "检查授权、输入校验和密钥处理，给出修复和防御性验证建议。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-performance",
+      "category": "coding",
+      "name": "Analyze performance",
+      "body": "Measure baseline, profile realistic workloads, preserve output and compare distributions with identical inputs.",
+      "zhName": "优化性能",
+      "zhBody": "测量基线，分析真实负载，在一致输入下对比结果与耗时分布。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-test",
+      "category": "coding",
+      "name": "Strengthen tests",
+      "body": "Identify risk at normal entry points, choose durable cases, and capture the failing and passing evidence.",
+      "zhName": "改进测试",
+      "zhBody": "从实际入口识别风险，选取稳定用例并保存失败与通过证据。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-docs",
+      "category": "coding",
+      "name": "Update technical documentation",
+      "body": "Verify API names and prerequisites against the actual implementation. Include working commands and explain remaining limits.",
+      "zhName": "更新技术文档",
+      "zhBody": "对照实现核实接口和前置条件，提供可运行命令并记录限制。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-readme",
+      "category": "coding",
+      "name": "Refresh a README",
+      "body": "Address new users, installation, minimum supported versions, the fastest working example and contributor links.",
+      "zhName": "完善 README",
+      "zhBody": "面向新用户说明安装、最低支持版本、最短可运行示例和贡献入口。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-locale",
+      "category": "coding",
+      "name": "Audit internationalization",
+      "body": "Cover terminology, real layout, placeholders, long labels and RTL with reproducible language-switch checks.",
+      "zhName": "检查国际化",
+      "zhBody": "核对术语、实际布局、占位符、长标签和 RTL，并验证语言切换。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-repository",
+      "category": "coding",
+      "name": "Improve repository hygiene",
+      "body": "Identify owner and purpose of files. Preserve user changes and keep evidence separate from proposals.",
+      "zhName": "完善仓库治理",
+      "zhBody": "确认文件的归属与用途，保留用户改动并清楚记录证据。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-git",
+      "category": "coding",
+      "name": "Coordinate Git worktrees",
+      "body": "Identify branch and commit, respect active workspaces, state integration order and verify conflicts.",
+      "zhName": "协调 Git 工作树",
+      "zhBody": "核对分支和提交，保护活动工作区，说明集成顺序并验证冲突。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-ci",
+      "category": "coding",
+      "name": "Improve CI",
+      "body": "Choose target platforms, reproducible dependencies, clear failure diagnostics and consistent artifact verification.",
+      "zhName": "完善持续集成",
+      "zhBody": "明确目标平台和可复现依赖，保留失败诊断并核对产物。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-release",
+      "category": "coding",
+      "name": "Prepare a local release candidate",
+      "body": "Verify version, supported packages, compatibility, content and checksums. Publication follows explicit authorization.",
+      "zhName": "准备候选发行",
+      "zhBody": "核对版本、安装包、兼容性、内容和校验值，按授权安排发布。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-platform",
+      "category": "coding",
+      "name": "Verify cross-platform behavior",
+      "body": "Run native builds and representative smoke tests and state the host, architecture and unavailable evidence.",
+      "zhName": "验证跨平台行为",
+      "zhBody": "运行原生构建和代表性冒烟测试，记录主机、架构和证据缺口。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-dependency",
+      "category": "coding",
+      "name": "Upgrade a dependency",
+      "body": "Confirm upstream changelog, lockfile, license and compatibility. Run relevant suites before and after.",
+      "zhName": "升级依赖",
+      "zhBody": "核对上游变更、锁文件、许可证和兼容性，运行改动前后相关测试。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-legacy",
+      "category": "coding",
+      "name": "Migrate legacy behavior",
+      "body": "Inventory supported legacy inputs and boundaries, keep rollback conditions, and verify stored data migration.",
+      "zhName": "迁移旧版行为",
+      "zhBody": "盘点旧版输入和边界，保留可回退条件并验证数据迁移。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-hardware",
+      "category": "coding",
+      "name": "Integrate hardware",
+      "body": "Verify hardware, operating system, transport, diagnostics and safe failure behavior. Label simulated evidence.",
+      "zhName": "硬件联调",
+      "zhBody": "验证设备、操作系统、传输、诊断和失败行为，注明模拟证据。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-autonomy",
+      "category": "coding",
+      "name": "Run a long implementation",
+      "body": "Track deliverables and blocking decisions. Continue in-scope work, verify each milestone and preserve evidence.",
+      "zhName": "长周期开发",
+      "zhBody": "追踪交付和阻塞决策，在授权范围内持续实施、核验并保存证据。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-parallel",
+      "category": "coding",
+      "name": "Coordinate parallel development",
+      "body": "Define isolated scopes, interfaces, integration order and each worker’s required test evidence.",
+      "zhName": "协调并行开发",
+      "zhBody": "明确隔离范围、接口、集成顺序和各工作方需提交的验证证据。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "coding-project",
+      "category": "coding",
+      "name": "Start a new project",
+      "body": "Define the deliverable and its first runnable slice. Document supported environments, provide setup and verification commands, and check a fresh checkout.",
+      "zhName": "启动新项目",
+      "zhBody": "明确交付物和首个可运行切片。记录支持环境及安装、验证命令，并从干净检出验证。",
+      "version": 1,
+      "tags": [
+        "coding"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "assistant-question",
+      "category": "assistant",
+      "name": "Answer a question",
+      "body": "Identify the question, clarify assumptions and give a direct source-grounded answer.",
+      "zhName": "回答问题",
+      "zhBody": "明确问题和假设，给出以来源为依据的直接回答。",
+      "version": 1,
+      "tags": [
+        "assistant"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "assistant-creation",
+      "category": "assistant",
+      "name": "Develop creative material",
+      "body": "Use the selected audience, format, voice and constraints. Produce an editable first draft.",
+      "zhName": "创作草稿",
+      "zhBody": "遵循受众、格式、语气和限制，交付可编辑的初稿。",
+      "version": 1,
+      "tags": [
+        "assistant"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "assistant-analysis",
+      "category": "assistant",
+      "name": "Analyze supplied data",
+      "body": "Qualify the data, record assumptions and distinguish findings from interpretation.",
+      "zhName": "分析给定资料",
+      "zhBody": "核实数据质量，记录假设并区分发现与解释。",
+      "version": 1,
+      "tags": [
+        "assistant"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "assistant-learning",
+      "category": "assistant",
+      "name": "Explain a topic",
+      "body": "Estimate the learner’s level, use examples and check understanding through short practice.",
+      "zhName": "讲解与辅导",
+      "zhBody": "结合学习基础和实例讲解，通过简短练习检验理解。",
+      "version": 1,
+      "tags": [
+        "assistant"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "assistant-complex",
+      "category": "assistant",
+      "name": "Design a reusable assistant",
+      "body": "Define scope, role, allowed inputs, output structure and useful fallback behavior.",
+      "zhName": "配置通用助手",
+      "zhBody": "定义职责、可接受输入、输出结构及必要的回退行为。",
+      "version": 1,
+      "tags": [
+        "assistant"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "assistant-task",
+      "category": "assistant",
+      "name": "Complete a general task",
+      "body": "State the expected deliverable, inputs, constraints and success criteria. Resolve reversible details independently and report material assumptions.",
+      "zhName": "处理通用任务",
+      "zhBody": "明确交付物、输入、限制和完成标准。自行处理可逆细节，记录影响结论的假设。",
+      "version": 1,
+      "tags": [
+        "assistant"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "assistant-role",
+      "category": "assistant",
+      "name": "Answer from a defined role",
+      "body": "State the role's expertise and audience. Offer a response appropriate to that role, with clear limits on authority, evidence, and assumptions.",
+      "zhName": "按指定角色作答",
+      "zhBody": "明确角色的专业背景与受众，依据角色给出回应，并交代权限、证据和假设的边界。",
+      "version": 1,
+      "tags": [
+        "assistant"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "assistant-custom",
+      "category": "assistant",
+      "name": "Design a custom assistant",
+      "body": "Define the assistant's routine tasks, answer format, capability boundaries, and a handoff path for incomplete requests. Provide examples and counterexamples.",
+      "zhName": "设计自定义助手",
+      "zhBody": "定义助手的日常任务、回答格式、能力边界和异常请求的交接方式，并提供正例和反例。",
+      "version": 1,
+      "tags": [
+        "assistant"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "research-market",
+      "category": "research",
+      "name": "Research a market or industry",
+      "body": "Set geography, time window and comparables. Cite dated primary evidence and label estimates.",
+      "zhName": "研究市场和行业",
+      "zhBody": "界定地理范围、时间和比较对象，引用有日期的原始证据并标明估算。",
+      "version": 1,
+      "tags": [
+        "research"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "research-competitive",
+      "category": "research",
+      "name": "Compare products and technologies",
+      "body": "Use a consistent comparison rubric and link each consequential capability to the owning source.",
+      "zhName": "比较产品与技术",
+      "zhBody": "统一比较标准，为关键能力引用负责该信息的原始来源。",
+      "version": 1,
+      "tags": [
+        "research"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "research-fact-check",
+      "category": "research",
+      "name": "Verify a claim",
+      "body": "Separate primary and secondary evidence, resolve timing and identify missing proof.",
+      "zhName": "核查事实",
+      "zhBody": "区分一手与二手证据，厘清时间并标明必要的缺失证据。",
+      "version": 1,
+      "tags": [
+        "research"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "research-investment",
+      "category": "research",
+      "name": "Research an investment thesis",
+      "body": "Use primary filings, identify drivers and risks, date metrics and keep facts distinct from projections.",
+      "zhName": "研究投资论点",
+      "zhBody": "使用原始披露，分析驱动和风险，注明指标日期并区分事实与预测。",
+      "version": 1,
+      "tags": [
+        "research"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "research-research-report",
+      "category": "research",
+      "name": "Assemble an evidence brief",
+      "body": "Define search boundaries, document sources, evaluate contradictory findings and present a decision brief.",
+      "zhName": "整理研究报告",
+      "zhBody": "明确检索范围与来源，评估相互矛盾的发现并形成报告。",
+      "version": 1,
+      "tags": [
+        "research"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "research-industry",
+      "category": "research",
+      "name": "Analyze an industry",
+      "body": "Define the value chain, segments, participants, regulation and geographic scope. Use dated primary sources and explain where evidence differs by segment.",
+      "zhName": "研究行业",
+      "zhBody": "界定产业链、细分领域、参与方、监管和地域范围。引用有日期的一手资料，说明不同细分领域的证据差异。",
+      "version": 1,
+      "tags": [
+        "research"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "research-product",
+      "category": "research",
+      "name": "Investigate a product",
+      "body": "Separate first-hand observations from vendor claims. Identify who uses the product, what problems it solves, and which outcomes remain unmeasured.",
+      "zhName": "调研产品",
+      "zhBody": "区分第一手观察与厂商自述，说明使用者、实际解决的问题及尚无测量数据的结果。",
+      "version": 1,
+      "tags": [
+        "research"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "research-technology",
+      "category": "research",
+      "name": "Compare technology paths",
+      "body": "Compare maturity, dependencies, operating costs and reversibility under stated constraints. Identify decision points and tests that could change the recommendation.",
+      "zhName": "比较技术路线",
+      "zhBody": "在给定约束下比较成熟度、依赖、运营成本和可逆性，说明决策节点及可能改变判断的测试。",
+      "version": 1,
+      "tags": [
+        "research"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "research-search",
+      "category": "research",
+      "name": "Retrieve and screen information",
+      "body": "Convert the question into search facets and date bounds. Log search terms, screen sources against eligibility criteria, and list the unresolved gaps.",
+      "zhName": "检索并筛选信息",
+      "zhBody": "将问题拆成检索维度与时间范围。记录检索词，按纳入标准筛选资料，并列出尚未解决的缺口。",
+      "version": 1,
+      "tags": [
+        "research"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "research-evidence",
+      "category": "research",
+      "name": "Verify an evidence chain",
+      "body": "Map each claim to primary evidence, dates, and exact figures. Check independence and trace contradictory evidence back to its source.",
+      "zhName": "核实证据链",
+      "zhBody": "将每项主张对应到一手证据、日期和准确数值，检查来源独立性，追溯冲突证据。",
+      "version": 1,
+      "tags": [
+        "research"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "academic-lit-review",
+      "category": "academic",
+      "name": "Review the literature",
+      "body": "Define inclusion criteria, track source identifiers and distinguish author findings from synthesis.",
+      "zhName": "开展文献综述",
+      "zhBody": "定义纳入标准、记录文献标识并区分作者结论和综合分析。",
+      "version": 1,
+      "tags": [
+        "academic"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "academic-design",
+      "category": "academic",
+      "name": "Design a research study",
+      "body": "Specify the question, variables, measurements, analysis and criteria for interpreting results.",
+      "zhName": "设计科研方案",
+      "zhBody": "明确研究问题、变量、测量、分析和结果解释标准。",
+      "version": 1,
+      "tags": [
+        "academic"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "academic-paper",
+      "category": "academic",
+      "name": "Edit and review a manuscript",
+      "body": "Preserve claims, figures and references. Flag unsupported inferences and inconsistent style.",
+      "zhName": "编辑与审查论文",
+      "zhBody": "保留论点、数据和参考文献，指出证据不足或行文不一致。",
+      "version": 1,
+      "tags": [
+        "academic"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "academic-reproduce",
+      "category": "academic",
+      "name": "Reproduce a result",
+      "body": "Track inputs, methods, environment and comparisons. Record evidence from the actual rerun.",
+      "zhName": "复现研究结果",
+      "zhBody": "追踪输入、方法、环境与对照，记录实际复现证据。",
+      "version": 1,
+      "tags": [
+        "academic"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "academic-search",
+      "category": "academic",
+      "name": "Search academic literature",
+      "body": "Specify databases, query strings, dates, screening rules and duplicate removal. Report candidate counts and keep citations tied to original works.",
+      "zhName": "检索学术文献",
+      "zhBody": "明确数据库、检索式、时间范围、筛选规则和去重方法。记录候选的数量并追溯至原始文献。",
+      "version": 1,
+      "tags": [
+        "academic"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "academic-topic",
+      "category": "academic",
+      "name": "Define a research question",
+      "body": "Turn the area of interest into a tractable question. Identify the existing gap, observable outcomes, feasibility and assumptions to validate.",
+      "zhName": "确定科研选题",
+      "zhBody": "将研究方向细化为可回答的问题，说明已有研究缺口、可观测结果、可行性和待检验假设。",
+      "version": 1,
+      "tags": [
+        "academic"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "academic-proposal",
+      "category": "academic",
+      "name": "Write a research proposal",
+      "body": "Describe hypotheses, methods, milestones, resources and ethics. Tie each planned analysis to a question and state what will count as disconfirming evidence.",
+      "zhName": "编写科研方案",
+      "zhBody": "说明假设、方法、里程碑、资源和伦理要求。把每项分析对应到研究问题，界定可能推翻假设的证据。",
+      "version": 1,
+      "tags": [
+        "academic"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "academic-analysis",
+      "category": "academic",
+      "name": "Analyze research data",
+      "body": "Describe data provenance, exclusions, transformations and uncertainty. Separate exploratory from confirmatory results, and give reproducible analysis steps.",
+      "zhName": "分析科研数据",
+      "zhBody": "说明数据来源、排除标准、变换和不确定性。区分探索性与验证性结果，并给出可复现步骤。",
+      "version": 1,
+      "tags": [
+        "academic"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "academic-edit",
+      "category": "academic",
+      "name": "Edit an academic manuscript",
+      "body": "Improve clarity and balance without changing claims, numbers, caveats, citations or terminology. Flag unsupported leaps and keep the author's technical meaning.",
+      "zhName": "润色学术论文",
+      "zhBody": "在保留主张、数值、局限、引文和术语的前提下改善表达。标出论证跳跃，保留作者的技术含义。",
+      "version": 1,
+      "tags": [
+        "academic"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "academic-review",
+      "category": "academic",
+      "name": "Review a manuscript",
+      "body": "Check the research question, methods, reproducibility, evidence and limitations. Separate major and minor findings and point to exact passages.",
+      "zhName": "审读学术论文",
+      "zhBody": "检查问题、方法、可复现性、证据和局限。区分主要问题和小问题，定位到具体段落。",
+      "version": 1,
+      "tags": [
+        "academic"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "multi-split",
+      "category": "multi",
+      "name": "Allocate agent roles",
+      "body": "Define role responsibilities, shared interfaces and independent deliverables.",
+      "zhName": "分配 Agent 角色",
+      "zhBody": "明确各角色职责、共享接口和独立交付。",
+      "version": 1,
+      "tags": [
+        "multi"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "multi-handoff",
+      "category": "multi",
+      "name": "Write a handoff",
+      "body": "Preserve revisions, completed work, shared files, blockers and the exact state to resume from.",
+      "zhName": "编写交接说明",
+      "zhBody": "记录版本、已完成工作、共享文件、阻塞和恢复起点。",
+      "version": 1,
+      "tags": [
+        "multi"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "multi-independent",
+      "category": "multi",
+      "name": "Run independent review",
+      "body": "Define independent checks, common evidence and how to resolve divergent conclusions.",
+      "zhName": "安排独立复核",
+      "zhBody": "定义独立检查、共享证据和处理分歧的方法。",
+      "version": 1,
+      "tags": [
+        "multi"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "multi-roles",
+      "category": "multi",
+      "name": "Assign agent roles",
+      "body": "Give each role a precise objective, owned deliverables, inputs and handoff. Assign review separately and name who decides unresolved issues.",
+      "zhName": "分配 Agent 角色",
+      "zhBody": "明确各角色的目标、交付归属、输入和交接。独立分配审查角色，并指定争议事项的负责人。",
+      "version": 1,
+      "tags": [
+        "multi"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "multi-parallel",
+      "category": "multi",
+      "name": "Plan parallel work",
+      "body": "Separate independent changes by ownership and worktree. Mark shared interfaces, required snapshots, integration order and how to handle overlap.",
+      "zhName": "安排并行工作",
+      "zhBody": "按职责和工作树分隔独立改动，标出公共接口、必要快照、集成顺序及重叠修改的处理方式。",
+      "version": 1,
+      "tags": [
+        "multi"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "multi-pipeline",
+      "category": "multi",
+      "name": "Define sequential dependencies",
+      "body": "List each prerequisite and artifact and match it to the consumer. Add verification gates for handoff and an explicit path for a failed prerequisite.",
+      "zhName": "组织串行依赖",
+      "zhBody": "列出每项前置条件和产物，标明其使用方。为交接设定验证条件和前置任务失败时的处理方式。",
+      "version": 1,
+      "tags": [
+        "multi"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "multi-cross-check",
+      "category": "multi",
+      "name": "Cross-check independent results",
+      "body": "Have reviewers use the same rubric independently. Record how methods and findings agree or diverge, then assign resolution and preserve dissenting evidence.",
+      "zhName": "独立交叉验证",
+      "zhBody": "请审查者独立使用同一标准，记录方法和结论的一致或冲突，指定复核责任并保留不同证据。",
+      "version": 1,
+      "tags": [
+        "multi"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "multi-supervisor",
+      "category": "multi",
+      "name": "Coordinate a supervisor and workers",
+      "body": "Define how the supervisor assigns bounded tasks, validates each worker's output and recovers partial progress. Keep authority and approvals explicit.",
+      "zhName": "组织主控与工作 Agent",
+      "zhBody": "规定主控如何分配有明确边界的任务、核验工作产物及恢复部分进度。明确权限和审批方式。",
+      "version": 1,
+      "tags": [
+        "multi"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "multi-isolation",
+      "category": "multi",
+      "name": "Isolate agent workspaces",
+      "body": "Reserve a worktree, paths and shared interfaces per role. Record original revisions and define safe integration and conflict handling.",
+      "zhName": "隔离 Agent 工作区",
+      "zhBody": "为各角色划定工作树、路径和共享接口，记录起始修订，并定义安全的集成与冲突处理方式。",
+      "version": 1,
+      "tags": [
+        "multi"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "multi-synthesis",
+      "category": "multi",
+      "name": "Synthesize agent deliverables",
+      "body": "Map results to requested deliverables, combine compatible evidence, preserve discrepancies and identify requirements still unverified.",
+      "zhName": "汇总 Agent 交付",
+      "zhBody": "将结果对应到所需交付物，合并相容的证据，保留分歧并说明尚未核实的要求。",
+      "version": 1,
+      "tags": [
+        "multi"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "image-compose",
+      "category": "image",
+      "name": "Compose an image prompt",
+      "body": "Describe the subject, composition, visual hierarchy, lighting and aspect ratio.",
+      "zhName": "设计图像构图",
+      "zhBody": "明确主体、构图、视觉层级、光线和宽高比。",
+      "version": 1,
+      "tags": [
+        "image"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "image-image-edit",
+      "category": "image",
+      "name": "Edit an existing image",
+      "body": "Describe reference assets, preserve specified regions and define the intended changes.",
+      "zhName": "编辑现有图像",
+      "zhBody": "说明参考资源、需要保留的区域和预期改动。",
+      "version": 1,
+      "tags": [
+        "image"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "image-design",
+      "category": "image",
+      "name": "Prepare visual directions",
+      "body": "Specify medium, palette, product presentation and platform deliverables.",
+      "zhName": "准备视觉方向",
+      "zhBody": "明确媒介、配色、产品展示方式和平台交付要求。",
+      "version": 1,
+      "tags": [
+        "image"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "image-generate",
+      "category": "image",
+      "name": "Design an image prompt",
+      "body": "Describe the subject, setting, composition, lighting, materials, output ratio and fixed details. Separate hard requirements from artistic choices.",
+      "zhName": "撰写图像生成指令",
+      "zhBody": "说明主体、场景、构图、光线、材质、画幅和固定细节，将硬性要求与可自由发挥的选择分开。",
+      "version": 1,
+      "tags": [
+        "image"
+      ],
+      "target": "image"
+    },
+    {
+      "id": "image-style",
+      "category": "image",
+      "name": "Define a visual style",
+      "body": "Describe observable characteristics of color, shape, material and texture. Include references or examples whose usage is authorized.",
+      "zhName": "定义视觉风格",
+      "zhBody": "用可观察的色彩、形状、材质和纹理描述风格。仅使用已获授权的参考与示例。",
+      "version": 1,
+      "tags": [
+        "image"
+      ],
+      "target": "image"
+    },
+    {
+      "id": "image-photography",
+      "category": "image",
+      "name": "Plan a photographic composition",
+      "body": "Specify viewpoint, framing, lens character, lighting, motion and aspect ratio. Identify visual details that must remain physically plausible.",
+      "zhName": "设计摄影构图",
+      "zhBody": "明确视点、取景、镜头特性、光线、运动和画幅，指出需要符合物理规律的细节。",
+      "version": 1,
+      "tags": [
+        "image"
+      ],
+      "target": "image"
+    },
+    {
+      "id": "image-illustration",
+      "category": "image",
+      "name": "Brief an illustration",
+      "body": "Describe the scene and storytelling objective, shape language, focal point, medium, palette and placement of key elements.",
+      "zhName": "编写插画需求",
+      "zhBody": "说明场景、叙事目的、形状语言、视觉焦点、媒介、色板及关键元素的位置。",
+      "version": 1,
+      "tags": [
+        "image"
+      ],
+      "target": "image"
+    },
+    {
+      "id": "image-platform",
+      "category": "image",
+      "name": "Adapt an image brief for a platform",
+      "body": "Use capabilities confirmed by the selected tool. Map framing, aspect ratio and exclusions without assuming tool-specific flags or inventing control syntax.",
+      "zhName": "适配图像生成平台",
+      "zhBody": "使用所选工具经核实的能力，映射构图、画幅和排除项，不假定参数或编造控制语法。",
+      "version": 1,
+      "tags": [
+        "image"
+      ],
+      "target": "image"
+    },
+    {
+      "id": "tokens-compress",
+      "category": "tokens",
+      "name": "Compress a long instruction",
+      "body": "Trim redundancy while preserving scope, permissions, requirements, test gates and deliverables.",
+      "zhName": "压缩长指令",
+      "zhBody": "精简重复内容，保留范围、权限、需求、测试和交付。",
+      "version": 1,
+      "tags": [
+        "tokens"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "tokens-context",
+      "category": "tokens",
+      "name": "Budget project context",
+      "body": "Rank source sections by relevance, retain identifiers and compute the actual selected text estimate.",
+      "zhName": "规划项目上下文",
+      "zhBody": "按相关性排列文本，保留标识符并计算选定文本的 Token 估算。",
+      "version": 1,
+      "tags": [
+        "tokens"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "tokens-summary",
+      "category": "tokens",
+      "name": "Summarize for resumption",
+      "body": "Record decisions, revisions, completed evidence and unresolved dependencies in a compact handoff.",
+      "zhName": "总结以便续跑",
+      "zhBody": "以简明交接记录决策、版本、完成证据及未解决依赖。",
+      "version": 1,
+      "tags": [
+        "tokens"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "tokens-deduplicate",
+      "category": "tokens",
+      "name": "Remove redundant instructions",
+      "body": "Group repeated rules and retain one explicit occurrence. Keep conditions, exceptions, precedence and requirements that only look similar.",
+      "zhName": "去除重复指令",
+      "zhBody": "归并重复规则并保留一处明确表述。保留条件、例外、优先级及只是看起来相似的要求。",
+      "version": 1,
+      "tags": [
+        "tokens"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "tokens-conversation",
+      "category": "tokens",
+      "name": "Summarize a conversation",
+      "body": "Record the latest objective, resolved decisions, unknowns, in-progress artifacts and exact identifiers needed to resume. Exclude unrelated detours.",
+      "zhName": "总结对话",
+      "zhBody": "记录最新目标、已定决策、未知项、进行中的产物和续跑所需的准确标识，略去无关插曲。",
+      "version": 1,
+      "tags": [
+        "tokens"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "tokens-extract",
+      "category": "tokens",
+      "name": "Extract relevant document context",
+      "body": "Select only sections that answer the task. Preserve exact constraints and provenance while recording why other sections were excluded.",
+      "zhName": "提取文档相关上下文",
+      "zhBody": "只选取能回答任务的区块，保留准确约束与出处，并记录排除其他区块的原因。",
+      "version": 1,
+      "tags": [
+        "tokens"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "tokens-budget",
+      "category": "tokens",
+      "name": "Allocate a context budget",
+      "body": "Allocate input and response space, reserve room for instructions and required sources, and rank optional context for truncation.",
+      "zhName": "分配上下文预算",
+      "zhBody": "规划输入与响应空间，为指令和必要来源留出容量，按优先级安排可裁减的上下文。",
+      "version": 1,
+      "tags": [
+        "tokens"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "configuration-rule",
+      "category": "configuration",
+      "name": "Define project rules",
+      "body": "State file scope, priority, useful examples and verification practices.",
+      "zhName": "定义项目规则",
+      "zhBody": "明确规则覆盖文件、优先级、示例和验证实践。",
+      "version": 1,
+      "tags": [
+        "configuration"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "configuration-skill",
+      "category": "configuration",
+      "name": "Design an agent skill",
+      "body": "Define trigger, expected inputs, reusable steps, examples and reference resources.",
+      "zhName": "设计 Agent 技能",
+      "zhBody": "定义触发、预期输入、可复用步骤、示例和参考资源。",
+      "version": 1,
+      "tags": [
+        "configuration"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "configuration-tools",
+      "category": "configuration",
+      "name": "Define an MCP and tools policy",
+      "body": "Separate ready tools, data scope, permissions, destructive operations and handoff behavior.",
+      "zhName": "定义 MCP 与工具规范",
+      "zhBody": "说明可用工具、数据范围、权限、破坏性操作和交接行为。",
+      "version": 1,
+      "tags": [
+        "configuration"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "configuration-system",
+      "category": "configuration",
+      "name": "Author a system prompt",
+      "body": "Specify purpose, allowed operations, precedence, expected replies and exception handling. Exercise representative ambiguous and out-of-scope requests.",
+      "zhName": "编写系统指令",
+      "zhBody": "定义用途、可执行操作、规则优先级、预期响应和异常处理。验证有歧义和越界的典型请求。",
+      "version": 1,
+      "tags": [
+        "configuration"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "configuration-project",
+      "category": "configuration",
+      "name": "Write project rules",
+      "body": "Record project layout, common commands, scope constraints, review steps and verification. Put local rules at the appropriate project scope.",
+      "zhName": "编写项目规则",
+      "zhBody": "记录项目结构、常用命令、范围约束、审查步骤和验证方式，将本地规则放到适当的项目作用域。",
+      "version": 1,
+      "tags": [
+        "configuration"
+      ],
+      "target": "codex"
+    },
+    {
+      "id": "configuration-mcp",
+      "category": "configuration",
+      "name": "Document an MCP tool contract",
+      "body": "List tools, argument schemas, required authorization, expected results, error handling, and platform setup verified by the maintainer.",
+      "zhName": "编写 MCP 工具指南",
+      "zhBody": "列出工具、参数结构、所需授权、预期结果、错误处理和维护者已核实的平台配置。",
+      "version": 1,
+      "tags": [
+        "configuration"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "configuration-workflow",
+      "category": "configuration",
+      "name": "Author a reusable workflow",
+      "body": "Define triggers, prerequisites, stage outputs, failure recovery and acceptance. Provide a small offline fixture that can be run repeatedly.",
+      "zhName": "编写可复用工作流",
+      "zhBody": "定义触发条件、前置要求、各阶段输出、失败恢复和验收方式，并提供可重复运行的离线小样例。",
+      "version": 1,
+      "tags": [
+        "configuration"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "configuration-handoff",
+      "category": "configuration",
+      "name": "Specify a handoff protocol",
+      "body": "Record roles, stable identifiers, expected artifact formats, required checks and ownership after transfer. Include a rollback or restart path.",
+      "zhName": "制定交接协议",
+      "zhBody": "记录角色、稳定标识、产物格式、必需检查和交接后的归属，并规定回退或重启方式。",
+      "version": 1,
+      "tags": [
+        "configuration"
+      ],
+      "target": "generic-coding"
+    },
+    {
+      "id": "configuration-command",
+      "category": "configuration",
+      "name": "Design a reusable assistant command",
+      "body": "Describe the invocation, arguments, actions, observable result and recoverable errors. Add examples that show how the command handles missing arguments.",
+      "zhName": "设计助手命令",
+      "zhBody": "说明调用形式、参数、操作、可观察结果和可恢复错误，并提供参数缺失时的处理示例。",
+      "version": 1,
+      "tags": [
+        "configuration"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "custom-blank",
+      "category": "custom",
+      "name": "Start from a blank template",
+      "body": "Define the task, constraints and output. Add optional variables and project links as needed.",
+      "zhName": "新建空白模板",
+      "zhBody": "定义任务、约束和输出，按需添加变量和项目链接。",
+      "version": 1,
+      "tags": [
+        "custom"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "custom-reuse",
+      "category": "custom",
+      "name": "Share a reusable template",
+      "body": "Make variable defaults, validation, audience and target runtime understandable without private data.",
+      "zhName": "分享可复用模板",
+      "zhBody": "说明变量默认值、校验、受众和目标运行环境，排除私人数据。",
+      "version": 1,
+      "tags": [
+        "custom"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "custom-official",
+      "category": "custom",
+      "name": "Customize an official template",
+      "body": "Start with a scenario template and record what changed. Review its sections, inputs, policies and target conventions before saving a reusable copy.",
+      "zhName": "改编官方模板",
+      "zhBody": "从场景模板开始，记录调整内容。保存可复用副本前，检查区块、输入、策略和目标平台约定。",
+      "version": 1,
+      "tags": [
+        "custom"
+      ],
+      "target": "generic"
+    },
+    {
+      "id": "custom-share",
+      "category": "custom",
+      "name": "Version and share a template",
+      "body": "Create a self-contained template with sample input, stable variables, version notes and target formats. Preview the shared assets and omit private material.",
+      "zhName": "管理模板版本并分享",
+      "zhBody": "创建自包含模板，包含示例输入、稳定变量、版本说明和目标格式。预览分享资产并排除私人资料。",
+      "version": 1,
+      "tags": [
+        "custom"
+      ],
+      "target": "generic"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "templates": [
+    {
+      "id": "official.general",
+      "name": "Clear General Request",
+      "version": "1.0.0",
+      "author": "CleanText Studio",
+      "scenario": "general",
+      "language": "auto",
+      "variables": ["goal", "context", "audience", "constraints", "output"],
+      "structure": "## Goal\n{{goal}}\n\n## Context\n{{context}}\n\n## Audience\n{{audience}}\n\n## Constraints\n{{constraints}}\n\n## Expected output\n{{output}}",
+      "description": "Shape a general request into a clear, bounded instruction.",
+      "license": "MIT",
+      "examples": ["Explain a technical concept to a first-year student."]
+    },
+    {
+      "id": "official.coding",
+      "name": "Coding Agent Task",
+      "version": "1.0.0",
+      "author": "CleanText Studio",
+      "scenario": "coding",
+      "language": "auto",
+      "variables": ["workspace", "goal", "constraints", "verification", "delivery"],
+      "structure": "## Workspace and project context\n{{workspace}}\n\n## Goal\n{{goal}}\n\n## Scope and constraints\n{{constraints}}\n\n## Implementation\nInspect the current project instructions, affected callers, and working tree before editing. Preserve existing user changes and interfaces unless the request explicitly authorizes a change.\n\n## Verification\n{{verification}}\n\n## Delivery\n{{delivery}}",
+      "description": "Give a coding agent concrete repository context, scope, checks, and handoff requirements.",
+      "license": "MIT",
+      "examples": ["Fix an upload bug in an existing TypeScript application."]
+    },
+    {
+      "id": "official.deep-research",
+      "name": "Evidence-Grounded Research",
+      "version": "1.0.0",
+      "author": "CleanText Studio",
+      "scenario": "deep_research",
+      "language": "auto",
+      "variables": ["question", "scope", "timeframe", "sources", "evidence", "deliverable"],
+      "structure": "## Research question\n{{question}}\n\n## Scope\n{{scope}}\n\n## Information date and timeframe\n{{timeframe}}\n\n## Source strategy\n{{sources}}\n\n## Evidence standard\n{{evidence}}\n\n## Deliverable\n{{deliverable}}\n\nSeparate sourced facts, analysis, and uncertainty. Cite material claims near the supporting evidence and identify unresolved gaps.",
+      "description": "Set a research scope, source strategy, evidence bar, and citation expectations.",
+      "license": "MIT",
+      "examples": ["Compare current public transit plans in two cities."]
+    },
+    {
+      "id": "official.academic",
+      "name": "Reproducible Academic Study",
+      "version": "1.0.0",
+      "author": "CleanText Studio",
+      "scenario": "academic",
+      "language": "auto",
+      "variables": ["question", "hypothesis", "method", "data", "citation", "limits"],
+      "structure": "## Research question\n{{question}}\n\n## Hypothesis or framework\n{{hypothesis}}\n\n## Method and reproducibility\n{{method}}\n\n## Data and analysis\n{{data}}\n\n## Citation requirements\n{{citation}}\n\n## Limitations\n{{limits}}\n\nDo not invent references, observations, quotations, or results.",
+      "description": "Organize an academic task around a question, method, evidence, and limitations.",
+      "license": "MIT",
+      "examples": ["Plan a reproducible analysis of a supplied survey dataset."]
+    },
+    {
+      "id": "official.multi-agent",
+      "name": "Multi-Agent Work Plan",
+      "version": "1.0.0",
+      "author": "CleanText Studio",
+      "scenario": "multi_agent",
+      "language": "auto",
+      "variables": ["objective", "agents", "workspaces", "dependencies", "handoff", "audit"],
+      "structure": "## Shared objective\n{{objective}}\n\n## Agent roles and owned work\n{{agents}}\n\n## Workspace boundaries\n{{workspaces}}\n\n## Dependencies and concurrency\n{{dependencies}}\n\n## Handoff format\n{{handoff}}\n\n## Integration and conflict handling\nAssign one coordinator to integrate changes, retain evidence, and resolve file conflicts.\n\n## Independent audit\n{{audit}}",
+      "description": "Define clear agent ownership, dependencies, handoffs, and integration checks.",
+      "license": "MIT",
+      "examples": ["Split a release hardening task across implementation, testing, and docs."]
+    },
+    {
+      "id": "official.image",
+      "name": "Image Generation Brief",
+      "version": "1.0.0",
+      "author": "CleanText Studio",
+      "scenario": "image",
+      "language": "auto",
+      "variables": ["subject", "setting", "composition", "light", "palette", "style", "ratio", "keep_avoid"],
+      "structure": "## Subject\n{{subject}}\n\n## Setting and action\n{{setting}}\n\n## Composition and viewpoint\n{{composition}}\n\n## Lighting and color\n{{light}}\n\n## Palette and materials\n{{palette}}\n\n## Visual style\n{{style}}\n\n## Aspect ratio\n{{ratio}}\n\n## Preserve or avoid\n{{keep_avoid}}",
+      "description": "Turn visual intent into a coherent, specific image-generation prompt.",
+      "license": "MIT",
+      "examples": ["Create a quiet editorial illustration of a neighborhood library."]
+    },
+    {
+      "id": "official.token-optimization",
+      "name": "Constraint-Preserving Short Prompt",
+      "version": "1.0.0",
+      "author": "CleanText Studio",
+      "scenario": "token_optimization",
+      "language": "auto",
+      "variables": ["request", "must_keep", "exceptions", "deliverables"],
+      "structure": "## Request to compress\n{{request}}\n\n## Details that must remain exact\n{{must_keep}}\n\n## Exceptions and edge cases\n{{exceptions}}\n\n## Required deliverables\n{{deliverables}}\n\nRemove repeated wording only. Preserve intent, paths, versions, parameters, exclusions, and acceptance conditions; report the tokenizer assumption used for any estimate.",
+      "description": "Compress a long instruction while explicitly retaining exact constraints and exceptions.",
+      "license": "MIT",
+      "examples": ["Shorten an engineering brief without losing file paths or acceptance criteria."]
+    },
+    {
+      "id": "official.custom",
+      "name": "Reusable Custom Workflow",
+      "version": "1.0.0",
+      "author": "CleanText Studio",
+      "scenario": "custom",
+      "language": "auto",
+      "variables": ["task", "context", "rules", "steps", "deliverable"],
+      "structure": "## Task\n{{task}}\n\n## Context\n{{context}}\n\n## Workflow rules\n{{rules}}\n\n## Steps\n{{steps}}\n\n## Deliverable\n{{deliverable}}\n\nKeep the source request as the authority. Label inferred additions as optional recommendations.",
+      "description": "A flexible starting point for a personal instruction workflow.",
+      "license": "MIT",
+      "examples": ["Create a recurring workflow for reviewing product copy."]
+    }
+  ]
+}

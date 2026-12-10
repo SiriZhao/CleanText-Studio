@@ -1,7 +1,7 @@
 name: Release
 on:
   push:
-    tags: ["v*"]
+    tags: ["v3.*"]
 permissions:
   contents: read
 env:
@@ -21,10 +21,11 @@ jobs:
             os: macos-15
             python: "3.12"
           - name: Linux
-            os: ubuntu-latest
+            os: ubuntu-24.04
             python: "3.12"
     env:
       QT_QPA_PLATFORM: offscreen
+      REQUIRE_MACOS_NOTARIZATION: "false"
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -43,22 +44,15 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libx11-xcb1 libxfixes3 libxi6 libsm6 libice6 libdbus-1-3 libfontconfig1 libfreetype6
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libx11-xcb1 libxfixes3 libxi6 libsm6 libice6 libdbus-1-3 libfontconfig1 libfreetype6 xvfb
       - run: pip install -e ".[dev]" -c requirements.lock
-      - name: Read package version
-        id: package
-        shell: bash
-        run: |
-          version="$(python -c 'from cleantext_studio import __version__; print(__version__)')"
-          echo "version=${version}" >> "$GITHUB_OUTPUT"
       - name: Verify tag version
         shell: bash
         run: |
-          version="$(python -c 'from cleantext_studio import __version__; print(__version__)')"
-          if ! [[ "$CLEANTEXT_RELEASE_TAG" == "v${version}" || "$CLEANTEXT_RELEASE_TAG" == "v${version}"-r* && "${CLEANTEXT_RELEASE_TAG##*-r}" =~ ^[1-9][0-9]*$ ]]; then
-            echo "Tag and package version differ"
-            exit 1
-          fi
+          version="$(python -c 'import json; print(json.load(open("web/src-tauri/tauri.conf.json"))["version"])')"
+          revision="${CLEANTEXT_RELEASE_TAG##*-r}"
+          [[ "$CLEANTEXT_RELEASE_TAG" == "v$version" || ( "$CLEANTEXT_RELEASE_TAG" == "v$version"-r* && "$revision" =~ ^[1-9][0-9]*$ ) ]]
+      - run: python scripts/check_release_versions.py
       - run: ruff check .
       - run: mypy src
       - run: python scripts/check_translations.py
@@ -69,47 +63,157 @@ jobs:
       - run: python scripts/check_showcase_assets.py
       - run: python scripts/verify_cleaning_freeze.py
       - run: python -m pytest --junitxml=test-results.xml --cov=cleantext_studio.cleaners --cov=cleantext_studio.math --cov=cleantext_studio.document --cov=cleantext_studio.importers --cov=cleantext_studio.exporters --cov=cleantext_studio.i18n --cov-report=term --cov-report=json:coverage.json --cov-fail-under=85
+      - name: Evaluate deterministic Prompt Studio cases
+        run: python scripts/evaluate_intelligence.py
       - run: python scripts/check_package_coverage.py coverage.json
       - name: Verify DOCX structure export
         run: python -m pytest -o addopts='' tests/integration/test_docx_structure_export.py tests/unit/tables/test_table_docx_renderer.py tests/integration/test_math_docx_export.py tests/unit/math/test_omml_converter.py
-      - name: Create macOS icon
-        if: runner.os == 'macOS'
-        run: bash scripts/create_macos_icon.sh
-      - name: Install Inno Setup
-        if: runner.os == 'Windows'
-        run: choco install innosetup -y
-      - name: Windows package build
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: ./scripts/build_windows.ps1 -SkipChecks
-      - name: macOS package build
-        if: runner.os == 'macOS'
-        run: |
-          python -m PyInstaller --noconfirm --clean cleantext-studio.spec
-          python scripts/package_posix.py --platform macos
-      - name: Linux package build
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24.14.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install Linux Tauri prerequisites
         if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev patchelf
+      - name: Install Rust stable toolchain
+        shell: bash
         run: |
-          python -m PyInstaller --noconfirm --clean cleantext-studio.spec
-          python scripts/package_posix.py --platform linux
-      - name: Verify Windows packaged application
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - name: Import Apple Developer certificate
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$APPLE_CERTIFICATE" ]]; then
+            echo "::warning::APPLE_CERTIFICATE is not configured. Building an ad-hoc-signed macOS package; notarization is recorded as not stapled."
+            echo "REQUIRE_MACOS_NOTARIZATION=false" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          test -n "$APPLE_CERTIFICATE_PASSWORD" || { echo "::error::APPLE_CERTIFICATE_PASSWORD is not configured."; exit 1; }
+          test -n "$KEYCHAIN_PASSWORD" || { echo "::error::KEYCHAIN_PASSWORD is not configured."; exit 1; }
+          echo "REQUIRE_MACOS_NOTARIZATION=true" >> "$GITHUB_ENV"
+          keychain="$RUNNER_TEMP/cts-release-signing.keychain-db"
+          certificate="$RUNNER_TEMP/cts-release-signing.p12"
+          printf '%s' "$APPLE_CERTIFICATE" | base64 -D > "$certificate"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
+          security default-keychain -s "$keychain"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security import "$certificate" -k "$keychain" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$keychain"
+          rm -f "$certificate"
+          identity="$APPLE_SIGNING_IDENTITY"
+          if [[ -z "$identity" ]]; then
+            identity=$(security find-identity -v -p codesigning "$keychain" | awk -F '"' '/Developer ID Application/ { print $2; exit }')
+          fi
+          test -n "$identity" || { echo "::error::No Developer ID Application identity was imported."; exit 1; }
+          echo "APPLE_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"
+      - run: npm ci
+        working-directory: web
+      - run: python src-tauri/build_sidecar.py
+        working-directory: web
+      - name: Windows x64 installer
         if: runner.os == 'Windows'
         shell: pwsh
+        working-directory: web
         run: |
-          $version = python -c "from cleantext_studio import __version__; print(__version__)"
-          @("Portable.zip", "Setup.exe") | ForEach-Object {
-            if (!(Test-Path "dist/release/v$version/CleanText-Studio-v$version-Windows-x64-$_")) { throw "Missing $_" }
+          choco install innosetup -y
+          $env:VITE_CLEANTEXT_VERSION = $env:CLEANTEXT_RELEASE_TAG.TrimStart('v')
+          npm run tauri:build -- --no-bundle
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & ./scripts/build-installer.ps1 -BuildLabel $env:VITE_CLEANTEXT_VERSION -OutputDirectory "../dist/release/$env:CLEANTEXT_RELEASE_TAG"
+          $setup = Get-ChildItem "../dist/release/$env:CLEANTEXT_RELEASE_TAG/CleanText-Studio-v*-Windows-x64-Setup.exe" | Select-Object -First 1
+          if (!$setup) { throw 'The Windows release installer was not produced.' }
+          $fixtureParent = Join-Path (Resolve-Path ..).Path '.tmp\installer-fixtures'
+          $stableRoot = Join-Path $fixtureParent ('stable-v2.5.5-r1-' + $env:GITHUB_RUN_ID)
+          New-Item -ItemType Directory -Path $stableRoot -Force | Out-Null
+          $stableArchive = Join-Path $env:RUNNER_TEMP ('CleanText-Studio-v2.5.5-r1-Windows-x64-Portable-' + $env:GITHUB_RUN_ID + '.zip')
+          Invoke-WebRequest -Uri 'https://github.com/SiriZhao/CleanText-Studio/releases/download/v2.5.5-r1/CleanText-Studio-v2.5.5-r1-Windows-x64-Portable.zip' -OutFile $stableArchive
+          $stableHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $stableArchive).Hash.ToLowerInvariant()
+          if ($stableHash -cne 'c23db4ed26ab51fae8a536491f51a2b6ac17528b957dfab3d3ad8e99968dce63') {
+            throw 'The downloaded v2.5.5-r1 portable package does not match its published SHA-256.'
           }
-          $gplQtAssets = Get-ChildItem 'dist/CleanText Studio' -Recurse -File | Where-Object { $_.FullName -match 'qt6(canvaspainter|coap|graphs|grpc|httpserver|lottie|mqtt|networkauth(orization)?|qmlcompiler|quick3d(physics)?|quicktimeline|virtualkeyboard|waylandcompositor)|qtvirtualkeyboard|virtualkeyboard' }
-          if ($gplQtAssets) { throw 'GPL-only Qt module files were found in the release bundle.' }
-          $process = Start-Process 'dist/CleanText Studio/CleanText Studio.exe' -PassThru
-          Start-Sleep -Seconds 5
-          if ($process.HasExited) { throw "Packaged application exited unexpectedly" }
-          Stop-Process -Id $process.Id
+          Expand-Archive -LiteralPath $stableArchive -DestinationPath $stableRoot
+          $stableExecutable = Get-ChildItem -LiteralPath $stableRoot -Filter 'CleanText Studio.exe' -File -Recurse | Select-Object -First 1
+          if (!$stableExecutable) { throw 'The verified v2.5.5-r1 package has no CleanText Studio.exe payload.' }
+          & ./scripts/verify-installer-lifecycle.ps1 `
+            -Compiler (Get-Command ISCC.exe -ErrorAction Stop).Source `
+            -ReleaseInstaller $setup.FullName `
+            -StablePayload $stableExecutable.Directory.FullName `
+            -ReleaseEvidencePath "../reports/evidence/v3.0.0-windows-installer-acceptance.json"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Report Windows WebView2 runtime state
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $keys = @(
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+            'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+            'HKCU:\Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          )
+          foreach ($key in $keys) {
+            $value = (Get-ItemProperty -Path $key -ErrorAction SilentlyContinue).pv
+            if ($value) { Write-Output "$key -> $value" } else { Write-Output "$key -> not installed" }
+          }
+      - name: macOS installer image
+        if: runner.os == 'macOS'
+        shell: bash
+        working-directory: web
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          export VITE_CLEANTEXT_VERSION="${CLEANTEXT_RELEASE_TAG#v}"
+          npm run tauri:build -- --bundles dmg
+          dmg="$(find src-tauri/target/release/bundle/dmg -type f -name '*.dmg' -print -quit)"
+          test -n "$dmg"
+          version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          bash ./scripts/verify-macos-dmg.sh "$dmg" "$version" "../reports/evidence/v3.0.0-macos-dmg-acceptance.json" "$REQUIRE_MACOS_NOTARIZATION"
+          out="../dist/release/$CLEANTEXT_RELEASE_TAG"
+          mkdir -p "$out"
+          cp -- "$dmg" "$out/CleanText-Studio-$CLEANTEXT_RELEASE_TAG-macOS-arm64.dmg"
+      - name: Remove temporary Apple signing keychain
+        if: always() && runner.os == 'macOS'
+        shell: bash
+        run: |
+          security delete-keychain "$RUNNER_TEMP/cts-release-signing.keychain-db" >/dev/null 2>&1 || true
+          rm -f "$RUNNER_TEMP/cts-release-signing.p12"
+      - name: Linux installation package
+        if: runner.os == 'Linux'
+        shell: bash
+        working-directory: web
+        run: |
+          export VITE_CLEANTEXT_VERSION="${CLEANTEXT_RELEASE_TAG#v}"
+          npm run tauri:build -- --bundles deb
+          deb="$(find src-tauri/target/release/bundle/deb -type f -name '*.deb' -print -quit)"
+          test -n "$deb"
+          version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          bash ./scripts/verify-linux-deb.sh "$deb" "$version" "../reports/evidence/v3.0.0-linux-deb-acceptance.json"
+          out="../dist/release/$CLEANTEXT_RELEASE_TAG"
+          mkdir -p "$out"
+          cp -- "$deb" "$out/CleanText-Studio-$CLEANTEXT_RELEASE_TAG-Linux-x86_64.deb"
+      - name: Native package provenance
+        shell: bash
+        run: |
+          out="dist/release/$CLEANTEXT_RELEASE_TAG"
+          target="$(printf %s "$RUNNER_OS" | tr '[:upper:]' '[:lower:]')"
+          python scripts/build_provenance.py --target "$target" --version "${CLEANTEXT_RELEASE_TAG#v}" --output "$out/CleanText-Studio-$CLEANTEXT_RELEASE_TAG-$RUNNER_OS-BUILD_MANIFEST.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-${{ matrix.name }}
-          path: dist/release/v*/*
+          path: |
+            dist/release/v*/*
+            reports/evidence/v3.0.0-windows-installer-acceptance.json
+            reports/evidence/v3.0.0-macos-dmg-acceptance.json
+            reports/evidence/v3.0.0-linux-deb-acceptance.json
   web:
     name: Web browser workspace
     runs-on: ubuntu-latest
@@ -129,7 +233,7 @@ jobs:
         run: |
           git fetch --force --no-tags origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
           test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
-          version="$(node -p "require('./web/package.json').version")"
+          version="$(node -p "require('./web/src-tauri/tauri.conf.json').version")"
           [[ "$RELEASE_TAG" == "v${version}" || "$RELEASE_TAG" == "v${version}"-r* && "${RELEASE_TAG##*-r}" =~ ^[1-9][0-9]*$ ]]
           test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
       - run: npm ci
@@ -138,17 +242,20 @@ jobs:
         working-directory: web
       - run: npm test
         working-directory: web
-      - run: npm run build
+      - shell: bash
+        run: VITE_CLEANTEXT_VERSION="${CLEANTEXT_RELEASE_TAG#v}" npm run build
         working-directory: web
       - run: npx playwright install --with-deps chromium firefox webkit
         working-directory: web
-      - run: npm run e2e
+      - shell: bash
+        run: VITE_CLEANTEXT_VERSION="${CLEANTEXT_RELEASE_TAG#v}" npm run e2e
         working-directory: web
       - name: Build Web SBOM, source manifest, and offline archive
         run: |
+          version="${CLEANTEXT_RELEASE_TAG#v}"
           (cd web && npm sbom --sbom-format cyclonedx --omit=dev > dist/SBOM.cdx.json && node scripts/enrich-sbom.mjs dist/SBOM.cdx.json)
-          python scripts/build_provenance.py --target web --version "$(node -p "require('./web/package.json').version")" --output web/dist/BUILD_MANIFEST.json
-          python scripts/package_web.py --version "$(node -p "require('./web/package.json').version")"
+          python scripts/build_provenance.py --target web --version "$version" --output web/dist/BUILD_MANIFEST.json
+          python scripts/package_web.py --version "$version"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-Web
@@ -186,12 +293,6 @@ jobs:
           mkdir -p release-assets
           find artifacts -type f -exec cp -t release-assets -- {} +
           cd release-assets
-          if [[ "$CLEANTEXT_RELEASE_TAG" == *-r* ]]; then
-            base="${CLEANTEXT_RELEASE_TAG%-r*}"
-            for asset in CleanText-Studio-"$base"-*; do
-              mv -- "$asset" "${asset/$base/$CLEANTEXT_RELEASE_TAG}"
-            done
-          fi
           find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
           sha256sum --check SHA256SUMS.txt
           ls -la

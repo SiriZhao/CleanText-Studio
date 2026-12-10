@@ -1,15 +1,5 @@
 import { marked, type Token, type Tokens } from "marked";
-import {
-  AlignmentType,
-  BorderStyle,
-  HeadingLevel,
-  Paragraph,
-  Table,
-  TableCell,
-  TableRow,
-  TextRun,
-  WidthType,
-} from "docx";
+import type { Paragraph, Table, TextRun } from "docx";
 
 function plainText(markdown: string): string {
   return marked.lexer(markdown).map((token) => {
@@ -25,15 +15,17 @@ function plainText(markdown: string): string {
   }).filter(Boolean).join("\n\n");
 }
 
-function inlineRuns(tokens: Token[] | undefined): TextRun[] {
+type DocxModule = typeof import("docx");
+
+function inlineRuns(tokens: Token[] | undefined, docx: DocxModule): TextRun[] {
   const runs: TextRun[] = [];
   for (const token of tokens ?? []) {
     if (token.type === "text" && "tokens" in token && token.tokens) {
-      runs.push(...inlineRuns(token.tokens));
+      runs.push(...inlineRuns(token.tokens, docx));
     } else if (token.type === "text" || token.type === "escape") {
-      runs.push(new TextRun({ text: token.text }));
+      runs.push(new docx.TextRun({ text: token.text }));
     } else if (token.type === "strong" || token.type === "em" || token.type === "del" || token.type === "codespan") {
-      runs.push(new TextRun({
+      runs.push(new docx.TextRun({
         text: token.text,
         bold: token.type === "strong",
         italics: token.type === "em",
@@ -41,48 +33,48 @@ function inlineRuns(tokens: Token[] | undefined): TextRun[] {
         font: token.type === "codespan" ? "Consolas" : undefined,
       }));
     } else if (token.type === "link") {
-      runs.push(...inlineRuns(token.tokens ?? []));
-      runs.push(new TextRun({ text: ` (${token.href})`, font: "Consolas" }));
+      runs.push(...inlineRuns(token.tokens ?? [], docx));
+      runs.push(new docx.TextRun({ text: ` (${token.href})`, font: "Consolas" }));
     } else if (token.type === "image") {
-      runs.push(new TextRun({ text: `[Image: ${token.text || "embedded resource"}]` }));
+      runs.push(new docx.TextRun({ text: `[Image: ${token.text || "embedded resource"}]` }));
     } else if (token.type === "br") {
-      runs.push(new TextRun({ break: 1 }));
+      runs.push(new docx.TextRun({ break: 1 }));
     } else if ("tokens" in token && token.tokens) {
-      runs.push(...inlineRuns(token.tokens));
+      runs.push(...inlineRuns(token.tokens, docx));
     } else if ("text" in token && typeof token.text === "string") {
-      runs.push(new TextRun({ text: token.text }));
+      runs.push(new docx.TextRun({ text: token.text }));
     }
   }
   return runs;
 }
 
-function blockParagraph(token: Token, warnings: string[], listDepth = 0): Paragraph[] {
+function blockParagraph(token: Token, warnings: string[], docx: DocxModule, listDepth = 0): Paragraph[] {
   if (token.type === "heading") {
-    const levels = [HeadingLevel.HEADING_1, HeadingLevel.HEADING_2, HeadingLevel.HEADING_3,
-      HeadingLevel.HEADING_4, HeadingLevel.HEADING_5, HeadingLevel.HEADING_6];
-    return [new Paragraph({ heading: levels[Math.max(0, Math.min(5, token.depth - 1))], children: inlineRuns(token.tokens ?? []) })];
+    const levels = [docx.HeadingLevel.HEADING_1, docx.HeadingLevel.HEADING_2, docx.HeadingLevel.HEADING_3,
+      docx.HeadingLevel.HEADING_4, docx.HeadingLevel.HEADING_5, docx.HeadingLevel.HEADING_6];
+    return [new docx.Paragraph({ heading: levels[Math.max(0, Math.min(5, token.depth - 1))], children: inlineRuns(token.tokens ?? [], docx) })];
   }
   if (token.type === "paragraph" || token.type === "text") {
     if (/\$\$?[\s\S]+?\$\$?/.test(token.text)) warnings.push("LaTeX math is preserved as text in browser DOCX output. Desktop export supports native OMML conversion.");
-    return [new Paragraph({ children: inlineRuns(token.tokens) })];
+    return [new docx.Paragraph({ children: inlineRuns(token.tokens, docx) })];
   }
   if (token.type === "blockquote") {
-    return (token.tokens ?? []).map((child) => new Paragraph({
-      children: child.type === "paragraph" || child.type === "text" ? inlineRuns(child.tokens) : [],
+    return (token.tokens ?? []).map((child) => new docx.Paragraph({
+      children: child.type === "paragraph" || child.type === "text" ? inlineRuns(child.tokens, docx) : [],
       indent: { left: 360 },
-      border: { left: { style: BorderStyle.SINGLE, size: 8, color: "738196", space: 8 } },
+      border: { left: { style: docx.BorderStyle.SINGLE, size: 8, color: "738196", space: 8 } },
     }));
   }
   if (token.type === "code") {
     const output: Paragraph[] = [];
-    if (token.lang) output.push(new Paragraph({
+    if (token.lang) output.push(new docx.Paragraph({
       style: "CleanTextCodeLanguage",
       text: token.lang,
     }));
-    output.push(new Paragraph({
+    output.push(new docx.Paragraph({
       style: "CleanTextCode",
       children: token.text.split("\n").map((line: string, index: number) =>
-        new TextRun({ text: line, break: index ? 1 : undefined }),
+        new docx.TextRun({ text: line, break: index ? 1 : undefined }),
       ),
       shading: { fill: "F1F4F7" },
     }));
@@ -96,43 +88,44 @@ function blockParagraph(token: Token, warnings: string[], listDepth = 0): Paragr
       const itemBlocks = (item.tokens ?? []).filter((child) => child.type !== "list");
       const first = itemBlocks[0];
       const itemTokens = first && (first.type === "paragraph" || first.type === "text") ? first.tokens : [];
-      output.push(new Paragraph({
-        children: inlineRuns(itemTokens),
+      output.push(new docx.Paragraph({
+        children: inlineRuns(itemTokens, docx),
         bullet: list.ordered ? undefined : { level },
         numbering: list.ordered ? { reference: "ordered", level } : undefined,
         indent: { left: 360 + level * 240 },
       }));
-      for (const extra of itemBlocks.slice(1)) output.push(...blockParagraph(extra, warnings));
+      for (const extra of itemBlocks.slice(1)) output.push(...blockParagraph(extra, warnings, docx));
       for (const nested of (item.tokens ?? []).filter((child): child is Tokens.List => child.type === "list")) {
-        output.push(...blockParagraph(nested, warnings, listDepth + 1));
+        output.push(...blockParagraph(nested, warnings, docx, listDepth + 1));
       }
     }
     return output;
   }
-  if (token.type === "hr") return [new Paragraph({ thematicBreak: true })];
-  if (token.type === "space") return [new Paragraph("")];
+  if (token.type === "hr") return [new docx.Paragraph({ thematicBreak: true })];
+  if (token.type === "space") return [new docx.Paragraph("")];
   if (token.type === "html") {
     warnings.push("Raw HTML is not executed or imported into browser DOCX output.");
-    return [new Paragraph({ text: plainText(token.text) })];
+    return [new docx.Paragraph({ text: plainText(token.text) })];
   }
   return [];
 }
 
-function tableFromToken(token: Tokens.Table): Table {
-  const border = { style: BorderStyle.SINGLE, size: 4, color: "CBD3DC" };
+function tableFromToken(token: Tokens.Table, docx: DocxModule): Table {
+  const border = { style: docx.BorderStyle.SINGLE, size: 4, color: "CBD3DC" };
   const borders = { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border };
-  const rows = [token.header, ...token.rows].map((row, rowIndex) => new TableRow({
+  const rows = [token.header, ...token.rows].map((row, rowIndex) => new docx.TableRow({
     tableHeader: rowIndex === 0,
-    children: row.map((cell) => new TableCell({
-      children: [new Paragraph({ children: inlineRuns(cell.tokens), alignment: AlignmentType.LEFT })],
-      width: { size: Math.floor(100 / Math.max(1, row.length)), type: WidthType.PERCENTAGE },
+    children: row.map((cell) => new docx.TableCell({
+      children: [new docx.Paragraph({ children: inlineRuns(cell.tokens, docx), alignment: docx.AlignmentType.LEFT })],
+      width: { size: Math.floor(100 / Math.max(1, row.length)), type: docx.WidthType.PERCENTAGE },
       shading: rowIndex === 0 ? { fill: "F1F4F7" } : undefined,
     })),
   }));
-  return new Table({ rows, width: { size: 100, type: WidthType.PERCENTAGE }, borders });
+  return new docx.Table({ rows, width: { size: 100, type: docx.WidthType.PERCENTAGE }, borders });
 }
 
 export async function generateDocx(markdown: string): Promise<{ blob: Blob; warnings: string[] }> {
+  const docx = await import("docx");
   const warnings: string[] = [];
   if (/!\[[^\]]*\]\([^)]+\)/.test(markdown)) {
     warnings.push("Images are represented by their alt text in browser DOCX output. Use desktop export for embedded image resources.");
@@ -145,11 +138,10 @@ export async function generateDocx(markdown: string): Promise<{ blob: Blob; warn
   }
   const body: Array<Paragraph | Table> = [];
   for (const token of marked.lexer(markdown)) {
-    if (token.type === "table") body.push(tableFromToken(token as Tokens.Table));
-    else body.push(...blockParagraph(token, warnings));
+    if (token.type === "table") body.push(tableFromToken(token as Tokens.Table, docx));
+    else body.push(...blockParagraph(token, warnings, docx));
   }
-  const { Document, Packer } = await import("docx");
-  const document = new Document({
+  const document = new docx.Document({
     styles: {
       paragraphStyles: [
         {
@@ -175,12 +167,12 @@ export async function generateDocx(markdown: string): Promise<{ blob: Blob; warn
           level,
           format: "decimal" as const,
           text: `%${level + 1}.`,
-          alignment: AlignmentType.LEFT,
+          alignment: docx.AlignmentType.LEFT,
           style: { paragraph: { indent: { left: 360 + level * 240, hanging: 180 } } },
         })),
       }],
     },
     sections: [{ children: body }],
   });
-  return { blob: await Packer.toBlob(document), warnings };
+  return { blob: await docx.Packer.toBlob(document), warnings };
 }

@@ -1,64 +1,35 @@
-# User guide
+# 用户指南
 
-CleanText Studio has separate **Text Cleaning** and **Document Conversion**
-workspaces. The sidebar switches between them while keeping the open work
-available.
+## CleanText Studio 3.0 候选版
 
-## Clean text
+- 当前工作树是未发布的 v3.0.0 源码候选版，平台验证待完成。候选发行说明见 [中文优先版本](../release-notes.md) 和 [English release notes](release/v3.0.0.en.md)。
+- 在文本清理中打开文件或载入示例。清理完成后可在源码和渲染预览之间切换，再复制或导出。
+- 格式转换支持文件队列和目标格式预设。使用桌面版处理传统 DOC 文件及需要保留 Word 公式结构的文档。
+- AI 写作的结果在独立编辑区生成。选用 Diff 检查并取舍改动，然后应用到原文，或传给格式转换工作区。
+- 指令工坊可离线创建和组织指令。项目、Agent 配置档案、模板与变量都可保存。预览展开后的指令，运行静态审查或选用模型测试，再导出工程文件。
+- 在「设置和关于 → AI 与模型」查看候选模型管理入口。模型下载、运行时获取和当前候选二进制上的推理以平台验收结果为准。
+- 「设置和关于 → 存储与数据」支持导出备份和导入资产。AI 联网开关控制模型、运行时下载和云端生成。更新使用独立开关。
 
-1. Paste text or open a TXT, Markdown, or DOCX file.
-2. Choose a cleanup preset and adjust paragraph, line-break, list, and URL
-   options as needed.
-3. Run cleanup, then inspect the result in text or structured preview mode.
-4. Edit, undo, restore, or copy the result; export when it is ready.
+下面的经典桌面版说明适用于 v2.x。
 
-The source remains available while you work. Changing the source marks the
-previous result as out of date. Editing the result marks it as manually
-changed. The structured preview displays document blocks such as headings,
-lists, tables, links, and supported formulas.
+## DOCX Structure-Aware Workflow
 
-For DOCX input, an unchanged text projection can keep the imported document
-tree through cleanup and Word export. Editing the projection invalidates that
-tree so stale structure is not reused. Unsupported Word objects and formulas
-are shown in diagnostics for review.
+When you open a DOCX, the source panel shows an editable text projection of the
+document. If you do not edit it, cleaning keeps the native document tree:
+headings, lists, hyperlinks, table boundaries, merged cells, and supported
+Word OMML remain structured through Preview and Word export.
 
-## Convert documents
+If you edit the projection, the app invalidates the original tree and uses the
+normal text recovery path for the edited content. This avoids reusing stale
+structure after a manual change.
 
-Open the **Document Conversion** workspace, add a Markdown, TXT, or DOCX file,
-choose a target format and preset, then review the conversion summary before
-export. The Agent-ready Markdown preset keeps instructions, code blocks, and
-paths intact rather than asking an AI service to rewrite them.
+Preview shows real merged table spans. Word export writes native `gridSpan` and
+vertical merge cells from the same model. Supported Word equations are imported
+into the formula AST; unsupported equations remain visible and are reported as
+fallbacks.
 
-The desktop app also accepts binary `.doc` files when LibreOffice is installed
-locally. The browser version supports files up to 20 MiB and converts one file
-at a time. See the [format matrix and fidelity notes](DOCUMENT_CONVERSION.md).
+启动后在左侧粘贴文本或打开 TXT、MD、DOCX，在中间选择预设、换行等级和列表处理方式，再点击“开始清洗”。原文始终保留，右侧结果可编辑、撤销、恢复、复制及导出。修改原文后会提示结果过期，修改结果后会标记手动编辑。TXT 默认 UTF-8；Word 使用本地排版模板。应用不联网、不上传文本、不收集遥测。
 
-## Settings, language, and theme
+“段落与换行”提供删除段落间换行、仅保留大分段之间的换行（默认）和保留所有段落间换行。“清理碎片化操作标签”在深度清洗中启用，只删除独立且高度确定的短标签。独立 URL 默认保留，也可选择合并到上一段或删除教程型链接。
 
-Choose **Settings** in the sidebar to set the interface language and theme.
-Both default to the system setting and remember an explicit choice. Twelve
-languages are available, including Arabic with right-to-left layout. Theme
-options are light, dark, and system.
-
-## Optional AI refinement
-
-AI refinement is separate from local cleanup and is available in the desktop
-app. Configure a provider, endpoint, model, and your API key in Settings. When
-you request refinement, review the text size, sensitive-information notice,
-and other request details, then confirm before sending. The returned
-suggestion does not replace the local result until you review and accept it.
-
-The provider receives the text included in the confirmed request. Its handling
-is governed by that provider's terms and privacy policy. See
-[AI privacy](AI_PRIVACY.md) and [API configuration](API_CONFIGURATION.md).
-
-## Export
-
-- **TXT:** UTF-8 text without rich document objects.
-- **Markdown:** structured headings, lists, links, code, and tables where
-  representable.
-- **DOCX:** Word document with native tables and supported editable equations.
-- **Binary DOC:** desktop conversion through local LibreOffice.
-
-Review conversion diagnostics and open important exported documents in the
-target application. See [conversion limits](DOCUMENT_CONVERSION.md).
+AI 智能优化是可选步骤。先完成本地清洗，再在设置中配置自己的 Provider、Base URL、Model 和 API Key。点击 AI 智能优化后检查发送字符数、分块数、敏感信息和费用提示；AI 建议不会自动覆盖本地结果。无 API 配置或无网络时，本地清洗和导出不受影响。

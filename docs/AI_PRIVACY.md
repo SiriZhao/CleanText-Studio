@@ -1,21 +1,11 @@
-# AI privacy
+# AI 隐私
 
-Text cleanup, document preview, and format conversion run locally. These
-workflows do not send document content to an AI model or conversion service.
+基础清洗、文档转换和 TXT/Word 导出默认在本机完成。只有用户主动选择云端 AI 操作、查看服务商、Base URL、模型、发送字符数、分块数和敏感信息提示并确认后，选定内容才会发送到第三方 API。
 
-AI refinement is an optional desktop feature. It contacts a third-party API
-only after the user configures a provider, selects text, reviews the request
-details, and confirms sending. The provider receives the selected text included
-in that request. Its retention and processing are governed by its own terms and
-privacy policy. Do not submit material that must not be processed by that
-provider.
+## 数据流
 
-The application does not intentionally include local full file paths, user or
-device names, recent-file lists, Word metadata, logs, or the API key in the
-request content. Sensitive-information scanning is best-effort and may miss
-content. Redaction mappings are kept in memory.
+- 本地模型在桌面候选端下载并加载。模型权重和运行时获取属于单独的用户主动网络操作，模型加载后的本地推理留在本机。
+- AI Writing 和 Prompt Studio 的云端请求只包含当前操作选定的文本或附件。应用不发送本地完整路径、用户名、设备名、最近文件、Word 元数据、日志或 API Key。
+- Web 版支持本地编辑、静态检查和资产导出。模型配置和推理使用桌面候选端。候选版的平台验证仍未完成。
 
-API keys are stored in the operating system credential store where supported,
-or can be kept only in the current session. Keys are not written to ordinary
-settings JSON or included in exported configuration. See
-[API configuration](API_CONFIGURATION.md) for endpoint and transport rules.
+第三方如何保存和处理文本取决于其服务条款和隐私政策。请勿发送不适合交由第三方处理的机密内容。敏感信息扫描可能不完整，遮盖映射只保存在内存中。

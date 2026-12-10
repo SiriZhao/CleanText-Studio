@@ -26,6 +26,7 @@ EXPECTED_SIZES = {
     "desktop-settings-language.png": (2880, 1760),
     "desktop-settings-theme.png": (2880, 1760),
     "web-light.png": (1440, 900),
+    "v3-cleanup-light.png": (1440, 900),
     "web-dark.png": (1440, 900),
     "web-collapsed.png": (1440, 900),
     "web-conversion.png": (1440, 900),
@@ -96,14 +97,12 @@ def main() -> int:
         )
         if len(product_sections) != 1:
             errors.append(f"{readme.name}: expected one product hero section")
-        elif "assets/screenshots/current/" not in product_sections[0]:
-            errors.append(f"{readme.name}: hero screenshot must appear in product section")
+        elif "assets/screenshots/current/v3-cleanup-light.png" not in product_sections[0]:
+            errors.append(f"{readme.name}: v3.0.0 hero screenshot must appear in product section")
     if unexpected := references - EXPECTED_SIZES.keys():
         errors.append(f"README references unknown screenshots: {sorted(unexpected)}")
     required_references = {
-        f"locale-main-{locale}.png"
-        for locale in ("en", "zh-CN", "zh-TW", "ja", "ko", "es", "fr", "de", "pt-BR", "ru", "ar", "hi")
-    } | {
+        "v3-cleanup-light.png",
         "desktop-conversion.png",
         "web-conversion.png",
         "web-dark.png",

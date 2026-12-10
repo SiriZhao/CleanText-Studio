@@ -6,16 +6,16 @@
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
-<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI स्थिति"></a> · <a href="LICENSE">MIT लाइसेंस</a> · Python 3.12 · Windows · macOS · Linux</p>
+<p align="center"><a href="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml"><img src="https://github.com/SiriZhao/CleanText-Studio/actions/workflows/ci.yml/badge.svg" alt="CI स्थिति"></a> · <a href="LICENSE">MIT लाइसेंस</a> · Tauri 2 · React · Rust · Python sidecar · Windows · macOS · Linux</p>
 
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web कार्यक्षेत्र आज़माएँ</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">डेस्कटॉप ऐप डाउनलोड करें</a> · <a href="docs/USER_GUIDE.md">उपयोगकर्ता मार्गदर्शिका</a></p>
 
 <!-- release:begin -->
-**CleanText Studio 2.5.5** · [v2.5.5-r1](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5-r1) · [नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
-![CleanText Studio का डेस्कटॉप कार्यक्षेत्र](assets/screenshots/current/locale-main-hi.png)
+![CleanText Studio का टेक्स्ट सफ़ाई कार्यक्षेत्र](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio एक ओपन-सोर्स दस्तावेज़ कार्यक्षेत्र है, जो कॉपी किए गए पाठ और रोज़मर्रा के दस्तावेज़ों को व्यवस्थित Markdown, TXT और Word फ़ाइलों में बदलने में मदद करता है। इसमें पाठ साफ़ करें, फ़ॉर्मैट बदलें, परिणाम का पूर्वावलोकन करें और दस्तावेज़ की संरचना जाँचें। डेस्कटॉप ऐप कई फ़ाइलों की कतार और Word दस्तावेज़ों के विस्तृत काम के लिए है; Web संस्करण बिना इंस्टॉल किए ब्राउज़र में एक फ़ाइल संभालता है।
 
@@ -47,6 +47,10 @@ Web संस्करण बिना डेस्कटॉप ऐप इंस
 - **Agent-ready Markdown:** नियम-आधारित preset पहचाने जा सकने वाले चरणों और सूचियों को व्यवस्थित करता है तथा code fences, paths और निर्देश बनाए रखता है। यह Codex, Claude Code या किसी अन्य Agent को चलाता, नियंत्रित या आधिकारिक रूप से एकीकृत नहीं करता।
 - **वैकल्पिक AI सुधार:** डेस्कटॉप पर अपना provider और key सेट करें, चुने गए पाठ और अनुरोध की जानकारी जाँचें, फिर भेजने की पुष्टि करें। सुझाव स्वीकार करने से पहले उसकी समीक्षा करें।
 - **बहुभाषी इंटरफ़ेस:** दोनों संस्करण अरबी RTL सहित 12 भाषाएँ तथा हल्की, गहरी और सिस्टम के अनुसार थीम देते हैं।
+
+
+
+- **AI Writing और Prompt Studio:** v3.0.0 उम्मीदवार में डेस्कटॉप पर प्रूफरीडिंग, सुधार, पुनर्लेखन और सुझाए गए बदलावों की समीक्षा के उपकरण शामिल हैं। Prompt editing डेस्कटॉप और Web दोनों पर उपलब्ध है। मॉडल सेटअप और inference के लिए डेस्कटॉप ऐप चाहिए; क्लाउड प्रदाताओं के लिए अपने credentials दें।
 
 <!-- topic:desktop -->
 <!-- topic:web -->
@@ -97,19 +101,19 @@ Web क्लाइंट एक static browser app है। Web Worker चु�
 
 पैकेज [नवीनतम GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest) में उपलब्ध हैं:
 
-- **Windows x64:** सामान्य इंस्टॉल के लिए Setup installer या extract करके चलाने के लिए Portable ZIP।
-- **macOS Apple Silicon:** Apple Silicon Mac के लिए ZIP।
-- **Linux x86_64:** tar.gz पैकेज।
-- **Web:** offline ZIP; कुछ browser सुविधाओं या integrations को फिर भी नेटवर्क की आवश्यकता हो सकती है।
+- **Windows x64:** मानक इंस्टॉल के लिए Inno Setup इंस्टॉलर `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe`।
+- **macOS Apple Silicon (arm64):** `CleanText-Studio-v3.0.0-macOS-arm64.dmg`।
+- **Linux x86_64 (Ubuntu 24.04):** `CleanText-Studio-v3.0.0-Linux-x86_64.deb`।
+- **Web:** वर्कस्पेस की ऑफ़लाइन प्रति `CleanText-Studio-v3.0.0-Web.zip`; पूर्ण ऑफ़लाइन संचालन की गारंटी नहीं।
 
-डेस्कटॉप पैकेज में runtime शामिल है, अलग से Python इंस्टॉल करने की ज़रूरत नहीं। ऐप का वर्तमान संस्करण **2.5.5** है; संशोधित रिलीज़ **v2.5.5-r1** की अपनी फ़ाइलें हैं, जो मूल `v2.5.5` tag की फ़ाइलों से अलग हैं। पुराने नाम खोजने के बजाय नवीनतम रिलीज़ लिंक चुनें।
+v3.0.0 से, डेस्कटॉप वितरण में केवल मानक इंस्टॉलर शामिल होते हैं; Portable ZIP, macOS ZIP और Linux tar.gz अब नहीं दिए जाते। ये पुराने स्वरूप रिलीज़ इतिहास में उपलब्ध रहते हैं। हर पैकेज में स्रोत commit और tag दर्शाने वाला `BUILD_MANIFEST.json` होता है।
 
 Windows पैकेज हस्ताक्षरित नहीं हैं। macOS पैकेज भी हस्ताक्षरित और notarized नहीं है, इसलिए सिस्टम सुरक्षा चेतावनी दिखा सकता है। आधिकारिक रिलीज़ स्रोत और checksum जाँचें; सिस्टम सुरक्षा बंद न करें। Windows installer को सिस्टम सेटिंग से हटाएँ। Portable संस्करण हटाने के लिए extract किया हुआ फ़ोल्डर मिटाएँ। macOS पर ZIP खोलने के बाद सामान्य सुरक्षा निर्देशों का पालन करें। Linux में सिस्टम लाइब्रेरी की कमी बताए तो रिलीज़ नोट देखें।
 
 उसी रिलीज़ से `SHA256SUMS.txt` डाउनलोड करें और पैकेज का hash मिलाएँ। Windows PowerShell उदाहरण:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v2.5.5-r1-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 Hash का मिलान यह बताता है कि फ़ाइल प्रकाशित checksum से मेल खाती है; यह code signature नहीं है। अधिक जानकारी के लिए [build और release मार्गदर्शिका](docs/RELEASE.md) देखें।
@@ -185,31 +189,16 @@ Markdown में भी यह सूची ही रहती है; इस
 डेस्कटॉप DOCX प्रक्रिया में `$x^2 + y^2 = z^2$` जैसा समर्थित सूत्र संपादन योग्य Word equation बन सकता है। जाँच-सूचना और वास्तविक फ़ाइल देखें। यह उदाहरण पूरे LaTeX के समर्थन का दावा नहीं है; Web में सूत्र पाठ के रूप में दिखते हैं।
 
 <!-- topic:architecture -->
+
 ## आर्किटेक्चर एक नज़र में
 
-डेस्कटॉप और ब्राउज़र क्लाइंट की processing pipelines अलग हैं। उत्पाद की अवधारणाएँ और localization साझा हैं, एक ही cross-platform runtime नहीं।
-
-```mermaid
-flowchart LR
-  U["उपयोगकर्ता"] --> D["डेस्कटॉप: Python / PySide6"]
-  U --> W["Web: TypeScript / Vite"]
-  D --> DC["सफ़ाई और दस्तावेज़ रूपांतरण"]
-  DC --> DT["Document tree / import / export / सूत्र"]
-  DT --> DP["पूर्वावलोकन और जाँच"]
-  D --> AI["वैकल्पिक provider interface"]
-  AI --> EXT["उपयोगकर्ता की पुष्टि के बाद अनुरोध"]
-  W --> WW["Browser Web Worker"]
-  WW --> WC["ब्राउज़र में सफ़ाई और रूपांतरण"]
-  WC --> WP["पूर्वावलोकन और डाउनलोड"]
-```
-
-डेस्कटॉप ऐप में cleaners, document models और adapters, converters, import/export, formula handling, PySide6 UI तथा वैकल्पिक AI providers अलग-अलग हैं। Static Web app की अपनी TypeScript Worker pipeline और browser libraries हैं; इसमें डेस्कटॉप LibreOffice bridge या AI provider layer नहीं है।
+डेस्कटॉप इंटरफ़ेस Tauri 2, React और TypeScript से बना है। Rust host दस्तावेज़ प्रसंस्करण और मॉडल सुविधाओं के लिए versioned JSON Lines Python sidecar से जुड़ता है। Web क्लाइंट एक static React/Vite ऐप है। TypeScript workers ब्राउज़र के भीतर सफ़ाई और समर्थित रूपांतरण चलाते हैं। Prompt editing Web पर भी उपलब्ध है, जबकि मॉडल सेटअप और inference केवल डेस्कटॉप पर हैं।
 
 ```text
-src/cleantext_studio/  डेस्कटॉप ऐप और दस्तावेज़ processing
-web/src/               ब्राउज़र workspace, Worker, conversion, localization
-tests/                 unit, document, integration, regression और UI tests
-docs/                  उपयोग, conversion, privacy, architecture और development guides
+web/src/                 React UI, TypeScript workers, localization
+web/src-tauri/           Rust/Tauri desktop host
+web/src-tauri/python/    JSON Lines bridge to the Python sidecar
+src/cleantext_studio/    Python document and intelligence modules
 ```
 
 <!-- topic:limitations -->

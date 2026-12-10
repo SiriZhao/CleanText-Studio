@@ -5,6 +5,7 @@ from cleantext_studio.document.scripts import (
     ScriptContext,
     classify_script,
     plural_category,
+    script_counts,
 )
 
 
@@ -24,6 +25,17 @@ def test_context_detects_rtl_and_mixed_scripts() -> None:
     assert context.rtl_required
     assert Script.ARABIC in context.dominant_scripts
     assert context.mixed_script_ratio > 0
+
+
+def test_incremental_script_context_matches_full_text_analysis() -> None:
+    parts = ["עברית ", "العربية ", "English ", "Русский ", "हिन्दी ", "한글", "漢字"]
+    accumulated = ""
+    counts = script_counts("")
+
+    for part in parts:
+        accumulated += part
+        counts.update(script_counts(part))
+        assert ScriptContext.from_counts(counts) == ScriptContext.analyze(accumulated)
 
 
 def test_cldr_style_plural_categories() -> None:
