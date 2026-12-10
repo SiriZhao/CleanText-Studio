@@ -144,6 +144,35 @@ async function collectLaunchDiagnostics() {
   } catch (error) {
     sections.push("Install directory listing failed: " + error.message);
   }
+  try {
+    const sockets = await runFile("netstat", ["-ano"]);
+    const listening = sockets.stdout
+      .split(/\r?\n/)
+      .filter((line) => line.includes("LISTENING") && line.includes(":" + port));
+    sections.push("Listeners on port " + port + ":\n" + (listening.join("\n") || "none"));
+  } catch (error) {
+    sections.push("Socket listing failed: " + error.message);
+  }
+  try {
+    const titles = await runFile("powershell", [
+      "-NoProfile",
+      "-Command",
+      "Get-Process cleantext-studio -ErrorAction SilentlyContinue | Select-Object -ExpandProperty MainWindowTitle",
+    ]);
+    sections.push("Main window titles:\n" + (titles.stdout.trim() || "(none)"));
+  } catch (error) {
+    sections.push("Window title lookup failed: " + error.message);
+  }
+  try {
+    const policy = await runFile("powershell", [
+      "-NoProfile",
+      "-Command",
+      "foreach ($path in @('HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge', 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\EdgeWebView', 'HKCU:\\SOFTWARE\\Policies\\Microsoft\\Edge')) { $value = (Get-ItemProperty -Path $path -ErrorAction SilentlyContinue).RemoteDebuggingAllowed; Write-Output ($path + ' RemoteDebuggingAllowed=' + $value) }",
+    ]);
+    sections.push("Remote debugging policy:\n" + policy.stdout.trim());
+  } catch (error) {
+    sections.push("Policy lookup failed: " + error.message);
+  }
   return sections.join("\n\n");
 }
 
