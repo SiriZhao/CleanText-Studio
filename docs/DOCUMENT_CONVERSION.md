@@ -38,17 +38,20 @@ desktop-only because a static site has no safe local Office converter.
 
 | Capability | Desktop | Browser |
 | --- | --- | --- |
-| Markdown, TXT, DOCX input | Supported | Supported, up to 20 MiB per file |
+| Markdown, TXT, DOCX input | Up to 20 MiB per file | Up to 20 MiB per file |
 | Markdown, TXT, DOCX output | Supported | Supported |
 | Legacy Word binary DOC input | Local LibreOffice bridge | Desktop only |
 | Markdown presets | Faithful, smart structure, Agent-ready | Faithful, smart structure, Agent-ready |
 | Text cleaning | Full structured cleaner | Local Markdown cleanup with shared Rust/WASM table recovery |
-| Batch conversion | File queue | One document at a time |
+| File Conversion queue | Up to 100 files | Up to 100 files |
 | Word equations | Supported OMML through the shared formula AST | Supported subset through MathML/OMML. Review fallback warnings |
 | Word tables | Native tables and supported merged cells | Pipe tables and sanitized HTML fallbacks on import. Export supports Markdown pipe tables |
 | Images | Conversion may omit image resources and report a diagnostic | Available descriptions with export diagnostics |
 | Interface languages | Twelve, including Arabic with RTL | Twelve, including Arabic with RTL |
 | Processing | Local conversion. AI Writing runs and model actions are separate, explicit steps | Local browser processing. Model setup and inference are desktop features |
+
+Both workspaces let you select a queued document to review and export.
+To convert a list of files in one command, use [`cts batch`](AUTOMATION.md#cli).
 
 The desktop uses the Python DocumentTree and math pipeline. The browser builds
 with Vite and runs document parsing and Word generation in a Web Worker.

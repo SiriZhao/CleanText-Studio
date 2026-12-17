@@ -18,10 +18,10 @@ interface rather than treating all document structure as decoration.
 | Export Word | Write a structured `.docx` file. Keep `Word` unchanged. |
 | Local-first | Normal processing takes place on the user's device. |
 | Bring your own key (BYOK) | The user supplies and controls a provider API key. |
-| Portable version | An extracted ZIP application that runs without installation. |
-| Installer | A Windows Setup executable with installation support. |
-| AI Writing | The v3.0.0 workspace name; localize with the shipped interface label and keep "AI Writing" in parentheses on first mention. |
-| Prompt Studio | The v3.0.0 workspace name; localize with the shipped interface label and keep "Prompt Studio" in parentheses on first mention. |
+| Portable version | A historical desktop distribution that ran without installation. The current Web ZIP contains a static site. |
+| Installer | The desktop package for the selected platform. Keep EXE, DMG and DEB unchanged. |
+| AI Writing | Use the interface label and keep "AI Writing" in parentheses on first mention. |
+| Prompt Studio | Use the interface label and keep "Prompt Studio" in parentheses on first mention. |
 | Diff review | Presenting AI results as reviewable changes before applying them. |
 | Token budget | The configured token ceiling for one assembled prompt. |
 | Assertion | A mechanical check (for example `contains:`, `json`, `maxLength:`) on an assembled prompt; keep the operator syntax verbatim. |

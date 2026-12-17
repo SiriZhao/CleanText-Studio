@@ -135,6 +135,14 @@ def test_current_filenames_do_not_hide_old_or_missing_download_urls() -> None:
     assert any("stale release links" in error for error in errors)
 
 
+def test_browser_guide_links_to_the_published_web_archive() -> None:
+    if gate._scalar(gate.RELEASE_CONFIG, "release_status") == "stable":
+        guide = (ROOT / "web" / "README.md").read_text(encoding="utf-8")
+        tag_url = gate._scalar(gate.RELEASE_CONFIG, "tag_release")
+        base = tag_url.replace("/releases/tag/", "/releases/download/")
+        assert f"{base}/{RELEASE_ASSETS['web']}" in gate._destinations(gate.LINK_RE, guide)
+
+
 def test_missing_core_screenshots_is_flagged() -> None:
     content = VALID.replace("assets/screenshots/current/v3-prompt-studio.png",
                             "assets/screenshots/current/v3-about.png").replace(

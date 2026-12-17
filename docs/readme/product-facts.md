@@ -174,10 +174,10 @@ product information, expressed idiomatically.
    toc, whats-new, why, features, showcase, desktop, web, download,
    getting-started, scenarios, conversion, examples, privacy, architecture,
    quality, faq, contribute, developer, limitations, license.
-3. Screenshot policy: all locales reuse the same 11 authentic v3.5.0 captures
-   under assets/screenshots/current/ (English UI, Web build) and state
-   honestly that captures come from the shipped v3.5.0 workspace (Web build;
-   the desktop app uses the same interface). Hero is v3-cleanup-light.png
+3. Screenshot policy: all locales reuse the same 11 Web captures under
+   assets/screenshots/current/. The desktop app shares the interface.
+   The model settings capture reflects the localized browser notice on
+   main, added after the v3.5.0 release. Hero is v3-cleanup-light.png
    inside topic:product. Required five references: v3-cleanup-light,
    v3-conversion, v3-ai-writing, v3-prompt-studio, v3-mobile. Write alt text
    in the target language. README.ar.md also features v3-arabic-rtl.png and

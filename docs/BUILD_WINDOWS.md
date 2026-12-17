@@ -20,6 +20,6 @@ npm run tauri:build -- --no-bundle
 
 SBOM 由 `scripts/build_sbom.py` 生成，包含 root component 的 direct dependency graph，并在生成后进行 schema 与依赖引用校验。
 
-正式发布时，macOS 和 Linux 产物由 `.github/workflows/unified-desktop-preview.yml` 在对应 runner 上构建。macOS 使用 ARM64 runner 生成 DMG，并保留历史 ZIP 分发格式。Linux 使用 Ubuntu 24.04 x86_64 runner 生成原生 `.deb`，并保留历史便携 `.tar.gz` 格式。
+`.github/workflows/unified-desktop-preview.yml` 用于检查三个平台的预览构建。正式安装包、平台 wheel 和校验值见[发行说明](RELEASE.md)。旧版桌面 ZIP 和 `.tar.gz` 仅在历史发行版中提供。
 
 已发布下载统一使用 [GitHub 最新 Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)。

@@ -1,9 +1,13 @@
 # README localization status
 
-All twelve product landing pages are maintained as independent reviewed
-source files. Automation checks file inventory, language navigation, local
-links, screenshot references, Markdown fences, and the release facts source.
-These checks do not claim native-speaker review. All twelve pages were rewritten in the December 2026 v3.0.0 documentation overhaul to the shared information architecture defined in docs/readme/product-facts.md; further changes stay independent per language.
+All twelve product pages follow the same [product facts](readme/product-facts.md)
+and [release information](readme/release.yml). Each language has its own
+source file. The v3.5.0 update covers the Word export example, AI Writing,
+Prompt Studio, CLI and MCP setup, and platform-specific downloads.
+
+Automated checks cover the file inventory, language navigation, section
+links, screenshots, Markdown fences and release asset URLs. They cannot
+assess the quality of a translation. Native-speaker review is welcome.
 
 | Locale | File | Status |
 | --- | --- | --- |

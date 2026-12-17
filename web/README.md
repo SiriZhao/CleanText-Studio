@@ -1,17 +1,42 @@
 # CleanText Studio Web
 
-**Open the Web workspace:** [CleanText Studio Web](https://sirizhao.github.io/CleanText-Studio/)
+[Open the workspace](https://sirizhao.github.io/CleanText-Studio/) ·
+[Download the v3.5.0 Web ZIP](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Web.zip) ·
+[Compare Web and desktop](../docs/DOCUMENT_CONVERSION.md#desktop-and-browser-workspace)
 
-The current tree is an unreleased v3.0.0 source candidate. Web build
-verification and cross-platform acceptance are pending. Published downloads
-use the [latest GitHub Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest).
+Clean up copied text, convert Markdown, TXT and DOCX, or review a draft in
+your browser. The app processes documents locally in Web Workers. You can
+queue up to 100 files in File Conversion, with a 20 MiB limit per file.
+Select a document to preview and export it.
 
-The Vite app bundles its dependencies with the static site. Documents are
-processed in a Web Worker and are not uploaded. The browser supports Markdown,
-TXT, and DOCX input, Markdown/TXT/DOCX output, and a bounded local cleaning
-workflow. Legacy binary `.doc` conversion and native OMML export remain desktop
-capabilities. Browser DOCX export represents formulas as text and may simplify
-Word-specific structure. The browser supports AI Writing composition and export, and Prompt Studio assets, variables, static checks, versions and workflow exports. Model inference and provider setup use the desktop application.
+## Try a Word export
+
+Open [field-notes.md](../evaluation/showcase/field-notes.md?plain=1) in File
+Conversion and export DOCX. Compare it with the [browser output](../reports/showcase/web-field-notes.docx?raw=1).
+The Rust parser runs as WebAssembly and recovers the missing table divider.
+The output contains a three-by-three table, the literal code `a|b` in one
+cell and three editable Word equations. Review warnings for expressions
+outside the supported subset, which fall back to text. Legacy binary `.doc`
+input requires the desktop app and a local LibreOffice installation.
+
+In **AI Writing**, edit a draft, compare changes and export the result.
+In **Prompt Studio**, choose a template, fill in variables, check the
+assembled prompt and save a revision. Use the [desktop app](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+to configure providers or run a model.
+
+## Run the downloaded archive
+
+In an empty directory, extract the ZIP into a folder named `CleanText-Studio`
+so the file `CleanText-Studio/index.html` exists. From its parent directory, start a
+local static server. For example, with Python 3 installed, run
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local workspace](http://127.0.0.1:8000/CleanText-Studio/).
+The bundle includes the runtime dependencies and expects the
+`/CleanText-Studio/` path. Opening the HTML file directly skips this path.
 
 Each build emits a same-origin `version.json` manifest. The page checks the
 manifest after load and periodically while visible. A newer deployed build is
@@ -23,18 +48,28 @@ explicit selections. Web and desktop share 12 interface languages from
 `src/cleantext_studio/i18n/translations/`. The React catalog loads the selected
 locale on demand through `web/src/i18n-catalog.ts`.
 
-Run `npm ci`, `npm run dev`, `npm test`, and `npm run build` from this folder.
-The build includes the project license and upstream notices. Run
-`npx playwright install chromium firefox webkit` and `npm run e2e` for the
-browser checks. The end-to-end command builds the Web application and serves it through Vite Preview. GitHub Pages uses the generated `dist` directory under
-`/CleanText-Studio/`.
+## Build from source
 
-See [Document conversion](../docs/DOCUMENT_CONVERSION.md) for the desktop
-and browser capability matrix.
+Install Node.js 24 and stable Rust. From `web/`, add the WebAssembly target,
+install the locked dependencies and start Vite.
 
-Build and install the desktop candidate using the steps in the [Product Completion guide](../docs/product/PRODUCT_COMPLETION_GUIDE.md).
+```sh
+rustup target add wasm32-unknown-unknown
+npm ci
+npm run dev
+```
 
-The candidate Web package plan uses the filename
-CleanText-Studio-v3.0.0-Web.zip. This is a planning format and does not identify
-a published asset. The candidate desktop plan is documented in the [English
-release notes](../docs/release/v3.0.0.en.md).
+After stopping the development server, run the tests and build the site.
+
+```sh
+npm test
+npm run build
+npx playwright install chromium firefox webkit
+npm run e2e
+```
+
+The build writes the app, license and dependency notices to `dist/`.
+The end-to-end tests rebuild the site and serve it through Vite Preview.
+See the [development guide](../docs/DEVELOPMENT.md) for the Tauri desktop
+build and the [release notes](../docs/release/v3.5.0.en.md) for platforms
+and installation details.

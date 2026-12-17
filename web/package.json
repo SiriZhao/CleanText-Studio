@@ -1,6 +1,7 @@
 {
   "name": "cleantext-studio-web",
   "version": "3.5.0",
+  "description": "Shared browser and Tauri interface for local text cleanup, Markdown and Word conversion, AI Writing and Prompt Studio.",
   "license": "MIT",
   "private": true,
   "type": "module",

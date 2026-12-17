@@ -10,11 +10,13 @@ Every page carries the same 21 `<!-- topic:... -->` sections in order:
 product, toc, whats-new, why, features, showcase, desktop, web, download,
 getting-started, scenarios, conversion, examples, privacy, architecture,
 quality, faq, contribute, developer, limitations, license. The features
-section keeps five `###` workspace subsections, the desktop/web matrix keeps
-at least twelve table rows, all four release asset filenames appear verbatim
-in the download section, the developer section leads with the Tauri commands
-(`npm run dev`, `npm run tauri:dev`), and the legacy PySide6 entry stays
-labelled as legacy wherever it is mentioned. Localized pages reuse the eleven
+section keeps five `###` workspace subsections. The desktop/web matrix
+covers both file queues, equation support and model availability. Link all
+assets in `docs/readme/release.yml` directly, including the installer names,
+Web ZIP, platform wheels, checksums and acceptance records. Check the Web
+ZIP in [the browser guide](../web/README.md) at the same time. Include
+`npm run dev` and `npm run tauri:dev` in the developer section. Label the
+PySide6 entry as legacy wherever it appears. Localized pages reuse the eleven
 authentic `assets/screenshots/current/v3-*.png` captures with translated alt
 text and honest Web-build captions. Once `release_status` is `stable`, words
 like the per-locale candidate label must not appear outside the release
