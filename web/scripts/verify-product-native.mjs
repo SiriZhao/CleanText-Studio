@@ -118,7 +118,7 @@ try {
     await activate(page.getByRole("navigation", { name: "Workspace" }).getByRole("button", { name: "AI Writing", exact: true }));
     await writing.getByRole("textbox", { name: "Source", exact: true }).fill("This survey was kind of important. The team was pretty careful when they reviewed the samples.");
     await activate(writing.getByRole("button", { name: "Rewrite in a style", exact: true }));
-    await writing.getByLabel("Style", { exact: true }).selectOption("academic");
+    await writing.getByRole("combobox", { name: "Style", exact: true }).selectOption("academic");
     await activate(writing.getByRole("button", { name: "Generate", exact: true }));
     await expect(writing.getByRole("textbox", { name: "Result", exact: true })).toHaveValue(/\S/, { timeout: 90_000 });
     await expect(writing.locator("p[role=status]")).toContainText("Result ready", { timeout: 90_000 });
@@ -126,10 +126,14 @@ try {
     const changes = writing.getByRole("checkbox", { name: "Use this change" });
     expect(await changes.count()).toBeGreaterThan(0);
     await changes.first().uncheck();
+    if (await changes.count() === 1) {
+      await expect(writing.getByRole("button", { name: "Apply to source", exact: true })).toBeDisabled();
+      await changes.first().check();
+    }
     await page.screenshot({ path: path.join(output, "native-writing-diff.png") });
     await activate(writing.getByRole("button", { name: "Apply to source", exact: true }));
     await expect(writing.locator("p[role=status]")).toContainText("Result applied");
-    const resultMenu = writing.locator(".writing-result-menu");
+    const resultMenu = writing.locator(".writing-result .workspace-menu");
     await resultMenu.locator("summary").click();
     await activate(resultMenu.getByRole("button", { name: "Open in Format Converter", exact: true }));
     await expect(source).toContainText(/\S/);
@@ -143,7 +147,8 @@ try {
     await activate(studio.getByRole("button", { name: "Start with a blank prompt", exact: true }));
     await activate(studio.getByRole("button", { name: "Save version", exact: true }));
     await expect(studio.getByText("Manual snapshot", { exact: false })).toBeVisible();
-    const reviewMenu = studio.locator(".prompt-panel-menu").first();
+    await activate(studio.getByRole("button", { name: "Configuration", exact: true }));
+    const reviewMenu = studio.locator(".prompt-panel-menu");
     await reviewMenu.locator("summary").click();
     await activate(reviewMenu.getByRole("button", { name: "Playground", exact: true }));
     await studio.getByRole("textbox", { name: "Test input", exact: true }).fill("Which color should you report?");
@@ -151,7 +156,7 @@ try {
     const inspector = studio.getByRole("complementary", { name: "Inspector" });
     await inspector.getByRole("spinbutton", { name: "Temperature" }).fill("0");
     await inspector.getByRole("spinbutton", { name: "Maximum output tokens" }).fill("128");
-    await studio.getByLabel(/Comparison version/).selectOption({ label: "Manual snapshot" });
+    await studio.getByRole("combobox", { name: "Comparison version", exact: true }).selectOption({ label: "Manual snapshot" });
     const run = studio.getByRole("button", { name: "Run tests", exact: true });
     await activate(run);
     await expect(studio.locator("summary").filter({ hasText: /qwen3\.5-2b/ })).toHaveCount(2, { timeout: 90_000 });
@@ -167,7 +172,7 @@ try {
   if (process.env.CLEANTEXT_TEST_SECOND_MODEL === "1") {
     await stage("native-prompt-tests-two-local-models", async () => {
       const studio = page.locator(".studio-page");
-      await studio.getByLabel("Compare with another model").selectOption("qwen3.5-4b-q4km");
+      await studio.getByRole("combobox", { name: "Compare with another model" }).selectOption("qwen3.5-4b-q4km");
       const repeat = studio.getByRole("button", { name: "Run tests", exact: true });
       await activate(repeat);
       await expect(studio.locator("summary").filter({ hasText: /qwen3\.5-4b/ })).toHaveCount(2, { timeout: 180_000 });
@@ -196,7 +201,7 @@ try {
       const body = [requirement, acceptance, ...sections.flat()].join("\n\n\n\n\n");
       await studio.getByRole("textbox", { name: "Source", exact: true }).fill(body);
       await activate(action("Analysis"));
-      await studio.getByRole("combobox", { name: "Action", exact: true }).selectOption("compress");
+      await studio.locator(".prompt-panel-menu summary").click();
       await activate(action("Compress"));
       const measure = inspector.getByRole("button", { name: "Measure with the local tokenizer", exact: true });
       await activate(measure);
@@ -226,9 +231,10 @@ try {
     const studio = page.locator(".studio-page");
     const action = (name) => studio.getByRole("button", { name, exact: true });
     const inspector = studio.getByRole("complementary", { name: "Inspector" });
+    await action("Asset library").click();
     await studio.getByRole("combobox", { name: "New asset" }).selectOption("project");
     await studio.locator('input[aria-label="Name"]').fill("Release documentation");
-    await studio.locator("main, .studio-layout > div").getByRole("textbox", { name: "Source", exact: true })
+    await studio.getByRole("textbox", { name: "Source", exact: true })
       .fill("The release uses examples from the public guide. Keep existing terminology.");
     await action("Quick start").click();
     await studio.getByRole("textbox", { name: "What should the agent do?" }).fill("Write a concise documentation review instruction.");
@@ -256,23 +262,19 @@ try {
     await action("Variables").click();
     await inspector.getByText("requirements", { exact: false }).first().click();
     await inspector.getByRole("textbox", { name: "requirements", exact: true }).fill("Preserve the headings.");
-    await studio.getByRole("combobox", { name: "Action", exact: true }).selectOption("Generate");
     await action("Generate").click();
     await expect(action("Reject candidate")).toBeVisible({ timeout: 90_000 });
     await action("Apply to source").click();
+    await action("Section options · Objective").click();
     await action("Optimize Objective").click();
     await expect(action("Reject candidate")).toBeVisible({ timeout: 90_000 });
     await action("Reject candidate").click();
-    const reviewMenu = studio.locator(".prompt-panel-menu").first();
-    await reviewMenu.locator("summary").click();
-    await activate(reviewMenu.getByRole("button", { name: "Problems", exact: true }));
+    await action("Review").click();
     await expect(action("Review with AI")).toBeEnabled();
     await action("Review with AI").click();
     await expect(studio.locator("pre.product-preview")).toContainText(/\w/, { timeout: 90_000 });
     await expect(action("Review with AI")).toBeEnabled({ timeout: 90_000 });
-    const advancedMenu = studio.locator(".prompt-panel-menu").nth(1);
-    await advancedMenu.locator("summary").click();
-    await activate(advancedMenu.getByRole("button", { name: "Versions", exact: true }));
+    await action("Versions").click();
     await expect(studio.getByRole("button", { name: "Restore original", exact: true }).first()).toBeVisible();
     await studio.getByRole("button", { name: "Restore original", exact: true }).last().click();
     await action("Preview").click();

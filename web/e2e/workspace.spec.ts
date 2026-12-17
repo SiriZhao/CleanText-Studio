@@ -78,6 +78,16 @@ test("cleans text and renders the result in the shared editor workspace", async 
   await page.screenshot({ path: path.join(screenshotDirectory, "web-cleaner-light.png"), fullPage: true });
   await page.getByRole("button", { name: "Dark", exact: true }).click();
   await page.screenshot({ path: path.join(screenshotDirectory, "web-cleaner-dark.png"), fullPage: true });
+  const navigation = page.getByRole("navigation", { name: "Workspace" });
+  for (const name of ["AI Writing", "Prompt Studio"]) {
+    await navigation.getByRole("button", { name, exact: true }).click();
+    await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+    await expect(page.locator(".topbar .status-version")).toBeVisible();
+    await expect(page.locator(".statusbar")).toHaveCount(0);
+  }
+  await navigation.getByRole("button", { name: "Text cleanup", exact: true }).click();
+  await expect(page.locator(".statusbar .status-version")).toBeVisible();
+  await expect(source).toContainText("Release notes");
   expect(errors).toEqual([]);
 });
 

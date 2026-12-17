@@ -186,8 +186,10 @@ try {
     const taskText = "Find and explain the cause of a failing unit test.";
     await objective.fill(taskText);
     await quickStart.getByRole("combobox", { name: "Scenario templates" }).selectOption({ label: "Fix a bug" });
-    await quickStart.locator(".prompt-template-preview summary").click();
-    await expect(quickStart.locator(".prompt-template-preview")).toContainText(/\S/, { timeout: 20_000 });
+    const templatePreview = quickStart.locator(".prompt-template-preview");
+    await expect(templatePreview).toBeVisible();
+    await expect(templatePreview.locator("strong")).toHaveText("Fix a bug");
+    await expect(templatePreview.locator("span")).toContainText(/\S/, { timeout: 20_000 });
     await quickStart.getByRole("button", { name: "Use template", exact: true }).click();
     const assetTitle = studio.locator(".prompt-asset-title");
     await expect(assetTitle).toBeVisible({ timeout: 20_000 });
@@ -203,7 +205,9 @@ try {
     let pasteRoundTripMatches = null;
     if (!skipNativeClipboard) {
       await studio.locator(".prompt-task-actions").getByRole("button", { name: "Copy", exact: true }).click();
-      copyNotice = await page.getByRole("status").last().textContent();
+      const status = studio.getByRole("status");
+      await expect(status).toContainText("Copied to clipboard.");
+      copyNotice = await status.textContent();
       try {
         const { stdout } = await execFileAsync("powershell.exe", [
           "-NoProfile", "-STA", "-Command", "Get-Clipboard -Raw",
@@ -217,9 +221,8 @@ try {
       const writing = page.locator(".writing-page");
       const writingSource = writing.getByRole("textbox", { name: "Source", exact: true });
       await writingSource.fill("");
-      const sourceMenu = writing.locator(".product-pane").first().locator(".writing-pane-menu");
-      await sourceMenu.locator("summary").click();
-      await sourceMenu.getByRole("button", { name: "Paste", exact: true }).click();
+      await writing.getByRole("button", { name: "Paste", exact: true }).click();
+      await expect(writingSource).toHaveValue(renderedText.replace(/\r\n/g, "\n"));
       const pastedText = await writingSource.inputValue();
       pasteRoundTripMatches = pastedText.replace(/\r\n/g, "\n") === renderedText.replace(/\r\n/g, "\n");
     }
@@ -229,7 +232,7 @@ try {
     await activeStudio.locator(".prompt-task-actions").getByRole("button", { name: "Save version", exact: true }).click();
     // saveVersion awaits the IndexedDB commit and only then switches to the versions
     // panel; waiting for that panel guarantees the write flushed before reload.
-    await expect(activeStudio.locator(".product-fields input").first()).toBeVisible({ timeout: 20_000 });
+    await expect(activeStudio.getByRole("region", { name: "Versions" })).toContainText("Manual snapshot", { timeout: 20_000 });
     await page.reload();
     await activate(button("Prompt Studio"));
     const reopened = page.locator(".studio-page");

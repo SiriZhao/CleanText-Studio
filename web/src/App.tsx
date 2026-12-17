@@ -787,6 +787,11 @@ export default function App() {
     ];
   }, [locale, statsSource]);
   const isNewUpdate = updateResult?.status === "available";
+  const hasEditorStatus = section === "ai" || section === "prompts";
+  const runtimeDetails = <>
+    <span className="runtime-kind">{platform.kind === "desktop" ? t("workspace.python_engine") : t("workspace.web")}</span>
+    <span className="status-version" dir="ltr">v{APP_VERSION}</span>
+  </>;
 
   return (
     <div className={`app-frame${sidebarCollapsed ? " sidebar-collapsed" : ""}`} data-testid="app-frame">
@@ -822,7 +827,7 @@ export default function App() {
       <main className="main-column">
         <header className="topbar">
           <div className="topbar-context">
-            <span className="topbar-current">{sectionTitle}</span>
+            {hasEditorStatus ? runtimeDetails : <span className="topbar-current">{sectionTitle}</span>}
           </div>
           <div className="topbar-actions">
             {platform.kind === "desktop" && <span className="runtime-label"><span className="runtime-dot" />{t("workspace.local")}</span>}
@@ -963,15 +968,14 @@ export default function App() {
           </Suspense>
         </section>
 
-        <footer className="statusbar" aria-live="polite">
+        {!hasEditorStatus && <footer className="statusbar" aria-live="polite">
           <span className={`status-indicator${busy ? " status-busy" : ""}`} aria-hidden="true" />
           <span>{error || notice || (busy ? t(taskLabel) : t("status.ready"))}</span>
           {draftStorageError && <span className="status-warning">{t("product.storage.failed")}</span>}
           {warnings.length > 0 && <span className="status-warning">{t("warnings", { n: warnings.length })}</span>}
           <span className="status-spacer" />
-          <span>{platform.kind === "desktop" ? t("workspace.python_engine") : t("workspace.web")}</span>
-          <span className="status-version">v{APP_VERSION}</span>
-        </footer>
+          {runtimeDetails}
+        </footer>}
       </main>
 
       {(section === "clean" || section === "convert") && (

@@ -279,7 +279,7 @@ try {
   if (phase === "seed") {
     await studio.getByRole("button", { name: "Start with a blank prompt", exact: true }).click();
     const titleInput = studio.locator(".prompt-asset-title");
-    const bodyInput = studio.locator(".prompt-editor textarea").first();
+    const bodyInput = studio.getByRole("textbox", { name: "Source", exact: true });
     await expect(titleInput).toBeVisible({ timeout: 15_000 });
     await titleInput.fill(expectedTitle);
     await bodyInput.fill(expectedBody);
@@ -289,14 +289,17 @@ try {
   await expect.poll(storedAsset, { timeout: 30_000, message: "Prompt Studio asset was not persisted in the WebView2 IndexedDB profile." })
     .toMatchObject({ title: expectedTitle, body: expectedBody });
 
-  const assetButton = studio.locator(".product-asset")
+  await studio.getByRole("button", { name: "Asset library", exact: true }).click();
+  const library = studio.getByRole("complementary", { name: "Asset library" });
+  const assetButton = library.locator(".product-asset")
     .filter({ hasText: expectedTitle })
     .getByRole("button")
     .first();
   await expect(assetButton).toBeVisible({ timeout: 15_000 });
   await assetButton.click();
+  await expect(library).toBeHidden();
   await expect(studio.locator(".prompt-asset-title")).toHaveValue(expectedTitle);
-  await expect(studio.locator(".prompt-editor textarea").first()).toHaveValue(expectedBody);
+  await expect(studio.getByRole("textbox", { name: "Source", exact: true })).toHaveValue(expectedBody);
 
   console.log(JSON.stringify({
     phase,
