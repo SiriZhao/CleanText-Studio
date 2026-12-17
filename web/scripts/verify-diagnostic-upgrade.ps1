@@ -62,6 +62,19 @@ function Remove-FixtureTree([string]$Path, [string]$Root, [string]$Description) 
     if (Test-Path -LiteralPath $Path) { throw "Could not remove disposable $Description '$Path'." }
 }
 
+function Wait-FixtureShutdown([string]$Directory) {
+    # A killed WebView host can exit before the JSONL workers finish closing stdin.
+    # Observe only processes from this disposable installation. Never kill by name.
+    $Elapsed = [Diagnostics.Stopwatch]::StartNew()
+    do {
+        $Active = @(Get-Process -Name 'cleantext-studio', 'cleantext-engine' -ErrorAction SilentlyContinue |
+            Where-Object { $_.Path -and (Test-PathWithinRoot $_.Path $Directory) })
+        if (!$Active.Count) { return $Elapsed.ElapsedMilliseconds }
+        Start-Sleep -Milliseconds 200
+    } while ($Elapsed.Elapsed.TotalSeconds -lt 30)
+    throw "Installed application processes still running after 30 seconds: $($Active.Id -join ', ')"
+}
+
 function Invoke-FixtureInstaller([string]$Executable, [string]$Arguments, [string]$LogName) {
     $LogPath = Resolve-ContainedPath (Join-Path $TestRoot $LogName) $TestRoot 'installer log'
     $Process = Start-Process -FilePath $Executable `
@@ -240,9 +253,14 @@ try {
     $Uninstallers = @(Get-ChildItem -LiteralPath $Target -Filter 'unins*.exe' -File -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending)
     if ($Uninstallers.Count -eq 0) { throw 'The upgraded fixture has no uninstaller.' }
+    $ShutdownWaitMs = Wait-FixtureShutdown $Target
     Invoke-FixtureInstaller $Uninstallers[0].FullName '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' 'candidate-uninstall.log'
     if (Test-Path -LiteralPath $UninstallKey) { throw 'The diagnostic registration survived candidate uninstallation.' }
     if (Test-Path -LiteralPath $CandidateExecutable) { throw 'The upgraded executable survived uninstallation.' }
+    if ((Test-Path -LiteralPath (Join-Path $Target 'cleantext-engine.exe')) -or
+        (Get-ChildItem -LiteralPath (Join-Path $Target 'cleantext-engine-runtime') -File -Recurse -ErrorAction SilentlyContinue)) {
+        throw 'Uninstaller left part of the installed document engine behind.'
+    }
     if ((Get-FileHash -Algorithm SHA256 -LiteralPath $DataFixture).Hash -cne $DataHash) {
         throw 'Uninstallation modified or removed the user-data fixture.'
     }
@@ -259,6 +277,8 @@ try {
         candidate_launch_survived = $true
         installed_native_workflow = $Smoke.status
         installed_structure_library_matches = $true
+        shutdown_wait_ms = $ShutdownWaitMs
+        installed_runtime_removed = $true
         prompt_variable_fixture_retained_after_upgrade_and_uninstall = $true
         real_data_migration_verified = $false
     } | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath (Join-Path $TestRoot 'diagnostic-upgrade-result.json')

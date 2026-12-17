@@ -315,20 +315,20 @@ test("resizes AI Writing panes with pointer and keyboard while preserving text",
 
   const bounds = await separator.boundingBox();
   expect(bounds).not.toBeNull();
-  if (bounds) {
-    await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(bounds.x + bounds.width / 2 + 80, bounds.y + bounds.height / 2, { steps: 5 });
-    await page.mouse.up();
-  }
-  const dragged = Number(await separator.getAttribute("aria-valuenow"));
-  expect(dragged).toBeGreaterThan(50);
-  expect(dragged).toBeLessThan(70);
+  const split = await writing.locator(".product-split").boundingBox();
+  if (!bounds || !split) throw new Error("Writing split is not visible");
+  const y = bounds.y + bounds.height / 2;
+  await page.mouse.move(bounds.x + bounds.width / 2, y);
+  await page.mouse.down();
+  await page.mouse.move(split.x + split.width * 0.60, y, { steps: 5 });
+  await page.mouse.up();
+  // WebKit can still be painting intermediate pointer moves after mouse.up().
+  await expect(separator).toHaveAttribute("aria-valuenow", "60");
   await expect(source).toHaveValue(original);
 
   await separator.focus();
   await page.keyboard.press("ArrowLeft");
-  await expect(separator).toHaveAttribute("aria-valuenow", String(dragged - 3));
+  await expect(separator).toHaveAttribute("aria-valuenow", "57");
   await page.keyboard.press("Escape");
   await expect(separator).toHaveAttribute("aria-valuenow", "50");
   await expect(source).toHaveValue(original);

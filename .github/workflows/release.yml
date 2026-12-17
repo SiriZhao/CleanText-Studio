@@ -211,6 +211,9 @@ jobs:
         shell: bash
         run: |
           out="dist/release/$CLEANTEXT_RELEASE_TAG"
+          python -m pip wheel --no-deps --wheel-dir "$out" .
+          python -m pip install --force-reinstall --no-deps "$out"/cleantext_studio-*.whl
+          python scripts/showcase_automation.py --output build/wheel-showcase
           target="$(printf %s "$RUNNER_OS" | tr '[:upper:]' '[:lower:]')"
           python scripts/build_rust_inventory.py --output "$out"
           for file in RUST_DEPENDENCIES.json RUST_ENGINE_LICENSES.txt; do

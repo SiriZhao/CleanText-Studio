@@ -67,12 +67,20 @@ jobs:
       - run: pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
       - run: python scripts/benchmark_structure.py src build/structure.json --gate --runs 7
       - run: python scripts/showcase_automation.py --output build/automation
+      - name: Exercise CLI and MCP from the native wheel
+        shell: bash
+        run: |
+          python -m pip wheel --no-deps --wheel-dir build/wheels .
+          python -m pip install --force-reinstall --no-deps build/wheels/cleantext_studio-*.whl
+          python scripts/showcase_automation.py --output build/wheel-showcase
+          python -m pip install --no-deps -e .
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: engine-${{ matrix.name }}
           path: |
             build/structure.json
             build/automation/
+            build/wheel-showcase/
       - run: python scripts/check_release_versions.py
       - run: ruff check .
       - run: mypy src

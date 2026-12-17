@@ -52,7 +52,10 @@ def notices(package: dict[str, Any], bundle: bytearray) -> dict[str, str]:
     return hashes
 
 
-def inventory(directory: Path, *, offline: bool, bundle: bytearray | None = None) -> dict[str, Any]:
+def inventory(
+    directory: Path, *, offline: bool, bundle: bytearray | None = None,
+    target: str | None = None,
+) -> dict[str, Any]:
     lock = directory / "Cargo.lock"
     raw = lock.read_bytes()
     checksums = {
@@ -62,7 +65,6 @@ def inventory(directory: Path, *, offline: bool, bundle: bytearray | None = None
     args = ["cargo", "metadata", "--format-version", "1", "--locked"]
     if offline:
         args.append("--offline")
-    target = "wasm32-unknown-unknown" if bundle is not None else None
     if target:
         args.extend(["--filter-platform", target])
     metadata = json.loads(subprocess.check_output(args, cwd=directory))
@@ -125,7 +127,9 @@ def main() -> None:
     parser.add_argument("--engine-only", action="store_true")
     args = parser.parse_args()
     bundle = bytearray(b"CleanText Studio structure engine - upstream Cargo notices\n")
-    graphs = {"engine": inventory(ROOT / "engine", offline=args.offline, bundle=bundle)}
+    graphs = {"engine": inventory(
+        ROOT / "engine", offline=args.offline, bundle=bundle, target="wasm32-unknown-unknown"
+    )}
     if not args.engine_only:
         graphs["desktop"] = inventory(ROOT / "web/src-tauri", offline=args.offline)
     report = {
