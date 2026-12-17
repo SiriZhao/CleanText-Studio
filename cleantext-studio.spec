@@ -9,7 +9,9 @@ is_windows = sys.platform == 'win32'
 is_macos = sys.platform == 'darwin'
 version_file = None
 if is_windows:
-    version_tuple = tuple(int(part) for part in version.split('.')) + (0,)
+    # FixedFileInfo needs four integers. Keep the full prerelease string in StringFileInfo.
+    version_core = version.partition('-')[0].partition('+')[0]
+    version_tuple = tuple(int(part) for part in version_core.split('.')) + (0,)
     version_file = Path('build/version_info.txt')
     version_file.parent.mkdir(parents=True, exist_ok=True)
     version_file.write_text(f'''VSVersionInfo(
