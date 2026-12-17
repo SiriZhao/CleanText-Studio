@@ -1,0 +1,18 @@
+{
+  "tag": null,
+  "local_candidate": true,
+  "version": "3.1.0-rc.1",
+  "commit": "c360f02335fa6202789d819edc10bfc2b93a888b",
+  "platform": "win_amd64",
+  "tested_python": "3.12.14",
+  "wheel": "cleantext_studio-3.1.0rc1-py3-none-win_amd64.whl",
+  "wheel_sha256": "47ed7d52f4cdbe5784e32da3d72b7b296f1299896b5143df918f45f1cd992ce3",
+  "wheel_native_sha256": "69e34e83b6c808bd9ca59b72e7c4703d17f5ff0140edb55b4f30b240cf369524",
+  "sidecar_sha256": "2e72d0da981a3e37e239835a49aff08e2d3ab3c2b2d911e5278b4ea68b489947",
+  "sidecar_native_sha256": "a7332c2e333118dd74369e8831797b3e422f074f1eefa018d7bf7ac0fc94bdc2",
+  "locks": {
+    "requirements.lock": "ec151908ad18c9f365deae7eec3e45fb67b9d62240df6634d02b5a58609e70e8",
+    "requirements-mcp.lock": "90ce5c0816b415694f709e1e757ba8e6fa7d04786f3c9805b830780dacdb71ec",
+    "engine/Cargo.lock": "440ba2c32a15a69f09ee6bb14e359d777d7cc2cfd41218ba8dea212dc394c16d"
+  }
+}

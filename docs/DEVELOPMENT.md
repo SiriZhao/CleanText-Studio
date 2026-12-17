@@ -27,6 +27,20 @@ npm run tauri:build -- --no-bundle
 
 ## Python 桌面端与核心
 
+### 验证交付物
+
+在项目根目录运行 `python -m pip wheel --no-deps --wheel-dir build/wheels .` 生成当前平台 wheel。在独立环境中按[自动化说明](AUTOMATION.md)安装，确保 IDE 不通过 `PYTHONPATH` 指向开发源码。检查 `python -c "import cleantext_studio as c; print(c.__file__)"` 指向该环境的 site-packages。然后执行以下命令。
+
+```sh
+python scripts/showcase_automation.py --output build/wheel-demo
+python scripts/verify_packaged_engine.py web/src-tauri/target/release/cleantext-engine.exe build/frozen-demo
+python scripts/check_engine_evidence.py
+```
+
+第二条适用于已构建的 Windows Tauri 发行目录。第三条核对随仓库保存的历史样本，需要 Python 3.12，无须安装 Word。它不代替重新构建和运行。见[基准复现方法](ENGINEERING_CASE.md)及[候选版验收](../reports/engine/DELIVERY.md)。
+
+### 旧版界面
+
 使用 Python 3.12，按上方命令准备依赖。旧版 PySide6 入口为 `python -m cleantext_studio.main`。版本单一来源为 `src/cleantext_studio/version.py`。清洗规则和残留检测位于 `cleaners`，会话与块模型位于 `models`，导入导出彼此隔离。核心回归使用项目配置的覆盖率门槛。
 
 Windows 下将核心覆盖率套件与 GUI 套件分开运行。GUI 脚本会为每个 `tests/gui` 模块启动独立 Python 进程，并保存逐模块日志和汇总 JSON，避免 Qt 进程在汇总退出时异常终止影响已通过的断言结果。

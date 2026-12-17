@@ -1,0 +1,276 @@
+{
+  "status": "PASS",
+  "sample": {
+    "name": "field-notes.md",
+    "sha256": "0fdf81652a3f6b174cbda32da52b414519e0b46e9718a42ee9decfa207b0d1e6"
+  },
+  "environment": {
+    "platform": "Windows",
+    "machine": "AMD64",
+    "python": "3.12.14",
+    "mcp_sdk": "2.3.0",
+    "engine": "3.1.0-rc.1"
+  },
+  "mcp": {
+    "protocol": "2026-07-28",
+    "tools": [
+      "clean_document",
+      "inspect_document",
+      "convert_document"
+    ],
+    "denied_path": "invalid_path"
+  },
+  "cli_mcp": {
+    "identical_inspection": true,
+    "identical_clean_utf8": true
+  },
+  "inspection": {
+    "version": 1,
+    "ok": true,
+    "operation": "inspect",
+    "source": "md",
+    "counts": {
+      "document": 1,
+      "heading": 2,
+      "text_run": 14,
+      "paragraph": 10,
+      "table": 1,
+      "table_row": 3,
+      "table_cell": 9,
+      "inline_math": 2,
+      "math_block": 1,
+      "list": 1,
+      "list_item": 2,
+      "link": 1,
+      "code_block": 1
+    },
+    "changes": {},
+    "blocks": [
+      "heading",
+      "paragraph",
+      "table",
+      "heading",
+      "math_block",
+      "list",
+      "code_block"
+    ],
+    "tables": [
+      {
+        "id": "node-00005",
+        "rows": 3,
+        "columns": 3,
+        "headers": [
+          0
+        ],
+        "merges": []
+      }
+    ],
+    "formulas": [
+      {
+        "id": "math-99b6720f1ad63c042667",
+        "expression": "\\frac{1}{\\sqrt{x_i}}",
+        "display": false,
+        "parsed": true,
+        "table": "node-00005",
+        "cell": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "math-0af61167cf640b0728f3",
+        "expression": "y_2^3",
+        "display": false,
+        "parsed": true,
+        "table": "node-00005",
+        "cell": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "math-e8e638f52d462fa3b494",
+        "expression": "\\sum_{i=1}^{n} x_i",
+        "display": true,
+        "parsed": true
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "table:inferred_divider",
+        "message": "review_required",
+        "node": "b4",
+        "line": 5,
+        "column": 1
+      },
+      {
+        "code": "emoji",
+        "message": "review_required",
+        "node": "b2",
+        "line": 3,
+        "column": 1
+      }
+    ],
+    "truncated": false
+  },
+  "clean": {
+    "version": 1,
+    "ok": true,
+    "operation": "clean",
+    "source": "md",
+    "target": "txt",
+    "artifact": {
+      "path": "cleaned.txt",
+      "bytes": 324,
+      "sha256": "0d42b4bcacf590dd04977e6d36fe45a73fa7e2b65f7f6884bab6c320f1964cdd"
+    },
+    "counts": {
+      "document": 1,
+      "heading": 2,
+      "text_run": 12,
+      "paragraph": 10,
+      "table": 1,
+      "table_row": 3,
+      "table_cell": 9,
+      "inline_math": 2,
+      "math_block": 1,
+      "list": 1,
+      "list_item": 2,
+      "code_block": 1
+    },
+    "changes": {
+      "markdown_heading": 2,
+      "markdown_marker": 2,
+      "table:inferred_divider": 1
+    },
+    "blocks": [
+      "heading",
+      "paragraph",
+      "table",
+      "heading",
+      "math_block",
+      "list",
+      "code_block"
+    ],
+    "tables": [
+      {
+        "id": "node-00005",
+        "rows": 3,
+        "columns": 3,
+        "headers": [
+          0
+        ],
+        "merges": []
+      }
+    ],
+    "formulas": [
+      {
+        "id": "math-99b6720f1ad63c042667",
+        "expression": "\\frac{1}{\\sqrt{x_i}}",
+        "display": false,
+        "parsed": true,
+        "table": "node-00005",
+        "cell": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "math-0af61167cf640b0728f3",
+        "expression": "y_2^3",
+        "display": false,
+        "parsed": true,
+        "table": "node-00005",
+        "cell": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "math-e8e638f52d462fa3b494",
+        "expression": "\\sum_{i = 1}^{n} x_i",
+        "display": true,
+        "parsed": true
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "table:inferred_divider",
+        "message": "review_required",
+        "node": "b4",
+        "line": 5,
+        "column": 1
+      }
+    ],
+    "truncated": false
+  },
+  "verified_word_files": {
+    "direct.docx": {
+      "sha256": "ab22e00db6c23541201c3935e83119e00354f7541c88b592d6deb6180aaa4f2b",
+      "bytes": 38212,
+      "tables": 1,
+      "row_widths": [
+        3,
+        3,
+        3
+      ],
+      "omml": 3,
+      "readout": [
+        "a|b",
+        "0.025 mg"
+      ],
+      "native_links": [
+        "https://example.org/run?trial=7"
+      ],
+      "verified_elements": [
+        "m:f/m:den/m:rad",
+        "m:sSubSup",
+        "m:nary"
+      ]
+    },
+    "cleaned.docx": {
+      "sha256": "da6ae20712fd35861c89ff590573c96fc05d758bc86a40610f1a362b90204c04",
+      "bytes": 38089,
+      "tables": 1,
+      "row_widths": [
+        3,
+        3,
+        3
+      ],
+      "omml": 3,
+      "readout": [
+        "a|b",
+        "0.025 mg"
+      ],
+      "native_links": [],
+      "verified_elements": [
+        "m:f/m:den/m:rad",
+        "m:sSubSup",
+        "m:nary"
+      ]
+    },
+    "agent.docx": {
+      "sha256": "26c4a7cb4615e495e60f7ea2c92b7e40d6f829749ad5cd57deadd62eaba79046",
+      "bytes": 38212,
+      "tables": 1,
+      "row_widths": [
+        3,
+        3,
+        3
+      ],
+      "omml": 3,
+      "readout": [
+        "a|b",
+        "0.025 mg"
+      ],
+      "native_links": [
+        "https://example.org/run?trial=7"
+      ],
+      "verified_elements": [
+        "m:f/m:den/m:rad",
+        "m:sSubSup",
+        "m:nary"
+      ]
+    }
+  }
+}

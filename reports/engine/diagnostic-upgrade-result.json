@@ -1,0 +1,18 @@
+{
+  "prior_version": "3.0.0",
+  "candidate_version": "3.1.0-rc.1",
+  "diagnostic_app_id": "{8E3B2A74-3101-4D14-BD08-C81A6F9CB7A2}",
+  "prior_setup_sha256": "83df7fb96f82fdfd606704a557902f80f61d8ec837a10378e52faf8838b1a5cf",
+  "candidate_setup_sha256": "0a47b81300a1b8287629de1a9bb69cee357c3535e07725a8075fd9bae2cc77bf",
+  "prior_executable_sha256": "c032d885f4b178722cceb554cbca7237fb7032bef8c4da97bdb9dc65246bcea0",
+  "candidate_executable_sha256": "f8b132ee406378d87dc38a567dcb3cc28e63778c6c9e0b2c381bbd3c79fb7452",
+  "same_app_id_in_place_upgrade": true,
+  "candidate_launch_survived": true,
+  "installed_native_workflow": "PASS",
+  "installed_structure_library_matches": true,
+  "first_shutdown_wait_ms": 492,
+  "shutdown_wait_ms": 1107,
+  "installed_runtime_removed": true,
+  "prompt_variable_fixture_retained_after_upgrade_and_uninstall": true,
+  "real_data_migration_verified": false
+}

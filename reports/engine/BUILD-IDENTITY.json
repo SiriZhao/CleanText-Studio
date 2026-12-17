@@ -1,0 +1,12 @@
+{
+  "diagnostic": false,
+  "build_label": "3.1.0-rc.1",
+  "file_version": "3.1.0.1",
+  "app_id": "{A8A01C8C-7B35-4F18-9C14-72CAEE75A811}",
+  "shortcut_group": "CleanText Studio",
+  "native_executable": "cleantext-studio.exe",
+  "native_executable_size_bytes": 15778816,
+  "native_executable_sha256": "f8b132ee406378d87dc38a567dcb3cc28e63778c6c9e0b2c381bbd3c79fb7452",
+  "setup_file": "CleanText-Studio-v3.1.0-rc.1-Windows-x64-Setup.exe",
+  "setup_sha256": "6cc845dbe946d1744971af454f271072e37a410d4f63e89937db4f05a0cc2707"
+}

@@ -1,0 +1,116 @@
+{
+  "status": "LOCAL_WINDOWS_CANDIDATE",
+  "date": "2026-12-17",
+  "baseline": "3948d66a92aeb70c49adb854b2956ec091399565",
+  "candidate_native": "c360f02335fa6202789d819edc10bfc2b93a888b",
+  "candidate_web": "05f231db22e6a0e8530a660fc623f5ea607eb6a8",
+  "toolchain": {
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "node": "v24.14.0",
+    "python": "3.12.10",
+    "wheel_test_python": "3.12.14",
+    "cpu": "Intel Core Ultra 7 255H"
+  },
+  "baseline_scoped": {
+    "python": 95,
+    "web": 55
+  },
+  "python": {
+    "tests": 656,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "coverage_pct": 92.31,
+    "scopes_pct": {
+      "cleaners-math": 94.24,
+      "document": 93.83,
+      "core-structure": 94.34,
+      "exporters": 78.34,
+      "importers": 89.8,
+      "i18n": 90.1
+    },
+    "converter_subset": {
+      "tests": 13,
+      "coverage_pct": 94.21
+    },
+    "xml_subset_tests": 7
+  },
+  "rust": {
+    "engine_tests": 8,
+    "host_tests": 5,
+    "engine_clippy": "PASS",
+    "engine_fmt": "PASS",
+    "structure_gate": "PASS"
+  },
+  "web": {
+    "vitest": 77,
+    "playwright_zip": {
+      "passed": {
+        "chromium": 23,
+        "firefox": 22,
+        "webkit": 22,
+        "mobile-webkit": 22
+      },
+      "skipped": {
+        "firefox": 1,
+        "webkit": 1,
+        "mobile-webkit": 1
+      },
+      "reason": "Clipboard permission exercise is Chromium-only",
+      "failures": 0,
+      "initial_run": "88 passed, 3 skipped, 1 WebKit assertion read an intermediate drag position. The final run verifies a fixed 60% pointer target, then 57% via keyboard."
+    },
+    "static_http_server_chromium_document_subset": 3
+  },
+  "prompt_studio_deterministic": {
+    "case_count": 152,
+    "passed": 152,
+    "failed_or_partial": 0,
+    "status": "PASS"
+  },
+  "language_checks": [
+    "translation catalogs OK: 12 catalogs, 897 base keys",
+    "UI language consistency OK",
+    "user-visible literal audit OK",
+    "README quality OK: 12 localized pages",
+    "Release version OK: Python, Web, Tauri, Cargo locks, both installers, and 12 localized READMEs use 3.1.0-rc.1.",
+    "cleaning freeze OK: 9e2cc2a0a3e44030c7efc77e77f184bc0268c38ed55971ddae754ec3b077fc72"
+  ],
+  "lint": {
+    "ruff": "PASS",
+    "mypy": "Success: no issues found in 135 source files"
+  },
+  "public_advisory_queries": {
+    "npm_omit_dev": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "pip_audit_pinned_entries": 125,
+    "pip_audit_advisories": 0
+  },
+  "evidence": {
+    "cli_mcp": "../showcase/automation/evidence.json",
+    "desktop_engine": "../showcase/desktop/desktop.json",
+    "windows": "diagnostic-upgrade-result.json",
+    "ui": "native-non-ai-acceptance.json",
+    "word": "word.json",
+    "performance": "paired.json",
+    "checksums": "SHA256SUMS.txt"
+  },
+  "not_verified": [
+    "formal AppId install",
+    "real user data migration",
+    "native clipboard",
+    "Word visual layout and editing",
+    "legacy binary DOC through LibreOffice",
+    "live BYOK providers and model inference",
+    "macOS DMG",
+    "Linux DEB",
+    "remote CI",
+    "signing, notarization, publication and hosted Web deployment"
+  ]
+}

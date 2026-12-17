@@ -10,6 +10,10 @@
 
 浏览器实际下载的 [DOCX](../reports/showcase/web-field-notes.docx) 与 [Markdown](../reports/showcase/web-field-notes.md) 可供复核。浏览器导出测试见 [Playwright](../web/e2e/document-pipeline.spec.ts)。截图展示预览，原生对象由解包和 XML 断言验证。
 
+![独立升级安装后的 Windows 工作台](../reports/showcase/desktop-field-notes.png)
+
+桌面截图来自 Windows WebView2。打开示例时会启用保留 Markdown 的规则，再将左侧替换为同一份笔记。检查右侧两项列表的编号，确认字号、数学布局和表格分列。[安装记录](../reports/engine/diagnostic-upgrade-result.json)可与[工作台运行记录](../reports/engine/native-non-ai-acceptance.json)中的程序哈希交叉核对。
+
 ## 在终端复现
 
 ```sh
@@ -20,4 +24,17 @@ python scripts/showcase_automation.py --output build/demo
 
 [演示脚本](../scripts/showcase_automation.py) 用同一输入依次跑 CLI、stdio MCP 工具发现和实际文件转换，拒绝越界路径，回读 DOCX，再独立检查 ZIP 和 XML。输出目录应为空。检查 `evidence.json` 和三份 Word 输出中的 `w:tbl`、9 个 `w:tc`、3 个 `m:oMath`。定位第一条数据的第二列，可见 `m:f/m:den/m:rad`。表格中 `a|b` 属于一个单元格，代码字符串里的 `$not_math$` 不能变成第 4 个公式。见[客户端配置](AUTOMATION.md)。
 
-这些断言限定在样本和所列结构上。字体替换、分页及 Word 实机排版需另外确认。
+## 对比实际输出
+
+| 入口 | 可打开的文件 | 应核对的差异 |
+| --- | --- | --- |
+| CLI 直接转换 | [direct.docx](../reports/showcase/automation/direct.docx) | 保留原生链接。 |
+| CLI 先清洗再转换 | [cleaned.txt](../reports/showcase/automation/cleaned.txt) → [cleaned.docx](../reports/showcase/automation/cleaned.docx) | 默认纯文本策略保留链接文字，移除 URL 和 Markdown 标题标志。 |
+| MCP | [agent.docx](../reports/showcase/automation/agent.docx) | 与直接转换的表格、公式及链接语义一致。 |
+| 桌面 sidecar | [desktop.docx](../reports/showcase/desktop/desktop.docx) | 直接调用打包引擎的导出操作，跳过系统文件对话框。 |
+
+[客户端结果](../reports/showcase/automation/evidence.json)与[打包引擎结果](../reports/showcase/desktop/desktop.json)记录了同一输入的哈希。Microsoft Word 16.0 已只读打开以上四份文件和浏览器下载的 DOCX。[Word 记录](../reports/engine/word.json)逐份列出表格尺寸、公式总数、所在单元格和打开前后哈希。
+
+在仓库根目录执行 `python scripts/check_engine_evidence.py` 可离线复核归档文件与结果之间的对应关系。Windows 装有 Word 和 Office 互操作程序集时，关闭 Word 后执行 `powershell.exe -NoProfile -NonInteractive -STA -File scripts/verify_showcase_word.ps1` 可重做实机回读。它会刷新 Word 记录。字体、分页和实际编辑另存仍需人工检查。
+
+[工程案例与基准](ENGINEERING_CASE.md) · [中英文现场讲解](PROJECT_STORIES.md) · [候选版验收](../reports/engine/DELIVERY.md)

@@ -1,0 +1,22 @@
+{
+  "version": "3.1.0-rc.1",
+  "commit": "05f231db22e6a0e8530a660fc623f5ea607eb6a8",
+  "tag": null,
+  "dirty": false,
+  "local_candidate": true,
+  "target": "web",
+  "build_host": "Windows",
+  "architecture": "x86_64",
+  "signing_status": null,
+  "built_at_utc": "2026-12-17T12:34:33.457340+00:00",
+  "toolchain": {
+    "node": "v24.14.0"
+  },
+  "additional_locks": {
+    "engine/Cargo.lock": "440ba2c32a15a69f09ee6bb14e359d777d7cc2cfd41218ba8dea212dc394c16d"
+  },
+  "dependency_lock": {
+    "path": "web/package-lock.json",
+    "sha256": "afdd785a475fa2853f5c6889d8d624b64284cff271adba0e4c4d2b071c299f19"
+  }
+}

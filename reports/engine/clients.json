@@ -1,0 +1,73 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "batch": {
+    "docs_per_batch": 8,
+    "input_sha256": "0fdf81652a3f6b174cbda32da52b414519e0b46e9718a42ee9decfa207b0d1e6",
+    "cold_process_ms": [
+      1242.661,
+      1135.8,
+      1085.579,
+      1080.827,
+      1118.617
+    ],
+    "median_ms": 1118.617,
+    "docs_per_second_at_median": 7.15,
+    "verified_files": 40
+  },
+  "wasm": {
+    "chromium": "159.0.8154.6",
+    "bytes": 70743,
+    "wasm_sha256": "095d279741ecf3eaa80c32590bdab9713c5f0439563a04977a3860abda042995",
+    "tests": {
+      "tables": {
+        "first_ms": 37,
+        "samples": [
+          4.2,
+          3.4,
+          2.8,
+          1.7,
+          1.5,
+          1.6,
+          1.7,
+          2.2,
+          1.4,
+          1.4,
+          1.3,
+          1.4,
+          1.3,
+          1.4,
+          1.3
+        ],
+        "p50_ms": 1.5,
+        "p95_ms": 4.2,
+        "verified_ranges": 711,
+        "input_sha256": "996e8e9bda337c812a368859943727c043a7315f752f3223d1f341dd98f74a15"
+      },
+      "mixed": {
+        "first_ms": 1.1,
+        "samples": [
+          0.7,
+          0.7,
+          0.7,
+          1.2,
+          1.1,
+          0.9,
+          0.8,
+          0.8,
+          0.9,
+          0.8,
+          1.2,
+          0.8,
+          0.9,
+          0.8,
+          1
+        ],
+        "p50_ms": 0.8,
+        "p95_ms": 1.2,
+        "verified_ranges": 356,
+        "input_sha256": "ee82f10a1b39826aa7867735071369cbc380dfcfcb8d1751a13bea2e536a96ec"
+      }
+    }
+  }
+}

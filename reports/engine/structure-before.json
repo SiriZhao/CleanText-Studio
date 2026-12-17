@@ -1,0 +1,140 @@
+{
+  "version": "3.0.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "cpu": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+  "idle_rss_bytes": 54202368,
+  "runs": 15,
+  "inputs": {
+    "tables": {
+      "bytes": 102384,
+      "sha256": "996e8e9bda337c812a368859943727c043a7315f752f3223d1f341dd98f74a15"
+    },
+    "mixed": {
+      "bytes": 102172,
+      "sha256": "ee82f10a1b39826aa7867735071369cbc380dfcfcb8d1751a13bea2e536a96ec"
+    },
+    "showcase": {
+      "bytes": 360,
+      "sha256": "0fdf81652a3f6b174cbda32da52b414519e0b46e9718a42ee9decfa207b0d1e6"
+    }
+  },
+  "tests": {
+    "scan_tables": {
+      "ms": [
+        23.171,
+        22.988,
+        21.99,
+        20.375,
+        23.169,
+        25.585,
+        26.208,
+        23.009,
+        21.109,
+        24.052,
+        23.312,
+        22.092,
+        24.367,
+        24.311,
+        20.105
+      ],
+      "p50_ms": 23.169,
+      "p95_ms": 26.208,
+      "signature_sha256": "a231ba8dc62edb56ca0a7a76286ca7226470b58eb656e66d593c7079978f0c4d",
+      "result": {
+        "tables": 711,
+        "columns": 2133,
+        "rows": 3555,
+        "ranges": "bc52fb32e5ec74ee7811fc595da37eafd2a5632e0f0f47d4df3294ae904e4901"
+      }
+    },
+    "scan_mixed": {
+      "ms": [
+        9.536,
+        9.832,
+        8.145,
+        8.803,
+        10.723,
+        10.085,
+        8.202,
+        9.239,
+        8.404,
+        8.91,
+        10.231,
+        9.122,
+        8.853,
+        10.112,
+        9.371
+      ],
+      "p50_ms": 9.239,
+      "p95_ms": 10.723,
+      "signature_sha256": "9ab77f49bbb65f93e4fb63a5088ef8ab28af9277d9a4d461f373dea34490bc12",
+      "result": {
+        "tables": 356,
+        "columns": 712,
+        "rows": 1424,
+        "ranges": "c0b2037b4c0a96dfd0a81584d7c858bf8216f9d9c095992451add61b37c01c8f"
+      }
+    },
+    "clean_showcase": {
+      "ms": [
+        7.811,
+        1.771,
+        1.548,
+        1.554,
+        1.501,
+        1.444,
+        2.053,
+        1.897,
+        1.43,
+        1.8,
+        2.107,
+        1.604,
+        1.528,
+        1.867,
+        1.549
+      ],
+      "p50_ms": 1.604,
+      "p95_ms": 7.811,
+      "signature_sha256": "7606669e6323914641bef2a7adae2c8f55521f6cd5d39b3503dcb3b538b115c4",
+      "result": {
+        "tables": 0,
+        "math": 1,
+        "cells": 0,
+        "text_sha256": "53981988bab1a0a93404670d93a2323f26bebad33c0fa782b380403b1d3acfce"
+      }
+    },
+    "convert_and_verify_xml": {
+      "ms": [
+        33.962,
+        31.5,
+        35.758,
+        37.653,
+        37.202,
+        40.85,
+        37.906,
+        37.301,
+        34.181,
+        37.714,
+        37.277,
+        36.074,
+        35.787,
+        35.697,
+        36.629
+      ],
+      "p50_ms": 36.629,
+      "p95_ms": 40.85,
+      "signature_sha256": "ddd248829e1a47e3706d8996c8c8fae195eae0cb45ce71070d08c579fe042668",
+      "result": {
+        "w:tbl": 0,
+        "w:tc": 0,
+        "m:oMath": 3,
+        "m:f": 1,
+        "m:rad": 1,
+        "m:nary": 1
+      }
+    }
+  },
+  "end_rss_bytes": 64774144,
+  "peak_working_set_bytes": 64864256
+}

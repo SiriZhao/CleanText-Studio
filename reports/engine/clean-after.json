@@ -1,0 +1,143 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+  "logical_cpus": 16,
+  "memory_bytes": 33917235200,
+  "python": "3.12.10",
+  "source": "src",
+  "import_ms": 632.341,
+  "results": [
+    {
+      "corpus": "office",
+      "bytes": 10140,
+      "runs": 7,
+      "first_ms": 27.474,
+      "p50_ms": 19.198,
+      "p95_ms": 27.474,
+      "cpu_p50_ms": 15.625,
+      "sampled_rss_bytes": 55484416,
+      "output_sha256": "1d2d6c50e1fb2f5b218b4624993560adb91a93d77966ab35c1b645d098325fa7"
+    },
+    {
+      "corpus": "office",
+      "bytes": 102245,
+      "runs": 7,
+      "first_ms": 204.223,
+      "p50_ms": 186.149,
+      "p95_ms": 207.996,
+      "cpu_p50_ms": 187.5,
+      "sampled_rss_bytes": 63508480,
+      "output_sha256": "60c0e686747425a3aca59fe91b677b099080ae05be69ae995990431152b270c1"
+    },
+    {
+      "corpus": "mixed",
+      "bytes": 10045,
+      "runs": 7,
+      "first_ms": 25.275,
+      "p50_ms": 25.161,
+      "p95_ms": 29.633,
+      "cpu_p50_ms": 31.25,
+      "sampled_rss_bytes": 62545920,
+      "output_sha256": "b4769a30c182c9def910c258f7ac59e1f47320eb8807737a5ee14fa7b8434a08"
+    },
+    {
+      "corpus": "mixed",
+      "bytes": 102172,
+      "runs": 7,
+      "first_ms": 323.843,
+      "p50_ms": 334.05,
+      "p95_ms": 350.922,
+      "cpu_p50_ms": 312.5,
+      "sampled_rss_bytes": 70668288,
+      "output_sha256": "f8d36d31563768044a0c85f8e0b6f1b3de58cd3d0d4f522590f956915b23f904"
+    },
+    {
+      "corpus": "tables",
+      "bytes": 10224,
+      "runs": 7,
+      "first_ms": 33.041,
+      "p50_ms": 35.231,
+      "p95_ms": 37.225,
+      "cpu_p50_ms": 31.25,
+      "sampled_rss_bytes": 66134016,
+      "output_sha256": "f849ebafc16f829dc84c1cc1c15bb65e151e446e3c1097f1a6d0ed52a70ced2a"
+    },
+    {
+      "corpus": "tables",
+      "bytes": 102384,
+      "runs": 7,
+      "first_ms": 466.521,
+      "p50_ms": 453.194,
+      "p95_ms": 469.807,
+      "cpu_p50_ms": 437.5,
+      "sampled_rss_bytes": 82227200,
+      "output_sha256": "e2a8bae76841739616a1f807749654f4d56715baa944192f0d4a8c027a1f768a"
+    },
+    {
+      "corpus": "equations",
+      "bytes": 10197,
+      "runs": 7,
+      "first_ms": 46.516,
+      "p50_ms": 43.981,
+      "p95_ms": 47.29,
+      "cpu_p50_ms": 46.875,
+      "sampled_rss_bytes": 69861376,
+      "output_sha256": "164c1252758f9fbc6af059ec157134159368de274196bc8ceaa7d31cc86713d9"
+    },
+    {
+      "corpus": "equations",
+      "bytes": 102382,
+      "runs": 7,
+      "first_ms": 510.076,
+      "p50_ms": 502.146,
+      "p95_ms": 558.865,
+      "cpu_p50_ms": 484.375,
+      "sampled_rss_bytes": 73834496,
+      "output_sha256": "417dcb68b0a8dad4b5741d248433f0052c952b6186ae59cb96d4cea0468ea06f"
+    },
+    {
+      "corpus": "long_line",
+      "bytes": 10212,
+      "runs": 7,
+      "first_ms": 14.107,
+      "p50_ms": 16.141,
+      "p95_ms": 17.939,
+      "cpu_p50_ms": 15.625,
+      "sampled_rss_bytes": 72830976,
+      "output_sha256": "10f9482fdbe8794ad2a2d7e4ea5ab2b6cae75265c421256b754fa45d6dc55208"
+    },
+    {
+      "corpus": "long_line",
+      "bytes": 102396,
+      "runs": 7,
+      "first_ms": 160.833,
+      "p50_ms": 158.288,
+      "p95_ms": 162.453,
+      "cpu_p50_ms": 125.0,
+      "sampled_rss_bytes": 72744960,
+      "output_sha256": "29adeec43f59c679c93a3f9eac0b6df6d0e88b1d69912cd767fe810a1b59b053"
+    },
+    {
+      "corpus": "line_breaks",
+      "bytes": 10200,
+      "runs": 7,
+      "first_ms": 14.587,
+      "p50_ms": 13.411,
+      "p95_ms": 14.716,
+      "cpu_p50_ms": 15.625,
+      "sampled_rss_bytes": 72564736,
+      "output_sha256": "602e53670dc1dd3b6619e3adb02ab70b1cbb20ba6925b02435665b29bbcc5667"
+    },
+    {
+      "corpus": "line_breaks",
+      "bytes": 102400,
+      "runs": 7,
+      "first_ms": 134.536,
+      "p50_ms": 134.536,
+      "p95_ms": 152.722,
+      "cpu_p50_ms": 125.0,
+      "sampled_rss_bytes": 73023488,
+      "output_sha256": "d87ea98cc84ae5f9bd7c499a0394def7ce98cf58ea1cddb17fc15a7b63d184d1"
+    }
+  ]
+}

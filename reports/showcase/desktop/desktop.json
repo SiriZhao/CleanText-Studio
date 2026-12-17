@@ -1,0 +1,42 @@
+{
+  "sidecar_sha256": "2e72d0da981a3e37e239835a49aff08e2d3ab3c2b2d911e5278b4ea68b489947",
+  "input_sha256": "0fdf81652a3f6b174cbda32da52b414519e0b46e9718a42ee9decfa207b0d1e6",
+  "health": {
+    "engineVersion": "3.1.0-rc.1",
+    "protocolVersion": 1,
+    "structureAbi": 1
+  },
+  "clean_matches_cli": true,
+  "diagnostics": [
+    {
+      "code": "table:inferred_divider",
+      "severity": "info",
+      "line": 5,
+      "column": 1,
+      "blockId": "b4"
+    }
+  ],
+  "export": {
+    "sha256": "0d3513568955627016c54c3784af1004708475554dc1fc795aa1943ad10d0f9f",
+    "bytes": 38212,
+    "tables": 1,
+    "row_widths": [
+      3,
+      3,
+      3
+    ],
+    "omml": 3,
+    "readout": [
+      "a|b",
+      "0.025 mg"
+    ],
+    "native_links": [
+      "https://example.org/run?trial=7"
+    ],
+    "verified_elements": [
+      "m:f/m:den/m:rad",
+      "m:sSubSup",
+      "m:nary"
+    ]
+  }
+}

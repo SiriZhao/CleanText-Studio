@@ -9,3 +9,8 @@ evaluation/showcase/*.md text eol=lf
 reports/showcase/*.docx binary
 # Actual export bytes, including whitespace left by decoration removal.
 reports/showcase/*.md text eol=lf -whitespace
+reports/showcase/**/*.docx binary
+reports/showcase/automation/*.md text eol=lf
+reports/showcase/automation/*.txt text eol=lf
+reports/engine/*-profile.txt text eol=lf
+reports/engine/SHA256SUMS.txt text eol=lf

@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-17T12:54:30.608Z",
+  "executableSha256": "f8b132ee406378d87dc38a567dcb3cc28e63778c6c9e0b2c381bbd3c79fb7452",
+  "runtime": "Windows WebView2 with isolated data, config, and profile",
+  "startupMs": 673,
+  "installedVersion": "v3.1.0-rc.1",
+  "aiInferenceOrModelLoadOperations": 0,
+  "nativeClipboardValidation": "NOT_RUN",
+  "stages": [
+    {
+      "name": "clean the structured-text sample in the packaged desktop app",
+      "elapsedMs": 1646,
+      "result": {
+        "structuredTable": true,
+        "renderedMathBlocks": 3
+      }
+    },
+    {
+      "name": "recover a damaged mixed-language table and nested equations",
+      "elapsedMs": 369,
+      "result": {
+        "inputSha256": "0fdf81652a3f6b174cbda32da52b414519e0b46e9718a42ee9decfa207b0d1e6",
+        "tableRows": 3,
+        "tableEquations": 2,
+        "totalEquations": 3
+      }
+    },
+    {
+      "name": "resize AI Writing panes with pointer and keyboard",
+      "elapsedMs": 1118,
+      "result": {
+        "pointerResize": true,
+        "keyboardResize": true,
+        "draftPreserved": true
+      }
+    },
+    {
+      "name": "create, save, and reopen a Prompt Studio task",
+      "elapsedMs": 1094,
+      "result": {
+        "templatePreview": true,
+        "renderedObjective": true,
+        "copyNoticeText": "",
+        "copyNotice": false,
+        "windowsClipboardMatches": false,
+        "windowsClipboardCharacters": 0,
+        "windowsClipboardError": "",
+        "aiWritingPasteRoundTripMatches": null,
+        "nativeClipboardValidation": "NOT_RUN",
+        "savedPromptReopened": true
+      }
+    }
+  ],
+  "diagnostics": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "clipboardWarnings": [],
+    "failedRequests": [
+      {
+        "url": "http://ipc.localhost/engine_request",
+        "error": "net::ERR_ABORTED"
+      },
+      {
+        "url": "http://ipc.localhost/engine_request",
+        "error": "net::ERR_ABORTED"
+      }
+    ]
+  },
+  "status": "PASS"
+}

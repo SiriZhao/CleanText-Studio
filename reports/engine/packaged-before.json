@@ -1,0 +1,37 @@
+{
+  "engine": "packaged",
+  "results": [
+    {
+      "utf8_bytes": 861,
+      "runs": 9,
+      "first_ms": 17.362,
+      "p50_ms": 5.139,
+      "p95_ms": 17.362,
+      "encoding_p50_ms": 0.032,
+      "core_p50_ms": 4.21,
+      "sha256": "a578c8891dc4e5cda7d1f12715c123b3c4bb48bbb8dd9e342dc56bd2130e9024"
+    },
+    {
+      "utf8_bytes": 10045,
+      "runs": 9,
+      "first_ms": 43.864,
+      "p50_ms": 47.485,
+      "p95_ms": 70.939,
+      "encoding_p50_ms": 0.063,
+      "core_p50_ms": 42.33,
+      "sha256": "b4769a30c182c9def910c258f7ac59e1f47320eb8807737a5ee14fa7b8434a08"
+    },
+    {
+      "utf8_bytes": 102172,
+      "runs": 9,
+      "first_ms": 539.177,
+      "p50_ms": 539.177,
+      "p95_ms": 608.703,
+      "encoding_p50_ms": 0.634,
+      "core_p50_ms": 457.35,
+      "sha256": "f8d36d31563768044a0c85f8e0b6f1b3de58cd3d0d4f522590f956915b23f904"
+    }
+  ],
+  "startup_ms": 1384.386,
+  "engine_version": "3.0.0"
+}
