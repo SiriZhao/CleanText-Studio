@@ -12,7 +12,8 @@ import {
   Copy,
   FilePlus2,
   FileText,
-  Languages,
+  Blocks,
+  PenLine,
   LoaderCircle,
   Moon,
   PanelLeftClose,
@@ -224,6 +225,7 @@ export default function App() {
   const [section, setSection] = useState<ProductSection>(editor.startup);
   const [sampleLocale, setSampleLocale] = useState<LocalePreference>("system");
   const [incoming, setIncoming] = useState<{ text: string; name: string; id: string }>();
+  const consumeIncoming = useCallback(() => setIncoming(undefined), []);
   const [catalogRequested, setCatalogRequested] = useState(false);
   const modelCatalog = useModelCatalog(platform.kind === "desktop" && catalogRequested);
   useEffect(() => {
@@ -753,10 +755,10 @@ export default function App() {
     setIncoming({ text, name: sourceName, id: crypto.randomUUID() });
     goTo("ai");
   };
-  const transferToConverter = (text: string) => {
+  const transferToConverter = (text: string, name: string) => {
     if (!text) return;
     setActiveDocument(undefined);
-    setSourceName(incoming?.name ?? "");
+    setSourceName(name);
     setSourceFormat("md");
     updateSource(text);
     setMobilePane("source");
@@ -807,8 +809,8 @@ export default function App() {
         <nav className="primary-nav" aria-label={t("workspace.title")}>
           <NavButton active={section === "clean"} collapsed={sidebarCollapsed} label={t("workspace.cleanup")} onClick={() => goTo("clean")}><AlignLeft size={17} /></NavButton>
           <NavButton active={section === "convert"} collapsed={sidebarCollapsed} label={t("workspace.conversion")} onClick={() => goTo("convert")}><ArrowLeftRight size={17} /></NavButton>
-          <NavButton active={section === "ai"} collapsed={sidebarCollapsed} label={t("product.writing.title")} onClick={() => goTo("ai")}><FileText size={17} /></NavButton>
-          <NavButton active={section === "prompts"} collapsed={sidebarCollapsed} label={t("product.prompt.title")} onClick={() => goTo("prompts")}><Languages size={17} /></NavButton>
+          <NavButton active={section === "ai"} collapsed={sidebarCollapsed} label={t("product.writing.title")} onClick={() => goTo("ai")}><PenLine size={17} /></NavButton>
+          <NavButton active={section === "prompts"} collapsed={sidebarCollapsed} label={t("product.prompt.title")} onClick={() => goTo("prompts")}><Blocks size={17} /></NavButton>
         </nav>
         <div className="sidebar-spacer" />
         <nav className="sidebar-bottom" aria-label={t("product.settings.title")}>
@@ -942,7 +944,7 @@ export default function App() {
 
           <Suspense fallback={<p className="product-loading" role="status">{t("product.loading")}</p>}>
             {section === "ai" && <WritingWorkspace t={t} locale={locale} platform={platform} {...modelProps}
-              incoming={incoming} transfer={transferToConverter} autoSave={editor.autoSave} />}
+              incoming={incoming} consumeIncoming={consumeIncoming} transfer={transferToConverter} autoSave={editor.autoSave} />}
             {section === "prompts" && <PromptStudio t={t} locale={locale} platform={platform} {...modelProps}
               refreshModels={modelCatalog.refresh} localBackend={modelCatalog.catalog?.runtime.backend} />}
             {section === "settings" && <SettingsWorkspace

@@ -80,24 +80,19 @@ test("works offline with prompt assets, delegate roles and engineering exports",
   await studio.getByRole("textbox", { name: "What should the agent do?" }).fill("Review coordinate-system documentation and preserve the verification steps.");
   await useButton("Use template").click();
   await studio.getByRole("textbox", { name: "Name", exact: true }).fill("Coordinate convention review");
-  await studio.getByRole("combobox", { name: "Action", exact: true }).selectOption("review");
   await useButton("Review").click();
-  const reviewTools = studio.locator(".prompt-panel-groups details").first();
-  await reviewTools.locator("summary").click();
-  const problems = reviewTools.getByRole("button", { name: "Problems", exact: true });
-  if (await problems.getAttribute("aria-pressed") !== "true") await problems.click();
+  await expect(studio.getByRole("region", { name: "Problems" })).toBeInViewport();
+  await expect(studio.getByText("No issues found")).toBeVisible();
   await expect(useButton("Review with AI")).toBeDisabled();
   await useButton("Save version").first().click();
   await expect(studio.getByText("Manual snapshot", { exact: false })).toBeVisible();
-  await studio.getByRole("combobox", { name: "Action", exact: true }).selectOption("compress");
+  await studio.locator(".prompt-panel-menu summary").click();
   await useButton("Compress").click();
   await expect(studio.getByText(/Original \d+ · Candidate \d+ estimated tokens/)).toBeVisible();
   await useButton("Reject candidate").click();
 
-  const management = studio.locator(".prompt-panel-menu").last();
-  await management.locator("summary").click();
-  await management.getByRole("button", { name: "Export center", exact: true }).click();
-  await expect(management).not.toHaveAttribute("open");
+  await useButton("Export center").click();
+  await useButton("Configuration").click();
   const inspector = studio.getByRole("complementary", { name: "Inspector" });
   await inspector.locator("select").first().selectOption("codex");
   await expect(studio.getByText("AGENTS.md", { exact: true })).toBeVisible();
@@ -142,6 +137,7 @@ test("works offline with prompt assets, delegate roles and engineering exports",
   expect(strFromU8(skill["project-workflow/scripts/verify.py"])).toBe("print('review fixture')");
   expect(Buffer.from(skill["project-workflow/assets/sample.bin"])).toEqual(binaryFixture);
 
+  await useButton("Asset library").click();
   await studio.getByRole("combobox", { name: "New asset" }).selectOption("workflow");
   await studio.locator('input[aria-label="Name"]').fill("Documentation handoff");
   await studio.getByRole("combobox", { name: "Scenario templates" }).selectOption("0");
@@ -153,6 +149,7 @@ test("works offline with prompt assets, delegate roles and engineering exports",
   expect(strFromU8(bundle["nodes/2-1.md"])).toContain("Frontend, Backend");
   expect(strFromU8(bundle["HANDOFF.md"])).toContain("Frontend");
   expect(JSON.parse(strFromU8(bundle["workflow.json"])).nodes).toHaveLength(4);
+  await useButton("Asset library").click();
   const packDownload = page.waitForEvent("download");
   await studio.getByRole("complementary", { name: "Asset library" }).getByRole("button", { name: "Export asset pack" }).click();
   const pack = await readFile((await (await packDownload).path())!);
@@ -163,6 +160,7 @@ test("works offline with prompt assets, delegate roles and engineering exports",
     await recovered.goto(page.url());
     await recovered.getByRole("button", { name: "Prompt Studio", exact: true }).click();
     const freshStudio = recovered.locator(".studio-page");
+    await freshStudio.getByRole("button", { name: "Asset library" }).click();
     await freshStudio.locator('input[type=file][accept=".json,.yml,.yaml"]').setInputFiles({
       name: "prompt-assets.json", buffer: pack, mimeType: "application/json",
     });
@@ -212,7 +210,6 @@ test("selects two attachment passages, checks the budget and preserves them afte
   }
   await attachment.getByLabel("Include in context").check();
   await inspector.getByLabel("Attachment token limit").fill("1");
-  await studio.getByRole("combobox", { name: "Action", exact: true }).selectOption("review");
   await button("Review").click();
   await expect(studio.getByText(/context\.md \(\d+ \/ 1\)/)).toBeVisible();
   await inspector.getByLabel("Attachment token limit").fill("200");
@@ -244,6 +241,7 @@ test("moves linked projects, templates, profiles, tests and workflows between br
   async function importWith(target: typeof page, contents: Buffer, filename: string) {
     await target.goto("./");
     await target.getByRole("button", { name: "Prompt Studio", exact: true }).click();
+    await target.getByRole("button", { name: "Asset library", exact: true }).click();
     const library = target.getByRole("complementary", { name: "Asset library" });
     await library.locator('input[type=file][accept=".json,.yml,.yaml"]').setInputFiles({
       name: filename, buffer: contents, mimeType: "text/plain",
@@ -268,10 +266,9 @@ test("moves linked projects, templates, profiles, tests and workflows between br
     await studio.getByRole("button", { name: "Plain text", exact: true }).click();
     await expect(studio.locator("pre.product-preview").first()).toContainText("Verify Table regression.");
     await expect(studio.locator("pre.product-preview").first()).toContainText("Retain alignment and formulas.");
-    const management = studio.locator(".prompt-panel-menu").last();
-    await management.locator("summary").click();
-    await management.getByRole("button", { name: "Versions", exact: true }).click();
+    await studio.getByRole("button", { name: "Versions", exact: true }).click();
     await expect(studio.getByText(/Saved before transfer/)).toBeVisible();
+    await studio.getByRole("button", { name: "Asset library" }).click();
     await recoveredLibrary.getByRole("button", { name: /Review pipeline/ }).click();
     await expect(studio.locator(".workflow-map .workflow-node")).toHaveText("Reviewer");
   } finally { await newProfile.close(); }

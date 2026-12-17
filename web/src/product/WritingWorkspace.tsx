@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowDownToLine, CheckCheck, ClipboardPaste, Copy, Ellipsis, Expand, FileText, FolderOpen,
+  History, Maximize2, Minimize2, Minimize, PenLine, Redo2, SlidersHorizontal, Sparkles, Type, Undo2, Wand2, X } from "lucide-react";
+import WorkspaceMenu from "./WorkspaceMenu";
+import "./writing.css";
 import type { PlatformAdapter } from "../platform";
 import { generate, errorKey, type NativeModel } from "./native-intelligence";
 import { usePersisted, type Translate } from "./persistence";
 import { useWorkspaceData } from "./workspace-storage";
 import ResizableSeparator from "./ResizableSeparator";
 import { applyWritingSelection, defaultWritingProtections, estimateTokens, missingWritingProtection, prepareWritingRequest, proofreadingChange,
-  writingDiff, writingProtections, writingTools,
+  writingDiff, writingInstructions, writingProtections, writingTools,
   type WritingDiffMode, type WritingParameters, type WritingProtection, type WritingTool } from "./writing-tools";
 
 const initialParameters: WritingParameters = {
@@ -16,11 +20,12 @@ const structures = {
   shorten: ["light", "deep", "summary", "keyPoints", "list"],
   expand: ["explanation", "argument", "wording", "transition", "outline", "paragraph"],
 };
-const commonTools: WritingTool[] = ["proofread", "polish", "shorten", "expand", "style"];
-const commonToolSet = new Set(commonTools);
+const commonTools = ["proofread", "polish", "shorten", "expand", "style"] as const;
+const toolIcons = { proofread: CheckCheck, polish: Wand2, shorten: Minimize, expand: Expand, style: Type };
+const commonToolSet = new Set<WritingTool>(commonTools);
 const extraFields: Partial<Record<WritingTool, (keyof WritingParameters)[]>> = {
   style: ["audience", "goal"], shorten: ["length"], expand: ["length"], custom: ["style", "audience", "goal", "length", "structure"],
-  list: ["structure"], paragraph: ["style"],
+  list: ["structure"], paragraph: ["style", "audience"],
 };
 
 interface Version {
@@ -38,6 +43,8 @@ interface Version {
   protection?: { kinds: WritingProtection[]; vocabulary: string[] };
 }
 interface Draft {
+  name?: string;
+  currentId?: string;
   source: string;
   history: Version[];
   vocabulary: string;
@@ -56,40 +63,47 @@ interface Props {
   setModel: (value: string) => void;
   openModels: () => void;
   incoming?: { text: string; name: string; id: string };
-  transfer: (text: string) => void;
+  consumeIncoming: () => void;
+  transfer: (text: string, name: string) => void;
   autoSave: boolean;
 }
 
-export default function WritingWorkspace({ t, locale, platform, models, model, setModel, openModels, incoming, transfer, autoSave }: Props) {
+export default function WritingWorkspace({ t, locale, platform, models, model, setModel, openModels, incoming, consumeIncoming, transfer, autoSave }: Props) {
   const [draft, setDraft, storageError, storageReady] = useWorkspaceData("cleantext-writing-v1", initialDraft, autoSave);
   const [tool, setTool] = useState<WritingTool>("proofread");
-  const [options, setOptions] = useState(initialParameters);
+  const [parameters, setParameters] = useState<Partial<Record<WritingTool, WritingParameters>>>({});
+  const options = parameters[tool] ?? initialParameters;
+  const web = platform.kind === "web";
   const [selectedOnly, setSelectedOnly] = useState(false);
-  const [active, setActive] = useState("");
+  const [hasSelection, setHasSelection] = useState(false);
   const [stream, setStream] = useState("");
   const [edited, setEdited] = useState<string | undefined>();
-  const [historyView, showHistory] = useState(false);
+  const [focusPane, setFocusPane] = useState<"source" | "result">("source");
   const [mode, setMode] = useState<"result" | "compare" | "diff">("result");
   const [granularity, setGranularity] = useState<WritingDiffMode>("words");
   const [accepted, setAccepted] = useState<Record<number, boolean>>({});
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [advanced, setAdvanced] = useState(false);
   const [focus, setFocus] = useState(false);
   const [split, setSplit, splitStorageError] = usePersisted("cleantext-writing-split", 50);
   const [maxTokens, setMaxTokens] = useState(2048);
   const [temperature, setTemperature] = useState(0.3);
+  const lastTyping = useRef(0);
   const [past, setPast] = useState<string[]>([]);
   const [future, setFuture] = useState<string[]>([]);
   const source = useRef<HTMLTextAreaElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const request = useRef<AbortController | null>(null);
   const transferId = useRef("");
-  const version = draft.history.find((item) => item.id === active) ?? draft.history[0];
+  const version = draft.currentId === undefined ? draft.history[0] : draft.history.find((item) => item.id === draft.currentId);
+  const stale = !!version && version.snapshot !== draft.source;
+  const selectionMissing = selectedOnly && !hasSelection;
   const protections = draft.protections ?? defaultWritingProtections;
   const output = busy ? stream : edited ?? version?.text ?? "";
-  const parts = useMemo(() => version && mode !== "result" && !busy
+  const parts = useMemo(() => version && (mode === "diff" || Object.keys(accepted).length > 0) && !busy
     ? writingDiff(version.original, edited ?? version.text, granularity) : [], [version, mode, busy, edited, granularity]);
-  const selectedOutput = mode === "diff" && parts.length
+  const selectedOutput = parts.length
     ? parts.map((part, index) => accepted[index] === false ? part.original : part.replacement).join("") : output;
   const prevented = useMemo(() => {
     if (!version || busy) return false;
@@ -98,32 +112,102 @@ export default function WritingWorkspace({ t, locale, platform, models, model, s
     return missingWritingProtection(version.original, selectedOutput, version.protection.vocabulary, version.protection.kinds).length > 0;
   }, [busy, selectedOutput, version]);
   const available = models.some((item) => item.id === model && item.lifecycle === "ready");
-  const showsParameters = tool === "style" || tool === "polish" || tool === "shorten" || tool === "expand"
-    || (extraFields[tool]?.length ?? 0) > 0 || ["translate", "language", "custom"].includes(tool) || draft.rules.length > 0;
+  const showsParameters = tool === "polish" || !!extraFields[tool] || ["translate", "language"].includes(tool);
+  const label = (key: string) => t("product.writing." + key);
 
-  const updateSource = (value: string) => setDraft((current) => ({ ...current, source: value }));
+  const updateSource = (value: string) => {
+    lastTyping.current = 0;
+    setNotice("");
+    setHasSelection(false);
+    setDraft((current) => ({ ...current, source: value }));
+  };
   const rememberSource = (value: string) => {
     setPast((items) => [...items.slice(-29), draft.source]);
     setFuture([]);
+    setSelectedOnly(false);
     updateSource(value);
   };
-  const setting = (key: keyof WritingParameters, value: string) => setOptions((values) => ({ ...values, [key]: value }));
-  const choose = (item: Version) => { setActive(item.id); setEdited(undefined); setAccepted({}); };
+  function typeSource(value: string) {
+    const now = Date.now();
+    if (now - lastTyping.current > 900) setPast((items) => [...items.slice(-29), draft.source]);
+    setFuture([]);
+    updateSource(value);
+    lastTyping.current = now;
+  }
+  const setting = (key: keyof WritingParameters, value: string) =>
+    setParameters((values) => ({ ...values, [tool]: { ...options, [key]: value } }));
+  function resetResult() {
+    setEdited(undefined); setAccepted({}); setMode("result"); setNotice("");
+  }
+  function choose(id: string) {
+    setDraft((current) => ({ ...current, currentId: id }));
+    resetResult();
+    setFocusPane("result");
+  }
+  function record(item: Version) {
+    setDraft((current) => ({ ...current, currentId: item.id, history: [item, ...current.history].slice(0, 20) }));
+    resetResult();
+    setFocusPane("result");
+  }
   useEffect(() => () => request.current?.abort(), []);
   useEffect(() => {
-    if (incoming && incoming.id !== transferId.current) {
+    const input = source.current;
+    if (!input) return;
+    const syncSelection = () => setHasSelection(input.selectionStart !== input.selectionEnd);
+    input.addEventListener("select", syncSelection);
+    input.addEventListener("selectionchange", syncSelection);
+    return () => {
+      input.removeEventListener("select", syncSelection);
+      input.removeEventListener("selectionchange", syncSelection);
+    };
+  }, [storageReady]);
+  useEffect(() => {
+    if (storageReady && incoming && incoming.id !== transferId.current) {
       transferId.current = incoming.id;
-      setDraft((current) => ({ ...current, source: incoming.text }));
+      setDraft((current) => ({ ...current, source: incoming.text, name: incoming.name, currentId: "" }));
+      consumeIncoming();
     }
-  }, [incoming, setDraft]);
+  }, [incoming, setDraft, storageReady, consumeIncoming]);
 
-  async function run() {
-    if (!available || !source.current || busy) return;
+  function passage() {
+    if (!source.current || busy) return;
     const snapshot = draft.source;
     const start = selectedOnly ? source.current.selectionStart : 0;
     const end = selectedOnly ? source.current.selectionEnd : snapshot.length;
     const original = snapshot.slice(start, end);
     if (!original.trim()) { setNotice("product.writing.empty"); return; }
+    return { original, snapshot, start, end };
+  }
+
+  function revise(value?: string) {
+    const target = passage();
+    if (!target) return;
+    record({ ...target, id: crypto.randomUUID(), text: value ?? target.original, lost: 0,
+      model: "", tool, timestamp: new Date().toISOString() });
+  }
+
+  function editResult(value: string) {
+    if (!version) { revise(value); return; }
+    if (version.model) setEdited(value);
+    else setDraft((current) => ({ ...current,
+      history: current.history.map((item) => item.id === version.id ? { ...item, text: value } : item) }));
+    setAccepted({});
+    setNotice("");
+  }
+
+  async function copyInstructions() {
+    try {
+      const instructions = writingInstructions(tool, options, protections, "clipboard");
+      await platform.writeClipboardText(instructions);
+      setNotice("status.copy_ok");
+    } catch { setNotice("clipboardFailed"); }
+  }
+
+  async function run() {
+    if (!available || request.current) return;
+    const target = passage();
+    if (!target) return;
+    const { original, snapshot, start, end } = target;
     const vocabulary = draft.vocabulary.split(/\r?\n/).map((token) => token.trim()).filter(Boolean);
     const provider = models.find((item) => item.id === model)?.provider;
     const prepared = prepareWritingRequest(provider, original, tool, options, protections, vocabulary);
@@ -131,7 +215,7 @@ export default function WritingWorkspace({ t, locale, platform, models, model, s
     if (prepared.cloud && !window.confirm(t("product.ai.cloudConfirm"))) return;
     const controller = new AbortController();
     request.current = controller;
-    setBusy(true); setNotice(""); setStream(""); setMode("result");
+    setBusy(true); setNotice(""); setStream(""); setMode("result"); setFocusPane("result");
     try {
       const result = await generate(model, prepared.system, prepared.text,
         { segment: original.length > 5000, maxTokens, temperature }, controller.signal,
@@ -140,8 +224,7 @@ export default function WritingWorkspace({ t, locale, platform, models, model, s
       const item: Version = { id: crypto.randomUUID(), original, snapshot, start, end, text: clean.text,
         lost: clean.lost.length, model: result.modelId, tool, timestamp: new Date().toISOString(), usage: result.usage,
         protection: { kinds: protections, vocabulary } };
-      setDraft((current) => ({ ...current, history: [item, ...current.history].slice(0, 20) }));
-      choose(item);
+      record(item);
       setNotice(clean.lost.length ? "product.writing.protectionFailed" : "product.writing.generated");
     } catch (error) {
       setNotice(controller.signal.aborted ? "product.error.cancelled" : errorKey(error));
@@ -151,12 +234,13 @@ export default function WritingWorkspace({ t, locale, platform, models, model, s
     }
   }
 
-  function apply(partial: boolean) {
+  function apply() {
     if (!version || prevented) return;
-    const revised = partial ? selectedOutput : output;
+    const revised = selectedOutput;
     const value = applyWritingSelection(draft.source, version.snapshot, version.start, version.end, revised);
     if (value === null) { setNotice("product.writing.stale"); return; }
     rememberSource(value);
+    setFocusPane("source");
     setNotice("product.writing.applied");
   }
 
@@ -165,17 +249,27 @@ export default function WritingWorkspace({ t, locale, platform, models, model, s
       const selected = selection ? { id: crypto.randomUUID(), name: selection.name, file: selection } :
         (await platform.pickDocuments?.(false, t("conversion.open")))?.[0];
       if (!selected) return;
-      try { rememberSource((await platform.importDocument(selected)).text); }
+      try {
+        rememberSource((await platform.importDocument(selected)).text);
+        setDraft((current) => ({ ...current, name: selected.name, currentId: "" }));
+        resetResult();
+      }
       finally { platform.releaseDocument?.(selected.id); }
     } catch { setNotice("status.file_open_failed"); }
   }
 
-  async function clipboard(read: boolean) {
+  async function clipboard(read: boolean, text = selectedOutput) {
     try {
       if (read) rememberSource(await platform.readClipboardText());
-      else await platform.writeClipboardText(selectedOutput);
+      else await platform.writeClipboardText(text);
       setNotice(read ? "" : "status.copy_ok");
     } catch { setNotice("clipboardFailed"); }
+  }
+
+  async function save(text: string, format: "txt" | "md" | "docx") {
+    try {
+      if (await platform.saveDocument(text, format)) setNotice("workspace.exported");
+    } catch { setNotice("workspace.export_failed"); }
   }
 
   function step(backward: boolean) {
@@ -206,63 +300,47 @@ export default function WritingWorkspace({ t, locale, platform, models, model, s
     return t("product.editor.metrics", { characters, words, tokens: estimateTokens(value) });
   };
   const sourceStats = useMemo(() => stats(draft.source), [draft.source, segmenter, t]);
-  const outputStats = useMemo(() => stats(output), [output, segmenter, t]);
+  const outputStats = useMemo(() => stats(selectedOutput), [selectedOutput, segmenter, t]);
 
   if (!storageReady) return <p className="product-loading" role="status">{t("product.loading")}</p>;
+  const canRevise = !!draft.source.trim() && !selectionMissing && !busy;
+  const canUseResult = !!selectedOutput && !busy && !prevented;
+  const focusButton = <button type="button" className="quiet-button writing-focus" onClick={() => {
+    setFocusPane("source"); setFocus(!focus);
+  }} aria-pressed={focus} title={t("product.editor.focus")} aria-label={t("product.editor.focus")}>
+    {focus ? <Minimize2 size={16} /> : <Maximize2 size={16} />}<span>{t("product.editor.focus")}</span>
+  </button>;
+  const downloads = (text: string) => (["txt", "md", "docx"] as const).map((format) =>
+    <button key={format} type="button" disabled={!text} onClick={() => void save(text, format)}>
+      <ArrowDownToLine size={15} />{t("workspace.export")} {format.toUpperCase()}</button>);
+  const changed = parts.filter((part) => part.changed).length;
+  const applied = stale && draft.source === applyWritingSelection(version.snapshot, version.snapshot, version.start, version.end, selectedOutput);
+  const status = storageError || splitStorageError ? "product.storage.failed" : prevented ? "product.writing.protectionFailed"
+    : busy ? "product.ai.running" : notice && notice !== "product.writing.protectionFailed" ? notice
+    : applied ? "product.writing.applied" : stale ? "product.writing.stale" : selectionMissing ? "product.writing.selectionHint" : "";
   return <div className="product-page writing-page">
     <header className="product-bar writing-header">
-      <h1>{t("product.writing.title")}</h1>
+      <h1>{label("title")}</h1>
+      {focus && <div className="product-tabs segmented">
+        {(["source", "result"] as const).map((pane) => <button key={pane} type="button" aria-pressed={pane === focusPane}
+          onClick={() => setFocusPane(pane)}>{t("workspace." + pane)}</button>)}
+      </div>}
       <div className="writing-model-controls">
-        <label className="writing-model-select"><span className="writing-model-label">{t("product.ai.inference")}</span><select aria-label={t("product.ai.inference")} value={model} disabled={busy} onChange={(event) => setModel(event.target.value)}>
-          <option value="">{t("product.ai.select")}</option>
-          {models.map((item) => <option key={item.id} value={item.id}>{item.name}{item.lifecycle !== "ready" ? " · " + t("product.ai.unavailable") : ""}</option>)}
-        </select></label>
-        {!available && <span className="writing-model-state" role="status" data-ready="false">{t(platform.kind === "web" ? "product.ai.web" : "product.ai.choose")}</span>}
-        <button type="button" className="writing-model-setup" onClick={openModels}>{t("product.ai.configure")}</button>
-        <button type="button" className="writing-focus-desktop" onClick={() => setFocus(!focus)} aria-pressed={focus}>{t("product.editor.focus")}</button>
+        {!web && <>
+          <select aria-label={t("product.ai.inference")} value={model} disabled={busy} onChange={(event) => setModel(event.target.value)}>
+            <option value="">{t("product.ai.select")}</option>
+            {models.map((item) => <option key={item.id} value={item.id} disabled={item.lifecycle !== "ready"}>{item.name}</option>)}
+          </select>
+          <button type="button" className="quiet-button" onClick={openModels} disabled={busy}>{t("product.ai.configure")}</button>
+        </>}
+        {focusButton}
+        <button type="button" className="quiet-button" aria-expanded={advanced} aria-controls="writing-settings"
+          aria-label={t("product.editor.advanced")} title={t("product.editor.advanced")} onClick={() => setAdvanced(!advanced)}>
+          <SlidersHorizontal size={16} /><span>{t("product.editor.advanced")}</span>
+        </button>
       </div>
     </header>
-    <div className="writing-taskbar">
-      <div className="product-tabs" aria-label={t("product.writing.tools")}>
-      {commonTools.map((id) => <button type="button" key={id} aria-pressed={id === tool} onClick={() => {
-        setTool(id);
-        setting("structure", "");
-      }}>
-        {t("product.tool." + id)}</button>)}
-      <select aria-label={t("product.writing.more")} value={commonToolSet.has(tool) ? "" : tool} onChange={(event) => {
-        if (event.target.value) setTool(event.target.value as WritingTool);
-      }}>
-        <option value="">{t("product.writing.more")}</option>
-        {writingTools.filter((id) => !commonToolSet.has(id)).map((id) => <option value={id} key={id}>{t("product.tool." + id)}</option>)}
-      </select>
-      </div>
-      <button className="product-primary" type="button" disabled={!available || busy || !draft.source.trim()} onClick={() => void run()}>
-        {t(version ? "product.writing.regenerate" : "product.ai.generate")}</button>
-      {busy && <button type="button" onClick={() => request.current?.abort()}>{t("dialog.cancel")}</button>}
-    </div>
-    {!focus && showsParameters && <div className="product-params">
-      {tool === "style" && <label>{t("product.writing.style")}<select aria-label={t("product.writing.style")} value={options.style} onChange={(event) => setting("style", event.target.value)}>
-        {styles.map((name) => <option value={name} key={name}>{t("product.style." + name)}</option>)}
-        {draft.personalStyles.map((name) => <option value={name} key={name}>{name}</option>)}
-      </select></label>}
-      {tool === "polish" && <label>{t("product.writing.intensity")}<select aria-label={t("product.writing.intensity")} value={options.intensity} onChange={(event) => setting("intensity", event.target.value)}>
-        {["light", "medium", "deep"].map((name) => <option value={name} key={name}>{t("product.intensity." + name)}</option>)}
-      </select></label>}
-      {(tool === "shorten" || tool === "expand") && <label>{t("product.writing.structure")}<select aria-label={t("product.writing.structure")} value={options.structure} onChange={(event) => setting("structure", event.target.value)}>
-        <option value="">{t("product.editor.default")}</option>{structures[tool].map((name) => <option value={name} key={name}>
-          {t("product.structure." + name)}</option>)}
-      </select></label>}
-      {(extraFields[tool] ?? []).map(field)}
-      {["translate", "language", "style", "custom"].includes(tool) && field("language")}
-      {(tool === "custom" || tool === "style" && options.style === "personal") && field("instruction")}
-      {draft.rules.length > 0 && <select aria-label={t("product.writing.rules")} value="" onChange={(event) => setting("instruction", event.target.value)}>
-        <option value="" disabled>{t("product.writing.rules")}</option>{draft.rules.map((rule) => <option key={rule}>{rule}</option>)}
-      </select>}
-    </div>}
-    <details className="writing-advanced">
-      <summary>{t("product.editor.advanced")}</summary>
-      <button type="button" className="writing-focus-mobile" onClick={() => setFocus(!focus)} aria-pressed={focus}>{t("product.editor.focus")}</button>
-      <div className="product-params">
+    {advanced && <div className="writing-advanced" id="writing-settings">
       <fieldset className="product-protections">
         <legend>{t("product.writing.protection.title")}</legend>
         <div className="product-protection-options">
@@ -283,87 +361,185 @@ export default function WritingWorkspace({ t, locale, platform, models, model, s
           }} />
         </label>}
       </fieldset>
-      <label>{t("product.ai.temperature")}<input type="number" min="0" max="1" step="0.1" value={temperature} onChange={(event) => setTemperature(event.target.valueAsNumber || 0)} /></label>
-      <label>{t("product.ai.maxTokens")}<input type="number" min="128" max="4096" value={maxTokens} onChange={(event) => setMaxTokens(event.target.valueAsNumber || 128)} /></label>
-      <button type="button" disabled={!options.instruction.trim()} onClick={() => setDraft((current) =>
-        ({ ...current, rules: [...new Set([...current.rules, options.instruction.trim()])] }))}>{t("product.writing.saveRule")}</button>
-      <button type="button" disabled={!options.instruction.trim()} onClick={() => setDraft((current) =>
-        ({ ...current, personalStyles: [...new Set([...current.personalStyles, options.instruction.trim()])] }))}>{t("product.writing.saveStyle")}</button>
+      <div className="product-params">
+        {!web && <>
+          <label>{t("product.ai.temperature")}<input type="number" min="0" max="1" step="0.1" value={temperature}
+            onChange={(event) => setTemperature(event.target.valueAsNumber || 0)} /></label>
+          <label>{t("product.ai.maxTokens")}<input type="number" min="128" max="4096" value={maxTokens}
+            onChange={(event) => setMaxTokens(event.target.valueAsNumber || 128)} /></label>
+        </>}
+        {field("instruction")}
+        {draft.rules.length > 0 && <select aria-label={label("rules")} value="" onChange={(event) => setting("instruction", event.target.value)}>
+          <option value="" disabled>{label("rules")}</option>{draft.rules.map((rule) => <option key={rule}>{rule}</option>)}
+        </select>}
+        <div className="product-actions">
+          <button type="button" disabled={!options.instruction.trim()} onClick={() => setDraft((current) =>
+            ({ ...current, rules: [...new Set([...current.rules, options.instruction.trim()])] }))}>{label("saveRule")}</button>
+          <button type="button" disabled={!options.instruction.trim()} onClick={() => setDraft((current) =>
+            ({ ...current, personalStyles: [...new Set([...current.personalStyles, options.instruction.trim()])] }))}>{label("saveStyle")}</button>
+        </div>
       </div>
-    </details>
+    </div>}
+    <div className="writing-tools">
+      <div className="writing-taskbar">
+        <div className="product-tabs" role="group" aria-label={label("tools")}>
+          {commonTools.map((id) => {
+            const Icon = toolIcons[id];
+            return <button type="button" key={id} aria-pressed={id === tool} disabled={busy}
+              onClick={() => { setTool(id); setNotice(""); }}><Icon size={16} />{t("product.tool." + id)}</button>;
+          })}
+          <select aria-label={label("more")} value={commonToolSet.has(tool) ? "" : tool} disabled={busy}
+            data-active={!commonToolSet.has(tool)} onChange={(event) => {
+              if (event.target.value) { setTool(event.target.value as WritingTool); setNotice(""); }
+            }}>
+            <option value="" disabled>{label("more")}</option>
+            {writingTools.filter((id) => !commonToolSet.has(id)).map((id) => <option value={id} key={id}>{t("product.tool." + id)}</option>)}
+          </select>
+        </div>
+        {web ? <button type="button" className="product-primary" title={label("taskHint")} onClick={() => void copyInstructions()}>
+          <Copy size={16} />{label("copyInstruction")}</button> :
+          busy ? <button type="button" onClick={() => request.current?.abort()}><X size={16} />{t("dialog.cancel")}</button> :
+          <button className="product-primary" type="button" disabled={!available || !canRevise} onClick={() => void run()}>
+            <Sparkles size={16} />{t(version?.model && !stale && version.tool === tool ? "product.writing.regenerate" : "product.ai.generate")}</button>}
+      </div>
+      {(showsParameters || options.instruction) && <div className="product-params writing-parameters">
+        {tool === "style" && <label>{label("style")}<select value={options.style} onChange={(event) => setting("style", event.target.value)}>
+          {styles.map((name) => <option value={name} key={name}>{t("product.style." + name)}</option>)}
+          {draft.personalStyles.map((name) => <option value={name} key={name}>{name}</option>)}
+        </select></label>}
+        {tool === "polish" && <label>{label("intensity")}<select value={options.intensity} onChange={(event) => setting("intensity", event.target.value)}>
+          {["light", "medium", "deep"].map((name) => <option value={name} key={name}>{t("product.intensity." + name)}</option>)}
+        </select></label>}
+        {(tool === "shorten" || tool === "expand") && <label>{label("structure")}<select value={options.structure}
+          onChange={(event) => setting("structure", event.target.value)}>
+          <option value="">{t("product.editor.default")}</option>{structures[tool].map((name) => <option value={name} key={name}>
+            {t("product.structure." + name)}</option>)}
+        </select></label>}
+        {(extraFields[tool] ?? []).map(field)}
+        {["translate", "language", "style", "custom"].includes(tool) && field("language")}
+        {!advanced && (options.instruction || tool === "custom" || tool === "style" && options.style === "personal") && field("instruction")}
+      </div>}
+    </div>
     <div className={"product-split" + (focus ? " product-focus" : "")} style={{ "--product-split": split + "%" } as React.CSSProperties}>
-      <section className="product-pane">
-        <header><h2>{t("workspace.source")}</h2><div className="product-actions">
-          <button type="button" disabled={busy} onClick={() => platform.kind === "desktop" ? void importDocument() : file.current?.click()}>{t("conversion.open")}</button>
-          <label className="writing-selection"><input type="checkbox" checked={selectedOnly} disabled={busy}
-            onChange={(event) => setSelectedOnly(event.target.checked)} />{t("product.writing.selection")}</label>
-          <details className="writing-pane-menu">
-            <summary>{t("product.writing.more")}</summary>
-            <div className="writing-menu-content">
-              <button type="button" disabled={busy} onClick={() => void clipboard(true)}>{t("action.paste")}</button>
-              <button type="button" disabled={busy || !draft.source} onClick={() => rememberSource("")}>{t("action.clear")}</button>
-              <button type="button" disabled={!past.length || busy} onClick={() => step(true)}>{t("product.editor.undo")}</button>
-              <button type="button" disabled={!future.length || busy} onClick={() => step(false)}>{t("product.editor.redo")}</button>
-              <button type="button" disabled={!version || busy} onClick={() => version && rememberSource(version.snapshot)}>{t("product.writing.restore")}</button>
-            </div>
-          </details>
+      <section className="product-pane writing-source" hidden={focus && focusPane !== "source"}>
+        <header><h2><FileText size={17} />{t("workspace.source")}</h2><div className="product-actions">
+          <button type="button" className="quiet-button" disabled={busy}
+            onClick={() => web ? file.current?.click() : void importDocument()}><FolderOpen size={16} />{t("conversion.open")}</button>
+          <button type="button" className="quiet-button" disabled={busy} onClick={() => void clipboard(true)}>
+            <ClipboardPaste size={16} />{t("action.paste")}</button>
+          <WorkspaceMenu label={label("more")} icon={<Ellipsis size={18} />}>
+            <button type="button" disabled={!draft.source} onClick={() => void clipboard(false, draft.source)}>{t("action.copy")}</button>
+            <button type="button" disabled={!canRevise} onClick={() => revise()}>{label("revise")}</button>
+            {downloads(draft.source)}
+            <button type="button" disabled={busy || !draft.source} onClick={() => rememberSource("")}>{t("action.clear")}</button>
+            <button type="button" disabled={!version || busy} onClick={() => version && rememberSource(version.snapshot)}>{label("restore")}</button>
+          </WorkspaceMenu>
         </div></header>
         <input ref={file} type="file" hidden accept=".md,.txt,.docx" onChange={(event) => {
           if (event.target.files?.[0]) void importDocument(event.target.files[0]); event.target.value = "";
         }} />
         <textarea ref={source} aria-label={t("workspace.source")} value={draft.source} dir="auto" spellCheck={false}
-          onChange={(event) => updateSource(event.target.value)} />
-        <footer>{sourceStats}</footer>
+          placeholder={t("conversion.placeholder")}
+          onChange={(event) => typeSource(event.target.value)}
+          onBlur={() => { lastTyping.current = 0; }}
+          onKeyDown={(event) => {
+            if (busy || !(event.ctrlKey || event.metaKey) || event.nativeEvent.isComposing) return;
+            const key = event.key.toLowerCase();
+            if (key === "z" || key === "y") {
+              event.preventDefault();
+              step(key === "z" && !event.shiftKey);
+            }
+          }} />
+        <footer>
+          <span>{sourceStats}</span>
+          <div className="product-actions">
+            {(hasSelection || selectedOnly) && <label className="writing-selection"><input type="checkbox" checked={selectedOnly}
+              disabled={busy} onChange={(event) => setSelectedOnly(event.target.checked)} />{label("selection")}</label>}
+            {([true, false] as const).map((back) => {
+              const name = t(back ? "product.editor.undo" : "product.editor.redo");
+              return <button key={name} type="button" className="quiet-button" title={name} aria-label={name}
+                disabled={!(back ? past : future).length || busy} onClick={() => step(back)}>
+                {back ? <Undo2 size={16} /> : <Redo2 size={16} />}</button>;
+            })}
+          </div>
+        </footer>
       </section>
       {!focus && <ResizableSeparator label={t("workspace.resize_panes")} value={split} onChange={setSplit} />}
-      <section className="product-pane">
-        <header><h2>{t("workspace.result")}</h2><div className="product-tabs">
-          {(["result", "compare", "diff"] as const).map((name) => <button key={name} type="button" aria-pressed={name === mode}
-            onClick={() => setMode(name)}>{t(name === "result" ? "workspace.result" : "product.editor." + name)}</button>)}
-        </div></header>
-        {mode === "result" || !version || busy ? <textarea aria-label={t("workspace.result")} dir="auto"
-          value={output} readOnly={busy} onChange={(event) => { setEdited(event.target.value); setAccepted({}); }} /> :
-          mode === "compare" ? <div className="product-compare"><pre>{version.original}</pre><pre>{output}</pre></div> :
-            <div className="product-diff">
+      <section className="product-pane writing-result" hidden={focus && focusPane !== "result"}>
+        <header>
+          {version && !busy ? <div className="product-tabs segmented" role="group" aria-label={t("workspace.result")}>
+            {(["result", "compare", "diff"] as const).map((name) => <button key={name} type="button" aria-pressed={name === mode}
+              onClick={() => setMode(name)}>{t(name === "result" ? "workspace.result" : "product.editor." + name)}</button>)}
+          </div> : <h2><PenLine size={17} />{t("workspace.result")}</h2>}
+          {!!draft.history.length && <label className="writing-history" title={t("product.editor.history")}>
+            <History size={17} /><select aria-label={t("product.editor.history")} disabled={busy} value={version?.id ?? ""}
+              onChange={(event) => choose(event.target.value)}>
+              <option value="">{label("manual")}</option>
+              {draft.history.map((item) => <option value={item.id} key={item.id}>
+                {item.model ? t("product.tool." + item.tool) : label("manual")} · {new Date(item.timestamp).toLocaleString(locale.replace("_", "-"))}
+              </option>)}
+            </select>
+          </label>}
+        </header>
+        {mode === "result" || !version || busy ? <div className="writing-output">
+          <textarea aria-label={t("workspace.result")} dir="auto" value={selectedOutput} readOnly={busy || (!version && !canRevise)}
+            placeholder={busy ? t("product.ai.running") : ""} onChange={(event) => editResult(event.target.value)} />
+          {!version && !busy && <div className="writing-empty">
+            <div className="writing-mark"><PenLine size={24} /></div>
+            <h3>{t("workspace.empty_result")}</h3>
+            <p>{label("resultHint")}</p>
+            {canRevise && <button type="button" onClick={() => revise()}>{label("revise")}</button>}
+          </div>}
+        </div> : mode === "compare" ? <div className="product-compare">
+          <h3>{t("workspace.source")}</h3><pre dir="auto">{version.original}</pre>
+          <h3>{t("workspace.result")}</h3><pre dir="auto">{selectedOutput}</pre>
+        </div> :
+          <div className="product-diff">
+            <div className="writing-review">
               <select aria-label={t("product.editor.diff")} value={granularity} onChange={(event) => {
-                setGranularity(event.target.value as typeof granularity);
+                if (selectedOutput !== output) editResult(selectedOutput);
+                setGranularity(event.target.value as WritingDiffMode);
                 setAccepted({});
               }}>
                 <option value="characters">{t("product.editor.characters")}</option><option value="words">{t("product.editor.words")}</option>
                 <option value="paragraphs">{t("product.editor.lines")}</option>
               </select>
-              {parts.map((part, index) => part.changed ? <span key={index} className="diff-change">
-                <del>{part.original}</del><ins>{part.replacement}</ins>
-                {version.tool === "proofread" && <small>{t("product.writing.change." + proofreadingChange(part.original, part.replacement))}</small>}
-                <label><input type="checkbox" checked={accepted[index] !== false} onChange={(event) => {
-                  const value = event.target.checked; setAccepted((items) => ({ ...items, [index]: value }));
-                }} />{t("product.editor.accept")}</label>
-              </span> : <span key={index}>{part.original}</span>)}
-            </div>}
-        <footer className="writing-result-footer">
-          <span>{outputStats} {version?.usage?.completion_tokens != null ? " · " + t("product.ai.actualTokens", { count: version.usage.completion_tokens }) : ""}</span>
-          <div className="writing-result-actions">
-            <button type="button" disabled={!output || busy || prevented} onClick={() => void clipboard(false)}>{t("action.copy")}</button>
-            <button className="product-primary" type="button" disabled={!output || busy || prevented} onClick={() => apply(mode === "diff")}>{t("product.editor.apply")}</button>
-            <select aria-label={t("workspace.export")} value="" disabled={!output || busy || prevented} onChange={(event) => {
-              const format = event.target.value as "txt" | "md" | "docx";
-              void platform.saveDocument(selectedOutput, format).then((saved) => { if (saved) setNotice("workspace.exported"); }).catch(() => setNotice("workspace.export_failed"));
-            }}><option value="" disabled>{t("workspace.export")}</option><option>txt</option><option>md</option><option>docx</option></select>
-            <details className="writing-pane-menu writing-result-menu">
-              <summary>{t("product.writing.more")}</summary>
-              <div className="writing-menu-content">
-                <button type="button" disabled={!output || busy || prevented} onClick={() => transfer(selectedOutput)}>{t("product.writing.toConverter")}</button>
-                <button type="button" aria-expanded={historyView} onClick={() => showHistory(!historyView)}>{t("product.editor.history")}</button>
-              </div>
-            </details>
+              <span>{t("product.editor.accept")} · {changed - Object.values(accepted).filter((value) => !value).length}/{changed}</span>
+            </div>
+            <div className="writing-changes" dir="auto">
+              {parts.map((part, index) => {
+                if (!part.changed) return part.original;
+                const description = version.tool === "proofread" && version.model
+                  ? label("change." + proofreadingChange(part.original, part.replacement)) : t("product.editor.accept");
+                return <label key={index} className="writing-change" title={description} data-accepted={accepted[index] !== false}>
+                  <input type="checkbox" checked={accepted[index] !== false} aria-label={t("product.editor.accept")}
+                    aria-description={description + " · " + part.original + " → " + part.replacement} onChange={(event) => {
+                      const value = event.target.checked; setAccepted((items) => ({ ...items, [index]: value }));
+                    }} />
+                  {part.original && <del>{part.original}</del>}{part.original && part.replacement && <span>→</span>}
+                  {part.replacement && <ins>{part.replacement}</ins>}
+                </label>;
+              })}
+            </div>
+          </div>}
+        {(version || busy) && <footer>
+          <span>{outputStats}{!busy && version?.usage?.completion_tokens != null ? " · " + t("product.ai.actualTokens", { count: version.usage.completion_tokens }) : ""}</span>
+          <div className="product-actions writing-result-actions">
+            <button type="button" className="quiet-button" disabled={!canUseResult} onClick={() => void clipboard(false)}>
+              <Copy size={15} />{t("action.copy")}</button>
+            <button className="product-primary" type="button" disabled={!canUseResult || stale || selectedOutput === version?.original}
+              onClick={apply}>{t("product.editor.apply")}</button>
+            <WorkspaceMenu className="menu-up" label={t("workspace.export")} icon={<ArrowDownToLine size={17} />}>
+              {downloads(canUseResult ? selectedOutput : "")}
+              <button type="button" disabled={!canUseResult} onClick={() => transfer(selectedOutput, draft.name ?? "")}>{label("toConverter")}</button>
+            </WorkspaceMenu>
           </div>
-        </footer>
-        {historyView && <div className="writing-history" aria-label={t("product.editor.history")}>{draft.history.map((item) => <button type="button" key={item.id}
-          onClick={() => choose(item)}>{t("product.tool." + item.tool)} · {new Date(item.timestamp).toLocaleString()}</button>)}</div>}
+        </footer>}
       </section>
     </div>
-    <p role="status" className="product-status">{storageError || splitStorageError ? t("product.storage.failed") :
-      prevented ? t("product.writing.protectionFailed") : notice && notice !== "product.writing.protectionFailed" ? t(notice) :
-      busy ? t("product.ai.running") : ""}</p>
+    <div className="writing-status">
+      {!available && <span className="writing-model-state">{t(web ? "product.ai.web" : "product.ai.unavailable")}</span>}
+      <p role="status" className="product-status">{status ? t(status) : ""}</p>
+    </div>
   </div>;
 }

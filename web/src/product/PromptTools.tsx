@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { ChevronDown, ChevronUp, CopyPlus, GripVertical, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronUp, CopyPlus, EyeOff, GripVertical, SlidersHorizontal, Trash2 } from "lucide-react";
 import type { PlatformAdapter } from "../platform";
 import { downloadFile, sensitiveText, type Translate } from "./persistence";
 import { sourceText, newWorkflowNode, orderedWorkflow, type StudioAsset, type StudioStore, type GraphNode, type Section, type Variable, variableTypes } from "./studio-domain";
@@ -12,6 +12,7 @@ export function SectionEditor({ sections, change, optimize, saveTemplate, t }: {
   saveTemplate: (section: Section) => void; t: Translate;
 }) {
   const [dragged, setDragged] = useState("");
+  const [options, setOptions] = useState("");
   const [closed, setClosed] = useState<Record<string, boolean>>({});
   const update = (id: string, patch: Partial<Section>) => change(sections.map((section) => section.id === id ? { ...section, ...patch } : section));
   const move = (from: string, to: string) => {
@@ -24,15 +25,22 @@ export function SectionEditor({ sections, change, optimize, saveTemplate, t }: {
     change(list);
   };
   return <div className="prompt-sections">
-    {sections.map((section, index) => <section className="prompt-block" key={section.id} onDragOver={(event) => event.preventDefault()}
+    {sections.map((section, index) => <section className="prompt-block" data-active={section.active} key={section.id} onDragOver={(event) => event.preventDefault()}
       onDrop={(event) => { event.preventDefault(); move(dragged, section.id); }}>
       <header className="prompt-section-bar">
-        <button type="button" className="prompt-section-icon" draggable onDragStart={() => setDragged(section.id)}
+        <button type="button" className="quiet-button prompt-grip" draggable onDragStart={() => setDragged(section.id)} onDragEnd={() => setDragged("")}
           title={section.title || t("product.prompt.section")} aria-label={section.title || t("product.prompt.section")}
           aria-expanded={!closed[section.id]} onClick={() => setClosed((items) => ({ ...items, [section.id]: !items[section.id] }))}>
           <GripVertical size={15} aria-hidden="true" />
+          <ChevronDown size={13} aria-hidden="true" />
         </button>
         <input aria-label={t("product.prompt.section")} value={section.title} onChange={(event) => update(section.id, { title: event.target.value })} />
+        {!section.active && <EyeOff size={15} className="product-meta" />}
+        <button type="button" className="quiet-button" aria-expanded={options === section.id}
+          title={t("product.prompt.options")} aria-label={t("product.prompt.options") + " · " + section.title}
+          onClick={() => setOptions(options === section.id ? "" : section.id)}><SlidersHorizontal size={16} /></button>
+      </header>
+      {options === section.id && <div className="prompt-section-options">
         <div className="product-actions">
           <button type="button" className="prompt-section-icon" disabled={index === 0} title={t("product.prompt.moveUp")}
             aria-label={t("product.prompt.moveUp")} onClick={() => move(section.id, sections[index - 1].id)}><ChevronUp size={16} aria-hidden="true" /></button>
@@ -43,9 +51,7 @@ export function SectionEditor({ sections, change, optimize, saveTemplate, t }: {
           <button type="button" className="prompt-section-icon" title={t("product.prompt.remove")} aria-label={t("product.prompt.remove")}
             onClick={() => change(sections.filter((item) => item.id !== section.id))}><Trash2 size={15} aria-hidden="true" /></button>
         </div>
-      </header>
-      {!closed[section.id] && <>
-        <div className="prompt-section-options">
+
           <label><input type="checkbox" checked={section.active} onChange={(event) => update(section.id, { active: event.target.checked })} />{t("product.prompt.enabled")}</label>
           <label><input type="checkbox" checked={!!section.required} onChange={(event) => update(section.id, { required: event.target.checked })} />{t("product.prompt.required")}</label>
           <button type="button" className="prompt-section-action" disabled={!optimize || !section.body.trim()}
@@ -53,9 +59,9 @@ export function SectionEditor({ sections, change, optimize, saveTemplate, t }: {
           <button type="button" className="prompt-section-action" disabled={!section.body.trim()}
             aria-label={t("product.prompt.saveTemplate") + " " + section.title}
             onClick={() => saveTemplate(section)}>{t("product.prompt.saveTemplate")}</button>
-        </div>
-        <textarea dir="auto" aria-label={section.title} rows={3} value={section.body} onChange={(event) => update(section.id, { body: event.target.value })} />
-      </>}
+      </div>}
+      {!closed[section.id] && <textarea dir="auto" aria-label={section.title} rows={2} value={section.body}
+        onChange={(event) => update(section.id, { body: event.target.value })} />}
     </section>)}
   </div>;
 }

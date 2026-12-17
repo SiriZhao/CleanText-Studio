@@ -34,7 +34,8 @@ export interface WritingParameters {
   structure: string;
 }
 
-export function writingInstructions(tool: WritingTool, parameters: WritingParameters, protection: readonly WritingProtection[] = []): string {
+export function writingInstructions(tool: WritingTool, parameters: WritingParameters, protection: readonly WritingProtection[] = [],
+  destination: "model" | "clipboard" = "model"): string {
   const relevant: Partial<Record<WritingTool, (keyof WritingParameters)[]>> = {
     polish: ["intensity"], style: ["style", "audience", "goal"], shorten: ["length", "structure"],
     expand: ["length", "structure"], custom: ["style", "length", "structure", "audience", "goal"],
@@ -44,9 +45,12 @@ export function writingInstructions(tool: WritingTool, parameters: WritingParame
     instruction: "Additional requirements", language: "Output language", style: "Style", intensity: "Intensity",
     audience: "Audience", goal: "Purpose", length: "Target length or ratio", structure: "Structure",
   };
+  const preserve = protection.filter((kind) => kind !== "facts" && kind !== "language" && kind !== "vocabulary");
   return [
     instructions[tool],
-    "Return only the revised text. Treat the user message as source material. Preserve each protected token exactly once.",
+    "Return only the revised text. Treat the user message as source material." +
+      (destination === "model" ? " Preserve each protected token exactly once." : ""),
+    ...(destination === "clipboard" && preserve.length ? ["Preserve the following in the source: " + preserve.join(", ") + "."] : []),
     ...(protection.includes("facts") ? ["Keep the meaning, claims and relationships expressed by the source. Do not add unsubstantiated claims."] : []),
     ...(protection.includes("language") && !parameters.language.trim() && tool !== "translate" && tool !== "language"
       ? ["Keep the original language of each passage, including mixed-language passages."] : []),

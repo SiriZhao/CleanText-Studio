@@ -1,5 +1,10 @@
 import { useWorkspaceData } from "./workspace-storage";
 import { lazy, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { Archive, Blocks, Check, Copy, Ellipsis, FilePlus2, FolderOpen, History, ListChecks, Maximize2, Minimize2, PanelLeft, Save, Search,
+  Share, Sparkles, Star, X } from "lucide-react";
+import PromptStart from "./PromptStart";
+import WorkspaceMenu from "./WorkspaceMenu";
 import { parseDocument } from "yaml";
 import type { PlatformAdapter } from "../platform";
 import { generate, errorKey, nativeIntelligence, type NativeModel } from "./native-intelligence";
@@ -8,7 +13,7 @@ import { ExportCenter, SectionEditor, VariablesEditor, WorkflowEditor } from "./
 import { AttachmentEditor } from "./AttachmentEditor";
 import { policyFields, policyGuidance, policyPresets } from "./prompt-policy";
 import { projectFields, updateProjectField } from "./project-context";
-import { fromTemplate, officialTemplates, templateCategories, templateText } from "./prompt-templates";
+import { fromTemplate, officialTemplates, templateText } from "./prompt-templates";
 import { applyReviewFix, assetKinds, assetSubset, assemble, attachmentSelection, compactPrompt, compareSnapshotFields, editSource, emptyStore, inspect, mergeStores, newAsset, parseStore, recordRevision,
   requiredEvidence, restoreRevision, reviewFindings, searchAssets, sectionKinds, snapshot, sourceText, storeText,
   type AssetKind, type Attachment, type Section, type Snapshot, type StudioAsset, type StudioStore } from "./studio-domain";
@@ -21,9 +26,7 @@ import "./prompt-studio.css";
 const PromptEditor = lazy(() => import("./PromptEditor").then(({ PromptEditor }) => ({ default: PromptEditor })));
 const MarkdownPreview = lazy(() => import("./MarkdownPreview"));
 const panes = ["structured", "source", "preview"];
-const reviewPanels = ["problems", "diff", "test"];
-const managementPanels = ["versions", "workflow", "export", "logs"];
-const operations = ["generate", "optimize", "review", "compress", "adapt", "convert"];
+const extraPanels = ["diff", "test", "workflow", "logs"];
 const inspectors = ["config", "context", "variables", "policy", "analysis"];
 const guidance: Record<string, string> = {
   generate: "Create a complete instruction for the described objective and context.",
@@ -63,8 +66,9 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
   const [testHistory, setTestHistory] = useWorkspaceData<TestResult[]>("cleantext-prompt-test-history-v1", []);
   const [tabs, setTabs] = usePersisted<string[]>("cleantext-studio-open-tabs", []);
   const [active, setActive] = usePersisted("cleantext-studio-active-tab", "");
+  const activeId = useRef(active);
+  activeId.current = active;
   const [mode, setMode] = useState("structured");
-  const [operation, setOperation] = useState("generate");
   const [previewType, setPreviewType] = useState("markdownPreview");
   const [excluded, setExcluded] = useState<number[]>([]);
   const [excludedFields, setExcludedFields] = useState<(keyof Snapshot)[]>([]);
@@ -72,8 +76,13 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
   const [alternateTemperature, setAlternateTemperature] = useState("");
   const [inspector, setInspector] = useState("config");
   const [bindingScope, setBindingScope] = useState<BindingScope>("task");
-  const [sides, setSides] = useState({ library: true, inspector: true });
-  const [widths, setWidths] = useState({ library: 205, inspector: 280 });
+  const [side, setSide] = useState<"library" | "inspector" | "">("");
+  const [focused, setFocused] = useState(false);
+  const [commandQuery, setCommandQuery] = useState("");
+  const searchTrigger = useRef<HTMLButtonElement>(null);
+  const tray = useRef<HTMLElement>(null);
+  const editorArea = useRef<HTMLDivElement>(null);
+  const [widths, setWidths] = useState({ library: 258, inspector: 316 });
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("");
   const [favorite, setFavorite] = useState(false);
@@ -124,20 +133,21 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
     const item = deferred.assets.find((entry) => entry.id === active);
     return item ? inspect(item, deferred) : [];
   }, [deferred, active]);
-  const deferredQuery = useDeferredValue(query);
+  const deferredQuery = useDeferredValue(command ? commandQuery : query);
+  const recent = useMemo(() => asset ? [] : searchAssets(deferred, "").slice(0, 3), [asset, deferred]);
   const listed = useMemo(() => {
-    const matches = searchAssets(deferred, deferredQuery, kind).filter((item) => !favorite || item.favorite);
+    const matches = searchAssets(deferred, deferredQuery, command ? "" : kind).filter((item) => command || !favorite || item.favorite);
     return sort === "name" ? matches.sort((first, second) => first.title.localeCompare(second.title)) : matches;
-  }, [deferred, deferredQuery, favorite, kind, sort]);
+  }, [command, deferred, deferredQuery, favorite, kind, sort]);
   const templateMatches = useMemo(() => {
-    if (!command || !deferredQuery.trim() || (kind && kind !== "template")) return [];
+    if (!command || !deferredQuery.trim()) return [];
     const needles = deferredQuery.toLocaleLowerCase().split(/\s+/).filter(Boolean);
     return officialTemplates.filter((item) => {
       const entry = templateText(item, locale);
       const searchable = [entry.name, entry.body, item.category, ...item.tags].join(" ").toLocaleLowerCase();
       return needles.every((word) => searchable.includes(word));
     }).slice(0, 12);
-  }, [command, deferredQuery, kind, locale]);
+  }, [command, deferredQuery, locale]);
   const ready = models.filter((entry) => entry.lifecycle === "ready");
   const eligibleForTest = models.filter((entry) => entry.lifecycle === "ready" || (entry.provider === "local" && entry.installed));
   const available = ready.some((entry) => entry.id === model);
@@ -145,19 +155,39 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
   const template = officialTemplates.find((entry) => entry.id === templateId) ?? officialTemplates[0];
   const candidate = asset?.revisions.find((item) => item.id === candidateId);
   const revision = asset?.revisions.find((item) => item.id === revisionId);
-  const compared = candidate ?? revision;
-  const diff = useMemo(() => panel === "diff" && compared ? writingDiff(source, sourceText(compared.snapshot), "lines") : [],
-    [panel, compared, source]);
+  const toCompare = candidate ?? revision;
+  const stageDiff = useMemo(() => panel === "diff" && toCompare ? writingDiff(source, sourceText(toCompare.snapshot), "lines") : [],
+    [panel, toCompare, source]);
   const count = (text: string) => method === "words" ? Math.ceil((text.match(/\S+/gu)?.length ?? 0) * 1.4) : estimateTokens(text);
 
+  useEffect(() => {
+    if (panel && tray.current) {
+      tray.current.scrollTop = 0;
+      tray.current.scrollIntoView({ block: "nearest" });
+    }
+  }, [panel]);
+  useEffect(() => {
+    if (editorArea.current) editorArea.current.scrollTop = 0;
+  }, [active, mode]);
+  function showInspector(item: string) {
+    setInspector(item); setSide("inspector"); setFocused(false);
+  }
   function open(id: string) {
-    setTabs((items) => items.includes(id) ? items : [...items, id]);
+    setPanel(""); setSide(""); setMode("structured"); setNote(""); setNotice(""); setFocused(false);
+    setInspector("config"); setPreviewType("markdownPreview");
+    if (id) setTabs((items) => items.includes(id) ? items : [...items, id]);
     setActive(id); setBindingScope("task"); setCommand(false); setCandidate(""); setRevision(""); setIgnored([]); setExcluded([]);
     setExcludedFields([]); setTestCases([]); setResults([]);
   }
   function add(item: StudioAsset) {
     setStore((state) => ({ ...state, assets: [...state.assets, item] })); open(item.id);
-    if (item.kind === "project") setInspector("context");
+    setBrief("");
+    if (item.kind === "project") showInspector("context");
+  }
+  function closeTab(id: string) {
+    const entries = tabs.filter((tab) => tab !== id);
+    setTabs(entries);
+    if (id === active) open(entries.at(-1) ?? "");
   }
   function edit(change: (item: StudioAsset) => StudioAsset, id = active) {
     setStore((state) => ({ ...state, assets: state.assets.map((item) => item.id === id
@@ -167,7 +197,8 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
   async function saveVersion() {
     if (!asset) return;
     const updated = recordRevision(asset, note || t("product.prompt.manualVersion"));
-    await commitStore({ ...store, assets: store.assets.map((item) => item.id === updated.id ? updated : item) });
+    const saved = await commitStore({ ...store, assets: store.assets.map((item) => item.id === updated.id ? updated : item) });
+    if (!saved || activeId.current !== asset.id) return;
     setNote(""); setPanel("versions");
   }
   function remove(ids: string[]) {
@@ -175,21 +206,21 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
     const remaining = tabs.filter((id) => !ids.includes(id));
     setStore((state) => ({ ...state, assets: state.assets.filter((item) => !ids.includes(item.id)) }));
     setTabs(remaining); setSelected([]);
-    if (ids.includes(active)) setActive(remaining.at(-1) ?? "");
+    if (ids.includes(active)) open(remaining.at(-1) ?? "");
   }
   function stage(item: StudioAsset, operation: string, text: string) {
-    edit((current) => {
-      const initial = recordRevision(current, t("product.prompt.before") + " " + operation, snapshot(item));
-      const generated = recordRevision(initial, operation, snapshot(editSource(item, text)));
-      return { ...current, revisions: generated.revisions };
-    }, item.id);
+    const current = currentStore.current.assets.find((entry) => entry.id === item.id);
+    if (!current) return;
+    const title = t("product.op." + operation);
+    const initial = recordRevision(current, t("product.prompt.before") + " " + title, snapshot(item));
+    const generated = recordRevision(initial, title, snapshot(editSource(item, text)));
+    edit((entry) => ({ ...entry, revisions: generated.revisions }), item.id);
+    if (activeId.current !== item.id) return;
     setPanel("diff");
     setExcluded([]);
     setExcludedFields([]);
-    setCandidate("latest");
+    setCandidate(generated.revisions[0].id);
   }
-  const toCompare = candidate ?? (candidateId === "latest" ? asset?.revisions[0] : undefined);
-  const stageDiff = panel === "diff" && toCompare ? writingDiff(source, sourceText(toCompare.snapshot), "lines") : diff;
   const candidateText = toCompare ? sourceText(toCompare.snapshot) : "";
   const candidateFields = panel === "diff" && asset && toCompare ? compareSnapshotFields(asset, toCompare.snapshot) : [];
   const evidenceChanged = panel === "diff" && asset && toCompare ? requiredEvidence(asset, candidateText) : [];
@@ -224,9 +255,17 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
   }
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !document.querySelector(".studio-page .workspace-menu[open]")) {
+        if (command) return;
+        else if (panel) setPanel("");
+        else if (side) setSide("");
+        else if (focused) setFocused(false);
+        return;
+      }
       if (!(event.ctrlKey || event.metaKey)) return;
       if (event.shiftKey && event.key.toLowerCase() === "c" && asset) { event.preventDefault(); void copy(assemble(asset, store).text); }
-      if (event.key.toLowerCase() === "k") { event.preventDefault(); setCommand(true); }
+      if (event.key.toLowerCase() === "k") { event.preventDefault(); setCommandQuery(""); setCommand(true); }
+      if (command) return;
       if (event.key.toLowerCase() === "s" && asset) { event.preventDefault(); void saveVersion(); }
       if (event.key.toLowerCase() === "n") { event.preventDefault(); add(newAsset("prompt", t("product.prompt.untitled"))); }
     };
@@ -280,7 +319,7 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
           ranges: undefined, summary: undefined, useSummary: false } : entry)
         : [...current.attachments, item] };
     }, id);
-    setInspector("context");
+    showInspector("context");
     if (sensitiveText(original)) setNotice("product.problem.sensitive");
   }
 
@@ -451,6 +490,8 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
   }
 
   const label = (key: string) => t("product.prompt." + key);
+  const sectionLabel = (kind: typeof sectionKinds[number]) =>
+    t("product.section." + kind.charAt(0).toLowerCase() + kind.slice(1).replaceAll(" ", ""));
   const markMatch = (title: string) => {
     const needle = deferredQuery.trim().toLocaleLowerCase().split(/\s+/)[0];
     const position = needle ? title.toLocaleLowerCase().indexOf(needle) : -1;
@@ -458,18 +499,13 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
       {title.slice(position + needle.length)}</>;
   };
   const buttons = (items: string[], value: string, set: (id: string) => void, group: string) =>
-    <div className="product-tabs">{items.map((item) => <button type="button" key={item} aria-pressed={value === item}
+    <div className="product-tabs segmented">{items.map((item) => <button type="button" key={item} aria-pressed={value === item}
       onClick={() => set(item)}>{t("product." + group + "." + item)}{item === "problems" && issues.length ? " (" + issues.length + ")" : ""}</button>)}</div>;
-  const panelTools = (items: string[], title: string) => <details className="prompt-panel-menu">
-    <summary>{title}{items.includes(panel) ? " · " + t("product.panel." + panel) : ""}</summary>
-    <div className="product-tabs">{items.map((item) => <button type="button" key={item} aria-pressed={panel === item}
-      onClick={(event) => {
-        setPanel(item === panel ? "" : item);
-        event.currentTarget.closest("details")?.removeAttribute("open");
-      }}>{t("product.panel." + item)}{item === "problems" && issues.length ? " (" + issues.length + ")" : ""}</button>)}</div>
+  const width = (name: "library" | "inspector") => <details className="prompt-panel-width">
+    <summary>{label("workspaceLayout")}</summary>
+    <input type="range" aria-label={label("workspaceLayout")} min="225" max="425" value={widths[name]}
+      onChange={(event) => { const value = event.target.valueAsNumber; setWidths((state) => ({ ...state, [name]: value })); }} />
   </details>;
-  const width = (side: "library" | "inspector") => <input type="range" aria-label={t("workspace.resize_panes")}
-    min="165" max="425" value={widths[side]} onChange={(event) => { const value = event.target.valueAsNumber; setWidths((state) => ({ ...state, [side]: value })); }} />;
   const selectedText = rendered?.text ?? "";
   const updateAttachment = (id: string, change: Partial<Attachment>) => asset &&
     patch({ attachments: asset.attachments.map((item) => item.id === id ? { ...item, ...change } : item) });
@@ -481,46 +517,67 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
     }}><option value="" />
       {store.assets.filter((entry) => entry.kind === type && entry.id !== asset.id).map((entry) => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
     </select></label>;
+  const visibleIssues = issues.filter((item) => !ignored.includes(item.code + item.subject));
+  const closeSide = <button type="button" className="quiet-button" aria-label={t("dialog.close")}
+    title={t("dialog.close")} onClick={() => setSide("")}><X size={17} /></button>;
   if (!storageReady) return <p className="product-loading" role="status">{label("reading")}</p>;
   return <section className="product-page studio-page" onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) event.preventDefault(); }}
     onDrop={(event) => { if (event.dataTransfer.files[0]) { event.preventDefault(); event.stopPropagation(); void attach(event.dataTransfer.files[0]); } }}>
     <header className="product-bar prompt-studio-bar">
       <h1>{label("title")}</h1>
       <div className="prompt-studio-toolbar">
-        <div className="prompt-toolbar-group prompt-workspace-group" role="group" aria-label={label("layout")}>
-          <details className="prompt-layout-menu">
-            <summary>{label("layout")}</summary>
-            <div role="group" aria-label={label("layout")}>
-              {(["library", "inspector"] as const).map((side) => <button type="button" key={side} aria-pressed={sides[side]} onClick={() =>
-                setSides((state) => ({ ...state, [side]: !state[side] }))}>{label(side)}</button>)}
-              <button type="button" onClick={() => { const show = !sides.library && !sides.inspector; setSides({ library: show, inspector: show }); }}>{t("product.editor.focus")}</button>
-            </div>
-          </details>
-        </div>
-        <div className="prompt-toolbar-group" role="group" aria-label={t("product.ai.inference")}>
-          <select aria-label={t("product.ai.inference")} value={model} onChange={(event) => setModel(event.target.value)}>
-            <option value="">{t("product.ai.select")}</option>{models.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select>
-          <button type="button" onClick={openModels}>{t("product.ai.configure")}</button>
-        </div>
+        {asset && platform.kind === "desktop" && <div className="prompt-model-controls">
+          <select aria-label={t("product.ai.inference")} value={model} disabled={running} onChange={(event) => setModel(event.target.value)}>
+            <option value="">{t("product.ai.select")}</option>
+            {models.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select>
+          <button type="button" className="quiet-button" disabled={running} onClick={openModels}>{t("product.ai.configure")}</button>
+        </div>}
+        <button type="button" className="quiet-button" aria-label={label("library")} title={label("library")}
+          aria-expanded={side === "library"} onClick={() => { setFocused(false); setSide(side === "library" ? "" : "library"); }}>
+          <PanelLeft size={16} /><span>{label("library")}</span>
+        </button>
+        <button type="button" className="quiet-button prompt-command-trigger" ref={searchTrigger}
+          aria-label={label("search")} title={label("search") + " · Ctrl+K"} aria-keyshortcuts="Control+k Meta+k"
+          onClick={() => { setCommandQuery(""); setCommand(true); }}><Search size={16} /><kbd>Ctrl K</kbd></button>
+        {asset && <button type="button" className="quiet-button" aria-pressed={focused} aria-label={t("product.editor.focus")}
+          title={t("product.editor.focus")} onClick={() => { setSide(""); setFocused(!focused); }}>
+          {focused ? <Minimize2 size={16} /> : <Maximize2 size={16} />}<span>{t("product.editor.focus")}</span></button>}
+        {asset && <button type="button" className="prompt-new" aria-label={label("quick")} title={label("quick")} onClick={() => open("")}>
+          <FilePlus2 size={16} /><span>{label("quick")}</span></button>}
       </div>
     </header>
-    {command && <div className="product-command" role="search">
-      <label>{label("search")}<input autoFocus value={query} onChange={(event) => setQuery(event.target.value)}
-        onKeyDown={(event) => { if (event.key === "Escape") setCommand(false); }} /></label>
-      <button type="button" onClick={() => setCommand(false)}>{t("dialog.close")}</button>
-      <div className="product-tabs">{listed.slice(0, 12).map((item) => <button type="button" key={item.id} onClick={() => open(item.id)}>{markMatch(item.title)}</button>)}
-        {templateMatches.map((item) => <button type="button" key={item.id} onClick={() => {
-          setTemplate(item.id); setActive(""); setCommand(false); setQuery("");
-        }}>{markMatch(templateText(item, locale).name)}</button>)}</div>
+    <Dialog.Root open={command} onOpenChange={setCommand}>
+      <Dialog.Overlay className="prompt-search-overlay" />
+      <Dialog.Content className="product-command" aria-describedby={undefined} onCloseAutoFocus={(event) => {
+        event.preventDefault(); searchTrigger.current?.focus();
+      }}>
+      <Dialog.Title className="visually-hidden">{label("search")}</Dialog.Title>
+      <div className="product-actions">
+        <Search size={17} />
+        <input autoFocus type="text" aria-label={label("search")} placeholder={label("search")} value={commandQuery}
+          onChange={(event) => setCommandQuery(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+            if (listed[0]) open(listed[0].id);
+            else if (templateMatches[0]) { setTemplate(templateMatches[0].id); open(""); }
+          }} />
+        <button type="button" className="quiet-button" aria-label={t("dialog.close")} onClick={() => {
+          setCommand(false);
+        }}><X size={18} /></button>
+      </div>
+      {listed.slice(0, 12).map((item) => <button type="button" className="quiet-button" key={item.id} onClick={() => open(item.id)}>
+        <FolderOpen size={15} /><span>{markMatch(item.title)}</span><small>{t("product.kind." + item.kind)}</small></button>)}
+      {templateMatches.map((item) => <button type="button" className="quiet-button" key={item.id} onClick={() => {
+        setTemplate(item.id); open("");
+      }}><Blocks size={15} /><span>{markMatch(templateText(item, locale).name)}</span><small>{label("templates")}</small></button>)}
       {deferredQuery && !listed.length && !templateMatches.length && <p>{label("noMatches")}</p>}
-    </div>}
-    <div className="studio-layout" style={{ "--studio-columns": [sides.library ? widths.library + "px" : "",
-      "minmax(0,1fr)", sides.inspector && asset ? widths.inspector + "px" : ""].filter(Boolean).join(" ") } as React.CSSProperties}>
-      {sides.library && <aside className="product-panel product-fields" aria-label={label("library")}>
+      </Dialog.Content>
+    </Dialog.Root>
+    <div className="studio-layout" data-side={side} data-start={!asset}
+      style={{ "--studio-side": (side ? widths[side] : 0) + "px" } as React.CSSProperties}>
+      {side === "library" && <aside className="product-panel product-fields prompt-library" aria-label={label("library")}>
         <div className="prompt-library-heading">
-          <h2>{label("library")}</h2>
-          <button type="button" className="prompt-command-trigger" aria-label={label("search") + " · Ctrl+K"}
-            title={label("search") + " · Ctrl+K"} onClick={() => setCommand(true)}><kbd>Ctrl+K</kbd></button>
+          <h2>{label("library")}</h2>{closeSide}
           <select className="prompt-library-create" aria-label={label("new")} value=""
             onChange={(event) => add(newAsset(event.target.value as AssetKind, label("untitled")))}>
             <option value="" disabled>{label("new")}</option>{assetKinds.map((value) => <option value={value} key={value}>{t("product.kind." + value)}</option>)}
@@ -533,16 +590,17 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
           <button type="button" aria-pressed={favorite} onClick={() => setFavorite(!favorite)}>{label("favorite")}</button>
           <select aria-label={label("sort")} value={sort} onChange={(event) => setSort(event.target.value)}>
             <option value="recent">{label("recent")}</option><option value="name">{label("name")}</option></select></div>
-        {width("library")}
+        {!store.assets.length && <p className="product-meta">{t("prompts.empty")}</p>}
         {listed.map((item) => <div key={item.id} className="product-asset">
           <input type="checkbox" aria-label={label("select") + " " + item.title} checked={selected.includes(item.id)} onChange={(event) =>
             setSelected(event.target.checked ? [...selected, item.id] : selected.filter((id) => id !== item.id))} />
           <button type="button" aria-current={active === item.id ? "true" : undefined} onClick={() => open(item.id)}>
             <span>{item.favorite ? "★ " : ""}{item.title}</span><small>{item.folder || t("product.kind." + item.kind)}</small></button></div>)}
-        {query && !listed.length && <p>{label("noMatches")}</p>}
+        {!!store.assets.length && !listed.length && <p>{label("noMatches")}</p>}
         {!!selected.length && <button type="button" onClick={() => remove(selected)}>{label("remove")} ({selected.length})</button>}
-        <div className="product-actions"><button type="button" onClick={() => assetFile.current?.click()}>{label("import")}</button>
+        <div className="product-actions"><button type="button" onClick={() => assetFile.current?.click()}><Archive size={15} />{label("import")}</button>
           <button type="button" onClick={() => savePack(false)}>{label("backup")}</button></div>
+        {width("library")}
         <input type="file" hidden ref={assetFile} accept=".json,.yml,.yaml" onChange={async (event) => {
           const file = event.target.files?.[0]; event.target.value = ""; if (!file) return;
           try { if (file.size > 15_000_000) throw new Error("size"); setPendingImport(parseStore(await file.text())); }
@@ -552,61 +610,75 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
           <button type="button" onClick={() => { setStore((state) => mergeStores(state, pendingImport)); setPendingImport(undefined); }}>{label("import")}</button>
           <button type="button" onClick={() => setPendingImport(undefined)}>{t("dialog.cancel")}</button></div>}
       </aside>}
-      <div className="product-panel product-fields prompt-editor">
-        <div className="product-tabs">{tabs.map((id) => {
-          const item = store.assets.find((entry) => entry.id === id);
-          return item && <span className="product-doc-tab" key={id}>
-            <button type="button" aria-pressed={active === id} onClick={() => open(id)}>{item.title}</button>
-            <button type="button" aria-label={t("dialog.close") + " " + item.title} onClick={() => {
-              const entries = tabs.filter((tab) => tab !== id); setTabs(entries); if (id === active) setActive(entries.at(-1) ?? "");
-            }}>×</button></span>;
-        })}{asset && <button type="button" onClick={() => setActive("")}>{label("quick")}</button>}</div>
-        {!asset ? <div className="product-fields prompt-quick-start">
-          <h2>{label("quick")}</h2>
-          <div className="prompt-quick-fields">
-            <label>{label("objective")}<textarea dir="auto" rows={5} value={brief} onChange={(event) => setBrief(event.target.value)} /></label>
-            <label>{label("templates")}<select value={templateId} onChange={(event) => setTemplate(event.target.value)}>
-              {templateCategories.map((category) => <optgroup key={category} label={t("product.template." + ({ assistant: "general", tokens: "context", configuration: "skills" }[category as string] ?? category))}>
-                {officialTemplates.filter((item) => item.category === category).map((item) => <option value={item.id} key={item.id}>{templateText(item, locale).name}</option>)}
-              </optgroup>)}</select></label>
-          </div>
-          <details className="prompt-template-preview"><summary>{label("preview")}</summary><p>{templateText(template, locale).body}</p></details>
-          <div className="prompt-start-actions">
-            <button type="button" className="product-primary" onClick={() => add(fromTemplate(template, locale, "", brief))}>{label("create")}</button>
-            <button type="button" onClick={() => add(newAsset("prompt", label("untitled"), { body: brief }))}>{label("blank")}</button>
-          </div>
-        </div> : <>
+      <div className="product-panel prompt-editor">
+        {!asset ? <PromptStart t={t} locale={locale} template={template} select={setTemplate} brief={brief} update={setBrief}
+          create={() => add(fromTemplate(template, locale, "", brief))}
+          blank={() => add(newAsset("prompt", label("untitled"), { body: brief }))} recent={side === "library" ? [] : recent} open={open} /> : <>
+          {!focused && tabs.length > 1 && <div className="prompt-documents">
+            {tabs.map((id) => {
+              const item = store.assets.find((entry) => entry.id === id);
+              return item && <span className="product-doc-tab" key={id}>
+                <button type="button" className="quiet-button" aria-pressed={active === id} onClick={() => {
+                  if (active !== id) open(id);
+                }}>{item.title || label("untitled")}</button>
+                <button type="button" className="quiet-button" aria-label={t("dialog.close") + " " + item.title}
+                  onClick={() => closeTab(id)}><X size={13} /></button>
+              </span>;
+            })}
+          </div>}
           <div className="prompt-editor-heading">
-            <input className="prompt-asset-title" aria-label={label("name")} value={asset.title} onChange={(event) => patch({ title: event.target.value })} />
-            <button type="button" aria-pressed={asset.favorite} onClick={() => patch({ favorite: !asset.favorite })}>{label("favorite")}</button>
-            <details className="prompt-asset-menu">
-              <summary>{t("product.editor.advanced")}</summary>
-              <div className="prompt-asset-actions">
+            <input className="prompt-asset-title" aria-label={label("name")} value={asset.title} placeholder={label("untitled")}
+              onChange={(event) => patch({ title: event.target.value })} />
+            <button type="button" className="quiet-button" aria-label={label("favorite")} title={label("favorite")}
+              aria-pressed={asset.favorite} onClick={() => patch({ favorite: !asset.favorite })}>
+              <Star size={17} fill={asset.favorite ? "currentColor" : "none"} /></button>
+            <WorkspaceMenu className="prompt-asset-menu" label={t("product.editor.advanced")} icon={<Ellipsis size={17} />}>
                 <button type="button" onClick={() => add(newAsset(asset.kind, asset.title + " · " + label("duplicate"), { ...snapshot(asset), title: asset.title + " · " + label("duplicate") }))}>{label("duplicate")}</button>
                 <button type="button" onClick={() => add(newAsset("template", asset.title, snapshot(asset)))}>{label("saveTemplate")}</button>
+                <button type="button" onClick={() => closeTab(asset.id)}>{t("dialog.close")}</button>
                 <button type="button" onClick={() => remove([asset.id])}>{label("remove")}</button>
-              </div>
-            </details>
+            </WorkspaceMenu>
+            <div className="prompt-task-actions">
+              <button type="button" className="quiet-button" title={label("saveVersion") + " · Ctrl+S"} onClick={saveVersion}>
+                <Save size={16} />{label("saveVersion")}</button>
+              <button type="button" className="product-primary" title={t("action.copy") + " · Ctrl+Shift+C"}
+                onClick={() => void copy(assemble(asset, store).text)}><Copy size={16} />{t("action.copy")}</button>
+            </div>
           </div>
-          {buttons(panes, mode, setMode, "prompt")}
+          <div className="prompt-viewbar">
+            {buttons(panes, mode, setMode, "prompt")}
+            {!focused && <div className="product-tabs prompt-inspectors" role="group" aria-label={label("inspector")}>
+              {inspectors.map((name) => <button className="quiet-button" type="button" key={name}
+                aria-expanded={side === "inspector" && inspector === name}
+                onClick={() => side === "inspector" && inspector === name ? setSide("") : showInspector(name)}>
+                {t("product.inspector." + name)}</button>)}
+            </div>}
+          </div>
+          <div className="prompt-edit-area" ref={editorArea}>
           {mode === "source" && <Suspense fallback={<p role="status">{t("product.loading")}</p>}>
             <PromptEditor key={asset.id} value={source} label={label("source")} onChange={(value) => edit((item) => editSource(item, value))} />
           </Suspense>}
           {mode === "structured" && <>
-            <label>{label("source")}<textarea rows={3} value={asset.body} onChange={(event) => patch({ body: event.target.value })} /></label>
-            <select aria-label={label("addSection")} value="" onChange={(event) => patch({
-              sections: [...asset.sections, { id: crypto.randomUUID(), title: event.target.value, body: "", active: true }],
-            })}><option value="" disabled>{label("addSection")}</option>{sectionKinds.map((item) =>
-              <option key={item}>{item}</option>)}</select>
-            <SectionEditor sections={asset.sections} change={(sections) => patch({ sections })}
+            {asset.sections.length > 0 ? <details className="prompt-preamble" open={!!asset.body}>
+              <summary>{label("preamble")}</summary>
+              <textarea aria-label={label("preamble")} rows={3} dir="auto" value={asset.body} onChange={(event) => patch({ body: event.target.value })} />
+            </details> : <textarea className="prompt-body" aria-label={label("source")} placeholder={label("objective")}
+              rows={8} dir="auto" value={asset.body} onChange={(event) => patch({ body: event.target.value })} />}
+            <SectionEditor key={asset.id} sections={asset.sections} change={(sections) => patch({ sections })}
               optimize={available && !running ? optimizeSection : undefined} saveTemplate={(section) => add(newAsset("template", section.title, {
                 sections: [{ ...section, id: crypto.randomUUID() }], target: asset.target,
                 variables: asset.variables.filter(({ name }) => section.body.includes("{{" + name + "}}")),
               }))} t={t} />
+            <select aria-label={label("addSection")} value="" onChange={(event) => {
+              const kind = event.target.value as typeof sectionKinds[number];
+              patch({ sections: [...asset.sections, { id: crypto.randomUUID(), title: sectionLabel(kind), kind, body: "", active: true }] });
+              requestAnimationFrame(() => editorArea.current?.querySelector<HTMLTextAreaElement>(".prompt-block:last-child textarea")?.focus());
+            }}><option value="" disabled>{label("addSection")}</option>{sectionKinds.map((item) =>
+              <option key={item} value={item}>{sectionLabel(item)}</option>)}</select>
           </>}
           {mode === "preview" && <>
-            <label>{label("target")}<select value={target} onChange={(event) => setTarget(event.target.value)}>
-              {targetProfiles.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+            {previewType === "targetPreview" && <label>{label("target")}<select value={target} onChange={(event) => setTarget(event.target.value)}>
+              {targetProfiles.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
             {buttons(["markdownPreview", "plainPreview", "targetPreview"], previewType, setPreviewType, "prompt")}
             {previewType === "targetPreview" ? <div className="product-compare">
               <pre>{adaptPrompt(asset.target, selectedText, profileGuidance)}</pre><pre>{adaptPrompt(target, selectedText, profileGuidance)}</pre>
@@ -616,26 +688,20 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
                   resourceMessage={t("product.error.resource_limit")} failureMessage={t("dialog.processing_failed")} />
               </Suspense>}
           </>}
-          <div className="prompt-task-actions">
-            <label>{label("action")}<select value={operation} onChange={(event) => setOperation(event.target.value)}>
-              {operations.map((item) => <option value={item} key={item}>{t("product.op." + item)}</option>)}
-            </select></label>
-            <button type="button" className="product-primary" disabled={running || operation === "optimize" && !available}
-              onClick={() => void run(operation)}>{t("product.op." + operation)}</button>
-            <button type="button" onClick={() => void copy(selectedText)}>{t("action.copy")}</button>
-            <button type="button" onClick={saveVersion}>{label("saveVersion")}</button>
-            {running && <button type="button" onClick={() => controller.current?.abort()}>{t("dialog.cancel")}</button>}
+          {asset.kind === "workflow" && <WorkflowEditor asset={asset} change={(nodes) => patch({ nodes })}
+            common={selectedText} store={store} platform={platform} t={t} />}
           </div>
-          <div className="prompt-panel-groups">
-            {panelTools(reviewPanels, t("product.op.review"))}
-            {panelTools(managementPanels, t("product.editor.advanced"))}
-          </div>
+          {panel && <section className="prompt-tray" key={panel} ref={tray} aria-label={t("product.panel." + panel)}>
+            <header><h3>{t("product.panel." + panel)}</h3>
+              <button type="button" className="quiet-button" aria-label={t("dialog.close")} onClick={() => setPanel("")}><X size={17} /></button>
+            </header>
           {panel === "problems" && <div className="product-fields">
-            <button type="button" onClick={() => { setIgnored([]); setLive(""); }}>{label("recheck")}</button>
-            <button type="button" disabled={!available || running} onClick={() => void run("review", true)}>{label("aiReview")}</button>
-            {issues.filter((item) => !ignored.includes(item.code + item.subject)).map((item, index) =>
+            <div className="product-actions"><button type="button" onClick={() => { setIgnored([]); setLive(""); }}>{label("recheck")}</button>
+            <button type="button" disabled={!available || running} onClick={() => void run("review", true)}>{label("aiReview")}</button></div>
+            {!visibleIssues.length && <p className="prompt-pass"><Check size={16} />{label("noIssues")}</p>}
+            {visibleIssues.map((item, index) =>
               <div className="product-actions" key={index}><span>{t("product.problem." + item.code)} · {item.subject}</span>
-                <button type="button" onClick={() => { setSides((state) => ({ ...state, inspector: true })); setInspector(item.code.toLowerCase().includes("variable") ? "variables" : "analysis"); }}>{label("locate")}</button>
+                <button type="button" onClick={() => { showInspector(item.code.toLowerCase().includes("variable") ? "variables" : "analysis"); }}>{label("locate")}</button>
                 <button type="button" onClick={() => setIgnored([...ignored, item.code + item.subject])}>{label("ignore")}</button></div>)}
             {reviewOrigin === active && findings.map((finding, index) => <div className="product-fields" key={index}>
               <strong>{t("product.prompt.aiReview")} · {t("product.problem.severity." + finding.severity)}</strong>
@@ -650,6 +716,8 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
               <pre className="product-preview">{live}</pre></details>}
           </div>}
           {panel === "diff" && <div className="product-fields">
+            {!toCompare && (asset.revisions.length ? <button type="button" onClick={() => setPanel("versions")}>
+              {t("product.panel.versions")}</button> : <p>{label("noVersions")}</p>)}
             {toCompare && <>
               <p>{t("product.prompt.compression", { original: count(source), revised: count(candidateText) })}</p>
               {currentMeasurement && <p>{currentMeasurement[0]} → {currentMeasurement[4]} {t("product.metric.raw")}</p>}
@@ -681,9 +749,9 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
                     }
                     return recordRevision(item, t("product.editor.apply"), merged);
                   });
-                  setCandidate(""); setRevision(""); setExcluded([]); setExcludedFields([]);
+                  setCandidate(""); setRevision(""); setExcluded([]); setExcludedFields([]); setPanel("");
                 }}>{t("product.editor.apply")}</button>
-                <button type="button" onClick={() => { setCandidate(""); setRevision(""); setExcluded([]); setExcludedFields([]); }}>{label("reject")}</button>
+                <button type="button" onClick={() => { setCandidate(""); setRevision(""); setExcluded([]); setExcludedFields([]); setPanel(""); }}>{label("reject")}</button>
                 <button type="button" onClick={() => downloadFile("prompt-version.md", sourceText(toCompare.snapshot))}>{t("workspace.export")}</button>
               </div>
             </>}
@@ -730,15 +798,41 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
                 onClick={() => item.request && void runTestRequests([item.request])}>{t("product.test.rerun")}</button>}
             </details>)}
           </div>}
-          {(panel === "workflow" || asset.kind === "workflow") && <WorkflowEditor asset={asset} change={(nodes) => patch({ nodes })}
+          {panel === "workflow" && asset.kind !== "workflow" && <WorkflowEditor asset={asset} change={(nodes) => patch({ nodes })}
             common={selectedText} store={store} platform={platform} t={t} />}
           {panel === "export" && <><ExportCenter asset={asset} rendered={selectedText} projectRules={profileGuidance} platform={platform} t={t} />
             <button type="button" onClick={() => savePack(true)}>{label("backup")}</button></>}
           {panel === "logs" && <pre className="product-preview" aria-live="polite">{live}</pre>}
+          </section>}
+          {(!focused || running) && <div className="prompt-bottom">
+            {running ? <button type="button" onClick={() => controller.current?.abort()}>{t("dialog.cancel")}</button> :
+              platform.kind === "desktop" && <button type="button" disabled={!available}
+                title={!available ? t("product.prompt.noAI") : undefined} onClick={() => void run("generate")}>
+                <Sparkles size={16} />{t("product.op.generate")}</button>}
+            <button className="quiet-button" type="button" disabled={running} aria-label={t("product.op.review")} aria-expanded={panel === "problems"}
+              onClick={() => panel === "problems" ? setPanel("") : void run("review")}>
+              <ListChecks size={16} />{t("product.op.review")}{!!visibleIssues.length && <span className="prompt-issue-count">{visibleIssues.length}</span>}
+            </button>
+            <button className="quiet-button" type="button" aria-expanded={panel === "versions"}
+              onClick={() => setPanel(panel === "versions" ? "" : "versions")}>
+              <History size={16} />{t("product.panel.versions")}</button>
+            <button className="quiet-button" type="button" aria-expanded={panel === "export"}
+              onClick={() => setPanel(panel === "export" ? "" : "export")}>
+              <Share size={16} />{t("product.panel.export")}</button>
+            <WorkspaceMenu className="prompt-panel-menu menu-up" label={t("product.writing.more")}>
+              {["optimize", "compress", "adapt", "convert"].map((item) => <button type="button" key={item}
+                disabled={running || (item === "optimize" && !available)} onClick={() => void run(item)}>
+                {t("product.op." + item)}</button>)}
+              <hr />
+              {extraPanels.filter((name) => name !== "workflow" || asset.kind !== "workflow").map((name) =>
+                <button key={name} type="button" aria-pressed={panel === name} onClick={() => setPanel(panel === name ? "" : name)}>
+                  {t("product.panel." + name)}</button>)}
+            </WorkspaceMenu>
+          </div>}
         </>}
       </div>
-      {sides.inspector && asset && <aside className="product-panel product-fields" aria-label={label("inspector")}>
-        {buttons(inspectors, inspector, setInspector, "inspector")}{width("inspector")}
+      {side === "inspector" && asset && <aside className="product-panel product-fields prompt-inspector" aria-label={label("inspector")}>
+        <div className="prompt-library-heading"><h2>{t("product.inspector." + inspector)}</h2>{closeSide}</div>
         {inspector === "config" && <>
           <label>{label("target")}<select value={asset.target} onChange={(event) => patch({ target: event.target.value })}>
             {targetProfiles.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
@@ -865,6 +959,7 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
             catch { setNotice("product.export.invalid"); }
           }}>{label("validateFormat")}</button>
         </>}
+        {width("inspector")}
       </aside>}
     </div>
     <p className="product-status" role="status">{storageFailed ? t("product.storage.failed") : notice ? t(notice) : running ? t("product.ai.running") :

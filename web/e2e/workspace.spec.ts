@@ -92,7 +92,13 @@ test("transfers a selected source passage into AI Writing", async ({ page }) => 
   await page.locator(".result-actions").getByRole("button", { name: "AI Writing", exact: true }).click();
 
   const writing = page.locator(".writing-page");
-  await expect(writing.getByRole("textbox", { name: "Source", exact: true })).toHaveValue(selectedText);
+  const editor = writing.getByRole("textbox", { name: "Source", exact: true });
+  await expect(editor).toHaveValue(selectedText);
+  await editor.fill("An updated passage.");
+  const navigation = page.getByRole("navigation", { name: "Workspace" });
+  await navigation.getByRole("button", { name: "Text cleanup" }).click();
+  await navigation.getByRole("button", { name: "AI Writing" }).click();
+  await expect(editor).toHaveValue("An updated passage.");
 });
 
 test("converts text with a chosen preset and exports a DOCX", async ({ page }) => {
@@ -196,7 +202,9 @@ test("edits AI Writing drafts on the Web and uses Prompt Studio without inferenc
   await expect(writing.locator(".product-status")).toBeEmpty();
   const sourceEditor = writing.getByRole("textbox", { name: "Source", exact: true });
   await sourceEditor.fill("This draft stays in the browser.");
-  await expect(writing.getByRole("button", { name: "Generate", exact: true })).toBeDisabled();
+  await expect(writing.getByRole("button", { name: "Generate", exact: true })).toHaveCount(0);
+  await expect(writing.getByRole("button", { name: "Copy instructions", exact: true })).toBeEnabled();
+  await expect(writing.getByRole("button", { name: "Revise from source" })).toBeEnabled();
   const separator = writing.getByRole("separator", { name: /Resize source and result panes/ });
   await expect(separator).toHaveAttribute("aria-valuenow", "50");
   await separator.focus();
@@ -236,14 +244,18 @@ test("edits AI Writing drafts on the Web and uses Prompt Studio without inferenc
   const mobileSource = await writing.locator(".product-pane").first().boundingBox();
   expect(mobileSource).not.toBeNull();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await expect(writing.locator(".writing-focus-desktop")).toBeHidden();
-  await writing.locator(".writing-advanced summary").click();
-  const mobileFocus = writing.locator(".writing-focus-mobile");
-  await expect(mobileFocus).toBeVisible();
+  const mobileFocus = writing.getByRole("button", { name: "Focus mode" });
+  await expect(mobileFocus).toBeInViewport();
   await mobileFocus.click();
   await expect(writing.locator(".product-split")).toHaveClass(/product-focus/);
+  await expect(writing.locator(".writing-result")).toBeHidden();
+  await writing.getByRole("button", { name: "Result", exact: true }).click();
+  await expect(writing.locator(".writing-result")).toBeVisible();
+  await expect(sourceEditor).toBeHidden();
   await mobileFocus.click();
-  await writing.locator(".writing-advanced summary").click();
+  await writing.getByRole("button", { name: "Advanced" }).click();
+  await expect(writing.locator(".product-protections")).toBeVisible();
+  await writing.getByRole("button", { name: "Advanced" }).click();
   await expect(sourceEditor).toHaveValue("This draft stays in the browser.");
   await page.setViewportSize({ width: 1440, height: 900 });
   const desktopRailWidth = await page.locator(".app-frame").evaluate(() =>
@@ -267,6 +279,8 @@ test("edits AI Writing drafts on the Web and uses Prompt Studio without inferenc
   await studio.getByRole("button", { name: "Save version", exact: true }).first().click();
   await expect(studio.getByText("Manual snapshot", { exact: false })).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 720 });
+  await expect(studio.locator(".prompt-section-options")).toHaveCount(0);
+  await studio.getByRole("button", { name: /Section options/ }).first().click();
   const sectionLabels = await studio.locator(".prompt-section-options label").evaluateAll((items) => items.map((item) => ({
     whiteSpace: getComputedStyle(item).whiteSpace,
     hasOverflow: item.scrollWidth > item.clientWidth,
@@ -277,6 +291,7 @@ test("edits AI Writing drafts on the Web and uses Prompt Studio without inferenc
   await page.screenshot({ path: path.join(screenshotDirectory, "web-prompt-studio.png"), fullPage: true });
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "Prompt Studio" }).click();
+  await studio.getByRole("button", { name: "Asset library" }).click();
   const library = studio.getByRole("complementary", { name: "Asset library" });
   const savedPrompt = library.getByRole("button", { name: /^Product validation prompt/ });
   await savedPrompt.waitFor({ state: "visible", timeout: 15_000 });
