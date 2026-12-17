@@ -145,7 +145,7 @@ def test_sidecar_showcase_reports_verified_math_and_preserves_code(tmp_path: Pat
     assert "https://example.org/run?trial=7" in content
 
 
-@pytest.mark.skipif(sys.platform != "win32", reason="The native single-file PyInstaller build is verified on Windows.")
+@pytest.mark.skipif(sys.platform != "win32", reason="This smoke test exercises the Windows sidecar.")
 def test_bundled_sidecar_handles_health_and_clean() -> None:
     executable = ROOT / "web" / "src-tauri" / "binaries" / "cleantext-engine-x86_64-pc-windows-msvc.exe"
     if not executable.exists():
@@ -162,5 +162,10 @@ def test_bundled_sidecar_handles_health_and_clean() -> None:
         check=False,
     )
     assert result.returncode == 0, result.stderr.decode("utf-8", errors="replace")
-    responses = [json.loads(line) for line in result.stdout.decode("utf-8").splitlines() if '"ok"' in line]
-    assert [item["requestId"] for item in responses] == ["health", "clean"]
+    frames = [json.loads(line) for line in result.stdout.splitlines()]
+    responses = [frame for frame in frames if "ok" in frame]
+    # Independent worker threads may finish in either order.
+    assert sorted(item["requestId"] for item in responses) == ["clean", "health"]
+    assert all(item["ok"] for item in responses), responses
+    assert completed(responses, "health")["result"]["protocolVersion"] == 1
+    assert completed(responses, "clean")["result"]["text"].strip() == "Local"

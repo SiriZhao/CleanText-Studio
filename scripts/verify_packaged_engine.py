@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 from pathlib import Path
+from zipfile import ZipFile
 
 from showcase_automation import SOURCE, cli, inspect_word, require, sha256
 
@@ -44,11 +45,20 @@ def main() -> None:
     )
     responses = [json.loads(line) for line in process.stdout.splitlines()]
     results = {frame["requestId"]: frame.get("result") for frame in responses if frame.get("ok")}
-    require(set(results) == {"health", "clean", "export"}, "Missing successful sidecar reply")
+    failures = {
+        frame["requestId"]: frame.get("error")
+        for frame in responses
+        if frame.get("ok") is False
+    }
+    expected = {op for op, _ in requests}
+    missing = sorted(expected - results.keys())
+    require(set(results) == expected and not failures, f"Sidecar verification failed: {missing=}, {failures=}")
     require(results["health"]["structureAbi"] == 1, "Incorrect structure ABI")
     reference = cli(folder, "clean", str(SOURCE))
     require(results["clean"]["text"] == reference["text"], "CLI and sidecar cleaning diverged")
     require(results["export"]["statistics"]["nativeFormulas"] == 3, "Incorrect OMML count")
+    with ZipFile(target) as document:
+        require(b'w:instr="PAGE"' in document.read("word/footer1.xml"), "Missing Word page number")
     report = {
         "sidecar_sha256": sha256(engine),
         "input_sha256": sha256(SOURCE),

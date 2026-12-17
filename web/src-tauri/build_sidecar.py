@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import PyInstaller.__main__
+from docx.parts import hdrftr
 
 ENGINE_ROOT = Path(__file__).resolve().parent
 WINDOWS_RUNTIME = "cleantext-engine-runtime"
@@ -57,6 +58,10 @@ def main() -> int:
         f"{library}{os.pathsep}cleantext_studio/_native",
         "--add-data",
         f"{ENGINE_ROOT / '.tmp' / 'licenses'}{os.pathsep}licenses/structure",
+        # python-docx opens parts/../templates/default-footer.xml. On POSIX
+        # parts must exist on disk even when its modules live in the PYZ.
+        "--add-data",
+        f"{hdrftr.__file__}{os.pathsep}docx/parts",
         "--clean",
         "--noconfirm",
         "--onedir" if windows else "--onefile",
