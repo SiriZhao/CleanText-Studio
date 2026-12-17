@@ -15,18 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web ワークスペースを開く</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">デスクトップ版をダウンロード</a> · <a href="docs/USER_GUIDE.md">ユーザーガイド</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.1.0-rc.1 候補版**
-
-区切り行が欠けた表を復元し、対応する数式を編集可能な Word 数式として出力します。ソース版には共通の Rust/WASM 解析処理、CLI、ローカル MCP サーバーを追加しました。ダウンロードは v3.0.0 用です。
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
-
-**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
 
-![v3.0.0 のテキスト整形ワークスペース：元テキストと構造化ドキュメントプレビュー](assets/screenshots/current/v3-cleanup-light.png)
+![v3.5.0 のテキスト整形ワークスペース：元テキストと構造化ドキュメントプレビュー](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio は、貼り付けたテキストや作業用ドキュメントを、クリーンで構造化された Markdown・TXT・Word ファイルに整え、通常のクリーナーが止まる場所から先まで進みます。5 つのワークスペースが 1 つのアプリでつながり、すべてデバイス上で動作します。ルールを細かく制御できる**テキスト整形**、Word の表や数式を保真する**ファイル変換**、校正・推敲・書き換えを Diff レビューで安全に行う**AI ライティング（AI Writing）**、構造化プロンプトを作成・検証・バージョン管理する**プロンプトスタジオ（Prompt Studio）**、モデル・プロバイダー・言語・テーマ・保存先・更新をまとめる**設定**。
 
@@ -40,13 +34,17 @@ CleanText Studio が仕事に役立ったら、[スターを付けて](https://g
 
 ## このページの構成
 
-[新機能](#v300-の新機能) · [ワークスペース](#ワークスペース) · [製品ツアー](#製品ツアー) · [デスクトップと Web](#デスクトップと-web) · [ダウンロードとインストール](#ダウンロードとインストール) · [クイックスタート](#クイックスタート) · [プライバシー](#プライバシーとローカルファースト) · [アーキテクチャ](#アーキテクチャ) · [品質](#品質とエンジニアリング) · [FAQ](#よくある質問) · [コントリビュート](#コントリビュート) · [開発者向け](#開発者向け)
+[新機能](#v350-の新機能) · [ワークスペース](#ワークスペース) · [製品ツアー](#製品ツアー) · [デスクトップと Web](#デスクトップと-web) · [ダウンロードとインストール](#ダウンロードとインストール) · [クイックスタート](#クイックスタート) · [プライバシー](#プライバシーとローカルファースト) · [アーキテクチャ](#アーキテクチャ) · [品質](#品質とエンジニアリング) · [FAQ](#よくある質問) · [コントリビュート](#コントリビュート) · [開発者向け](#開発者向け)
 
 <!-- topic:whats-new -->
 
-## v3.0.0 の新機能
+## v3.5.0 の新機能
 
-v3.0.0 は、2.5.5 で導入したワークスペース基盤の上に、AI ライティングとプロンプト設計の製品機能を構築しました。実装を確認済みの追加機能は次のとおりです。
+AI Writing では変更を一つずつ確認して原文に反映できます。Prompt Studio ではタスクを入力してテンプレートを選び、必要なときにライブラリや設定を開けます。
+
+区切り行が欠けた表を復元し、対応する数式を編集可能な Word 数式として出力します。ソース版には共通の Rust/WASM 解析処理、CLI、ローカル MCP サーバーを追加しました。
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
 
 - **AI ライティング（AI Writing）** — 校正、推敲、短縮、拡張、スタイル変換、翻訳、カスタム指示。ツールごとの詳細設定、コンテンツ保護、選択範囲だけの処理、変更を本文に反映する前の Diff レビューに対応。
 - **プロンプトスタジオ（Prompt Studio）** — 構造化プロンプトの作業台：9 カテゴリ 90 の内蔵テンプレート、セクションと変数、行範囲指定付きの添付、トークン予算、静的レビュー、アサーション、第 2 モデルとの比較、リビジョン管理、アセットのインポート/エクスポート。
@@ -110,11 +108,11 @@ Markdown、TXT、DOCX はどちらのクライアントでも双方向に変換�
 
 ## 製品ツアー
 
-リリース済みの v3.0.0 ワークスペースの実画面です（Web ビルド。デスクトップ版も同一のインターフェースを使用します）。
+リリース済みの v3.5.0 ワークスペースの実画面です（Web ビルド。デスクトップ版も同一のインターフェースを使用します）。
 
 | AI ライティング | プロンプトスタジオ |
 | --- | --- |
-| ![校正・推敲・短縮・拡張・書き換えツールを並べた AI Writing ワークスペース](assets/screenshots/current/v3-ai-writing.png) | ![構造化セクション、トークン予算、温度設定を表示する Prompt Studio のアセットライブラリ](assets/screenshots/current/v3-prompt-studio.png) |
+| ![校正・推敲・短縮・拡張・書き換えツールを並べた AI Writing ワークスペース](assets/screenshots/current/v3-ai-writing.png) | ![Prompt Studio のタスクとセクション、保存したバージョン](assets/screenshots/current/v3-prompt-studio.png) |
 
 | モデル管理 | テキスト整形（ダークテーマ） |
 | --- | --- |
@@ -146,7 +144,7 @@ Markdown、TXT、DOCX はどちらのクライアントでも双方向に変換�
 | 複数ファイル | ファイルキュー | 1 ファイルずつ |
 | ファイルごとのサイズ上限 | システムのリソースに依存 | 20 MiB |
 | Word の表と結合セル | ネイティブの表と対応する結合 | 読み込み時に構造が正規化される場合あり |
-| Word の数式 | 対応する OMML は書き出し後も編集可能 | 3.1 RC では OMML の一部に対応。未対応時はテキストと警告 |
+| Word の数式 | 対応する OMML は書き出し後も編集可能 | 3.5 では OMML の一部に対応。未対応時はテキストと警告 |
 | AI Writing の編集・下書き・Diff レビュー・出力 | 対応 | 対応 |
 | AI Writing のモデル実行 | 対応（自分のモデルまたはプロバイダー） | 非対応 |
 | Prompt Studio の作成と決定論的アセンブル | 対応 | 対応 |
@@ -164,14 +162,14 @@ Web クライアントは静的アプリで、ワーカーが選択したファ�
 
 ## ダウンロードとインストール
 
-[v3.0.0 リリース](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0)は標準インストーラーのみを配布します。
+[v3.5.0 リリース](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0)は標準インストーラーのみを配布します。
 
 | プラットフォーム | アセット | インストール方法 |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` | Setup を実行し、ユーザー単位または全ユーザーを選択。アンインストールは Windows の設定から |
-| macOS Apple Silicon（arm64） | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` | DMG を開いてアプリをアプリケーションフォルダへドラッグ。削除すればアンインストール完了 |
-| Linux x86_64（Ubuntu 24.04） | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.0.0-Linux-x86_64.deb`。削除はパッケージマネージャーで |
-| オフライン Web アーカイブ | `CleanText-Studio-v3.0.0-Web.zip` | 展開して静的ファイルをローカルで配信 |
+| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | Setup を実行し、ユーザー単位または全ユーザーを選択。アンインストールは Windows の設定から |
+| macOS Apple Silicon（arm64） | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | DMG を開いてアプリをアプリケーションフォルダへドラッグ。削除すればアンインストール完了 |
+| Linux x86_64（Ubuntu 24.04） | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`。削除はパッケージマネージャーで |
+| オフライン Web アーカイブ | `CleanText-Studio-v3.5.0-Web.zip` | 展開して静的ファイルをローカルで配信 |
 
 v3.0.0 からデスクトップ配布にポータブル ZIP、macOS ZIP、Linux tar.gz は含みません。過去ビルドは[リリース履歴](https://github.com/SiriZhao/CleanText-Studio/releases)に残っています。各パッケージには正確なソースコミットとタグを記録した `BUILD_MANIFEST.json` が同梱されます。
 
@@ -180,7 +178,7 @@ Windows パッケージは未署名です。macOS パッケージは ad-hoc 署�
 同一リリースの `SHA256SUMS.txt` で完全性を確認できます。Windows PowerShell の例：
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 ハッシュは公開されたチェックサムとの一致を確認するもので、コード署名ではありません。[リリースとビルドのガイド](docs/RELEASE.md)を参照してください。
@@ -316,17 +314,17 @@ src/cleantext_studio/    Python エンジン：cleaners、document、math、inte
 evaluation/              Prompt Studio の決定論的評価ケース
 ```
 
-旧来の PySide6 デスクトップ（`python -m cleantext_studio.main`）は歴史的な v2.x アプリケーションで、コアの回帰テスト用に維持されています。v3.0.0 のデスクトップ製品のエントリーポイントではありません。
+旧来の PySide6 デスクトップ（`python -m cleantext_studio.main`）は歴史的な v2.x アプリケーションで、コアの回帰テスト用に維持されています。v3.5.0 のデスクトップ製品のエントリーポイントではありません。
 
 <!-- topic:quality -->
 
 ## 品質とエンジニアリング
 
-以下の数値は v3.0.0 のリリースパイプラインで検証できます。
+[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
 
-- Python スイートはゲート対象エンジンモジュールでカバレッジ 91.5 %（要件 90 %）を通過。Vitest 55 件。Playwright の E2E は Chromium・Firefox・WebKit とモバイルビューポートを網羅。
+- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - Prompt Studio の決定論的評価：152/152 件（`evaluation/intelligence_cases.json`）。これはルール動作の測定であり、実モデルの出力品質の評価ではありません。
-- 12 の翻訳カタログ 897 キー。UI 言語の一貫性、可視文字列監査、フリーズ整形動作の回帰、依存関係のセキュリティレビューは CI で実行。
+- 12 の翻訳カタログ 929 キー。UI 言語の一貫性、可視文字列監査、フリーズ整形動作の回帰、依存関係のセキュリティレビューは CI で実行。
 - リリースゲート：3 プラットフォームの実機インストール受け入れ（インストール・起動・アップグレード・アンインストール）、リリースマニフェスト、SHA256SUMS、SBOM、ビルド追溯性。
 
 <!-- topic:faq -->
@@ -398,7 +396,7 @@ npm run tauri:dev                    # デスクトップアプリを実行
 npm run tauri:build                  # インストーラーをパッケージ
 ```
 
-Windows のデスクトップビルドは WebView2 と MSVC を使い、インストーラーには Inno Setup が必要です。コアの確認は `ruff check .`、`mypy src`、`python -m pytest`。CI ではさらにローカライズ、フリーズ整形、変換回帰、依存セキュリティ、プラットフォーム別パッケージングのゲートを実行します。旧来の PySide6 アプリ（`python -m cleantext_studio.main`）はコア回帰用に残っており、v3.0.0 の製品エントリーではありません。
+Windows のデスクトップビルドは WebView2 と MSVC を使い、インストーラーには Inno Setup が必要です。コアの確認は `ruff check .`、`mypy src`、`python -m pytest`。CI ではさらにローカライズ、フリーズ整形、変換回帰、依存セキュリティ、プラットフォーム別パッケージングのゲートを実行します。旧来の PySide6 アプリ（`python -m cleantext_studio.main`）はコア回帰用に残っており、v3.5.0 の製品エントリーではありません。
 
 <!-- topic:limitations -->
 

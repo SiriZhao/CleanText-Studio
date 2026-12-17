@@ -1,10 +1,10 @@
-release_tag: v3.0.0
-application_version: 3.1.0-rc.1
+release_tag: v3.5.0
+application_version: 3.5.0
 release_revision: 0
-release_status: candidate
+release_status: stable
 repository: https://github.com/SiriZhao/CleanText-Studio
 latest_release: https://github.com/SiriZhao/CleanText-Studio/releases/latest
-tag_release: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0
+tag_release: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0
 web_workspace: https://sirizhao.github.io/CleanText-Studio/
 screenshots: assets/screenshots/current
 platforms:
@@ -15,8 +15,8 @@ platforms:
 web_file_limit_mib: 20
 interface_languages: 12
 assets:
-  windows_setup: CleanText-Studio-v3.0.0-Windows-x64-Setup.exe
-  macos_arm64: CleanText-Studio-v3.0.0-macOS-arm64.dmg
-  linux_x86_64: CleanText-Studio-v3.0.0-Linux-x86_64.deb
-  web: CleanText-Studio-v3.0.0-Web.zip
+  windows_setup: CleanText-Studio-v3.5.0-Windows-x64-Setup.exe
+  macos_arm64: CleanText-Studio-v3.5.0-macOS-arm64.dmg
+  linux_x86_64: CleanText-Studio-v3.5.0-Linux-x86_64.deb
+  web: CleanText-Studio-v3.5.0-Web.zip
   checksums: SHA256SUMS.txt

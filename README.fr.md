@@ -15,18 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Ouvrir l'espace Web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Télécharger l'application de bureau</a> · <a href="docs/USER_GUIDE.md">Guide d'utilisation</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.1.0-rc.1 candidat**
-
-Restaurez les tableaux sans séparateur et exportez les équations prises en charge au format Word modifiable. Le code source ajoute un analyseur Rust/WASM commun, une CLI et un serveur MCP local. Les téléchargements concernent la version v3.0.0.
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
-
-**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Dernière version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [Dernière version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
 
-![L'espace Nettoyage du texte de la v3.0.0, avec le texte source et un aperçu structuré du document](assets/screenshots/current/v3-cleanup-light.png)
+![L'espace Nettoyage du texte de la v3.5.0, avec le texte source et un aperçu structuré du document](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio transforme le texte collé et les documents de travail en fichiers Markdown, TXT et Word propres et structurés, puis va plus loin qu'un simple nettoyeur. Cinq espaces de travail connectés s'exécutent sur votre machine : **Nettoyage du texte** avec contrôle des règles et revue côte à côte, **Conversion de fichiers** qui préserve les tableaux et les équations Word, **Rédaction assistée (AI Writing)** avec relecture, amélioration du style, réécriture et revue des changements par diff, **Atelier de prompts (Prompt Studio)** pour construire, tester et versionner des prompts structurés, et **Paramètres** avec **À propos et aide** pour les modèles, fournisseurs, langues, thèmes, stockage et mises à jour.
 
@@ -40,13 +34,17 @@ Si CleanText Studio vous aide dans votre travail, [ajoutez une étoile au projet
 
 ## Sur cette page
 
-[Nouveautés](#nouveautés-de-la-v300) · [Espaces de travail](#espaces-de-travail-principaux) · [Visite guidée](#visite-guidée) · [Bureau ou Web](#bureau-ou-web) · [Téléchargement et installation](#téléchargement-et-installation) · [Démarrage rapide](#démarrage-rapide) · [Confidentialité](#confidentialité-et-priorité-au-local) · [Architecture](#architecture) · [Qualité](#qualité-et-ingénierie) · [FAQ](#questions-fréquentes) · [Contribuer](#contribuer) · [Développeurs](#pour-les-développeurs)
+[Nouveautés](#nouveautés-de-la-v350) · [Espaces de travail](#espaces-de-travail-principaux) · [Visite guidée](#visite-guidée) · [Bureau ou Web](#bureau-ou-web) · [Téléchargement et installation](#téléchargement-et-installation) · [Démarrage rapide](#démarrage-rapide) · [Confidentialité](#confidentialité-et-priorité-au-local) · [Architecture](#architecture) · [Qualité](#qualité-et-ingénierie) · [FAQ](#questions-fréquentes) · [Contribuer](#contribuer) · [Développeurs](#pour-les-développeurs)
 
 <!-- topic:whats-new -->
 
-## Nouveautés de la v3.0.0
+## Nouveautés de la v3.5.0
 
-La v3.0.0 construit le produit de rédaction assistée par IA et d'ingénierie de prompts sur la coquille d'espaces de travail introduite en 2.5.5. Ajouts vérifiés :
+Dans AI Writing, examinez et acceptez les modifications une à une. Dans Prompt Studio, décrivez la tâche, choisissez un modèle et ouvrez la bibliothèque ou les réglages au besoin.
+
+Restaurez les tableaux sans séparateur et exportez les équations prises en charge au format Word modifiable. Le code source ajoute un analyseur Rust/WASM commun, une CLI et un serveur MCP local.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
 
 - **AI Writing (Rédaction assistée)** — correction, amélioration du style, raccourcissement, extension, réécriture dans un style, traduction et consignes personnalisées, avec des réglages par outil, des protections de contenu, un traitement limité à la sélection et une revue Diff avant que les changements n'atteignent votre texte.
 - **Prompt Studio (Atelier de prompts)** — un atelier de prompts structurés : 90 modèles intégrés dans neuf catégories, sections et variables, pièces jointes avec plages sélectionnées, budget de jetons, revue statique, assertions, comparaison avec un second modèle, révisions, et import/export des ressources.
@@ -110,11 +108,11 @@ Markdown, TXT et DOCX se convertissent dans toutes les directions sur les deux c
 
 ## Visite guidée
 
-Captures réalisées depuis l'espace de travail v3.0.0 livré (compilation Web ; l'application de bureau utilise la même interface).
+Captures réalisées depuis l'espace de travail v3.5.0 livré (compilation Web ; l'application de bureau utilise la même interface).
 
 | Rédaction assistée | Atelier de prompts |
 | --- | --- |
-| ![Espace Rédaction assistée (AI Writing) avec les outils de correction, d'amélioration du style, de raccourcissement, d'extension et de réécriture](assets/screenshots/current/v3-ai-writing.png) | ![Bibliothèque de ressources de l'Atelier de prompts (Prompt Studio), avec sections structurées, budget de jetons et température](assets/screenshots/current/v3-prompt-studio.png) |
+| ![Espace Rédaction assistée (AI Writing) avec les outils de correction, d'amélioration du style, de raccourcissement, d'extension et de réécriture](assets/screenshots/current/v3-ai-writing.png) | ![Tâche, sections et version enregistrée dans Prompt Studio](assets/screenshots/current/v3-prompt-studio.png) |
 
 | Gestion des modèles | Nettoyage du texte, thème sombre |
 | --- | --- |
@@ -146,7 +144,7 @@ Captures réalisées depuis l'espace de travail v3.0.0 livré (compilation Web ;
 | Plusieurs fichiers | File d'attente de fichiers | Un fichier à la fois |
 | Taille maximale par fichier | Selon les ressources du système | 20 MiB |
 | Tableaux Word et cellules fusionnées | Tableaux natifs et fusions prises en charge | Les structures importées peuvent être normalisées |
-| Équations Word | L'OMML pris en charge reste modifiable dans les exports | 3.1 RC prend en charge un sous-ensemble OMML, sinon texte et avertissement |
+| Équations Word | L'OMML pris en charge reste modifiable dans les exports | 3.5 prend en charge un sous-ensemble OMML, sinon texte et avertissement |
 | Édition AI Writing, brouillons, revue Diff, export | Oui | Oui |
 | Exécutions de modèles pour AI Writing | Oui, avec votre modèle ou votre fournisseur | Non |
 | Rédaction et assemblage déterministe dans Prompt Studio | Oui | Oui |
@@ -164,14 +162,14 @@ Le client Web est une application statique : son worker traite le fichier sélec
 
 ## Téléchargement et installation
 
-La [version v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) ne publie que des installateurs standards :
+La [version v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) ne publie que des installateurs standards :
 
 | Plateforme | Actif | Installation |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` | Lancez Setup ; choisissez par utilisateur ou pour tous les utilisateurs ; désinstallez depuis les paramètres Windows |
-| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` | Ouvrez le DMG et glissez l'application dans Applications ; supprimez-la pour désinstaller |
-| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.0.0-Linux-x86_64.deb` ; retirez-le avec votre gestionnaire de paquets |
-| Archive Web hors ligne | `CleanText-Studio-v3.0.0-Web.zip` | Décompressez et servez les fichiers statiques en local |
+| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | Lancez Setup ; choisissez par utilisateur ou pour tous les utilisateurs ; désinstallez depuis les paramètres Windows |
+| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | Ouvrez le DMG et glissez l'application dans Applications ; supprimez-la pour désinstaller |
+| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb` ; retirez-le avec votre gestionnaire de paquets |
+| Archive Web hors ligne | `CleanText-Studio-v3.5.0-Web.zip` | Décompressez et servez les fichiers statiques en local |
 
 À partir de la v3.0.0, la distribution de bureau n'inclut plus les paquets portables ZIP, ZIP macOS ni tar.gz Linux ; les versions antérieures restent dans l'[historique des versions](https://github.com/SiriZhao/CleanText-Studio/releases). Chaque paquet contient un `BUILD_MANIFEST.json` avec son commit et son étiquette source exacts.
 
@@ -180,7 +178,7 @@ Les paquets Windows ne sont pas signés. Le paquet macOS est signé ad hoc et no
 Contrôlez l'intégrité avec `SHA256SUMS.txt` publié dans la même version. Sous Windows PowerShell :
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 L'empreinte confirme que le fichier correspond à la valeur publiée ; ce n'est pas une signature de code. Consultez le [guide de publication](docs/RELEASE.md).
@@ -316,17 +314,17 @@ src/cleantext_studio/    Moteur Python : cleaners, document, math, intelligence,
 evaluation/              Cas déterministes de l'Atelier de prompts
 ```
 
-L'application de bureau historique en PySide6 (`python -m cleantext_studio.main`) est l'application v2.x conservée pour la couverture de régression du noyau. Ce n'est pas le point d'entrée de bureau livré en v3.0.0.
+L'application de bureau historique en PySide6 (`python -m cleantext_studio.main`) est l'application v2.x conservée pour la couverture de régression du noyau. Ce n'est pas le point d'entrée de bureau livré en v3.5.0.
 
 <!-- topic:quality -->
 
 ## Qualité et ingénierie
 
-Les chiffres ci-dessous proviennent du pipeline de publication de la v3.0.0 :
+[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
 
-- La suite Python passe avec 91,5 % de couverture sur les modules du moteur sous seuil (90 % requis) ; 55 cas Vitest ; tests de bout en bout Playwright sur Chromium, Firefox et WebKit, y compris sur des vues mobiles.
+- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - Évaluation déterministe de l'Atelier de prompts : 152 cas sur 152 (`evaluation/intelligence_cases.json`). Elle mesure le comportement des règles, pas la qualité de sortie d'un vrai modèle.
-- Douze catalogues de traduction avec 897 clés, cohérence des langues d'interface, audits de chaînes visibles, contrôles de comportement de nettoyage figé et revue de sécurité des dépendances, exécutés dans la CI.
+- Douze catalogues de traduction avec 929 clés, cohérence des langues d'interface, audits de chaînes visibles, contrôles de comportement de nettoyage figé et revue de sécurité des dépendances, exécutés dans la CI.
 - Acceptation native sur de vraies machines d'exécution : Windows (installation neuve, chemins personnalisés et avec espaces, récupération sous chemin protégé, mise à niveau depuis une charge 2.5.5 vérifiée par empreinte, lancement et test rapide, désinstallation, réinstallation, persistance IndexedDB), macOS arm64 (installation DMG, contrôles d'architecture, test rapide, conservation des données) et Ubuntu 24.04 (installation DEB, test rapide, conservation des données). Les preuves JSON accompagnent la version publiée.
 - Chaque actif publié porte un `BUILD_MANIFEST.json` (commit, étiquette, hôte, état de l'arbre) ; `SHA256SUMS.txt` couvre l'ensemble des actifs et l'archive Web inclut un SBOM CycloneDX.
 
@@ -417,7 +415,7 @@ npm run tauri:dev                    # lancer l'application de bureau
 npm run tauri:build                  # empaqueter les installateurs
 ```
 
-Les constructions Windows du bureau utilisent WebView2 et MSVC ; l'installateur demande Inno Setup. Les vérifications du noyau sont `ruff check .`, `mypy src` et `python -m pytest` ; la CI ajoute les seuils de localisation, de nettoyage figé, de régression de conversion, de sécurité des dépendances et d'empaquetage par plateforme. L'application historique PySide6 (`python -m cleantext_studio.main`) reste disponible pour les tests de régression du noyau, pas comme point d'entrée du produit v3.0.0.
+Les constructions Windows du bureau utilisent WebView2 et MSVC ; l'installateur demande Inno Setup. Les vérifications du noyau sont `ruff check .`, `mypy src` et `python -m pytest` ; la CI ajoute les seuils de localisation, de nettoyage figé, de régression de conversion, de sécurité des dépendances et d'empaquetage par plateforme. L'application historique PySide6 (`python -m cleantext_studio.main`) reste disponible pour les tests de régression du noyau, pas comme point d'entrée du produit v3.5.0.
 
 <!-- topic:limitations -->
 

@@ -1,8 +1,8 @@
-"""Promote verified v3.0.0 workspace captures into the README screenshot set.
+"""Promote verified workspace captures into the README screenshot set.
 
 The twelve READMEs reference stable assets/screenshots/current/v3-*.png names.
 The authoritative captures come from the Playwright workspace suite (npm run
-e2e in web/), which renders the shipped React interface at 3x density. This
+e2e in web/), which renders the shipped React interface in multiple browsers. This
 script resizes those verified captures to the README dimensions without
 altering content, so the published pages always show the real product.
 Historical releases keep their own directories untouched.
@@ -10,7 +10,7 @@ Historical releases keep their own directories untouched.
 Usage:
     python scripts/promote_readme_screenshots.py [SOURCE_DIR]
 
-SOURCE_DIR defaults to reports/screenshots/v3.0.0-candidate.
+SOURCE_DIR defaults to web/test-results/screenshots/chromium.
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ def main() -> int:
     source = (
         Path(sys.argv[1])
         if len(sys.argv) > 1
-        else ROOT / "reports" / "screenshots" / "v3.0.0-candidate"
+        else ROOT / "web" / "test-results" / "screenshots" / "chromium"
     )
     count = promote(source)
     print(f"Promotion complete: {count} screenshots refreshed")

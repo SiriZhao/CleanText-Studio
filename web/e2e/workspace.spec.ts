@@ -1,6 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { createRequire } from "node:module";
+
+const { version } = createRequire(import.meta.url)("../package.json");
+
+const [major, minor, patch] = version.split("-")[0].split(".").map(Number);
+const nextVersion = `${major}.${minor}.${patch + 1}`;
+const nextTag = `v${nextVersion}`;
+const downloads = `https://github.com/SiriZhao/CleanText-Studio/releases/download/${nextTag}`;
 
 let screenshotDirectory: string;
 
@@ -335,20 +343,20 @@ test("shows a clearly marked simulated release update", async ({ page }) => {
       contentType: "application/json",
       headers: { etag: '"candidate-fixture"' },
       body: JSON.stringify({
-        tag_name: "v3.1.1",
-        html_url: "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.1.1",
+        tag_name: nextTag,
+        html_url: `https://github.com/SiriZhao/CleanText-Studio/releases/tag/${nextTag}`,
         published_at: "2026-12-01T12:00:00Z",
         body: "Fix document export and improve the responsive editor layout.",
         prerelease: false,
         draft: false,
         assets: [
           {
-            name: "CleanText-Studio-3.1.1-windows-x64-setup.exe",
-            browser_download_url: "https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.1.1/CleanText-Studio-3.1.1-windows-x64-setup.exe",
+            name: `CleanText-Studio-${nextTag}-Windows-x64-Setup.exe`,
+            browser_download_url: `${downloads}/CleanText-Studio-${nextTag}-Windows-x64-Setup.exe`,
           },
           {
             name: "SHA256SUMS.txt",
-            browser_download_url: "https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.1.1/SHA256SUMS.txt",
+            browser_download_url: `${downloads}/SHA256SUMS.txt`,
           },
         ],
       }),
@@ -359,7 +367,7 @@ test("shows a clearly marked simulated release update", async ({ page }) => {
   await page.getByRole("button", { name: "Notifications and updates" }).click();
   const dialog = page.getByRole("dialog");
   await page.getByRole("button", { name: "Check now" }).click();
-  await expect(dialog).toContainText("v3.1.1");
+  await expect(dialog).toContainText(nextTag);
   await expect(dialog).toContainText("No matching installer was found.");
   await page.evaluate(() => {
     const marker = document.createElement("div");
@@ -457,7 +465,7 @@ test("offers a Web build refresh without discarding unsaved text", async ({ page
   await page.route("**/version.json", (route) => route.fulfill({
     status: 200,
     contentType: "application/json",
-    body: JSON.stringify({ version: "3.1.1", buildId: "new-test-build" }),
+    body: JSON.stringify({ version: nextVersion, buildId: "new-test-build" }),
   }));
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("./", { waitUntil: "domcontentloaded" });

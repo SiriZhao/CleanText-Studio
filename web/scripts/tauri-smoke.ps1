@@ -1,6 +1,6 @@
 ﻿param(
     [string]$Executable = (Join-Path $PSScriptRoot "../src-tauri/target/release/cleantext-studio.exe"),
-    [string]$ScreenshotDirectory = (Join-Path $PSScriptRoot "../../reports/screenshots/v3.0.0-candidate")
+    [string]$ScreenshotDirectory = (Join-Path $PSScriptRoot "../test-results/screenshots/desktop")
 )
 
 $ErrorActionPreference = "Stop"

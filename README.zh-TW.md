@@ -15,18 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">開啟網頁工作區</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">下載桌面版</a> · <a href="docs/USER_GUIDE.md">使用指南</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.1.0-rc.1 候選版**
-
-復原缺少分隔線的表格，將支援的公式匯出為可編輯的 Word 物件。原始碼版新增 Rust/WASM 共用掃描器、CLI 和本機 MCP 服務。下方下載為 v3.0.0。
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
-
-**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [最新發行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [最新發行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
 
-![v3.0.0 的文字清理工作區,左側是來源文字,右側是結構化的文件預覽](assets/screenshots/current/v3-cleanup-light.png)
+![v3.5.0 的文字清理工作區,左側是來源文字,右側是結構化的文件預覽](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio 能把貼上的文字與進行中的文件轉成乾淨、有結構的 Markdown、TXT 與 Word 檔案,而且會繼續做下去,做到單純清理工具停下來的那一步。五個彼此串連的工作區都在你的裝置上執行:**文字清理(Text cleanup)** 提供規則控制與並排檢視、**格式轉換(File conversion)** 能保留 Word 表格與公式、**AI 寫作(AI Writing)** 提供校對、潤飾、改寫與以差異為基礎的審閱、**指令工坊(Prompt Studio)** 用於建立、測試與版本化管理結構化的提示詞,以及**設定與關於(Settings & About)** 管理模型、服務供應商、語言、主題、儲存空間與更新。
 
@@ -40,13 +34,17 @@ CleanText Studio 能把貼上的文字與進行中的文件轉成乾淨、有結
 
 ## 本頁導覽
 
-[v3.0.0 的新功能](#v300-的新功能) · [核心工作區](#核心工作區) · [產品導覽](#產品導覽) · [桌面版與網頁版](#桌面版與網頁版) · [下載與安裝](#下載與安裝) · [快速上手](#快速上手) · [隱私](#隱私與本機優先) · [架構](#架構) · [品質](#品質與工程) · [常見問題](#常見問題) · [貢獻](#貢獻) · [開發者](#給開發者)
+[v3.5.0 的新功能](#v350-的新功能) · [核心工作區](#核心工作區) · [產品導覽](#產品導覽) · [桌面版與網頁版](#桌面版與網頁版) · [下載與安裝](#下載與安裝) · [快速上手](#快速上手) · [隱私](#隱私與本機優先) · [架構](#架構) · [品質](#品質與工程) · [常見問題](#常見問題) · [貢獻](#貢獻) · [開發者](#給開發者)
 
 <!-- topic:whats-new -->
 
-## v3.0.0 的新功能
+## v3.5.0 的新功能
 
-v3.0.0 把 AI 寫作與提示詞工程產品,建構在 2.5.5 版引入的工作區外殼之上。以下是經查證新增的功能:
+在 AI 寫作中逐一檢視修改，確認後再套用至原文。指令工坊從任務描述和範本開始，需要時再開啟資產庫、變數和審查工具。
+
+復原缺少分隔線的表格，將支援的公式匯出為可編輯的 Word 物件。原始碼版新增 Rust/WASM 共用掃描器、CLI 和本機 MCP 服務。
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
 
 - **AI 寫作** — 校對、潤飾、縮短、擴展、依風格改寫、翻譯,以及自訂指令,每個工具都有各自的參數控制、內容保護、僅處理選取文字,以及在變更進入你的文字之前先做差異檢視。
 - **指令工坊** — 一個結構化的提示詞工作台:九大類別共 90 個內建模板、段落與變數、附上檔案並選取範圍、token 預算、靜態檢視、斷言規則、第二模型比對、版本修訂,以及資產的匯入與匯出。
@@ -110,11 +108,11 @@ Markdown、TXT、DOCX 在兩種用戶端都能雙向轉換。桌面版另有檔�
 
 ## 產品導覽
 
-以下截圖皆來自隨附出貨的 v3.0.0 工作區(網頁版;桌面版使用相同的介面)。
+以下截圖皆來自隨附出貨的 v3.5.0 工作區(網頁版;桌面版使用相同的介面)。
 
 | AI 寫作 | 指令工坊 |
 | --- | --- |
-| ![AI 寫作工作區,含校對、潤飾、縮短、擴展與改寫工具](assets/screenshots/current/v3-ai-writing.png) | ![指令工坊的資產庫,含結構化段落、token 預算與 temperature](assets/screenshots/current/v3-prompt-studio.png) |
+| ![AI 寫作工作區,含校對、潤飾、縮短、擴展與改寫工具](assets/screenshots/current/v3-ai-writing.png) | ![指令工坊中的任務、結構化區塊和已儲存版本](assets/screenshots/current/v3-prompt-studio.png) |
 
 | 模型管理 | 文字清理,深色主題 |
 | --- | --- |
@@ -146,7 +144,7 @@ Markdown、TXT、DOCX 在兩種用戶端都能雙向轉換。桌面版另有檔�
 | 多個檔案 | 檔案佇列 | 一次處理一個檔案 |
 | 單一檔案大小上限 | 依系統可用資源而定 | 20 MiB |
 | Word 表格與合併儲存格 | 原生表格與支援的合併 | 匯入的結構可能被正規化 |
-| Word 公式 | 支援的 OMML 在匯出後仍可編輯 | 3.1 RC 支援部分 OMML，超出範圍時保留文字並提示 |
+| Word 公式 | 支援的 OMML 在匯出後仍可編輯 | 3.5 支援部分 OMML，超出範圍時保留文字並提示 |
 | AI 寫作的編輯、草稿、差異檢視、匯出 | 支援 | 支援 |
 | AI 寫作的模型執行 | 支援,使用你的模型或服務供應商 | 不支援 |
 | 指令工坊的建立與確定性組裝 | 支援 | 支援 |
@@ -164,14 +162,14 @@ Markdown、TXT、DOCX 在兩種用戶端都能雙向轉換。桌面版另有檔�
 
 ## 下載與安裝
 
-[v3.0.0 發行版](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0)僅提供標準安裝程式:
+[v3.5.0 發行版](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0)僅提供標準安裝程式:
 
 | 平台 | 安裝檔 | 安裝方式 |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` | 執行 Setup,選擇僅本次安裝或為所有使用者安裝;可在 Windows 設定中解除安裝 |
-| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` | 開啟 DMG 並將應用程式拖到「應用程式」;移除該應用程式即完成解除安裝 |
-| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.0.0-Linux-x86_64.deb`;用你的套件管理員移除 |
-| 離線 Web 封存 | `CleanText-Studio-v3.0.0-Web.zip` | 解壓縮後在本機提供靜態檔案 |
+| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | 執行 Setup,選擇僅本次安裝或為所有使用者安裝;可在 Windows 設定中解除安裝 |
+| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | 開啟 DMG 並將應用程式拖到「應用程式」;移除該應用程式即完成解除安裝 |
+| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`;用你的套件管理員移除 |
+| 離線 Web 封存 | `CleanText-Studio-v3.5.0-Web.zip` | 解壓縮後在本機提供靜態檔案 |
 
 從 v3.0.0 起,桌面發行不再包含可攜式 ZIP、macOS ZIP 或 Linux tar.gz 套件;較早的版本仍可透過發行歷史取得。每個套件都附帶一份 `BUILD_MANIFEST.json`,記錄確切的來源提交與標籤。
 
@@ -180,7 +178,7 @@ Windows 套件未簽章,macOS 套件為 ad-hoc 簽章且未經公證,因此系�
 請用同一發行版裡的 `SHA256SUMS.txt` 檢查完整性。在 Windows PowerShell 中:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 這段摘要值能確認檔案符合發布的驗證碼,但並非程式碼簽章。另見[發行與建置指南](docs/RELEASE.md)。
@@ -316,17 +314,17 @@ src/cleantext_studio/    Python engine: cleaners, document, math, intelligence, 
 evaluation/              deterministic Prompt Studio cases
 ```
 
-舊版 PySide6 桌面應用程式(`python -m cleantext_studio.main`)是歷史上的 v2.x 應用程式,僅為核心回歸測試保留,並非 v3.0.0 出貨的桌面進入點。
+舊版 PySide6 桌面應用程式(`python -m cleantext_studio.main`)是歷史上的 v2.x 應用程式,僅為核心回歸測試保留,並非 v3.5.0 出貨的桌面進入點。
 
 <!-- topic:quality -->
 
 ## 品質與工程
 
-以下的數字都可追溯到 v3.0.0 的發行流程:
+[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
 
-- Python 測試在經閘門管制的引擎模組上通過,涵蓋率為 91.5%(要求 90%);55 個 Vitest 案例;Playwright 端對端測試橫跨 Chromium、Firefox 與 WebKit,並包含行動裝置視窗。
+- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - 指令工坊(Prompt Studio)的確定性評估:152 個案例全數通過(`evaluation/intelligence_cases.json`)。這衡量的是規則化的行為,而不是真實模型的輸出品質。
-- 十二份翻譯目錄、共 897 個鍵,並在 CI 中執行介面語言一致性、使用者可見字串稽核、凍結清理行為檢查,以及相依套件安全審查。
+- 十二份翻譯目錄、共 929 個鍵,並在 CI 中執行介面語言一致性、使用者可見字串稽核、凍結清理行為檢查,以及相依套件安全審查。
 - 在真實執行主機上的原生驗收:Windows(全新安裝、自訂與含空格的路徑、受保護路徑的復原、從具驗證碼的 2.5.5 套件升級、啟動與煙霧測試、解除安裝、重新安裝、IndexedDB 持久化)、macOS arm64(DMG 安裝、架構檢查、煙霧測試、資料保留)、Ubuntu 24.04(DEB 安裝、煙霧測試、資料保留)。證據 JSON 會隨著發行一併提供。
 - 每個發行資產都附帶一份 `BUILD_MANIFEST.json`(提交、標籤、主機、髒汙狀態),而 `SHA256SUMS.txt` 涵蓋完整的資產組合;Web 封存另含一份 CycloneDX SBOM。
 
@@ -417,7 +415,7 @@ npm run tauri:dev                    # 執行桌面應用程式
 npm run tauri:build                  # 打包安裝程式
 ```
 
-Windows 桌面建置使用 WebView2 與 MSVC;安裝程式需要 Inno Setup。核心檢查為 `ruff check .`、`mypy src`、`python -m pytest`;CI 另加了在地化、凍結清理、轉換迴歸、相依安全與平台打包等閘門。舊版 PySide6 應用程式(`python -m cleantext_studio.main`)仍可作為 v2.x 的核心迴歸測試用途,並非 v3.0.0 的產品進入點。
+Windows 桌面建置使用 WebView2 與 MSVC;安裝程式需要 Inno Setup。核心檢查為 `ruff check .`、`mypy src`、`python -m pytest`;CI 另加了在地化、凍結清理、轉換迴歸、相依安全與平台打包等閘門。舊版 PySide6 應用程式(`python -m cleantext_studio.main`)仍可作為 v2.x 的核心迴歸測試用途,並非 v3.5.0 的產品進入點。
 
 <!-- topic:limitations -->
 

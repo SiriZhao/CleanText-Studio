@@ -1,6 +1,6 @@
 # 开发
 
-## 3.1.0-rc.1 从源码开始
+## 3.5.0 从源码开始
 
 准备 Python 3.12、Node 24、Rust stable 和本机链接器。先创建并激活独立虚拟环境。在 Windows 使用 MSVC 和 WebView2。源码安装由 Hatch 构建 Rust 动态库，前端构建钩子把相同内核编译为 WASM。修改 Rust 后重新执行构建脚本，重启已加载动态库的进程。
 
@@ -23,7 +23,7 @@ python src-tauri/build_sidecar.py
 npm run tauri:build -- --no-bundle
 ```
 
-首次运行需要下载依赖。自动化演示每次使用新的空目录。Web 预览可用 `npm run dev`。Windows 上在 web 目录运行 `./scripts/build-installer.ps1`，依赖 Inno Setup 6。正式 AppId 已注册时请使用独立的诊断安装包和 `verify-installer-lifecycle.ps1`。构建平台、兼容范围与证据见[候选说明](release/v3.1.0-rc.1.en.md)。[协议与配置](AUTOMATION.md)包含命令行和本地服务示例。
+首次运行需要下载依赖。自动化演示每次使用新的空目录。Web 预览可用 `npm run dev`。Windows 上在 web 目录运行 `./scripts/build-installer.ps1`，依赖 Inno Setup 6。正式 AppId 已注册时请使用独立的诊断安装包和 `verify-installer-lifecycle.ps1`。构建平台、兼容范围与证据见[发行说明](release/v3.5.0.en.md)。[协议与配置](AUTOMATION.md)包含命令行和本地服务示例。
 
 ## Python 桌面端与核心
 
@@ -72,4 +72,4 @@ npm run tauri:dev
 npm run tauri:build
 ```
 
-Sidecar 必须在目标操作系统的原生 runner 上构建。macOS 和 Linux 发行构建由 `.github/workflows/unified-desktop-preview.yml` 运行，不能用 Windows 构建结果代替跨平台验证。Windows v3.0.0 安装包使用 Inno Setup 的 x64 配置。v3.0.0 的原生构建与安装生命周期验收已通过，证据随发行记录存档。
+Sidecar 必须在目标操作系统的原生 runner 上构建。`.github/workflows/unified-desktop-preview.yml` 生成预览包。推送带注释的 v3.5.0 标签后，`.github/workflows/release.yml` 构建并验证三个桌面安装包与 Web 归档。Windows 使用 Inno Setup 的 x64 配置。

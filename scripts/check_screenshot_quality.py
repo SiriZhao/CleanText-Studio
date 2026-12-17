@@ -14,7 +14,7 @@ SCREENSHOTS = ROOT / "assets" / "screenshots" / "current"
 README_FILES = sorted(ROOT.glob("README*.md"))
 MIN_BYTES = 20_000
 IMAGE_RE = re.compile(r"assets/screenshots/([^\"')>\s]+\.png)")
-# Authentic v3.0.0 workspace captures promoted from the release verification
+# Authentic workspace captures promoted from the release verification
 # artifact (scripts/promote_readme_screenshots.py). Desktop-width views are
 # 1440x900; the narrow captures document mobile and Arabic RTL rendering.
 EXPECTED_SIZES = {
@@ -103,7 +103,7 @@ def main() -> int:
         if len(product_sections) != 1:
             errors.append(f"{readme.name}: expected one product hero section")
         elif "assets/screenshots/current/v3-cleanup-light.png" not in product_sections[0]:
-            errors.append(f"{readme.name}: v3.0.0 hero screenshot must appear in product section")
+            errors.append(f"{readme.name}: current hero screenshot must appear in product section")
     if unexpected := references - EXPECTED_SIZES.keys():
         errors.append(f"README references unknown screenshots: {sorted(unexpected)}")
     if missing := REQUIRED_REFERENCES - references:

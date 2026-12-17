@@ -15,18 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">वेब वर्कस्पेस खोलें</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">डेस्कटॉप संस्करण डाउनलोड करें</a> · <a href="docs/USER_GUIDE.md">यूज़र गाइड</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.1.0-rc.1 उम्मीदवार संस्करण**
-
-विभाजक पंक्ति के बिना तालिकाएँ पुनर्स्थापित करें और समर्थित समीकरणों को Word में संपादन योग्य रूप में निर्यात करें। स्रोत में साझा Rust/WASM स्कैनर, CLI और स्थानीय MCP सर्वर जोड़े गए हैं। डाउनलोड v3.0.0 के हैं।
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
-
-**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
 
-![v3.0.0 का पाठ सफ़ाई वर्कस्पेस: मूल पाठ और संरचित दस्तावेज़ पूर्वावलोकन](assets/screenshots/current/v3-cleanup-light.png)
+![v3.5.0 का पाठ सफ़ाई वर्कस्पेस: मूल पाठ और संरचित दस्तावेज़ पूर्वावलोकन](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio चिपकाए गए पाठ और कार्य-दस्तावेज़ों को स्वच्छ, संरचित Markdown, TXT और Word फ़ाइलों में बदलता है — और जहाँ साधारण क्लीनर रुक जाते हैं, वहीं से आगे बढ़ता है। पाँच आपस में जुड़े वर्कस्पेस आपके डिवाइस पर चलते हैं: नियम-नियंत्रण और बग़ल-बग़ल समीकरण वाला **पाठ सफ़ाई**, Word तालिकाएँ व समीकरण सुरक्षित रखने वाला **फ़ाइल रूपांतरण**, शुद्धि-संशोधन-पुनर्लेखन और Diff समीक्षा वाला **AI लेखन (AI Writing)**, संरचित प्रॉम्प्ट बनाने-परखने-संस्करण-प्रबंधन का **प्रॉम्प्ट स्टूडियो (Prompt Studio)**, और मॉडल, प्रदाता, भाषा, थीम, स्टोरेज व अपडेट के लिए **सेटिंग्स व परिचय**।
 
@@ -40,13 +34,17 @@ CleanText Studio चिपकाए गए पाठ और कार्य-द�
 
 ## इस पृष्ठ पर
 
-[नया क्या है](#v300-में-नया-क्या-है) · [मुख्य वर्कस्पेस](#मुख्य-वर्कस्पेस) · [उत्पाद टूर](#उत्पाद-टूर) · [डेस्कटॉप बनाम वेब](#डेस्कटॉप-बनाम-वेब) · [डाउनलोड और इंस्टॉल](#डाउनलोड-और-इंस्टॉल) · [त्वरित शुरुआत](#त्वरित-शुरुआत) · [निजता](#निजता-और-लोकल-फर्स्ट) · [आर्किटेक्चर](#आर्किटेक्चर) · [गुणवत्ता](#गुणवत्ता-और-इंजीनियरिंग) · [सामान्य प्रश्न](#सामान्य-प्रश्न) · [योगदान](#योगदान) · [डेवलपर्स](#डेवलपर्स-के-लिए)
+[नया क्या है](#v350-में-नया-क्या-है) · [मुख्य वर्कस्पेस](#मुख्य-वर्कस्पेस) · [उत्पाद टूर](#उत्पाद-टूर) · [डेस्कटॉप बनाम वेब](#डेस्कटॉप-बनाम-वेब) · [डाउनलोड और इंस्टॉल](#डाउनलोड-और-इंस्टॉल) · [त्वरित शुरुआत](#त्वरित-शुरुआत) · [निजता](#निजता-और-लोकल-फर्स्ट) · [आर्किटेक्चर](#आर्किटेक्चर) · [गुणवत्ता](#गुणवत्ता-और-इंजीनियरिंग) · [सामान्य प्रश्न](#सामान्य-प्रश्न) · [योगदान](#योगदान) · [डेवलपर्स](#डेवलपर्स-के-लिए)
 
 <!-- topic:whats-new -->
 
-## v3.0.0 में नया क्या है
+## v3.5.0 में नया क्या है
 
-v3.0.0 ने 2.5.5 में आए वर्कस्पेस ढाँचे पर AI लेखन और प्रॉम्प्ट-इंजीनियरिंग उत्पाद जोड़ा। सत्यापित नए योगदान:
+AI Writing में हर बदलाव की अलग से समीक्षा करें और उसे मूल पाठ पर लागू करें। Prompt Studio में काम का विवरण दें, टेम्पलेट चुनें और ज़रूरत के अनुसार लाइब्रेरी या सेटिंग खोलें।
+
+विभाजक पंक्ति के बिना तालिकाएँ पुनर्स्थापित करें और समर्थित समीकरणों को Word में संपादन योग्य रूप में निर्यात करें।  स्रोत में साझा Rust/WASM स्कैनर, CLI और स्थानीय MCP सर्वर जोड़े गए हैं।
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
 
 - **AI लेखन (AI Writing)** — शुद्धि, संस्कार, संक्षेप, विस्तार, शैली-परिवर्तन, अनुवाद और स्वतः निर्देश; प्रति-उपकरण नियंत्रण, सामग्री-सुरक्षा, केवल-चयनित-पाठ प्रक्रमण, और बदलाव मुख्य पाठ पर लगने से पहले Diff समीक्षा।
 - **प्रॉम्प्ट स्टूडियो (Prompt Studio)** — संरचित प्रॉम्प्ट कार्य-मेज़: नौ श्रेणियों के 90 अंतर्निहित टेम्पलेट, अनुभाग व वेरिएबल, श्रेणी-चयन संलग्नक, टोकन बजट, स्थिर समीक्षा, एसरशन, दूसरे मॉडल से तुलना, अवरितियाँ और संपत्ति आयात/निर्यात।
@@ -110,11 +108,11 @@ Markdown, TXT और DOCX दोनों क्लाइंटों पर ह
 
 ## उत्पाद टूर
 
-ये छवियाँ जारी-हो चुके v3.0.0 वर्कस्पेस से हैं (Web build; डेस्कटॉप ऐप में वही इंटरफ़ेस)।
+ये छवियाँ जारी-हो चुके v3.5.0 वर्कस्पेस से हैं (Web build; डेस्कटॉप ऐप में वही इंटरफ़ेस)।
 
 | AI लेखन | प्रॉम्प्ट स्टूडियो |
 | --- | --- |
-| ![शुद्धि, संस्कार, संक्षेप, विस्तार व पुनर्लेखन उपजों वाला AI Writing वर्कस्पेस](assets/screenshots/current/v3-ai-writing.png) | ![संरचित अनुभाग, टोकन बजट व temperature दिखाता Prompt Studio संपत्ति-पुस्तकालय](assets/screenshots/current/v3-prompt-studio.png) |
+| ![शुद्धि, संस्कार, संक्षेप, विस्तार व पुनर्लेखन उपजों वाला AI Writing वर्कस्पेस](assets/screenshots/current/v3-ai-writing.png) | ![Prompt Studio में कार्य, अनुभाग और सहेजा गया संस्करण](assets/screenshots/current/v3-prompt-studio.png) |
 
 | मॉडल प्रबंधन | पाठ सफ़ाई, डार्क थीम |
 | --- | --- |
@@ -146,7 +144,7 @@ Markdown, TXT और DOCX दोनों क्लाइंटों पर ह
 | कई फ़ाइलें | फ़ाइल कतार | एक बार में एक फ़ाइल |
 | प्रति-फ़ाइल आकार-सीमा | सिस्टम संसाधनों पर निर्भर | 20 MiB |
 | Word तालिकाएँ व मर्ज-सेल | मूल तालिकाएँ व समर्थित मर्ज | आयातित संरचनाएँ सामान्यीकृत हो सकती हैं |
-| Word समीकरण | समर्थित OMML निर्यात में संपादन-योग्य रहते हैं | 3.1 RC में चुनिंदा OMML समीकरण, अन्य के लिए पाठ और चेतावनी |
+| Word समीकरण | समर्थित OMML निर्यात में संपादन-योग्य रहते हैं | 3.5 में चुनिंदा OMML समीकरण, अन्य के लिए पाठ और चेतावनी |
 | AI Writing संपादन, ड्राफ़्ट, Diff समीक्षा, निर्यात | हाँ | हाँ |
 | AI Writing मॉडल-रन | हाँ, आपके मॉडल/प्रदाता से | नहीं |
 | Prompt Studio रचना व नियतात्मक असेंबली | हाँ | हाँ |
@@ -164,14 +162,14 @@ Markdown, TXT और DOCX दोनों क्लाइंटों पर ह
 
 ## डाउनलोड और इंस्टॉल
 
-[v3.0.0 रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) केवल मानक इंस्टॉलर देता है:
+[v3.5.0 रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) केवल मानक इंस्टॉलर देता है:
 
 | मंच | रिलीज़ संपत्ति | इंस्टॉल विधि |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` | Setup चलाएँ; प्रति-उपयोगिता या सभी-उपयोगकर्ता चुनें; Windows सेटिंग्स से अनइंस्टॉल |
-| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` | DMG खोलकर ऐप Applications में खिसकाएँ; हटाने के लिए delete |
-| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.0.0-Linux-x86_64.deb`; पैकेज मैनेजर से हटाएँ |
-| ऑफ़लाइन Web आर्काइव | `CleanText-Studio-v3.0.0-Web.zip` | खोलकर स्थैतिक फ़ाइलें लोकल serve करें |
+| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | Setup चलाएँ; प्रति-उपयोगिता या सभी-उपयोगकर्ता चुनें; Windows सेटिंग्स से अनइंस्टॉल |
+| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | DMG खोलकर ऐप Applications में खिसकाएँ; हटाने के लिए delete |
+| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`; पैकेज मैनेजर से हटाएँ |
+| ऑफ़लाइन Web आर्काइव | `CleanText-Studio-v3.5.0-Web.zip` | खोलकर स्थैतिक फ़ाइलें लोकल serve करें |
 
 v3.0.0 से डेस्कटॉप वितरण में portable ZIP, macOS ZIP या Linux tar.gz नहीं शामिल; पुरानी रिलीज़ [रिलीज़ इतिहास](https://github.com/SiriZhao/CleanText-Studio/releases) में उपलब्ध हैं। हर पैकेज में सटीक स्रोत commit व tag वाला `BUILD_MANIFEST.json` होता है।
 
@@ -180,7 +178,7 @@ Windows पैकेज अन-साइन्ड हैं; macOS पैके�
 इसी रिलीज़ की `SHA256SUMS.txt` से अखंडता जाँचें। Windows PowerShell उदाहरण:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 hash प्रकाशित चेकसम से मिलान की पुष्टि करता है; यह कोड-हस्ताक्षर नहीं है। [रिलीज़ व बिल्ड मार्गदर्शिका](docs/RELEASE.md) देखें।
@@ -316,17 +314,17 @@ src/cleantext_studio/    Python इंजन: cleaners, document, math, intellig
 evaluation/              Prompt Studio नियतात्मक केस
 ```
 
-विरासती PySide6 डेस्कटॉप (`python -m cleantext_studio.main`) v2.x का ऐतिहासिक ऐप है, मुख्य regression कवरेज हेतु सुरक्षित; यह जारी v3.0.0 डेस्कटॉप का प्रवेश-बिंदु नहीं है।
+विरासती PySide6 डेस्कटॉप (`python -m cleantext_studio.main`) v2.x का ऐतिहासिक ऐप है, मुख्य regression कवरेज हेतु सुरक्षित; यह जारी v3.5.0 डेस्कटॉप का प्रवेश-बिंदु नहीं है।
 
 <!-- topic:quality -->
 
 ## गुणवत्ता और इंजीनियरिंग
 
-नीचे के आँकड़े v3.0.0 रिलीज़ पाइपलाइन से ट्रेस होते हैं:
+[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
 
-- Python सूट गेट-किए इंजन मॉड्यूल पर 91.5% कवरेज (अपेक्षित 90%) के साथ पास; 55 Vitest केस; Playwright e2e Chromium, Firefox, WebKit व मोबाइल वियूपोर्ट सहित।
+- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - Prompt Studio नियतात्मक मूल्यांकन: 152/152 (`evaluation/intelligence_cases.json`)। यह नियम-व्यवहार मापता है, वास्तविक-मॉडल आउटपुट-गुणवत्ता नहीं।
-- बारह अनुवाद-कैटलॉग, 897 कुंजियाँ; UI-भाषा सुसंगति, user-visible-string ऑडिट, frozen-cleaning regression और dependency-security CI में।
+- बारह अनुवाद-कैटलॉग, 929 कुंजियाँ; UI-भाषा सुसंगति, user-visible-string ऑडिट, frozen-cleaning regression और dependency-security CI में।
 - रिलीज़-गेट: तीन मंचों पर मूल इंस्टॉल स्वीकृति (इंस्टॉल, लॉन्च, अपग्रेड, अनइंस्टॉल), Release Manifest, SHA256SUMS, SBOM और build provenance।
 
 <!-- topic:faq -->
@@ -398,7 +396,7 @@ npm run tauri:dev                    # डेस्कटॉप ऐप चला
 npm run tauri:build                  # इंस्टॉलर पैकेज
 ```
 
-Windows desktop builds को WebView2 व MSVC चाहिए; installer हेतु Inno Setup। मुख्य जाँचें `ruff check .`, `mypy src`, `python -m pytest`; CI में localization, frozen-cleanup, conversion-regression, dependency-security व platform-packaging गेट अतिरिक्त। विरासती PySide6 ऐप (`python -m cleantext_studio.main`) core regression हेतु उपलब्ध है — v3.0.0 उत्पाद-प्रवेश नहीं।
+Windows desktop builds को WebView2 व MSVC चाहिए; installer हेतु Inno Setup। मुख्य जाँचें `ruff check .`, `mypy src`, `python -m pytest`; CI में localization, frozen-cleanup, conversion-regression, dependency-security व platform-packaging गेट अतिरिक्त। विरासती PySide6 ऐप (`python -m cleantext_studio.main`) core regression हेतु उपलब्ध है — v3.5.0 उत्पाद-प्रवेश नहीं।
 
 <!-- topic:limitations -->
 

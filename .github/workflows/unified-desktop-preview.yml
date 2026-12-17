@@ -125,7 +125,7 @@ jobs:
             -Compiler (Get-Command ISCC.exe -ErrorAction Stop).Source `
             -ReleaseInstaller $setup.FullName `
             -StablePayload $stableExecutable.Directory.FullName `
-            -ReleaseEvidencePath ../reports/evidence/v3.0.0-windows-installer-acceptance.json
+            -ReleaseEvidencePath ../reports/evidence/current-windows-installer-acceptance.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Report Windows WebView2 runtime state
         if: always() && runner.os == 'Windows'
@@ -168,7 +168,7 @@ jobs:
           dmg="$(find src-tauri/target/release/bundle/dmg -type f -name '*.dmg' -print -quit)"
           test -n "$dmg"
           version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
-          bash ./scripts/verify-macos-dmg.sh "$dmg" "$version" ../reports/evidence/v3.0.0-macos-dmg-acceptance.json "$REQUIRE_MACOS_NOTARIZATION"
+          bash ./scripts/verify-macos-dmg.sh "$dmg" "$version" ../reports/evidence/current-macos-dmg-acceptance.json "$REQUIRE_MACOS_NOTARIZATION"
       - name: Remove temporary Apple signing keychain
         if: always() && runner.os == 'macOS' && env.REQUIRE_MACOS_NOTARIZATION == 'true'
         shell: bash
@@ -187,7 +187,7 @@ jobs:
           deb="$(find src-tauri/target/release/bundle/deb -type f -name '*.deb' -print -quit)"
           test -n "$deb"
           version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
-          bash ./scripts/verify-linux-deb.sh "$deb" "$version" ../reports/evidence/v3.0.0-linux-deb-acceptance.json
+          bash ./scripts/verify-linux-deb.sh "$deb" "$version" ../reports/evidence/current-linux-deb-acceptance.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -195,9 +195,9 @@ jobs:
           path: |
             dist/candidates/v*/CleanText-Studio-*-Setup.exe
             dist/candidates/v*/SHA256SUMS.txt
-            reports/evidence/v3.0.0-windows-installer-acceptance.json
-            reports/evidence/v3.0.0-macos-dmg-acceptance.json
-            reports/evidence/v3.0.0-linux-deb-acceptance.json
+            reports/evidence/current-windows-installer-acceptance.json
+            reports/evidence/current-macos-dmg-acceptance.json
+            reports/evidence/current-linux-deb-acceptance.json
             web/src-tauri/target/release/bundle/dmg/*.dmg
             web/src-tauri/target/release/bundle/deb/*.deb
           if-no-files-found: warn

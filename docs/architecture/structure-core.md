@@ -25,7 +25,7 @@ flowchart TD
   U --> V
 ```
 
-3.0.0 的桌面清洗器先逐行检测表格，再把每一行转成受保护的块，最后重新分列。Web 有另一套规则。3.1.0-rc.1 在 [Rust 源码](../../engine/src/lib.rs) 中实现共享扫描，删除 Python 的重复识别与合并流程。每个命中的区域直接构建一个表格块。Web 和桌面预览使用相同的 WASM 源码，桌面 sidecar、CLI 和 MCP 通过 [ctypes](../../src/cleantext_studio/document/tables/native.py) 调用本机库。
+3.0.0 的桌面清洗器先逐行检测表格，再把每一行转成受保护的块，最后重新分列。Web 有另一套规则。3.5.0 在 [Rust 源码](../../engine/src/lib.rs) 中实现共享扫描，删除 Python 的重复识别与合并流程。每个命中的区域直接构建一个表格块。Web 和桌面预览使用相同的 WASM 源码，桌面 sidecar、CLI 和 MCP 通过 [ctypes](../../src/cleantext_studio/document/tables/native.py) 调用本机库。
 
 ## 契约及算法
 

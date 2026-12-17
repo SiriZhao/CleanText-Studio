@@ -15,18 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web-Arbeitsplatz öffnen</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Desktop-Version herunterladen</a> · <a href="docs/USER_GUIDE.md">Benutzerhandbuch</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.1.0-rc.1 Kandidat**
-
-Tabellen ohne Trennzeile wiederherstellen und unterstützte Formeln in Word bearbeiten. Der Quellcode enthält einen gemeinsamen Rust/WASM-Scanner, eine CLI und einen lokalen MCP-Server. Die Downloads gelten für v3.0.0.
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
-
-**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Neueste Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [Neueste Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
 
-![Der Textbereinigungs-Arbeitsbereich in v3.0.0 mit Ausgangstext und strukturierter Dokumentvorschau](assets/screenshots/current/v3-cleanup-light.png)
+![Der Textbereinigungs-Arbeitsbereich in v3.5.0 mit Ausgangstext und strukturierter Dokumentvorschau](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio verwandelt eingefügten Text und Arbeitsdokumente in sauberes, strukturiertes Markdown, TXT und Word – und arbeitet dort weiter, wo ein reiner Bereiniger aufhört. Fünf verbundene Arbeitsbereiche laufen auf deinem Gerät: **Textbereinigung** mit Regelkontrolle und Seiten-an-Seiten-Vergleich, **Dateikonvertierung**, die Word-Tabellen und Formeln erhält, **AI Writing (KI-Schreibwerkstatt)** mit Korrektur, Glättung, Umschreibung und Diff-Prüfung, **Prompt Studio** zum Aufbau, Testen und Versionieren strukturierter Prompts sowie **Einstellungen und Info** für Modelle, Anbieter, Sprachen, Themen, Speicher und Updates.
 
@@ -40,13 +34,17 @@ Wenn CleanText Studio dir hilft, [gib dem Projekt einen Stern](https://github.co
 
 ## Auf dieser Seite
 
-[Neu in v3.0.0](#neu-in-v300) · [Arbeitsbereiche](#arbeitsbereiche) · [Produkt-Rundgang](#produkt-rundgang) · [Desktop vs. Web](#desktop-vs-web) · [Download & Installation](#download--installation) · [Schnellstart](#schnellstart) · [Privatsphäre](#privatsphäre-und-lokaler-betrieb) · [Architektur](#architektur) · [Qualität](#qualität--engineering) · [FAQ](#häufige-fragen) · [Mitwirken](#mitwirken) · [Entwicklung](#für-entwickler)
+[Neu in v3.5.0](#neu-in-v350) · [Arbeitsbereiche](#arbeitsbereiche) · [Produkt-Rundgang](#produkt-rundgang) · [Desktop vs. Web](#desktop-vs-web) · [Download & Installation](#download--installation) · [Schnellstart](#schnellstart) · [Privatsphäre](#privatsphäre-und-lokaler-betrieb) · [Architektur](#architektur) · [Qualität](#qualität--engineering) · [FAQ](#häufige-fragen) · [Mitwirken](#mitwirken) · [Entwicklung](#für-entwickler)
 
 <!-- topic:whats-new -->
 
-## Neu in v3.0.0
+## Neu in v3.5.0
 
-v3.0.0 baut das KI-Schreib- und Prompt-Engineering-Produkt auf dem in 2.5.5 eingeführten Arbeitsplatzgerüst auf. Verifizierte Erweiterungen:
+In AI Writing können Sie Änderungen einzeln prüfen und übernehmen. Geben Sie in Prompt Studio die Aufgabe ein, wählen Sie eine Vorlage und öffnen Sie bei Bedarf die Bibliothek oder die Einstellungen.
+
+Tabellen ohne Trennzeile wiederherstellen und unterstützte Formeln in Word bearbeiten. Der Quellcode enthält einen gemeinsamen Rust/WASM-Scanner, eine CLI und einen lokalen MCP-Server.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
 
 - **AI Writing (KI-Schreibwerkstatt)** — Korrekturlesen, Glätten, Kürzen, Erweitern, stilistisches Umschreiben, Übersetzen und eigene Anweisungen mit Werkzeug-Reglern, Inhaltsschutz, Verarbeitung nur von Auswahlbereichen und Diff-Prüfung, bevor Änderungen in deinen Text gelangen.
 - **Prompt Studio** — ein strukturierter Prompt-Arbeitsbereich: 90 Vorlagen in neun Kategorien, Abschnitte und Variablen, Anhänge mit ausgewählten Bereichen, Token-Budget, statische Prüfung, Assertions, Vergleich mit einem zweiten Modell, Revisionen sowie Import/Export von Assets.
@@ -110,11 +108,11 @@ Markdown, TXT und DOCX konvertieren in beide Richtungen – auf beiden Clients. 
 
 ## Produkt-Rundgang
 
-Aufnahmen aus dem ausgelieferten v3.0.0-Arbeitsplatz (Web-Build; die Desktop-App nutzt dieselbe Oberfläche).
+Aufnahmen aus dem ausgelieferten v3.5.0-Arbeitsplatz (Web-Build; die Desktop-App nutzt dieselbe Oberfläche).
 
 | AI Writing | Prompt Studio |
 | --- | --- |
-| ![AI-Writing-Arbeitsbereich mit Korrektur-, Glätt-, Kürz-, Erweiter- und Umschreibwerkzeugen](assets/screenshots/current/v3-ai-writing.png) | ![Prompt-Studio-Asset-Bibliothek mit strukturierten Abschnitten, Token-Budget und Temperatur](assets/screenshots/current/v3-prompt-studio.png) |
+| ![AI-Writing-Arbeitsbereich mit Korrektur-, Glätt-, Kürz-, Erweiter- und Umschreibwerkzeugen](assets/screenshots/current/v3-ai-writing.png) | ![Aufgabe, Abschnitte und gespeicherte Version in Prompt Studio](assets/screenshots/current/v3-prompt-studio.png) |
 
 | Modellverwaltung | Textbereinigung, dunkles Thema |
 | --- | --- |
@@ -146,7 +144,7 @@ Aufnahmen aus dem ausgelieferten v3.0.0-Arbeitsplatz (Web-Build; die Desktop-App
 | Mehrere Dateien | Datei-Warteschlange | Eine Datei nach der anderen |
 | Größenlimit pro Datei | Abhängig von den Systemressourcen | 20 MiB |
 | Word-Tabellen und zusammengeführte Zellen | Native Tabellen und unterstützte Merges | Importierte Strukturen können normalisiert werden |
-| Word-Formeln | Unterstützte OMML bleiben im Export editierbar | 3.1 RC unterstützt eine OMML-Teilmenge, sonst Text mit Hinweis |
+| Word-Formeln | Unterstützte OMML bleiben im Export editierbar | 3.5 unterstützt eine OMML-Teilmenge, sonst Text mit Hinweis |
 | AI Writing: Bearbeiten, Entwürfe, Diff-Prüfung, Export | Ja | Ja |
 | AI Writing: Modelläufe | Ja, mit eigenem Modell oder Anbieter | Nein |
 | Prompt Studio: Aufbau und deterministische Montage | Ja | Ja |
@@ -164,14 +162,14 @@ Der Web-Client ist eine statische App: Sein Worker verarbeitet die gewählte Dat
 
 ## Download & Installation
 
-Die [v3.0.0-Veröffentlichung](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) liefert nur Standard-Installer aus:
+Die [v3.5.0-Veröffentlichung](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) liefert nur Standard-Installer aus:
 
 | Plattform | Asset | Installation |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` | Setup ausführen; pro Benutzer oder alle Benutzer wählen; über die Windows-Einstellungen deinstallieren |
-| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` | DMG öffnen und die App nach „Programme“ ziehen; zum Entfernen in den Papierkorb |
-| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.0.0-Linux-x86_64.deb`; über den Paketmanager entfernen |
-| Offline-Web-Archiv | `CleanText-Studio-v3.0.0-Web.zip` | Entpacken und die statischen Dateien lokal ausliefern |
+| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | Setup ausführen; pro Benutzer oder alle Benutzer wählen; über die Windows-Einstellungen deinstallieren |
+| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | DMG öffnen und die App nach „Programme“ ziehen; zum Entfernen in den Papierkorb |
+| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`; über den Paketmanager entfernen |
+| Offline-Web-Archiv | `CleanText-Studio-v3.5.0-Web.zip` | Entpacken und die statischen Dateien lokal ausliefern |
 
 Ab v3.0.0 enthält der Desktop-Vertrieb keine Portable-ZIP-, macOS-ZIP- oder Linux-tar.gz-Pakete mehr; ältere Build stehen in der [Release-Geschichte](https://github.com/SiriZhao/CleanText-Studio/releases). Jedes Paket trägt ein `BUILD_MANIFEST.json` mit exaktem Quell-Commit und Tag.
 
@@ -180,7 +178,7 @@ Windows-Pakete sind nicht signiert. Das macOS-Paket ist nur ad-hoc signiert und 
 Prüfe die Integrität mit der `SHA256SUMS.txt` derselben Veröffentlichung. Windows PowerShell:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 Der Hash bestätigt die Übereinstimmung mit der veröffentlichten Prüfsumme; er ist keine Code-Signatur. Siehe [Release- und Build-Leitfaden](docs/RELEASE.md).
@@ -316,17 +314,17 @@ src/cleantext_studio/    Python-Engine: cleaners, document, math, intelligence, 
 evaluation/              Deterministische Prompt-Studio-Fälle
 ```
 
-Das klassische PySide6-Desktop-Programm (`python -m cleantext_studio.main`) ist die v2.x-Anwendung aus Projekthistorie, erhalten für Kern-Regressionstests. Es ist nicht der ausgelieferte v3.0.0-Desktop-Einstieg.
+Das klassische PySide6-Desktop-Programm (`python -m cleantext_studio.main`) ist die v2.x-Anwendung aus Projekthistorie, erhalten für Kern-Regressionstests. Es ist nicht der ausgelieferte v3.5.0-Desktop-Einstieg.
 
 <!-- topic:quality -->
 
 ## Qualität & Engineering
 
-Die folgenden Zahlen belegen die v3.0.0-Veröffentlichungspipeline:
+[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
 
-- Die Python-Suite besteht mit 91,5 % Abdeckung der geprüften Engine-Module (Pflegegrenze 90 %); 55 Vitest-Fälle; Playwright-End-to-End über Chromium, Firefox und WebKit inklusive Handy-Viewports.
+- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - Deterministische Prompt-Studio-Auswertung: 152 von 152 Fällen (`evaluation/intelligence_cases.json`). Sie misst regelhaftes Verhalten, nicht die Ausgabequalität realer Modelle.
-- Zwölf Übersetzungskataloge mit 897 Schlüsseln; Konsistenz der Oberflächensprache, Audits sichtbarer Texte, eingefrorene Bereinigungs-Regressionen und Abhängigkeits-Sicherheitsprüfung laufen in der CI.
+- Zwölf Übersetzungskataloge mit 929 Schlüsseln; Konsistenz der Oberflächensprache, Audits sichtbarer Texte, eingefrorene Bereinigungs-Regressionen und Abhängigkeits-Sicherheitsprüfung laufen in der CI.
 - Veröffentlichungsgrenzen: native Installations-Abnahme auf drei Plattformen (Installieren, Starten, Upgrade, Deinstallation), Release-Manifest, SHA256SUMS, SBOM und Build-Herkunft.
 
 <!-- topic:faq -->
@@ -398,7 +396,7 @@ npm run tauri:dev                    # Desktop-App starten
 npm run tauri:build                  # Installer verpacken
 ```
 
-Windows-Desktop-Builds brauchen WebView2 und MSVC; für den Installer ist Inno Setup nötig. Kernprüfungen sind `ruff check .`, `mypy src` und `python -m pytest`; die CI ergänzt Lokalisierungs-, Frozen-Cleanup-, Konvertierungsregressions-, Abhängigkeits-Sicherheits- und Plattform-Packaging-Gates. Die klassische PySide6-App (`python -m cleantext_studio.main`) bleibt für Kern-Regressionen verfügbar, nicht als v3.0.0-Produkteinstieg.
+Windows-Desktop-Builds brauchen WebView2 und MSVC; für den Installer ist Inno Setup nötig. Kernprüfungen sind `ruff check .`, `mypy src` und `python -m pytest`; die CI ergänzt Lokalisierungs-, Frozen-Cleanup-, Konvertierungsregressions-, Abhängigkeits-Sicherheits- und Plattform-Packaging-Gates. Die klassische PySide6-App (`python -m cleantext_studio.main`) bleibt für Kern-Regressionen verfügbar, nicht als v3.5.0-Produkteinstieg.
 
 <!-- topic:limitations -->
 

@@ -1,6 +1,6 @@
 # Document conversion
 
-This matrix describes the 3.1.0-rc.1 source build. See the [worked example](showcase.md) and [processing contract](architecture/structure-core.md).
+This matrix describes the 3.5.0 source build. See the [worked example](showcase.md) and [processing contract](architecture/structure-core.md).
 
 ## Text Cleaning
 

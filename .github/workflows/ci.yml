@@ -32,7 +32,6 @@ jobs:
           path: |
             web/web.SBOM.cdx.json
             web/test-results/
-            reports/screenshots/v3.0.0-candidate/
   test:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}

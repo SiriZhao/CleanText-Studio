@@ -9,7 +9,7 @@ coverage and is not the shipped desktop entry. Both shells share product
 concepts and translation catalogs while keeping platform-specific file
 handling separate.
 
-## Shared structure scanner in 3.1.0-rc.1
+## Shared structure scanner in 3.5.0
 
 [Data flow, coordinate system and ownership](architecture/structure-core.md) cover the new Rust library, WASM module and their two host adapters. [CLI and local MCP](AUTOMATION.md) share the desktop processing services. Python remains responsible for the canonical document tree on desktop. Browser preview and Web export share Markdown tokens and use the same Rust table regions. The complete parsers are still different.
 

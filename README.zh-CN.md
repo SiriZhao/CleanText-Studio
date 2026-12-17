@@ -15,18 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">在线打开工作台</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">下载桌面版</a> · <a href="docs/USER_GUIDE.md">使用指南</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.1.0-rc.1 候选版**
-
-恢复缺少分隔线的表格，将支持的公式导出为可编辑的 Word 对象。源码版新增 Rust/WASM 共享扫描器、CLI 和本地 MCP 服务。下方下载对应 v3.0.0。
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
-
-**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
 
-![v3.0.0 文本清理工作区：左侧原文，右侧结构化文档预览](assets/screenshots/current/v3-cleanup-light.png)
+![v3.5.0 文本清理工作区：左侧原文，右侧结构化文档预览](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio 把粘贴的文本和工作文档整理成干净的 Markdown、TXT 和 Word 文件，然后继续做普通清理工具做不到的事。五个相互衔接的工作区全部在你的设备上运行：**文本清理**提供规则控制与并排审阅；**格式转换**保真处理 Word 表格与公式；**AI 写作（AI Writing）**负责校对、润色、改写并以 Diff 审阅把关；**指令工坊（Prompt Studio）**用于构建、测试和版本化管理结构化 Prompt；**设置与关于**统一管理模型、服务商、语言、主题、存储与更新。
 
@@ -40,13 +34,17 @@ CleanText Studio 把粘贴的文本和工作文档整理成干净的 Markdown、
 
 ## 本页目录
 
-[新功能](#v300-的新功能) · [核心工作区](#核心工作区) · [产品一览](#产品一览) · [桌面版与网页版](#桌面版与网页版) · [下载与安装](#下载与安装) · [快速上手](#快速上手) · [隐私](#隐私与本地优先) · [架构](#架构) · [质量](#质量与工程) · [常见问题](#常见问题) · [参与贡献](#参与贡献) · [开发者](#开发者)
+[新功能](#v350-的新功能) · [核心工作区](#核心工作区) · [产品一览](#产品一览) · [桌面版与网页版](#桌面版与网页版) · [下载与安装](#下载与安装) · [快速上手](#快速上手) · [隐私](#隐私与本地优先) · [架构](#架构) · [质量](#质量与工程) · [常见问题](#常见问题) · [参与贡献](#参与贡献) · [开发者](#开发者)
 
 <!-- topic:whats-new -->
 
-## v3.0.0 的新功能
+## v3.5.0 的新功能
 
-v3.0.0 在 2.5.5 引入的工作台骨架之上，正式建起了 AI 写作与 Prompt 工程两条产品线。以下内容均已在发行代码中核实：
+在 AI 写作中逐处取舍修改，确认后再应用到原文。指令工坊从任务描述和模板开始，资产库、变量和审查工具按需展开。
+
+恢复缺少分隔线的表格，将支持的公式导出为可编辑的 Word 对象。源码版新增 Rust/WASM 共享扫描器、CLI 和本地 MCP 服务。
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
 
 - **AI 写作（AI Writing）** — 校对、润色、压缩、扩写、风格改写、翻译与自定义指令，支持逐工具参数、内容保护、仅处理选中文本，所有修改先进 Diff 审阅再落到正文。
 - **指令工坊（Prompt Studio）** — 结构化 Prompt 工作台：9 大类 90 个内置模板、分节与变量、附件选区、Token 预算、静态审查、断言、第二模型对比、版本历史与资产导入导出。
@@ -110,11 +108,11 @@ Markdown、TXT、DOCX 在两端均可互相转换。桌面版额外提供文件�
 
 ## 产品一览
 
-以下截图来自已发行的 v3.0.0 工作台实测（Web 构建；桌面应用使用同一套界面）。
+以下截图来自已发行的 v3.5.0 工作台实测（Web 构建；桌面应用使用同一套界面）。
 
 | AI 写作 | 指令工坊 |
 | --- | --- |
-| ![AI Writing 工作区：校对、润色、压缩、扩写与改写工具并列](assets/screenshots/current/v3-ai-writing.png) | ![Prompt Studio 资产库：结构化分节、Token 预算与温度控制](assets/screenshots/current/v3-prompt-studio.png) |
+| ![AI Writing 工作区：校对、润色、压缩、扩写与改写工具并列](assets/screenshots/current/v3-ai-writing.png) | ![指令工坊中的任务、结构化区块和已保存版本](assets/screenshots/current/v3-prompt-studio.png) |
 
 | 模型管理 | 文本清理（深色主题） |
 | --- | --- |
@@ -146,7 +144,7 @@ Markdown、TXT、DOCX 在两端均可互相转换。桌面版额外提供文件�
 | 多文件处理 | 文件队列 | 一次一个文件 |
 | 单文件大小限制 | 取决于系统资源 | 20 MiB |
 | Word 表格与合并单元格 | 原生表格与受支持的合并 | 导入结构可能被规范化 |
-| Word 公式 | 受支持的 OMML 导出后仍可编辑 | 3.1 RC 支持部分 OMML，超出范围时保留文本并提示 |
+| Word 公式 | 受支持的 OMML 导出后仍可编辑 | 3.5 支持部分 OMML，超出范围时保留文本并提示 |
 | AI 写作编辑、草稿、Diff 审阅、导出 | 支持 | 支持 |
 | AI 写作模型运行 | 支持（自备模型或服务商） | 不支持 |
 | 指令工坊编写与确定性装配 | 支持 | 支持 |
@@ -164,14 +162,14 @@ Markdown、TXT、DOCX 在两端均可互相转换。桌面版额外提供文件�
 
 ## 下载与安装
 
-[v3.0.0 发行版](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0)只提供标准安装器：
+[v3.5.0 发行版](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0)只提供标准安装器：
 
 | 平台 | 发行资产 | 安装方式 |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` | 运行安装程序，可选择仅当前用户或全部用户；在 Windows 设置中卸载 |
-| macOS Apple Silicon（arm64） | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` | 打开 DMG，将应用拖入“应用程序”；删除即卸载 |
-| Linux x86_64（Ubuntu 24.04） | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.0.0-Linux-x86_64.deb`；用包管理器卸载 |
-| 离线 Web 归档 | `CleanText-Studio-v3.0.0-Web.zip` | 解压后在本地静态托管 |
+| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | 运行安装程序，可选择仅当前用户或全部用户；在 Windows 设置中卸载 |
+| macOS Apple Silicon（arm64） | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | 打开 DMG，将应用拖入“应用程序”；删除即卸载 |
+| Linux x86_64（Ubuntu 24.04） | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`；用包管理器卸载 |
+| 离线 Web 归档 | `CleanText-Studio-v3.5.0-Web.zip` | 解压后在本地静态托管 |
 
 自 v3.0.0 起，桌面发行不再提供便携 ZIP、macOS ZIP 与 Linux tar.gz 包；历史版本保留在[发行历史](https://github.com/SiriZhao/CleanText-Studio/releases)中。每个包都内含 `BUILD_MANIFEST.json`，记录确切源码提交与标签。
 
@@ -180,7 +178,7 @@ Windows 安装包未签名；macOS 包为 ad-hoc 签名且未公证，系统可�
 请使用同批发行的 `SHA256SUMS.txt` 校验完整性。Windows PowerShell 示例：
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 校验和只能证明文件与发布值一致，不是代码签名。参见[发行与构建说明](docs/RELEASE.md)。
@@ -316,17 +314,17 @@ src/cleantext_studio/    Python 引擎：cleaners、document、math、intelligen
 evaluation/              指令工坊确定性评测用例
 ```
 
-旧的 PySide6 桌面应用（`python -m cleantext_studio.main`）是 v2.x 的历史实现，仅保留用于核心回归覆盖，不是 v3.0.0 桌面产品的入口。
+旧的 PySide6 桌面应用（`python -m cleantext_studio.main`）是 v2.x 的历史实现，仅保留用于核心回归覆盖，不是 v3.5.0 桌面产品的入口。
 
 <!-- topic:quality -->
 
 ## 质量与工程
 
-以下数字均可追溯到 v3.0.0 发行流水线：
+[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
 
-- Python 测试套件在受门禁引擎模块上以 91.5% 覆盖率通过（要求 90%）；55 个 Vitest 用例；Playwright 端到端覆盖 Chromium、Firefox、WebKit 并含手机视口。
+- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - 指令工坊确定性评测：152/152 通过（`evaluation/intelligence_cases.json`）。它度量的是规则行为，不是真实模型的输出质量。
-- 十二份翻译目录共 897 个键；界面语言一致性、用户可见字符串审计、冻结清洗行为与依赖安全审查全部在 CI 中执行。
+- 十二份翻译目录共 929 个键；界面语言一致性、用户可见字符串审计、冻结清洗行为与依赖安全审查全部在 CI 中执行。
 - 发行门禁：三平台原生安装验收（安装、启动、升级、卸载）、Release Manifest、SHA256SUMS、SBOM 与构建溯源。
 
 <!-- topic:faq -->
@@ -398,7 +396,7 @@ npm run tauri:dev                    # 运行桌面应用
 npm run tauri:build                  # 打包安装器
 ```
 
-Windows 桌面构建依赖 WebView2 与 MSVC，安装器需要 Inno Setup。核心检查是 `ruff check .`、`mypy src` 与 `python -m pytest`；CI 另有人工智能本地化、冻结清洗、转换回归、依赖安全与各平台打包门禁。历史 PySide6 应用（`python -m cleantext_studio.main`）仅用于核心回归，不是 v3.0.0 产品入口。
+Windows 桌面构建依赖 WebView2 与 MSVC，安装器需要 Inno Setup。核心检查是 `ruff check .`、`mypy src` 与 `python -m pytest`；CI 另有人工智能本地化、冻结清洗、转换回归、依赖安全与各平台打包门禁。历史 PySide6 应用（`python -m cleantext_studio.main`）仅用于核心回归，不是 v3.5.0 产品入口。
 
 <!-- topic:limitations -->
 

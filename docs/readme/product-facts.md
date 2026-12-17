@@ -1,9 +1,10 @@
-# CleanText Studio v3.0.0 product facts
+# CleanText Studio v3.5.0 product facts
 
-Single source of truth for README product claims. Every statement below was
-verified against the shipped v3.0.0 code on `main` (tag `v3.0.0`). Update this
-file first when product capabilities change, then propagate to the twelve
-READMEs. Do not add claims that lack a code, test, or release reference here.
+The release metadata lives in `release.yml`. The v3.5.0 workspace uses the
+shared Rust and WebAssembly table scanner. Platform wheels provide the CLI
+and optional MCP server. AI Writing supports manual revisions and selective
+application of edits. Prompt Studio starts with a task and a template picker.
+The asset library and inspector open on demand.
 
 ## Positioning
 
@@ -95,7 +96,7 @@ READMEs. Do not add claims that lack a code, test, or release reference here.
 - Web limits: one file at a time, 20 MiB per file, formulas export as text,
   imported DOCX objects may be normalized, hosting itself needs network.
 
-## Architecture (v3.0.0 shipped)
+## Architecture (v3.5.0 shipped)
 
 - `web/src`: React + TypeScript + Vite; Web Workers run browser cleaning
   and conversion; `web/src/product` holds the shared workspaces.
@@ -106,7 +107,7 @@ READMEs. Do not add claims that lack a code, test, or release reference here.
   studio services), `llm` (providers, credentials).
 - The legacy PySide6 desktop (`python -m cleantext_studio.main`) is the
   historical v2.x application kept for core regression coverage. It is not
-  the shipped v3.0.0 desktop entry; READMEs must not present it as the
+  the shipped v3.5.0 desktop entry; READMEs must not present it as the
   product or as the primary development entry.
 - The README diagram reflects: React UI -> Tauri Rust host -> JSON Lines ->
   Python sidecar; and browser workers for the Web client.
@@ -122,13 +123,12 @@ READMEs. Do not add claims that lack a code, test, or release reference here.
   the installer.
 - Checks: `ruff check .`, `mypy src`, `python -m pytest`, plus the web suite.
 
-## Quality and release evidence (v3.0.0)
+## Quality and release evidence (v3.5.0)
 
-- Python suite passes with 91.5% coverage on the gated modules (90% required);
-  55 Vitest cases; Playwright e2e across Chromium, Firefox, and WebKit
-  including mobile viewports; deterministic Prompt Studio evaluation 152/152
-  (`evaluation/intelligence_cases.json`); 12 catalogs with 897 keys;
-  README, screenshot, showcase, translation, UI-language, and version gates.
+- Run the Python coverage gates, 77 Vitest cases and the Playwright suite on
+  Chromium, Firefox, WebKit and a mobile viewport. The 152 deterministic
+  cases in `evaluation/intelligence_cases.json` cover rule-based behavior.
+  The UI has 12 translation catalogs with 929 keys each.
 - Native acceptance on GitHub Actions: Windows (fresh install, custom and
   spaced paths, protected-path recovery, v2.5.5-r1 upgrade, launch and smoke,
   uninstall, reinstall, IndexedDB persistence), macOS arm64 (DMG install,
@@ -137,12 +137,12 @@ READMEs. Do not add claims that lack a code, test, or release reference here.
 - Signing status: Windows packages unsigned; macOS ad-hoc signed, notarization
   not stapled. READMEs must state this honestly.
 
-## Release assets (v3.0.0)
+## Release assets (v3.5.0)
 
-- `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe`
-- `CleanText-Studio-v3.0.0-macOS-arm64.dmg`
-- `CleanText-Studio-v3.0.0-Linux-x86_64.deb`
-- `CleanText-Studio-v3.0.0-Web.zip`
+- `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe`
+- `CleanText-Studio-v3.5.0-macOS-arm64.dmg`
+- `CleanText-Studio-v3.5.0-Linux-x86_64.deb`
+- `CleanText-Studio-v3.5.0-Web.zip`
 - `SHA256SUMS.txt` plus per-platform `BUILD_MANIFEST.json` and the Web SBOM.
 - Earlier portable ZIP, macOS ZIP, and tar.gz builds exist only in release
   history and must not be described as current distribution.
@@ -163,9 +163,9 @@ product information, expressed idiomatically.
    toc, whats-new, why, features, showcase, desktop, web, download,
    getting-started, scenarios, conversion, examples, privacy, architecture,
    quality, faq, contribute, developer, limitations, license.
-3. Screenshot policy: all locales reuse the same 11 authentic v3.0.0 captures
+3. Screenshot policy: all locales reuse the same 11 authentic v3.5.0 captures
    under assets/screenshots/current/ (English UI, Web build) and state
-   honestly that captures come from the shipped v3.0.0 workspace (Web build;
+   honestly that captures come from the shipped v3.5.0 workspace (Web build;
    the desktop app uses the same interface). Hero is v3-cleanup-light.png
    inside topic:product. Required five references: v3-cleanup-light,
    v3-conversion, v3-ai-writing, v3-prompt-studio, v3-mobile. Write alt text
@@ -180,10 +180,10 @@ product information, expressed idiomatically.
    row; keep Yes/No semantics expressed in the target language, and keep the
    boundary wording for partial support).
 6. Download & install: name all four real assets verbatim
-   (CleanText-Studio-v3.0.0-Windows-x64-Setup.exe,
-   CleanText-Studio-v3.0.0-macOS-arm64.dmg,
-   CleanText-Studio-v3.0.0-Linux-x86_64.deb,
-   CleanText-Studio-v3.0.0-Web.zip), keep the signing/ad-hoc notice honest,
+   (CleanText-Studio-v3.5.0-Windows-x64-Setup.exe,
+   CleanText-Studio-v3.5.0-macOS-arm64.dmg,
+   CleanText-Studio-v3.5.0-Linux-x86_64.deb,
+   CleanText-Studio-v3.5.0-Web.zip), keep the signing/ad-hoc notice honest,
    do not present portable packages as current distribution.
 7. Developer section: web-first commands (npm ci / npm run dev / typecheck /
    test / build / e2e) plus desktop path (python src-tauri/build_sidecar.py

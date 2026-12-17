@@ -15,18 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">웹 작업 공간 열기</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">데스크톱 버전 다운로드</a> · <a href="docs/USER_GUIDE.md">사용 가이드</a></p>
 
 <!-- release:begin -->
-**CleanText Studio v3.1.0-rc.1 후보 버전**
-
-구분선이 누락된 표를 복원하고 지원되는 수식을 편집 가능한 Word 수식으로 내보냅니다. 소스 빌드에는 공통 Rust/WASM 스캐너, CLI 및 로컬 MCP 서버가 추가되었습니다. 다운로드 버전은 v3.0.0입니다.
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
-
-**CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
 <!-- topic:product -->
 
-![v3.0.0의 텍스트 정리 작업 공간: 원문과 구조화된 문서 미리보기](assets/screenshots/current/v3-cleanup-light.png)
+![v3.5.0의 텍스트 정리 작업 공간: 원문과 구조화된 문서 미리보기](assets/screenshots/current/v3-cleanup-light.png)
 
 CleanText Studio는 붙여넣은 텍스트와 작업 문서를 깔끔하고 구조화된 Markdown, TXT, Word 파일로 정리하는 데서 멈추지 않습니다. 다섯 개의 연결된 작업 공간이 기기에 직접 설치되어 동작합니다: 규칙 제어와 나란히 비교를 갖춘 **텍스트 정리**, Word 표와 수식을 보존하는 **파일 변환**, 교열·윤문·삭필·Diff 검수를 제공하는 **AI 글쓰기(AI Writing)**, 구조화된 프롬프트를 만들고 시험하며 버전 관리하는 **프롬프트 스튜디오(Prompt Studio)**, 모델·제공자·언어·테마·저장소·업데이트를 모으는 **설정**.
 
@@ -40,13 +34,17 @@ CleanText Studio가 도움이 되었다면 [프로젝트에 스타](https://gith
 
 ## 이 페이지의 구성
 
-[신규 기능](#v300의-새로운-기능) · [작업 공간](#주요-작업-공간) · [제품 둘러보기](#제품-둘러보기) · [데스크톱과 웹](#데스크톱과-웹) · [다운로드와 설치](#다운로드와-설치) · [빠른 시작](#빠른-시작) · [개인정보](#개인정보와-로컬-우선) · [아키텍처](#아키텍처) · [품질](#품질과-엔지니어링) · [FAQ](#자주-묻는-질문) · [기여](#기여하기) · [개발자](#개발자를-위한-안내)
+[신규 기능](#v350의-새로운-기능) · [작업 공간](#주요-작업-공간) · [제품 둘러보기](#제품-둘러보기) · [데스크톱과 웹](#데스크톱과-웹) · [다운로드와 설치](#다운로드와-설치) · [빠른 시작](#빠른-시작) · [개인정보](#개인정보와-로컬-우선) · [아키텍처](#아키텍처) · [품질](#품질과-엔지니어링) · [FAQ](#자주-묻는-질문) · [기여](#기여하기) · [개발자](#개발자를-위한-안내)
 
 <!-- topic:whats-new -->
 
-## v3.0.0의 새로운 기능
+## v3.5.0의 새로운 기능
 
-v3.0.0은 2.5.5에서 도입한 작업 공간 골격 위에 AI 글쓰기와 프롬프트 엔지니어링 제품을 정식 구축했습니다. 코드로 검증된 추가 기능은 다음과 같습니다.
+AI Writing에서 수정 사항을 하나씩 검토하고 원문에 반영하세요. Prompt Studio에서는 작업을 입력하고 템플릿을 선택한 뒤 필요할 때 라이브러리와 설정을 열 수 있습니다.
+
+구분선이 누락된 표를 복원하고 지원되는 수식을 편집 가능한 Word 수식으로 내보냅니다. 소스 빌드에는 공통 Rust/WASM 스캐너, CLI 및 로컬 MCP 서버가 추가되었습니다.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
 
 - **AI 글쓰기(AI Writing)** — 교열, 윤문, 단축, 확장, 스타일 변환, 번역, 사용자 지시. 도구별 세부 제어, 콘텐츠 보호, 선택 영역만 처리, 변경 사항이 본문에 적용되기 전의 Diff 검수를 지원합니다.
 - **프롬프트 스튜디오(Prompt Studio)** — 구조화된 프롬프트 작업대: 9개 카테고리 90종 기본 템플릿, 섹션과 변수, 행 범위를 지정한 첨부, 토큰 예산, 정적 리뷰, 단언(assertion), 두 번째 모델 비교, 리비전 관리, 애셋 가져오기/내보내기.
@@ -110,11 +108,11 @@ Markdown, TXT, DOCX는 양쪽 클라이언트에서 모든 방향으로 변환�
 
 ## 제품 둘러보기
 
-정식으로 출시된 v3.0.0 작업 공간에서 촬영한 화면입니다(웹 빌드; 데스크톱 앱도 같은 인터페이스를 사용합니다).
+정식으로 출시된 v3.5.0 작업 공간에서 촬영한 화면입니다(웹 빌드; 데스크톱 앱도 같은 인터페이스를 사용합니다).
 
 | AI 글쓰기 | 프롬프트 스튜디오 |
 | --- | --- |
-| ![교열·윤문·단축·확장·삭필 도구가 놓인 AI Writing 작업 공간](assets/screenshots/current/v3-ai-writing.png) | ![구조화된 섹션, 토큰 예산, 온도 설정을 보여주는 Prompt Studio 애셋 라이브러리](assets/screenshots/current/v3-prompt-studio.png) |
+| ![교열·윤문·단축·확장·삭필 도구가 놓인 AI Writing 작업 공간](assets/screenshots/current/v3-ai-writing.png) | ![Prompt Studio의 작업, 섹션 및 저장된 버전](assets/screenshots/current/v3-prompt-studio.png) |
 
 | 모델 관리 | 텍스트 정리(다크 테마) |
 | --- | --- |
@@ -146,7 +144,7 @@ Markdown, TXT, DOCX는 양쪽 클라이언트에서 모든 방향으로 변환�
 | 다중 파일 | 파일 대기열 | 파일 단위 처리 |
 | 파일 크기 제한 | 시스템 자원 좌우 | 20 MiB |
 | Word 표와 병합 셀 | 기본 표와 지원되는 병합 | 가져온 구조가 정규화될 수 있음 |
-| Word 수식 | 지원되는 OMML은 내보내기 후에도 편집 가능 | 3.1 RC에서 일부 OMML 지원, 나머지는 경고와 함께 텍스트로 보존 |
+| Word 수식 | 지원되는 OMML은 내보내기 후에도 편집 가능 | 3.5에서 일부 OMML 지원, 나머지는 경고와 함께 텍스트로 보존 |
 | AI Writing 편집·초안·Diff 검수·내보내기 | 지원 | 지원 |
 | AI Writing 모델 실행 | 지원(자체 모델 또는 제공자) | 미지원 |
 | Prompt Studio 작성과 결정적 조립 | 지원 | 지원 |
@@ -164,14 +162,14 @@ Markdown, TXT, DOCX는 양쪽 클라이언트에서 모든 방향으로 변환�
 
 ## 다운로드와 설치
 
-[v3.0.0 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0)는 표준 설치 프로그램만 배포합니다.
+[v3.5.0 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0)는 표준 설치 프로그램만 배포합니다.
 
 | 플랫폼 | 릴리스 자산 | 설치 방법 |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` | Setup 실행 후 사용자별 또는 전체 사용자 선택; 제거는 Windows 설정에서 |
-| macOS Apple Silicon(arm64) | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` | DMG를 열어 앱을 애플리케이션 폴더로 드래그; 삭제하면 제거 완료 |
-| Linux x86_64(Ubuntu 24.04) | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.0.0-Linux-x86_64.deb`; 제거는 패키지 관리자로 |
-| 오프라인 웹 아카이브 | `CleanText-Studio-v3.0.0-Web.zip` | 압축을 풀어 로컬에서 정적 파일 배포 |
+| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | Setup 실행 후 사용자별 또는 전체 사용자 선택; 제거는 Windows 설정에서 |
+| macOS Apple Silicon(arm64) | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | DMG를 열어 앱을 애플리케이션 폴더로 드래그; 삭제하면 제거 완료 |
+| Linux x86_64(Ubuntu 24.04) | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`; 제거는 패키지 관리자로 |
+| 오프라인 웹 아카이브 | `CleanText-Studio-v3.5.0-Web.zip` | 압축을 풀어 로컬에서 정적 파일 배포 |
 
 v3.0.0부터 데스크톱 배포에는 포터블 ZIP, macOS ZIP, Linux tar.gz가 포함되지 않습니다. 이전 빌드는 [릴리스 이력](https://github.com/SiriZhao/CleanText-Studio/releases)에서 확인할 수 있습니다. 각 패키지에는 정확한 소스 커밋과 태그를 기록한 `BUILD_MANIFEST.json`이 들어 있습니다.
 
@@ -180,7 +178,7 @@ Windows 패키지는 서명되지 않았습니다. macOS 패키지는 ad-hoc 서
 같은 릴리스의 `SHA256SUMS.txt`로 무결성을 확인할 수 있습니다. Windows PowerShell 예시:
 
 ```powershell
-Get-FileHash .\CleanText-Studio-v3.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
 해시로 공개된 체크섬과의 일치를 확인할 수 있지만 이는 코드 서명이 아닙니다. [릴리스·빌드 가이드](docs/RELEASE.md)를 참고하세요.
@@ -316,17 +314,17 @@ src/cleantext_studio/    Python 엔진: cleaners, document, math, intelligence, 
 evaluation/              Prompt Studio 결정적 평가 케이스
 ```
 
-레거시 PySide6 데스크톱(`python -m cleantext_studio.main`)은 v2.x 역사용 앱으로, 핵심 회귀 보장을 위해 남아 있습니다. 출시된 v3.0.0 데스크톱의 진입점이 아닙니다.
+레거시 PySide6 데스크톱(`python -m cleantext_studio.main`)은 v2.x 역사용 앱으로, 핵심 회귀 보장을 위해 남아 있습니다. 출시된 v3.5.0 데스크톱의 진입점이 아닙니다.
 
 <!-- topic:quality -->
 
 ## 품질과 엔지니어링
 
-아래 수치는 v3.0.0 릴리스 파이프라인의 실제 기록에 근거합니다.
+[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
 
-- Python 스위트는 게이트 적용 엔진 모듈에서 커버리지 91.5%(요구 90%)로 통과. Vitest 55건. Playwright E2E는 Chromium, Firefox, WebKit과 모바일 뷰포트를 포괄.
+- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - Prompt Studio 결정적 평가: 152/152 통과(`evaluation/intelligence_cases.json`). 규칙 동작 측정이며 실제 모델 출력 품질 평가가 아닙니다.
-- 12개 번역 카탈로그 897개 키. UI 언어 일관성, 사용자 노출 문자열 감사, 동결 정리 동작 회귀, 의존성 보안 검토를 CI에서 실행.
+- 12개 번역 카탈로그 929개 키. UI 언어 일관성, 사용자 노출 문자열 감사, 동결 정리 동작 회귀, 의존성 보안 검토를 CI에서 실행.
 - 릴리스 관문: 3개 플랫폼 실기 설치 인수(설치·실행·업그레이드·제거), Release Manifest, SHA256SUMS, SBOM, 빌드 추적성.
 
 <!-- topic:faq -->
@@ -398,7 +396,7 @@ npm run tauri:dev                    # 데스크톱 앱 실행
 npm run tauri:build                  # 설치 프로그램 패키징
 ```
 
-Windows 데스크톱 빌드는 WebView2와 MSVC를 요구하고, 설치 프로그램에는 Inno Setup이 필요합니다. 핵심 점검은 `ruff check .`, `mypy src`, `python -m pytest`입니다. CI에서는 로컬라이제이션, 동결 정리, 변환 회귀, 의존성 보안, 플랫폼 패키징 게이트가 추가됩니다. 레거시 PySide6 앱(`python -m cleantext_studio.main`)은 핵심 회귀용으로 남아 있으며 v3.0.0 제품의 진입점이 아닙니다.
+Windows 데스크톱 빌드는 WebView2와 MSVC를 요구하고, 설치 프로그램에는 Inno Setup이 필요합니다. 핵심 점검은 `ruff check .`, `mypy src`, `python -m pytest`입니다. CI에서는 로컬라이제이션, 동결 정리, 변환 회귀, 의존성 보안, 플랫폼 패키징 게이트가 추가됩니다. 레거시 PySide6 앱(`python -m cleantext_studio.main`)은 핵심 회귀용으로 남아 있으며 v3.5.0 제품의 진입점이 아닙니다.
 
 <!-- topic:limitations -->
 

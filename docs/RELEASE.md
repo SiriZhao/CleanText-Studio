@@ -1,18 +1,18 @@
 # 发布
 
-v3.0.0 已正式发布，三个桌面安装包与 Web 归档的原生安装、启动、升级与卸载验收在 GitHub Actions 的 Windows、macOS 与 Ubuntu 原生 runner 上通过。发行资产见 [GitHub 最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)。
+[v3.5.0 发行页](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) 提供安装包、Web 归档、平台 wheel、构建清单和 SHA256 校验值。构建与验收记录见 [Release 工作流](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)。
 
-## v3.0.0 桌面安装包
+## v3.5.0 桌面安装包
 
 | 平台 | 发行格式 | 资产文件名 |
 | --- | --- | --- |
-| Windows x64 | Inno Setup EXE | `CleanText-Studio-v3.0.0-Windows-x64-Setup.exe` |
-| macOS arm64 | DMG | `CleanText-Studio-v3.0.0-macOS-arm64.dmg` |
-| Linux amd64（Ubuntu 24.04） | Debian 安装包 | `CleanText-Studio-v3.0.0-Linux-x86_64.deb` |
+| Windows x64 | Inno Setup EXE | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` |
+| macOS arm64 | DMG | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` |
+| Linux amd64（Ubuntu 24.04） | Debian 安装包 | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` |
 
 从 v3.0.0 起，桌面发行仅提供标准安装包。旧版的便携包和归档可在 [GitHub 历史发行版](https://github.com/SiriZhao/CleanText-Studio/releases) 中查找。
 
-Web 工作台继续在线提供，发行同时附离线 Web 归档 `CleanText-Studio-v3.0.0-Web.zip`。以上即 v3.0.0 的实际发行资产名。参阅 [中文发行说明](../release-notes.md) 或 [English release notes](release/v3.0.0.en.md)。
+Web 工作台继续在线提供，发行同时附离线 Web 归档 `CleanText-Studio-v3.5.0-Web.zip`。以上即 v3.5.0 的实际发行资产名。参阅 [中文发行说明](../release-notes.md) 或 [English release notes](release/v3.5.0.en.md)。
 
 ## 发布前验收
 

@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "3.1.0-rc.1"
+  #define AppVersion "3.5.0"
 #endif
 #ifndef BuildLabel
   #define BuildLabel AppVersion
@@ -16,7 +16,7 @@
   #endif
 #endif
 #ifndef AppVersionInfo
-  #define AppVersionInfo "3.1.0.1"
+  #define AppVersionInfo "3.5.0.0"
 #endif
 #ifndef NativeDir
   #define NativeDir "target\release"

@@ -1,6 +1,13 @@
 # Changelog
 
-## 3.1.0-rc.1 (unreleased)
+## 3.5.0 - 2026-12-18
+
+- Redesigned AI Writing around focused editing, adjustable panes and selective diff review.
+- Simplified Prompt Studio with a task-first start screen, template previews and on-demand tools.
+- Shipped the shared Rust/WebAssembly table parser, Word conversion improvements and local CLI and MCP tools.
+- Refreshed the screenshots, localized download guides and [release notes](docs/release/v3.5.0.en.md).
+
+## 3.1.0-rc.1 (local candidate)
 
 Shared Rust/WASM table recovery, editable equation and merge fidelity fixes, and local CLI / MCP tools. [Build and compatibility notes](docs/release/v3.1.0-rc.1.en.md).
 
