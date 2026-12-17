@@ -401,7 +401,11 @@ class DocxRenderer:
             else block.text
         )
         runs = block.runs
-        if block.type == TextBlockType.ORDERED_LIST_ITEM and block.list_marker:
+        if (
+            block.type == TextBlockType.ORDERED_LIST_ITEM
+            and block.list_marker
+            and not block.metadata.get("markdown_prefix")
+        ):
             # Word owns ordered-list markers. Keeping the Markdown marker in
             # the run text creates duplicate labels such as "1. 1.".
             marker = block.list_marker

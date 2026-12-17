@@ -8,7 +8,12 @@ from cleantext_studio.models import LinkMode, ListMode
 
 HEADING = re.compile(r"^[\s\u3000]*([#＃]{1,6})(?!\d)[\s\u3000]*")
 SEPARATOR = re.compile(r"^\s*(?:(?:[-*_—─]\s*){3,})$")
-LIST = re.compile(r"^(?P<indent>\s*)(?P<marker>[-+*•▪◦]|\d+[.、)]|[（(]\d+[）)])\s+")
+LIST = re.compile(r"^(?P<indent>\s*)(?P<marker>[-+*•▪◦]|\d{1,9}[.、)]|[（(]\d{1,9}[）)])\s+")
+
+
+def marker_index(marker: str) -> int | None:
+    number = re.match(r"[（(]?(\d{1,9})", marker)
+    return int(number.group(1)) if number else None
 
 
 @dataclass(slots=True, frozen=True)
@@ -71,8 +76,7 @@ class MarkdownCleaner:
             content = line[list_match.end() :]
             marker = list_match.group("marker")
             list_marker = marker
-            number = re.match(r"[（(]?(\d+)", marker)
-            ordered_index = int(number.group(1)) if number else None
+            ordered_index = marker_index(marker)
             line = (
                 f"• {content}"
                 if list_mode == ListMode.KEEP and marker in "-+*•▪◦"

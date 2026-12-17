@@ -274,6 +274,8 @@ class DocumentParser:
     @staticmethod
     def _strip_list_marker(block: TextBlock) -> list[InlineRun]:
         """Remove the source marker before AST renderers add semantic labels."""
+        if block.metadata.get("markdown_prefix"):
+            return block.runs
         marker = block.list_marker or ("•" if block.type == TextBlockType.LIST_ITEM else "")
         if not marker:
             return block.runs

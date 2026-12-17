@@ -34,6 +34,7 @@ from cleantext_studio.models import (
     InlineRun,
     InlineRunType,
     LinkMode,
+    ListMode,
     MergeLevel,
     ResidualWarning,
     TextBlock,
@@ -42,7 +43,7 @@ from cleantext_studio.models import (
 
 from .ai_pattern_cleaner import AIPatternCleaner
 from .layout import ParagraphLayoutEngine
-from .markdown_cleaner import InlineLiterals, MarkdownCleaner
+from .markdown_cleaner import LIST, InlineLiterals, MarkdownCleaner, marker_index
 from .paragraph_formatter import ParagraphFormatter
 from .residuals import detect_block_residuals
 from .tables import TableCellCleaningPipeline, parse_table
@@ -52,7 +53,6 @@ NUMBERED = re.compile(
     r"^(?:第一[章节篇部]|[一二三四五六七八九十]+、|（[一二三四五六七八九十]+）|"
     r"\d+(?:\.\d+){1,3}(?:\s+|$))"
 )
-LIST = re.compile(r"^(?P<indent>\s*)(?P<marker>[-+*•▪◦]|\d+[.、)]|[（(]\d+[）)])\s+")
 TABLE = re.compile(r"^\s*\|.*\|\s*$")
 END = re.compile(r"[。！？.!?；;]$")
 STEP = re.compile(r"^(?:第[一二三四五六七八九十]+步|步骤\s*\d+|Step\s+\d+)")
@@ -258,14 +258,18 @@ def _promote_short_headings(blocks: list[TextBlock]) -> None:
             block.metadata["heading_reasons"] = assessment.reasons
 
 
-def _project_code(blocks: list[TextBlock], remove_markdown: bool) -> list[TextBlock]:
+def _project_markdown(blocks: list[TextBlock], remove_markdown: bool) -> list[TextBlock]:
+    """Restore source syntax only for text. Native renderers own list and quote styles."""
     result = []
     i = 0
     while i < len(blocks):
         block = blocks[i]
         i += 1
         if block.type != TextBlockType.CODE:
-            result.append(block)
+            prefix = block.metadata.get("markdown_prefix") if not remove_markdown else None
+            result.append(
+                replace(block, text=prefix + block.text) if isinstance(prefix, str) else block
+            )
             continue
         group = block.metadata["code_block_id"]
         lines = [block.text]
@@ -556,6 +560,21 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                 position += 1
                 continue
         if markdown_cleaner.is_separator(line):
+            if not options.remove_markdown:
+                blocks.append(
+                    TextBlock(
+                        TextBlockType.HORIZONTAL_RULE,
+                        raw,
+                        line,
+                        position,
+                        protected=True,
+                        block_id=f"b{position}",
+                        source_start=position,
+                        source_end=position,
+                    )
+                )
+                position += 1
+                continue
             separator_count += 1
             markdown_count += len(line.strip())
             direct_changes.append(
@@ -590,24 +609,34 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
             markdown_count += parsed_markdown.removed
             links_processed += parsed_markdown.links_processed
         quote_level = 0
+        prefix = ""
         quote = re.match(r"^\s*(>+)\s*", line)
         if quote:
             quote_level = len(quote.group(1))
+            if not options.remove_markdown:
+                prefix = quote.group()
             line = line[quote.end() :]
-            markdown_count += quote_level
+            if options.remove_markdown:
+                markdown_count += quote_level
         if options.remove_emoji and not line.isascii():
             before = line
             line = emoji.replace_emoji(line, replace="")
             emoji_count += len(before) - len(line)
         if options.remove_decorations:
             line = line.translate(str.maketrans("", "", DECORATIONS))
-        line = re.sub(r"[ \t]+", " ", line).strip()
         list_match = LIST.match(line) if parsed_markdown is None else None
         list_level = parsed_markdown.list_level if parsed_markdown else None
+        list_marker = parsed_markdown.list_marker if parsed_markdown else None
+        ordered_index = parsed_markdown.ordered_index if parsed_markdown else None
         is_list = parsed_markdown.is_list if parsed_markdown else bool(list_match)
         if list_match:
             list_level = len(list_match.group("indent")) // 2
+            list_marker = list_match.group("marker")
+            ordered_index = marker_index(list_marker)
+            if options.list_mode == ListMode.KEEP:
+                prefix += list_match.group()
             line = line[list_match.end() :]
+        line = re.sub(r"[ \t]+", " ", line).strip()
         if options.normalize_punctuation:
             line = re.sub(r"([!?！？。])\1+", r"\1", line)
             line = re.sub(r"(?<=[\u4e00-\u9fff]),(?=[\u4e00-\u9fff])", "，", line)
@@ -620,7 +649,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
         elif is_list:
             block_type = (
                 TextBlockType.ORDERED_LIST_ITEM
-                if parsed_markdown and parsed_markdown.ordered_index is not None
+                if ordered_index is not None
                 else TextBlockType.LIST_ITEM
             )
         elif heading_assessment.is_heading:
@@ -641,8 +670,8 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                 source_start=position,
                 source_end=position,
                 protected=block_type in {TextBlockType.CODE, TextBlockType.TABLE},
-                list_marker=parsed_markdown.list_marker if parsed_markdown else None,
-                ordered_index=parsed_markdown.ordered_index if parsed_markdown else None,
+                list_marker=list_marker,
+                ordered_index=ordered_index,
                 metadata={
                     "inline_math": [item.data for item in inline_math],
                     "heading_confidence": heading_assessment.confidence,
@@ -651,6 +680,9 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                 runs=_inline_runs(line, inline_math),
             )
         )
+        if prefix:
+            blocks[-1].metadata["markdown_prefix"] = prefix
+            blocks[-1].modified = raw != prefix + line
         if blocks[-1].modified:
             if markdown_level:
                 blocks[-1].reasons.append("markdown_heading")
@@ -688,7 +720,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     merged = original_count - len(blocks)
     # Keep a fenced group intact in the text projection. Re-import must
     # never interpret code as headings, equations or data rows.
-    rendered_blocks = _project_code(blocks, options.remove_markdown)
+    rendered_blocks = _project_markdown(blocks, options.remove_markdown)
     formatted = ParagraphFormatter().format(rendered_blocks)
     result_text = formatted.text
     if options.paragraph_break_mode.value == "compact":

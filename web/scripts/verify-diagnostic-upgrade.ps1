@@ -63,16 +63,24 @@ function Remove-FixtureTree([string]$Path, [string]$Root, [string]$Description) 
 }
 
 function Wait-FixtureShutdown([string]$Directory) {
-    # A killed WebView host can exit before the JSONL workers finish closing stdin.
-    # Observe only processes from this disposable installation. Never kill by name.
+    # The WebView host can exit before the JSONL workers finish closing stdin.
+    # Windows can leave ExecutablePath null even while an image is mapped.
     $Elapsed = [Diagnostics.Stopwatch]::StartNew()
     do {
-        $Active = @(Get-Process -Name 'cleantext-studio', 'cleantext-engine' -ErrorAction SilentlyContinue |
-            Where-Object { $_.Path -and (Test-PathWithinRoot $_.Path $Directory) })
-        if (!$Active.Count) { return $Elapsed.ElapsedMilliseconds }
+        $Active = @(Get-CimInstance Win32_Process -Filter "Name='cleantext-studio.exe' OR Name='cleantext-engine.exe'" |
+            Where-Object { ($_.ExecutablePath -and (Test-PathWithinRoot $_.ExecutablePath $Directory)) -or
+                ($_.CommandLine -and $_.CommandLine.Contains($Directory + '\')) })
+        if (!$Active.Count) {
+            try {
+                # Probe the exact installed image for a remaining Windows loader lock.
+                $Probe = [IO.File]::Open((Join-Path $Directory 'cleantext-engine.exe'), 'Open', 'ReadWrite', 'None')
+                $Probe.Dispose()
+                return $Elapsed.ElapsedMilliseconds
+            } catch [IO.IOException] { }
+        }
         Start-Sleep -Milliseconds 200
     } while ($Elapsed.Elapsed.TotalSeconds -lt 30)
-    throw "Installed application processes still running after 30 seconds: $($Active.Id -join ', ')"
+    throw "Installed runtime is still in use after 30 seconds. Process IDs: $($Active.ProcessId -join ', ')"
 }
 
 function Invoke-FixtureInstaller([string]$Executable, [string]$Arguments, [string]$LogName) {
@@ -234,8 +242,11 @@ try {
     if ($StableLaunchProcess.HasExited) {
         throw "The upgraded candidate exited with code $($StableLaunchProcess.ExitCode)."
     }
-    Stop-Process -Id $StableLaunchProcess.Id -Force
+    if (!$StableLaunchProcess.CloseMainWindow() -or !$StableLaunchProcess.WaitForExit(15000)) {
+        throw 'The upgraded application did not close normally.'
+    }
     $StableLaunchProcess = $null
+    $FirstShutdownMs = Wait-FixtureShutdown $Target
 
     $env:CLEANTEXT_SKIP_NATIVE_CLIPBOARD = '1'
     $Evidence = Join-Path $TestRoot 'installed-proof'
@@ -277,6 +288,7 @@ try {
         candidate_launch_survived = $true
         installed_native_workflow = $Smoke.status
         installed_structure_library_matches = $true
+        first_shutdown_wait_ms = $FirstShutdownMs
         shutdown_wait_ms = $ShutdownWaitMs
         installed_runtime_removed = $true
         prompt_variable_fixture_retained_after_upgrade_and_uninstall = $true

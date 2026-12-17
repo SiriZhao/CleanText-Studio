@@ -141,6 +141,7 @@ try {
     await expect(preview.locator("td math")).toHaveCount(2);
     await expect(preview.locator("math")).toHaveCount(3);
     await expect(preview.locator("td code")).toHaveText("a|b");
+    await expect(preview.locator("ol > li")).toHaveText(["Keep the raw series.", "Check protocol."]);
     await expect(preview).toContainText("0.025 mg");
     await expect(preview).not.toContainText("🚀");
     await page.screenshot({ path: path.join(output, "desktop-field-notes.png") });
@@ -285,6 +286,18 @@ try {
   await writeFile(path.join(output, "native-non-ai-failure.txt"), String(error) + "\n");
   throw error;
 } finally {
-  if (app.exitCode === null) app.kill();
-  await browser?.close();
+  try {
+    if (app.exitCode === null && app.pid) {
+      // Let Tauri shut down its managed children before testing uninstallation.
+      await execFileAsync("powershell.exe", [
+        "-NoProfile", "-NonInteractive", "-Command",
+        `$p=Get-Process -Id ${app.pid} -ErrorAction Stop; if (!$p.CloseMainWindow() -or !$p.WaitForExit(15000)) {exit 1}`,
+      ], { windowsHide: true, timeout: 20_000 });
+    }
+  } catch (error) {
+    if (app.exitCode === null) app.kill();
+    throw error;
+  } finally {
+    await browser?.close();
+  }
 }
