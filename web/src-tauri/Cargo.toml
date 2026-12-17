@@ -1,7 +1,7 @@
 [package]
 name = "cleantext-studio"
 version = "3.5.0"
-description = "CleanText Studio Tauri desktop shell"
+description = "Local-first desktop app for text cleanup, Markdown and Word conversion, AI writing and prompt editing"
 authors = ["CleanText Studio"]
 edition = "2021"
 

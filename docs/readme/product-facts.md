@@ -8,8 +8,9 @@ The asset library and inspector open on demand.
 
 ## Positioning
 
-- One line: a local-first, open-source workspace for text, documents, AI
-  writing, and prompt engineering.
+- Describe the main tasks in the opening line. Readers can clean copied
+  text, convert Markdown to editable Word documents and review AI edits.
+  The repository About text also covers prompts, the CLI and local MCP.
 - Desktop (Tauri 2) and Web (static React/Vite) share one React workspace UI.
 - MIT licensed, no CleanText Studio account, no telemetry.
 
@@ -22,7 +23,7 @@ The asset library and inspector open on demand.
    needed. (`src/cleantext_studio/cleaners`)
 2. **Document Conversion** (`convert`) - Markdown, TXT, and DOCX in every
    direction; legacy binary `.doc` on desktop through a local LibreOffice
-   bridge; desktop file queue vs single web file (20 MiB limit); structured
+   bridge; both clients queue up to 100 files (20 MiB per file); structured
    document tree preserves native Word tables, supported merged cells, and
    recognized OMML/LaTeX-like equations as editable Word equations; presets
    including Agent-ready Markdown; diagnostics for content that needs review.
@@ -54,7 +55,7 @@ The asset library and inspector open on demand.
    `ModelSettings.tsx`) - Appearance (system/light/dark theme, 12 interface
    languages including Arabic RTL); AI & Models (local model catalog,
    downloads, storage directory, default model); Providers (BYOK cloud
-   configuration); Privacy (network master switch, data-boundary notes);
+   configuration); Privacy (AI network settings and data handling);
    Storage (backup export/import, cache clear); Updates (automatic check,
    stable/beta channel, manual check). Model pages and provider management
    are desktop; Web keeps appearance, storage notes, and about.
@@ -63,8 +64,8 @@ The asset library and inspector open on demand.
 
 - Local models: Qwen3.5-2B (Lite tier, Q4_K_M GGUF, about 1.4 GB) and
   Qwen3.5-4B (Standard tier, Q4_K_M GGUF, about 3.0 GB), Apache-2.0, pinned
-  Hugging Face revisions with SHA-256 verification, run through the bundled
-  llama.cpp runtime (`b12864`); hardware detection recommends a tier;
+  Hugging Face revisions with SHA-256 verification, run through the separately
+  downloaded llama.cpp runtime (`b12864`); hardware detection recommends a tier;
   downloads show progress and can be cancelled.
   (`src/cleantext_studio/intelligence/model_catalog.py`)
 - Cloud providers (BYOK): OpenAI, DeepSeek, Anthropic, Gemini, and any
@@ -74,7 +75,8 @@ The asset library and inspector open on demand.
   settings JSON. (`src/cleantext_studio/llm`)
 - Every cloud request is explicit: the UI shows the selected text, provider,
   model, and request size, and the user confirms before sending.
-- The network switch in Settings disables model downloads and cloud requests.
+- AI networking controls model downloads, runtime downloads and cloud
+  requests. Update checks have a separate setting.
 
 ## Update mechanism
 
@@ -87,19 +89,25 @@ The asset library and inspector open on demand.
 
 - Both: text cleaning, Markdown/TXT/DOCX conversion, structured preview,
   diagnostics, 12 languages, 3 themes, AI Writing editing workflows, Prompt
-  Studio authoring and deterministic assembly, local persistence.
-- Desktop only: Python sidecar engine, file queue, legacy `.doc` (local
+  Studio authoring and deterministic assembly, local persistence, a
+  conversion queue of up to 100 files and editable Word equation export
+  for supported expressions. See `web/src/App.tsx` and the Web round-trip
+  test in `web/e2e/document-pipeline.spec.ts`.
+- Desktop only: Python sidecar engine, legacy `.doc` (local
   LibreOffice), native Word table/equation fidelity, local model management
   and inference, cloud provider inference, native file dialogs and clipboard
   integration, update checks, IndexedDB-backed workspace persistence across
   reinstall (verified in the Windows acceptance evidence).
-- Web limits: one file at a time, 20 MiB per file, formulas export as text,
-  imported DOCX objects may be normalized, hosting itself needs network.
+- Web limits: 20 MiB per file. The browser supports a subset of OMML and
+  falls back to text with warnings for unsupported expressions. DOCX import
+  may simplify Word objects. The hosted page needs a network connection.
 
 ## Architecture (v3.5.0 shipped)
 
 - `web/src`: React + TypeScript + Vite; Web Workers run browser cleaning
   and conversion; `web/src/product` holds the shared workspaces.
+- `engine/`: Rust table recognition, compiled to WebAssembly for the browser
+  and a native library for the Python engine, CLI and MCP server.
 - `web/src-tauri`: Rust host on Tauri 2; WebView2 (Windows), WKWebView
   (macOS), WebKitGTK (Linux); JSON Lines bridge in `web/src-tauri/python`.
 - `src/cleantext_studio`: Python 3.12 engine - `cleaners`, `document`,
@@ -116,7 +124,8 @@ The asset library and inspector open on demand.
 
 - Web: `npm ci`, `npm run dev` (Vite web mode), `npm run typecheck`,
   `npm test` (Vitest), `npm run build`, `npm run e2e` (Playwright).
-- Desktop: Python venv + `pip install -e ".[dev]"`, then from `web/`:
+- Desktop: install the locked dev and MCP dependencies per
+  [development instructions](../DEVELOPMENT.md), then from `web/`:
   `python src-tauri/build_sidecar.py` (native per-OS build),
   `npm run tauri:dev`, `npm run tauri:build`. Node.js 24.14.0 and Rust
   stable are pinned by CI; Windows needs WebView2 and MSVC, Inno Setup for
@@ -143,11 +152,13 @@ The asset library and inspector open on demand.
 - `CleanText-Studio-v3.5.0-macOS-arm64.dmg`
 - `CleanText-Studio-v3.5.0-Linux-x86_64.deb`
 - `CleanText-Studio-v3.5.0-Web.zip`
+- The three platform wheels install the CLI and the optional MCP extra.
+  Desktop installers do not register those commands on PATH.
 - `SHA256SUMS.txt` plus per-platform `BUILD_MANIFEST.json` and the Web SBOM.
 - Earlier portable ZIP, macOS ZIP, and tar.gz builds exist only in release
   history and must not be described as current distribution.
 
-## Localized README authoring contract (v3.0.0 documentation overhaul)
+## Localized README authoring contract
 
 Applies to every README.<locale>.md rewrite. The English README.md is the
 canonical information architecture; localizations must carry equivalent
@@ -179,7 +190,8 @@ product information, expressed idiomatically.
 5. Desktop vs Web: keep the 17-row capability table (translate the header
    row; keep Yes/No semantics expressed in the target language, and keep the
    boundary wording for partial support).
-6. Download & install: name all four real assets verbatim
+6. Download & install: link directly to the assets listed in `release.yml`,
+   including the three Python wheels and checksums. Keep the four app filenames
    (CleanText-Studio-v3.5.0-Windows-x64-Setup.exe,
    CleanText-Studio-v3.5.0-macOS-arm64.dmg,
    CleanText-Studio-v3.5.0-Linux-x86_64.deb,

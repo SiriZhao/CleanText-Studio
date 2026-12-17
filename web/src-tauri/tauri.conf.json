@@ -21,6 +21,6 @@
     "externalBin": ["binaries/cleantext-engine"],
     "icon": ["icons/icon.ico", "icons/icon.png"],
     "category": "Productivity",
-    "shortDescription": "Local-first intelligent text workspace"
+    "shortDescription": "Local-first Markdown, Word and AI writing workspace"
   }
 }

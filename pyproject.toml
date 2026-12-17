@@ -5,11 +5,17 @@ build-backend = "hatchling.build"
 [project]
 name = "cleantext-studio"
 dynamic = ["version"]
-description = "Local-first document and Markdown workspace for people and AI agents"
+description = "Clean text and convert Markdown, TXT and DOCX locally with editable Word tables and equations, a CLI and an optional MCP server."
 readme = "README.md"
 requires-python = ">=3.12"
 license = {text = "MIT"}
 dependencies = ["PySide6>=6.8", "python-docx>=1.1", "regex>=2024.11", "emoji>=2.14", "ftfy>=6.3", "bleach>=6.2", "beautifulsoup4>=4.12", "charset-normalizer>=3.4", "platformdirs>=4.3", "pydantic>=2.10", "httpx>=0.28", "openai>=1.60", "anthropic>=0.45", "keyring>=25.6"]
+
+[project.urls]
+Homepage = "https://sirizhao.github.io/CleanText-Studio/"
+Repository = "https://github.com/SiriZhao/CleanText-Studio"
+Documentation = "https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/AUTOMATION.md"
+Issues = "https://github.com/SiriZhao/CleanText-Studio/issues"
 
 [project.optional-dependencies]
 mcp = ["mcp==2.3.0", "anyio>=4.11,<5"]

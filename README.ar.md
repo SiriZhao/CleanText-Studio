@@ -1,10 +1,10 @@
 <div dir="rtl">
 
-<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="CleanText Studio"></p>
+<p align="center"><img src="assets/logo/cleantext-studio.png" width="72" alt="CleanText Studio"></p>
 
 <h1 align="center">CleanText Studio</h1>
 
-<p align="center"><strong>مساحة عمل محلية مفتوحة المصدر للنصوص والمستندات والكتابة بالذكاء الاصطناعي وهندسة الأوامر (Prompts).</strong></p>
+<p align="center"><strong>نظّف النص المنسوخ، وحوّل Markdown إلى مستندات Word قابلة للتحرير، وراجع تعديلات الذكاء الاصطناعي على جهازك.</strong></p>
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
@@ -14,56 +14,37 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/SiriZhao/CleanText-Studio" alt="رخصة MIT"></a>
 </p>
 
-<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">افتح مساحة العمل على الويب</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">نزّل نسخة سطح المكتب</a> · <a href="docs/USER_GUIDE.md">دليل المستخدم</a></p>
-
-<!-- release:begin -->
-**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
-<!-- release:end -->
+<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/"><strong>افتح مساحة العمل على الويب</strong></a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><strong>نزّل نسخة سطح المكتب</strong></a> · <a href="#البداية-السريعة">البداية السريعة</a> · <a href="#cli--mcp">CLI &amp; MCP</a></p>
 
 <!-- topic:product -->
 
+الصق ردًا من محادثة أو افتح ملف Markdown أو TXT أو DOCX. قارن الأصل بالمعاينة، وتحقق من العناوين والجداول والمعادلات، ثم انسخ النتيجة أو صدّرها. تتم عمليتا التنظيف والتحويل على جهازك دون حساب أو مفتاح API أو نموذج.
+
 ![مساحة عمل تنظيف النص في الإصدار 3.5.0 مع النص الأصلي ومعاينة المستند المنظم](assets/screenshots/current/v3-cleanup-light.png)
-
-يحوّل CleanText Studio النصوص الملصقة ومستندات العمل إلى ملفات Markdown وTXT وWord نظيفة ومنظمة، ثم يواصل ما تتوقف عنده أدوات التنظيف العادية. خمس مساحات عمل مترابطة تعمل داخل جهازك: **تنظيف النص** مع التحكم في القواعد والمقارنة جنبًا إلى جنب، و**تحويل الملفات** الذي يحافظ على جداول Word ومعادلاته، و**الكتابة بالذكاء الاصطناعي (AI Writing)** مع التدقيق والصياغة وإعادة الكتابة ومراجعة الفروقات (Diff)، و**استوديو التعليمات (Prompt Studio)** لبناء الأوامر المهيكلة واختبارها وإدارة إصداراتها، و**الإعدادات عن التطبيق** لإدارة النماذج ومزودي الخدمة واللغات والمظاهر والتخزين والتحديثات.
-
-لا تحدث طلبات سحابية إلا بعد أن تضبط مزودك بنفسك وتؤكد كل إرسال على حدة. المسارات الأساسية لا تحتاج إلى حساب ولا مفتاح API ولا تنزيل نماذج.
-
-[**جرّبه في المتصفح**](https://sirizhao.github.io/CleanText-Studio/) · [**نزّل تطبيق سطح المكتب**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [اقرأ دليل المستخدم](docs/USER_GUIDE.md)
-
-إذا أفادك CleanText Studio في عملك، فامنح المشروع [نجمة](https://github.com/SiriZhao/CleanText-Studio) ليجده الآخرون.
 
 <!-- topic:toc -->
 
 ## محتويات هذه الصفحة
 
-[الجديد](#ما-الجديد-في-v350) · [مساحات العمل](#مساحات-العمل-الأساسية) · [جولة المنتج](#جولة-المنتج) · [سطح المكتب والويب](#سطح-المكتب-مقابل-الويب) · [التنزيل والتثبيت](#التنزيل-والتثبيت) · [البداية السريعة](#البداية-السريعة) · [الخصوصية](#الخصوصية-والأولوية-المحلية) · [البنية التقنية](#البنية-التقنية) · [الجودة](#الجودة-والهندسة) · [الأسئلة الشائعة](#الأسئلة-الشائعة) · [المساهمة](#المساهمة) · [للمطورين](#للمطورين)
+[الجديد](#ما-الجديد-في-v350) · [جرّب تحويل جدول ينقصه صف الفواصل](#جرّب-تحويل-جدول-ينقصه-صف-الفواصل) · [مساحات العمل](#مساحات-العمل-الأساسية) · [جولة المنتج](#جولة-المنتج) · [سطح المكتب والويب](#سطح-المكتب-مقابل-الويب) · [التنزيل والتثبيت](#التنزيل-والتثبيت) · [البداية السريعة](#البداية-السريعة) · [CLI & MCP](#cli--mcp) · [الخصوصية](#الخصوصية-والأولوية-المحلية) · [البنية التقنية](#البنية-التقنية) · [الجودة](#الجودة-والهندسة) · [الأسئلة الشائعة](#الأسئلة-الشائعة) · [المساهمة](#المساهمة) · [للمطورين](#للمطورين)
 
 <!-- topic:whats-new -->
 
 ## ما الجديد في v3.5.0
 
-راجع كل تعديل في AI Writing وطبّقه على النص الأصلي. في Prompt Studio، صِف المهمة واختر قالبًا ثم افتح المكتبة أو الإعدادات عند الحاجة.
+- يستعيد محلّل الجداول المشترك المكتوب بلغة Rust صف الفواصل المفقود في الجداول المدعومة ويحافظ على الخطوط الرأسية داخل الشيفرة والمعادلات. تحسّن أيضًا حفظ الخلايا المدمجة والروابط وتنسيق النص عند التصدير إلى Word.
+- في **AI Writing** يمكنك التركيز على جزء واحد أو مراجعة التغييرات جنبًا إلى جنب. في **Prompt Studio** ابدأ بوصف المهمة واختيار قالب، ثم افتح المتغيرات وأدوات المراجعة عند الحاجة.
+- استخدم `cts` لتحويل مجموعة ملفات دفعة واحدة، أو صِل عميلًا محليًا عبر `cts-mcp`. تستخدم الأداتان محرك المستندات نفسه الذي يستخدمه تطبيق سطح المكتب.
 
-استعد الجداول التي فقدت صف الفصل وصدّر المعادلات المدعومة بصيغة قابلة للتحرير في Word. تتضمن الشفرة ماسحًا مشتركًا بلغة Rust/WASM وواجهة CLI وخادم MCP محليًا.
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
-
-- **الكتابة بالذكاء الاصطناعي (AI Writing)** — التدقيق اللغوي، تحسين الأسلوب، الاختصار، التوسيع، إعادة الكتابة بأسلوب محدد، الترجمة، وتعليمات مخصصة، مع متغيرات لكل أداة وحماية للمحتوى ومعالجة النص المحدد فقط ومراجعة الفروقات قبل وصول أي تعديل إلى نصك.
-- **استوديو التعليمات (Prompt Studio)** — منضدة عمل للأوامر المهيكلة: 90 قالبًا مدمجًا في تسعة تصنيفات، أقسام ومتغيرات، مرفقات بنطاقات محددة، ميزانية الرموز (Tokens)، مراجعة ساكنة، شروط تحقق (Assertions)، مقارنة بنموذج ثانٍ، سجل مراجعات، واستيراد وتصدير الأصول.
-- **إدارة النماذج المحلية** — توصيات تراعي عتاد جهازك، تنزيل نماذج Qwen3.5-2B وQwen3.5-4B بصيغة GGUF مع تحقق SHA-256 مثبّت، شريط تقدم وإلغاء، مجلد تخزين قابل للاختيار، واستدلال عبر محرك llama.cpp المرفق.
-- **مزودو سحابة بمفاتيحك (BYOK)** — OpenAI وDeepSeek وAnthropic وGemini وأي نقطة نهاية متوافقة مع OpenAI. تُحفظ المفاتيح في مخزن بيانات الاعتماد بالنظام أو تبقى في الجلسة الحالية فقط، ولا تُكتب في ملفات الإعدادات أبدًا.
-- **مفتاح واحد لكل الوصول الشبكي** — إيقاف خيار الشبكة يوقف تنزيل النماذج وجميع الطلبات السحابية معًا.
-- **قنوات التحديث** — قنوتا stable وbeta تفحصان GitHub Releases وتطابقان أصل المنصة مع مجموعته التحققية.
-- **هيكل عمل أخف** — شريط العرض الرفيع المشترك بين كل الألواح القابلة للتغيير، وحفظ المسودات عند التنقل بين المساحات، وبيانات Prompt Studio تصمد أمام إعادة التثبيت (موثّق في سجلات قبول Windows).
-- **إصدار لثلاث منصات** — مثبّت Windows x64 وDMG لـ macOS arm64 وDEB لـ Linux x86_64 إضافة إلى أرشيف ويب يعمل دون إنترنت؛ كل حزمة تحمل بيان بناء، وتغطي اختبارات CI القبول الفعلي للتثبيت والتشغيل والترقية والإزالة.
+[v3.5.0 · EN](docs/release/v3.5.0.en.md) · [v3.5.0 · 中文](release-notes.md) · [سجل التغييرات](CHANGELOG.md) · [دليل المستخدم (中文)](docs/USER_GUIDE.md)
 
 <!-- topic:why -->
 
-## لماذا صُمم بهذه الصورة
+## جرّب تحويل جدول ينقصه صف الفواصل
 
-النص المنسوخ من المتصفح أو المحادثة أو أداة الذكاء الاصطناعي يصل بفواصل أسطر مكسورة وعلامات Markdown شاردة وقوائم مضطربة. في Word، العنوان أو خلية الجدول أو المعادلة أكثر من مجرد تسلسل محارف، والبحث والاستبدال البسيط لا يفرق بجدارة بين البنية المفيدة وضجيج التنسيق. لذلك يتعامل CleanText Studio مع المستند كنموذج: العناوين والقوائم والجداول والروابط والأكواد والمعادلات المدعومة تبقى مرئية في المعاينة، وتعبر التحويل بقدر ما يسمح به التنسيق، وتخرج عند التصدير كجداول Word أصلية ومعادلات OMML قابلة للتحرير.
+افتح [field-notes.md](evaluation/showcase/field-notes.md?plain=1) في مساحة تحويل الملفات وصدّره بصيغة DOCX، ثم قارنه مع [مستند Word النموذجي](reports/showcase/automation/direct.docx?raw=1). يتكوّن الجدول من ثلاثة صفوف وثلاثة أعمدة، ويبقى المقطع البرمجي `a|b` في خلية واحدة. يمكنك تعديل المعادلتين داخل الجدول ومعادلة المجموع أسفله في Word.
 
-المنظور البنيوي نفسه يحكم العمل مع الذكاء الاصطناعي: طلبات الكتابة تعرض ما سيرسل فعلًا، وترجع النتائج كفروقات قابلة للمراجعة. وتُجمّع الأوامر من أقسام ومتغيرات وسياق محدد مع ميزانية رموز ظاهرة دائمًا. لا يغادر أي نص جهازك ما لم تضبط مزود خدمة وتؤكد الطلب.
+[Web · DOCX](reports/showcase/web-field-notes.docx?raw=1) · [Desktop · DOCX](reports/showcase/desktop/desktop.docx?raw=1) · [MCP · DOCX](reports/showcase/automation/agent.docx?raw=1) · [Markdown](reports/showcase/web-field-notes.md?plain=1)
 
 <!-- topic:features -->
 
@@ -75,7 +56,7 @@
 
 ### تحويل الملفات
 
-تتحول ملفات Markdown وTXT وDOCX في كل الاتجاهات على العميلين معًا. وتضيف نسخة سطح المكتب قائمة ملفات، ودعم صيغة `.doc` الثنائية القديمة عبر جسر إلى LibreOffice المحلي، وجداول Word أصلية بخلايا مدمجة مدعومة، ومعادلات LaTeX أو OMML المعروفة كصيغ Word قابلة للتحرير. تضع التشخيصات علامات على ما قد يحتاج مراجعة؛ ولا يعد أي تحويل بتطابق بكسلي في التخطيط. التفاصيل في [دليل التحويل](docs/DOCUMENT_CONVERSION.md).
+تستوعب قائمة انتظار التحويل في كلتا النسختين ما يصل إلى 100 ملف، وتبقى المسودات عند التنقل بينها. حوّل بين Markdown وTXT وDOCX ثم راجع المعاينة والتنبيهات. تتطلب ملفات `.doc` القديمة تطبيق سطح المكتب وتثبيت LibreOffice محليًا. [Markdown ↔ DOCX](docs/DOCUMENT_CONVERSION.md)
 
 ### الكتابة بالذكاء الاصطناعي (AI Writing)
 
@@ -100,9 +81,9 @@
 ### الإعدادات وإدارة النماذج
 
 - **المظهر:** مظهر نظام/فاتح/داكن، و12 لغة واجهة (العربية بتخطيط من اليمين إلى اليسار).
-- **الذكاء الاصطناعي والنماذج (سطح المكتب):** كتالوج النماذج المحلية، تنزيل وإلغاء، مجلد التخزين، النموذج الافتراضي؛ والاستدلال عبر llama.cpp المرفق.
+- **الذكاء الاصطناعي والنماذج (سطح المكتب):** على سطح المكتب نزّل نموذج Qwen3.5-2B أو Qwen3.5-4B بصيغة GGUF وبيئة تشغيل llama.cpp كلًا على حدة. تعمل النماذج على المعالج المركزي، وتقترح الإعدادات نموذجًا يناسب جهازك.
 - **المزودون (سطح المكتب):** إعداد BYOK لـ OpenAI وDeepSeek وAnthropic وGemini والنقاط المتوافقة، والمفاتيح في مخزن اعتماد النظام.
-- **الخصوصية:** المفتاح الشبكي الرئيسي وملاحظات حدود البيانات.
+- يتحكم إعداد شبكة الذكاء الاصطناعي في تنزيل النماذج وبيئة التشغيل والطلبات السحابية. للتحقق من التحديثات إعداد مستقل.
 - **التخزين:** تصدير واستيراد نسخة احتياطية لمساحة العمل وتنظيف ذاكرة التخزين المؤقت.
 - **عن التطبيق والتحديثات:** الإصدار وملاحظات الإصدار وقناة التحديث (stable/beta) والفحص اليدوي.
 
@@ -110,15 +91,15 @@
 
 ## جولة المنتج
 
-اللقطات مأخوذة من مساحة العمل v3.5.0 المطروحة فعلًا (بناء الويب؛ وتستخدم نسخة سطح المكتب الواجهة نفسها).
+لقطات من نسخة الويب بالإنجليزية. يستخدم تطبيق سطح المكتب الواجهة نفسها.
 
 | الكتابة بالذكاء الاصطناعي | استوديو التعليمات |
 | --- | --- |
 | ![مساحة عمل AI Writing بأدوات التدقيق وتحسين الأسلوب والاختصار والتوسيع وإعادة الكتابة](assets/screenshots/current/v3-ai-writing.png) | ![المهمة والأقسام والنسخة المحفوظة في Prompt Studio](assets/screenshots/current/v3-prompt-studio.png) |
 
-| إدارة النماذج | تنظيف النص بالمظهر الداكن |
+| مراجعة فقرة في AI Writing | تنظيف النص بالمظهر الداكن |
 | --- | --- |
-| ![إدارة النماذج مع تنزيل النماذج المحلية وإعدادات المزودين](assets/screenshots/current/v3-model-settings.png) | ![مساحة تنظيف النص بالمظهر الداكن](assets/screenshots/current/v3-cleanup-dark.png) |
+| ![مراجعة التعديلات واختيارها كلمة بكلمة في AI Writing](assets/screenshots/current/v3-ai-writing-dark.png) | ![مساحة تنظيف النص بالمظهر الداكن](assets/screenshots/current/v3-cleanup-dark.png) |
 
 <details>
 <summary>مزيد من الواجهات: التحويل، الإعدادات، الهاتف، اليمين-إلى-اليسار</summary>
@@ -127,6 +108,10 @@
 
 ![مساحة الإعدادات مع خيارات المظهر واللغة](assets/screenshots/current/v3-settings.png)
 
+![إعدادات الويب توضّح أن تشغيل النماذج يتطلب تطبيق سطح المكتب](assets/screenshots/current/v3-model-settings.png)
+
+![CleanText Studio · v3.5.0](assets/screenshots/current/v3-about.png)
+
 ![مساحة العمل الويب على شاشة هاتف](assets/screenshots/current/v3-mobile.png)
 
 ![واجهة عربية من اليمين إلى اليسار على شاشة هاتف](assets/screenshots/current/v3-arabic-rtl.png)
@@ -134,6 +119,7 @@
 </details>
 
 <!-- topic:desktop -->
+
 <!-- topic:web -->
 
 ## سطح المكتب مقابل الويب
@@ -143,8 +129,8 @@
 | تنظيف نص بقواعد ومعاينة | نعم | نعم |
 | إدخال وإخراج Markdown وTXT وDOCX | نعم | نعم |
 | صيغة `.doc` الثنائية القديمة | نعم، مع LibreOffice محلي | لا |
-| عدة ملفات | قائمة ملفات | ملف واحد في كل مرة |
-| حد حجم الملف | بحسب موارد الجهاز | 20 MiB |
+| عدة ملفات | قائمة ملفات (100) | قائمة ملفات (100) |
+| حد حجم الملف | 20 MiB | 20 MiB |
 | جداول Word والخلايا المدمجة | جداول أصلية ودمج مدعوم | قد تُطبَّع البنى المستوردة |
 | معادلات Word | معادلات OMML المدعومة تبقى قابلة للتحرير عند التصدير | 3.5 يدعم جزءًا من OMML ويحتفظ بالباقي كنص مع تنبيه |
 | تحرير AI Writing ومسوداته ومراجعة فروقاته وتصديره | نعم | نعم |
@@ -155,29 +141,33 @@
 | إعداد مزود سحابي (BYOK) | نعم | لا |
 | بيانات مساحة العمل | تخزين التطبيق المحلي، تصمد أمام إعادة التثبيت (موثّق) | تخزين المتصفح على هذا الجهاز |
 | الحافظة ونوافذ الملفات الأصلية | نعم | تسري أذونات المتصفح |
-| فحص التحديثات والقنوات | نعم | ينشرها المشرف |
+| فحص التحديثات والقنوات | GitHub Releases · stable / beta | `version.json` |
 | اللغات والمظاهر | 12؛ فاتح، داكن، نظام | 12؛ فاتح، داكن، نظام |
 
-عميل الويب تطبيق ثابت: يعالج عامله (Worker) الملف المختار داخل المتصفح، ولا يرفع مسار التنظيف والتحويل أي محتوى إلى الخارج. لكن تحميل الصفحة المستضافة يظل يخاطب مضيفها، ولا تُضمن العمل دون اتصال. اختر الويب لمهمة سريعة بملف واحد، واختر سطح المكتب للقوائم وصيغة `.doc` القديمة ودرجة أعلى من أمانة Word والنماذج والاستدلال.
+يعالج المتصفح الملفات محليًا بحد أقصى 20 MiB لكل ملف. يمكنك تحرير المسودات ومقارنة التعديلات وتجميع الأوامر. استخدم تطبيق سطح المكتب لتشغيل نموذج محلي أو لإرسال طلب إلى المزوّد الذي تختاره بعد تأكيدك.
 
 <!-- topic:download -->
 
 ## التنزيل والتثبيت
 
-يوفر [إصدار v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) المثبّتات القياسية فقط:
+<!-- release:begin -->
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+<!-- release:end -->
 
 | المنصة | أصل الإصدار | طريقة التثبيت |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | شغّل الإعداد واختر تثبيتًا للمستخدم الحالي أو لكل المستخدمين؛ وتُزال من إعدادات Windows |
-| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | افتح قرص DMG واسحب التطبيق إلى Applications؛ وحذفه إزالة له |
-| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`؛ والإزالة بمدير الحزم |
-| أرشيف الويب دون اتصال | `CleanText-Studio-v3.5.0-Web.zip` | فك الضغط وقدّم الملفات الثابتة محليًا |
+| Windows x64 | [`CleanText-Studio-v3.5.0-Windows-x64-Setup.exe`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Windows-x64-Setup.exe) | شغّل الإعداد واختر تثبيتًا للمستخدم الحالي أو لكل المستخدمين؛ وتُزال من إعدادات Windows |
+| macOS Apple Silicon (arm64) | [`CleanText-Studio-v3.5.0-macOS-arm64.dmg`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-macOS-arm64.dmg) | افتح قرص DMG واسحب التطبيق إلى Applications؛ وحذفه إزالة له |
+| Linux x86_64 (Ubuntu 24.04) | [`CleanText-Studio-v3.5.0-Linux-x86_64.deb`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Linux-x86_64.deb) | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`؛ والإزالة بمدير الحزم |
+| أرشيف الويب دون اتصال | [`CleanText-Studio-v3.5.0-Web.zip`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Web.zip) | فك ضغط ملف ZIP وقدّم الملفات عبر خادم HTTP محلي على المسار `/CleanText-Studio/`. |
 
-ابتداءً من v3.0.0 لا يتضمن توزيع سطح المكتب حزم ZIP المحمولة أو ZIP الخاصة بـ macOS أو tar.gz الخاصة بـ Linux؛ وتبقى النسخ الأقدم في [سجل الإصدارات](https://github.com/SiriZhao/CleanText-Studio/releases). تحمل كل حزمة ملف `BUILD_MANIFEST.json` بالالتزام والوسم المصدرين تمامًا.
+**Python 3.12 · CLI & MCP**
+
+[Windows x64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-win_amd64.whl) · [macOS 15+ arm64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-macosx_15_0_arm64.whl) · [Linux x86_64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-linux_x86_64.whl)
 
 حزم Windows غير موقعة؛ وحزمة macOS موقعة توقيعًا ذاتيًا (ad-hoc) وغير موثّقة لدى Apple، لذا قد يظهر تحذير أمني. تأكد أن التنزيل من صفحة الإصدار الرسمية وتحقق المجموعة التحققية، ولا تعطّل حماية النظام. عند أول تشغيل، اسمح بالتواصل الشبكي فقط إذا كنت تنوي تنزيل نموذج أو استخدام مزود سحابي.
 
-تحقق من السلامة عبر ملف `SHA256SUMS.txt` المرافق للإصدار نفسه. مثال في Windows PowerShell:
+تحقق من السلامة عبر ملف [`SHA256SUMS.txt`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/SHA256SUMS.txt) المرافق للإصدار نفسه. مثال في Windows PowerShell:
 
 ```powershell
 Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
@@ -206,13 +196,13 @@ Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 
 أضف ملف `.md` في **تحويل الملفات**، واجعل الهدف DOCX، واختر إعدادًا بنيويًا، ثم حوّل. اقرأ الملخص والتنبيهات، وصدّر، وافتح النتيجة في Word؛ وإن بُسّطت جداول أو معادلات فستخبرك التشخيصات.
 
-### دقّق بالكتابة بالذكاء الاصطناعي
+### مراجعة فقرة في AI Writing
 
-حدد نصًا في **الكتابة بالذكاء الاصطناعي**، وفعّل *معالجة النص المحدد*، واختر **التدقيق اللغوي**، ثم اضغط **توليد**. على سطح المكتب مع نموذج مضبوط، تعرض معاينة الطلب ما سيرسل؛ أكّد، ثم راجع النتيجة في عرض الفروقات وطبّق المقبول فقط.
+أرسل الفقرة المحددة إلى AI Writing. في المتصفح أنشئ نسخة من الأصل وعدّلها. على سطح المكتب يمكنك أيضًا طلب التدقيق من النموذج. راجع الفروق واختر التعديلات التي تريد تطبيقها على الأصل.
 
 ### ابنِ أمرًا في استوديو التعليمات
 
-اختر قالبًا (مثل *إصلاح خلل* في تصنيف البرمجة)، واملأ الهدف والمتغيرات، وأرفق نطاق الكود المعني، وقارن تقدير الرموز بالميزانية، وشغّل المراجعة الساكنة، ثم صدّر الأمر المجمّع. واحفظ إصدارات كلما تطور الأمر.
+صِف المهمة واختر قالبًا وأنشئ الأمر. عاين النص كاملًا وشغّل الفحص الساكن. احفظ نسخة بالضغط على `Ctrl+S` أو `⌘S` لتتمكن من مقارنتها أو استعادتها من السجل.
 
 ### جهّز سياق سير عمل للوكلاء
 
@@ -221,6 +211,18 @@ Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 ### اضبط نموذجًا (سطح المكتب)
 
 افتح **الإعدادات عن التطبيق ← الذكاء الاصطناعي والنماذج** لتنزيل نموذج Qwen3.5 محلي (مع توصية تراعي عتادك)، أو **المزودون** لإضافة مفتاح OpenAI أو DeepSeek أو Anthropic أو Gemini أو متوافق مع OpenAI لديك. والمفتاح الشبكي يحكم المسارين.
+
+### CLI & MCP
+
+ثبّت حزمة wheel المناسبة لنظامك في بيئة Python 3.12 افتراضية. أضف خيار `mcp` للخادم المحلي. لا يضيف مثبّت سطح المكتب هذه الأوامر إلى PATH. نفّذ المثال من جذر المستودع واختر اسمًا جديدًا لملف الإخراج.
+
+```sh
+cts inspect evaluation/showcase/field-notes.md
+cts convert evaluation/showcase/field-notes.md -o notes.docx
+cts inspect notes.docx
+```
+
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](scripts/showcase_automation.py)
 
 <!-- topic:scenarios -->
 
@@ -237,7 +239,7 @@ Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 | مهندس أوامر | بناء أمر مهمة قابل لإعادة الاستخدام واختباره | شغّل المراجعة الساكنة وشروط التحقق قبل الإرسال |
 | مستخدمًا لوكلاء البرمجة | تجهيز تعليمات وسياق المشروع | صدّر Markdown للوكلاء وافحص الكود والمسارات |
 | مطور برمجيات | تنظيم المواصفات وملاحظات المستودع | حافظ على العناوين والروابط والقوائم وأكواد الأسوار مقروءة |
-| مشغّل نماذج محلية | تدقيق النص دون إرساله إلى الخارج | نزّل Qwen3.5 على سطح المكتب وأبقِ الشبكة مغلقة |
+| مشغّل نماذج محلية | تدقيق النص دون إرساله إلى الخارج | شغّل Qwen3.5 دون اتصال بعد تنزيل النموذج وبيئة التشغيل |
 
 <!-- topic:conversion -->
 
@@ -274,8 +276,6 @@ Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 أبقِ الملفات المصدرية دون تغيير.
 ```
 
-وتبقى قائمة الإجراءات البسيطة قائمة. ومعادلة مدعومة مثل `$x^2 + y^2 = z^2$` قد تخرج في مسار DOCX على سطح المكتب كمعادلة Word قابلة للتحرير؛ أما على الويب فتمثل الصيغ كنص.
-
 في استوديو التعليمات، يجمع قالب *إصلاح خلل* الأقسام هدفًا وسير عمل ومتطلبات ومعايير قبول من متغيراتك، ويرفق نطاق الكود المحدد، ويبلغ تقدير الرموز مقابل الميزانية، ويشغّل شروط تحقق مثل `contains:خطوات إعادة الإنتاج` قبل الإرسال.
 
 <!-- topic:privacy -->
@@ -284,7 +284,7 @@ Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 
 - **يعمل على جهازك افتراضيًا:** التنظيف، والمعاينة المنظمة، والتحويل، والتجميع الحتمي للأوامر، والمراجعة الساكنة، والتصدير — لا تحتاج حسابًا ولا مفتاحًا ولا شبكة.
 - **المتصفح يبقي ملفك داخل المتصفح:** يعالج عامل الويب الملف المختار محليًا، ولا يرفع مسار العمل أي محتوى. لكن تحميل الصفحة المستضافة يظل يخاطب مضيفها.
-- **الشبكة اختيارية وصريحة:** المفتاح الشبكي على سطح المكتب يحكم تنزيل النماذج وكل الطلبات السحابية. ويطلب المزود عرض النص المحدد والمزود والنموذج والحجم، ولا يُرسل إلا بعد تأكيدك.
+- تحقّق من المزوّد والنموذج والمحتوى المحدد قبل تأكيد الإرسال إلى السحابة. قد يتضمن الأمر مقاطع اخترتها من المرفقات.
 - **المفاتيح في النظام:** تذهب مفاتيح API إلى مخزن بيانات اعتماد نظام التشغيل حيثما دُعم، أو تعيش في الجلسة الحالية فقط، ولا تُكتب في ملف إعدادات JSON.
 - **ما يحتفظ به المزود السحابي** تحكمه شروطه وسياسات خصوصيته؛ومسح المحتوى الحساس اجتهادي، لذا راجع النص بنفسك قبل الإرسال.
 - **النماذج المحلية** تجري الاستدلال على جهازك؛ تُنزَّل الأوزان منفصلة، وتُتحقق بمجموعات SHA-256 مثبتة، وتظل تحت رخص Apache-2.0 الخاصة بها.
@@ -296,7 +296,7 @@ Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 
 ## البنية التقنية
 
-واجهة عمل واحدة مبنية بـ React تعمل في الهيكلين. يدمج تطبيق سطح المكتب الواجهة في Tauri 2 ويصل إلى محرك Python عبر مضيف Rust وعامل مساعد (Sidecar) ببروتوكول JSON Lines. أما عميل الويب فينفذ التنظيف والتحويلات المدعومة في عمال TypeScript.
+تشترك النسختان في واجهة React وTypeScript. يتواصل Tauri 2 مع محرك Python عبر JSON Lines. يشغّل المتصفح محلّل الجداول المكتوب بلغة Rust داخل Web Workers بصيغة WebAssembly. تستخدم واجهة سطر الأوامر وخادم MCP المكتبة الأصلية. [Rust · WASM](docs/architecture/structure-core.md)
 
 ```mermaid
 flowchart LR
@@ -306,6 +306,10 @@ flowchart LR
     SHELL -->|ويب| WORKERS[عمال الويب<br/>تنظيف وتحويل داخل المتصفح]
     SIDECAR --> MODELS[نماذج محلية عبر llama.cpp<br/>GGUF مع SHA-256 مثبت]
     SIDECAR --> CLOUD[مزودو BYOK<br/>OpenAI · DeepSeek · Anthropic · Gemini · متوافقون]
+    CLI["cts / cts-mcp"] --> PY["Python"]
+    PY --> NATIVE["cts-structure · Rust"]
+    SIDECAR --> NATIVE
+    WORKERS --> WASM["cts-structure · WebAssembly"]
 ```
 
 ```text
@@ -313,6 +317,7 @@ web/src/                 واجهة React، عمال TypeScript، التعريب
 web/src-tauri/           مضيف سطح المكتب Rust/Tauri 2
 web/src-tauri/python/    جسر JSON Lines إلى العامل المساعد Python
 src/cleantext_studio/    محرك Python: cleaners، document، math، intelligence، llm
+engine/                  Rust · cts-structure · WASM
 evaluation/              حالات اختبار PromptStudio الحتمية
 ```
 
@@ -322,12 +327,12 @@ evaluation/              حالات اختبار PromptStudio الحتمية
 
 ## الجودة والهندسة
 
-[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
+[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
 
 - Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - التقييم الحتمي لـ Prompt Studio: نجاح 152 من 152 حالة (`evaluation/intelligence_cases.json`). وهو يقيس سلوك القواعد، لا جودة مخرجات النماذج الحقيقية.
 - اثنتا عشرة قائمة ترجمة بواقع 929 مفتاحًا؛ وتنفذ CI اتساق لغة الواجهة، وتدقيق النصوص الظاهرة للمستخدم، وفحوصات التنظيف المجمّد، ومراجعة أمان الاعتماديات.
-- بوابات الإصدار: قبول تثبيت فعلي على ثلاث منصات (تثبيت، تشغيل، ترقية، إزالة)، وبيان الإصدار، وSHA256SUMS، وقائمة مكونات البرمجيات (SBOM)، وتتبع مصدر البناء.
+- تشمل صفحة الإصدار تقارير اختبار التثبيت على Windows وmacOS وLinux، وبيانات البناء لكل منصة، وبصمات SHA-256، وقائمة بمكوّنات نسخة الويب.
 
 <!-- topic:faq -->
 
@@ -343,7 +348,7 @@ evaluation/              حالات اختبار PromptStudio الحتمية
 
 **هل التحويل على الويب مثل سطح المكتب؟**
 
-كلاهما يحلل البنية بدرجات أمانة مختلفة. يحافظ سطح المكتب على البنى المدعومة ويصدّر المعادلات المعروفة كصيغ Word قابلة للتحرير؛ بينما قد يبسّط الويب كائنات Word ويعرض الصيغ كنص. وصيغة `.doc` الثنائية تتطلب سطح المكتب وLibreOffice محليًا.
+تصدّر النسختان المعادلات المدعومة كعناصر قابلة للتحرير في Word. تدعم نسخة الويب جزءًا من OMML وتحفظ التعابير الأخرى كنص مع تنبيه. راجع المستندات المعقدة في تطبيق سطح المكتب.
 
 **لماذا يبدو ملف Word المصدَّر مختلفًا؟**
 
@@ -383,6 +388,7 @@ rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # خادم Vite للتطوير، وضع الويب
 npm run typecheck && npm test && npm run build
+npx playwright install chromium firefox webkit
 npm run e2e        # Playwright على Chromium/Firefox/WebKit
 ```
 
@@ -391,8 +397,10 @@ npm run e2e        # Playwright على Chromium/Firefox/WebKit
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
 cd web
+rustup target add wasm32-unknown-unknown
+npm ci
 python src-tauri/build_sidecar.py   # بناء أصلي لنظامك
 npm run tauri:dev                    # تشغيل تطبيق سطح المكتب
 npm run tauri:build                  # تجهيز المثبّتات
@@ -405,11 +413,8 @@ npm run tauri:build                  # تجهيز المثبّتات
 ## حدود معروفة
 
 - لا يضمن التحويل البنيوي往返ًا دون فقد أو تطابقًا بكسليًا؛ راجع التشخيصات وافتح المخرجات المهمة في تطبيق الهدف.
-- يعالج الويب ملفًا واحدًا في المرة بحد 20 MiB، دون `.doc` ولا إدارة نماذج ولا استدلال.
-- قد يبسّط استيراد DOCX في المتصفح كائنات Word؛ ومخرجات الصيغ نص لا OMML قابل للتحرير.
 - تحويل `.doc` على سطح المكتب يتطلب LibreOffice مثبتًا محليًا.
 - لا تتحول إلى معادلات Word قابلة للتحرير إلا الصيغ المدعومة؛ وما عداها يحتاج مراجعة يدوية.
-- يغطي الاستدلال المحلي فقط نموذجي GGUF المرفقين Qwen3.5-2B/4B عبر llama.cpp المثبت؛ ولا تُدار ملفات نماذج أخرى.
 - تعتمد الطلبات السحابية على توافر مزودك وشروطه وأسعاره.
 - حزم Windows غير موقعة، وحزمة macOS ad-hoc وغير موثّقة.
 - يقيس تقييم Prompt Studio الحتمي سلوك القواعد، لا جودة مخرجات النماذج الفعلية.

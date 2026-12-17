@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="CleanText Studio"></p>
+<p align="center"><img src="assets/logo/cleantext-studio.png" width="72" alt="CleanText Studio"></p>
 
 <h1 align="center">CleanText Studio</h1>
 
-<p align="center"><strong>Un espacio de trabajo local y de código abierto para texto, documentos, escritura con IA e ingeniería de prompts.</strong></p>
+<p align="center"><strong>Limpie texto copiado, convierta Markdown en documentos de Word editables y revise los cambios de la IA en su dispositivo.</strong></p>
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
@@ -12,56 +12,37 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/SiriZhao/CleanText-Studio" alt="Licencia MIT"></a>
 </p>
 
-<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Abrir el espacio de trabajo Web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Descargar para escritorio</a> · <a href="docs/USER_GUIDE.md">Guía de uso</a></p>
-
-<!-- release:begin -->
-**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [Última versión](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
-<!-- release:end -->
+<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/"><strong>Abrir el espacio de trabajo Web</strong></a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><strong>Descargar para escritorio</strong></a> · <a href="#inicio-rápido">Inicio rápido</a> · <a href="#cli--mcp">CLI &amp; MCP</a></p>
 
 <!-- topic:product -->
 
+Pegue una respuesta de un chat o abra un archivo Markdown, TXT o DOCX. Compare el original con la vista previa, compruebe los títulos, las tablas y las ecuaciones y copie o exporte el resultado. La limpieza y la conversión se realizan localmente sin cuenta, clave de API ni modelo.
+
 ![El espacio de trabajo Limpieza de texto de v3.5.0 con el texto original y una vista previa estructurada del documento](assets/screenshots/current/v3-cleanup-light.png)
-
-CleanText Studio convierte texto pegado y documentos de trabajo en archivos Markdown, TXT y Word limpios y estructurados, y sigue adelante donde un limpiador convencional se detiene. Cinco espacios de trabajo conectados funcionan en su dispositivo: **Limpieza de texto** con control de reglas y revisión lado a lado, **Conversión de archivos** que conserva tablas y ecuaciones de Word, **Escritura con IA (AI Writing)** con corrección, pulido, reescritura y revisión por diferencias, **Estudio de instrucciones (Prompt Studio)** para crear, probar y versionar prompts estructurados, y **Ajustes y Acerca de** para modelos, proveedores, idiomas, temas, almacenamiento y actualizaciones.
-
-Las peticiones a la nube solo ocurren cuando configura su propio proveedor y confirma cada envío. Los flujos de trabajo principales no necesitan cuenta, clave API ni descargas de modelos.
-
-[**PRUÉBELO EN EL NAVEGADOR**](https://sirizhao.github.io/CleanText-Studio/) · [**DESCARGUE LA APLICACIÓN DE ESCRITORIO**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Lea la guía de uso](docs/USER_GUIDE.md)
-
-Si CleanText Studio resulta útil en su trabajo, [añada una estrella al proyecto](https://github.com/SiriZhao/CleanText-Studio) para que otras personas lo encuentren.
 
 <!-- topic:toc -->
 
 ## En esta página
 
-[Novedades](#novedades-de-v350) · [Espacios de trabajo](#espacios-de-trabajo-principales) · [Recorrido](#recorrido-por-el-producto) · [Escritorio y Web](#escritorio-frente-a-web) · [Descarga e instalación](#descarga-e-instalación) · [Inicio rápido](#inicio-rápido) · [Privacidad](#privacidad-y-enfoque-local) · [Arquitectura](#arquitectura) · [Calidad](#calidad-e-ingeniería) · [Preguntas frecuentes](#preguntas-frecuentes) · [Contribuir](#contribuir) · [Desarrolladores](#para-desarrolladores)
+[Novedades](#novedades-de-v350) · [Pruebe una tabla sin fila separadora](#pruebe-una-tabla-sin-fila-separadora) · [Espacios de trabajo](#espacios-de-trabajo-principales) · [Recorrido](#recorrido-por-el-producto) · [Escritorio y Web](#escritorio-frente-a-web) · [Descarga e instalación](#descarga-e-instalación) · [Inicio rápido](#inicio-rápido) · [CLI & MCP](#cli--mcp) · [Privacidad](#privacidad-y-enfoque-local) · [Arquitectura](#arquitectura) · [Calidad](#calidad-e-ingeniería) · [Preguntas frecuentes](#preguntas-frecuentes) · [Contribuir](#contribuir) · [Desarrolladores](#para-desarrolladores)
 
 <!-- topic:whats-new -->
 
 ## Novedades de v3.5.0
 
-Revisa y aplica cada cambio por separado en AI Writing. En Prompt Studio, describe la tarea, elige una plantilla y abre la biblioteca o los ajustes cuando los necesites.
+- El analizador de tablas en Rust recupera filas separadoras en tablas compatibles y conserva las barras verticales del código y de las fórmulas. La conversión a Word conserva mejor las celdas combinadas, los enlaces y el formato de texto.
+- **AI Writing** permite centrarse en un panel o comparar los cambios en paralelo. En **Prompt Studio**, empiece con una tarea y una plantilla y abra las variables y las herramientas de revisión cuando las necesite.
+- Convierta archivos por lotes con `cts` o conecte un cliente local con `cts-mcp`. Ambos usan el mismo motor de documentos que la aplicación de escritorio.
 
-Recupera tablas sin separador y exporta las fórmulas compatibles como ecuaciones editables de Word. El código fuente añade un analizador común en Rust/WASM, CLI y un servidor MCP local.
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
-
-- **Escritura con IA (AI Writing)** — corrección, pulido, acortamiento, ampliación, reescritura en un estilo, traducción e instrucciones personalizadas, con controles por herramienta, protecciones de contenido, procesamiento solo de la selección y revisión en Diff antes de que los cambios lleguen a su texto.
-- **Estudio de instrucciones (Prompt Studio)** — un banco de trabajo para prompts estructurados: 90 plantillas integradas en nueve categorías, secciones y variables, adjuntos con rangos seleccionados, presupuesto de tokens, revisión estática, aserciones, comparación con un segundo modelo, revisiones e importación y exportación de activos.
-- **Gestión de modelos locales** — recomendaciones según el hardware, descargas GGUF de Qwen3.5-2B y Qwen3.5-4B con verificación SHA-256 fijada, progreso y cancelación, directorio de almacenamiento seleccionable e inferencia mediante el runtime llama.cpp incluido.
-- **Proveedores en la nube, BYOK** — OpenAI, DeepSeek, Anthropic, Gemini y cualquier endpoint compatible con OpenAI. Las claves residen en el almacén de credenciales del sistema operativo o en la sesión actual, nunca en archivos de configuración.
-- **Un interruptor para todo el acceso a la red** — desactivar el ajuste de red detiene las descargas de modelos y todas las peticiones a la nube.
-- **Canales de actualización** — comprobaciones en los canales estable y beta contra GitHub Releases con el activo correspondiente a su plataforma y su suma de verificación.
-- **Una base más ligera para el espacio de trabajo** — el separador de ancho compartido entre paneles redimensionables, borradores conservados al cambiar de espacio de trabajo y persistencia del Estudio de instrucciones que sobrevive a la reinstalación (verificado en la evidencia de aceptación de Windows).
-- **Publicación en tres plataformas** — Setup para Windows x64, DMG para macOS arm64 y DEB para Linux x86_64, junto con un ZIP Web sin conexión, cada uno con su manifiesto de compilación y cubiertos por la aceptación nativa de instalación, arranque, actualización y desinstalación en CI.
+[v3.5.0 · EN](docs/release/v3.5.0.en.md) · [v3.5.0 · 中文](release-notes.md) · [Historial de cambios](CHANGELOG.md) · [Guía de uso (中文)](docs/USER_GUIDE.md)
 
 <!-- topic:why -->
 
-## Por qué este enfoque
+## Pruebe una tabla sin fila separadora
 
-El texto copiado de un navegador, un chat o una herramienta de IA llega con saltos de línea rotos, marcas Markdown sueltas y listas inconsistentes. En Word, un encabezado, una celda de tabla o una ecuación es algo más que una secuencia de caracteres, y un simple buscar y reemplazar no puede distinguir con fiabilidad la estructura útil del ruido de formato. CleanText Studio modela el documento en su lugar: encabezados, listas, tablas, enlaces, código y fórmulas compatibles siguen visibles en la vista previa, sobreviven a la conversión donde el formato lo permite y llegan a la exportación como tablas nativas de Word y ecuaciones OMML editables.
+Abra [field-notes.md](evaluation/showcase/field-notes.md?plain=1) en la sección de conversión y expórtelo a DOCX. Compare el resultado con [el documento de Word de ejemplo](reports/showcase/automation/direct.docx?raw=1). La tabla tiene tres filas y tres columnas. El código `a|b` ocupa una sola celda. Puede editar las dos ecuaciones de la tabla y la sumatoria que aparece debajo.
 
-La misma visión centrada en la estructura se traslada al trabajo con IA. Las peticiones de escritura muestran qué se va a enviar y devuelven los resultados como diferencias revisables. Los prompts se ensamblan a partir de secciones, variables y contexto seleccionado con un presupuesto de tokens visible. Nada sale del dispositivo a menos que configure un proveedor y confirme la petición.
+[Web · DOCX](reports/showcase/web-field-notes.docx?raw=1) · [Desktop · DOCX](reports/showcase/desktop/desktop.docx?raw=1) · [MCP · DOCX](reports/showcase/automation/agent.docx?raw=1) · [Markdown](reports/showcase/web-field-notes.md?plain=1)
 
 <!-- topic:features -->
 
@@ -73,7 +54,7 @@ Elija cómo se tratan las marcas de Markdown, los emoji, las etiquetas de acció
 
 ### Conversión de archivos (File conversion)
 
-Markdown, TXT y DOCX se convierten en todas las direcciones en ambos clientes. El escritorio añade la cola de archivos, el `.doc` binario heredado a través de un puente con LibreOffice local, tablas nativas de Word con celdas combinadas compatibles y ecuaciones reconocidas de tipo LaTeX u OMML exportadas como ecuaciones editables de Word. Los diagnósticos señalan contenido que conviene revisar y la conversión nunca promete una idéntidad pixel a pixel. Los detalles están en la [guía de conversión](docs/DOCUMENT_CONVERSION.md).
+Ambas versiones permiten poner hasta 100 archivos en la cola de conversión y cambiar de archivo sin perder los borradores. Convierta entre Markdown, TXT y DOCX y consulte la vista previa y los avisos. Los archivos `.doc` antiguos requieren la aplicación de escritorio y LibreOffice instalado localmente. [Markdown ↔ DOCX](docs/DOCUMENT_CONVERSION.md)
 
 ### Escritura con IA (AI Writing)
 
@@ -98,9 +79,9 @@ Markdown, TXT y DOCX se convierten en todas las direcciones en ambos clientes. E
 ### Ajustes y gestión de modelos
 
 - **Apariencia:** tema sistema, claro u oscuro; doce idiomas de interfaz, incluido el árabe de derecha a izquierda.
-- **IA y modelos:** resumen del hardware y nivel recomendado; descargas GGUF Q4_K_M de Qwen3.5-2B (unos 1,4 GB) y Qwen3.5-4B (unos 3,0 GB) con progreso, cancelación y verificación SHA-256; directorio de modelos seleccionable y modelo predeterminado.
+- **IA y modelos:** En el escritorio, descargue por separado Qwen3.5-2B o Qwen3.5-4B (GGUF) y el entorno de ejecución llama.cpp. Los modelos funcionan en CPU. La configuración recomienda uno según el equipo.
 - **Proveedores:** configuración con su propia clave (BYOK) para OpenAI, DeepSeek, Anthropic, Gemini y endpoints compatibles con OpenAI, con URL base predeterminadas por proveedor y restauración de valores.
-- **Privacidad:** un interruptor de red que rige las descargas de modelos y todas las peticiones a la nube, junto con notas sobre el límite de los datos.
+- El ajuste de red de la IA controla las descargas de modelos y del entorno de ejecución y las solicitudes a la nube. Las actualizaciones se configuran por separado.
 - **Almacenamiento:** exportación e importación de copias del espacio de trabajo y limpieza de caché.
 - **Acerca de y actualizaciones:** versión, notas de la publicación, canal de actualización (estable/beta) y comprobación manual.
 
@@ -108,15 +89,15 @@ Markdown, TXT y DOCX se convierten en todas las direcciones en ambos clientes. E
 
 ## Recorrido por el producto
 
-Capturas del espacio de trabajo v3.5.0 publicado (compilación Web; la aplicación de escritorio usa la misma interfaz).
+Capturas de la versión web en inglés. La aplicación de escritorio comparte la misma interfaz.
 
 | Escritura con IA (AI Writing) | Estudio de instrucciones (Prompt Studio) |
 | --- | --- |
 | ![Espacio de trabajo de Escritura con IA con las herramientas de corrección, pulido, acortamiento, ampliación y reescritura](assets/screenshots/current/v3-ai-writing.png) | ![Tarea, secciones y versión guardada en Prompt Studio](assets/screenshots/current/v3-prompt-studio.png) |
 
-| Gestión de modelos | Limpieza de texto en tema oscuro |
+| Revise un párrafo con AI Writing | Limpieza de texto en tema oscuro |
 | --- | --- |
-| ![Gestión de modelos con descargas de modelos locales y ajustes de proveedores](assets/screenshots/current/v3-model-settings.png) | ![Espacio de trabajo de Limpieza de texto con tema oscuro](assets/screenshots/current/v3-cleanup-dark.png) |
+| ![Selección de cambios palabra por palabra en AI Writing](assets/screenshots/current/v3-ai-writing-dark.png) | ![Espacio de trabajo de Limpieza de texto con tema oscuro](assets/screenshots/current/v3-cleanup-dark.png) |
 
 <details>
 <summary>Más vistas: conversión, ajustes, móvil y derecha a izquierda</summary>
@@ -125,6 +106,10 @@ Capturas del espacio de trabajo v3.5.0 publicado (compilación Web; la aplicaci�
 
 ![Espacio de trabajo de Ajustes con los controles de apariencia e idioma](assets/screenshots/current/v3-settings.png)
 
+![Configuración web con el aviso de que los modelos requieren la aplicación de escritorio](assets/screenshots/current/v3-model-settings.png)
+
+![CleanText Studio · v3.5.0](assets/screenshots/current/v3-about.png)
+
 ![Espacio de trabajo Web en la ventana de un teléfono](assets/screenshots/current/v3-mobile.png)
 
 ![Interfaz árabe de derecha a izquierda en la ventana de un teléfono](assets/screenshots/current/v3-arabic-rtl.png)
@@ -132,6 +117,7 @@ Capturas del espacio de trabajo v3.5.0 publicado (compilación Web; la aplicaci�
 </details>
 
 <!-- topic:desktop -->
+
 <!-- topic:web -->
 
 ## Escritorio frente a Web
@@ -141,8 +127,8 @@ Capturas del espacio de trabajo v3.5.0 publicado (compilación Web; la aplicaci�
 | Limpieza de texto con controles de reglas y vista previa | Sí | Sí |
 | Entrada y salida de Markdown, TXT y DOCX | Sí | Sí |
 | `.doc` binario heredado | Sí, con LibreOffice local | No |
-| Varios archivos | Cola de archivos | Un archivo por vez |
-| Límite de tamaño por archivo | Depende de los recursos del sistema | 20 MiB |
+| Varios archivos | Cola de archivos (100) | Cola de archivos (100) |
+| Límite de tamaño por archivo | 20 MiB | 20 MiB |
 | Tablas y celdas combinadas de Word | Tablas nativas y combinaciones compatibles | Las estructuras importadas pueden normalizarse |
 | Ecuaciones de Word | El OMML compatible se mantiene editable en las exportaciones | 3.5 admite parte de OMML y conserva el resto como texto con aviso |
 | Edición, borradores, revisión en Diff y exportación de AI Writing | Sí | Sí |
@@ -153,29 +139,33 @@ Capturas del espacio de trabajo v3.5.0 publicado (compilación Web; la aplicaci�
 | Configuración de proveedores en la nube (BYOK) | Sí | No |
 | Datos del espacio de trabajo | Almacenamiento local de la aplicación, sobrevive a la reinstalación (verificado) | Almacenamiento del navegador en este dispositivo |
 | Portapapeles y diálogos de archivos nativos | Sí | Se aplican los permisos del navegador |
-| Comprobaciones de actualización y canales | Sí | Las publica el mantenedor |
+| Comprobaciones de actualización y canales | GitHub Releases · stable / beta | `version.json` |
 | Idiomas y temas | 12; claro, oscuro, sistema | 12; claro, oscuro, sistema |
 
-El cliente Web es una aplicación estática: su worker procesa el archivo seleccionado dentro del navegador y el flujo de limpieza y conversión no sube contenidos. Cargar la página alojada sigue contactando con su anfitrión y el funcionamiento sin conexión no está garantizado. Elija Web para una tarea rápida con un solo archivo; elija escritorio para colas, `.doc` heredado, mayor fidelidad en Word, modelos e inferencia.
+El navegador procesa los archivos en el dispositivo, con un límite de 20 MiB por archivo. Puede editar borradores, comparar revisiones y preparar instrucciones. Use la versión de escritorio para ejecutar un modelo local o confirmar un envío a su proveedor.
 
 <!-- topic:download -->
 
 ## Descarga e instalación
 
-La [publicación v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) incluye únicamente instaladores estándar:
+<!-- release:begin -->
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [Última versión](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+<!-- release:end -->
 
 | Plataforma | Activo | Instalación |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | Ejecute el Setup; elija por usuario o para todos los usuarios; desinstale desde la configuración de Windows |
-| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | Abra el DMG y arrastre la aplicación a Aplicaciones; elimínela para desinstalar |
-| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`; retire el paquete con su gestor |
-| Archivo Web sin conexión | `CleanText-Studio-v3.5.0-Web.zip` | Extraiga y sirva los archivos estáticos localmente |
+| Windows x64 | [`CleanText-Studio-v3.5.0-Windows-x64-Setup.exe`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Windows-x64-Setup.exe) | Ejecute el Setup; elija por usuario o para todos los usuarios; desinstale desde la configuración de Windows |
+| macOS Apple Silicon (arm64) | [`CleanText-Studio-v3.5.0-macOS-arm64.dmg`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-macOS-arm64.dmg) | Abra el DMG y arrastre la aplicación a Aplicaciones; elimínela para desinstalar |
+| Linux x86_64 (Ubuntu 24.04) | [`CleanText-Studio-v3.5.0-Linux-x86_64.deb`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Linux-x86_64.deb) | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`; retire el paquete con su gestor |
+| Archivo Web sin conexión | [`CleanText-Studio-v3.5.0-Web.zip`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Web.zip) | Descomprima el ZIP y sirva los archivos por HTTP en `/CleanText-Studio/`. |
 
-Desde v3.0.0, la distribución de escritorio ya no incluye paquetes ZIP portables, ZIP de macOS ni tar.gz para Linux; las compilaciones anteriores siguen disponibles en el [historial de publicaciones](https://github.com/SiriZhao/CleanText-Studio/releases). Cada paquete lleva un `BUILD_MANIFEST.json` con su commit de origen y su etiqueta exactos.
+**Python 3.12 · CLI & MCP**
+
+[Windows x64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-win_amd64.whl) · [macOS 15+ arm64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-macosx_15_0_arm64.whl) · [Linux x86_64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-linux_x86_64.whl)
 
 Los paquetes de Windows no están firmados. El paquete de macOS tiene una firma ad hoc y no está notarizado, por lo que el sistema puede mostrar un aviso de seguridad. Compruebe que la descarga procede de la publicación oficial y verifique su suma de verificación; no desactive las protecciones del sistema. En el primer arranque, permita el acceso a la red solo si prevé descargar un modelo o usar un proveedor en la nube.
 
-Verifique la integridad con `SHA256SUMS.txt` de la misma publicación. En Windows PowerShell:
+Verifique la integridad con [`SHA256SUMS.txt`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/SHA256SUMS.txt) de la misma publicación. En Windows PowerShell:
 
 ```powershell
 Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
@@ -204,13 +194,13 @@ Abra **Limpieza de texto**, pegue el borrador, elija las reglas que corresponden
 
 En **Conversión de archivos**, añada un archivo `.md`, fije el destino en DOCX, elija un preajuste de estructura y convierta. Revise el resumen y las advertencias, exporte y abra el resultado en Word; los diagnósticos informan de tablas y ecuaciones si algo se simplificó.
 
-### Revisar un texto con Escritura con IA
+### Revise un párrafo con AI Writing
 
-Seleccione texto en **Escritura con IA**, active *Proceso de texto seleccionado*, elija **Corregir** y pulse **Generar**. En escritorio con un modelo configurado, la vista previa de la solicitud muestra qué se enviará; confirme, revise el resultado en la vista Diff y aplique solo lo que acepte.
+Envíe el párrafo seleccionado a AI Writing. En el navegador, cree una revisión a partir del original y edite el resultado. En el escritorio también puede pedir una corrección al modelo. En la vista de diferencias, elija qué cambios aplicar al original.
 
 ### Crear un prompt en el Estudio de instrucciones
 
-Elija una plantilla (por ejemplo *Corregir un error* en la categoría de programación), rellene el objetivo y las variables, adjunte el rango de código pertinente, compare la estimación de tokens con el presupuesto, ejecute la revisión estática y exporte el prompt ensamblado. Guarde versiones a medida que el prompt evoluciona.
+Describa la tarea, elija una plantilla y cree la instrucción. Revise la vista previa y ejecute el análisis estático. Guarde una versión con `Ctrl+S` o `⌘S` para compararla o restaurarla desde el historial.
 
 ### Preparar contexto para flujos de agentes
 
@@ -219,6 +209,18 @@ Use el preajuste **Markdown para agentes de IA** en Conversión de archivos para
 ### Configurar un modelo (escritorio)
 
 Abra **Ajustes** y entre en **IA y modelos** para descargar un modelo local Qwen3.5 (con recomendación según el hardware), o en **Proveedores** para añadir su propia clave de OpenAI, DeepSeek, Anthropic, Gemini o un endpoint compatible con OpenAI. El interruptor de red gobierna ambas vías.
+
+### CLI & MCP
+
+Instale el wheel de su plataforma en un entorno virtual de Python 3.12. Añada el extra `mcp` para usar el servidor local. El instalador de escritorio no añade estos comandos al PATH. Ejecute el ejemplo desde la raíz del repositorio con un nombre de salida nuevo.
+
+```sh
+cts inspect evaluation/showcase/field-notes.md
+cts convert evaluation/showcase/field-notes.md -o notes.docx
+cts inspect notes.docx
+```
+
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](scripts/showcase_automation.py)
 
 <!-- topic:scenarios -->
 
@@ -235,7 +237,7 @@ Abra **Ajustes** y entre en **IA y modelos** para descargar un modelo local Qwen
 | Hace ingeniería de prompts | Crear y probar un prompt de tarea reutilizable | Ejecutar la revisión estática y las aserciones antes de publicarlo |
 | Usa agentes de código | Preparar instrucciones de tarea y contexto de proyecto | Exportar Markdown para agentes de IA y revisar código y rutas |
 | Desarrolla software | Organizar especificaciones y notas del repositorio | Mantener legibles encabezados, enlaces, listas y código en bloques |
-| Ejecuta modelos locales | Corregir textos sin enviar nada | Descargar Qwen3.5 en escritorio y mantener el interruptor de red apagado |
+| Ejecuta modelos locales | Corregir textos sin enviar nada | Use Qwen3.5 sin conexión tras descargar el modelo y el entorno de ejecución |
 
 <!-- topic:conversion -->
 
@@ -272,16 +274,15 @@ Describa el público y el alcance.
 Mantenga los archivos fuente sin cambios.
 ```
 
-Una lista de acciones sencilla se mantiene como lista. Para una fórmula admitida como `$x^2 + y^2 = z^2$`, la ruta DOCX de escritorio puede exportar una ecuación editable de Word, mientras que la salida Web representa las fórmulas como texto.
-
 En el Estudio de instrucciones (Prompt Studio), una plantilla *Corregir un error* ensambla Objetivo, Flujo de trabajo, Requisitos y Criterios de aceptación a partir de sus variables, adjunta el rango de código seleccionado, informa de la estimación de tokens frente al presupuesto y ejecuta aserciones como `contains:pasos de reproducción` antes de publicarlo.
+
 <!-- topic:privacy -->
 
 ## Privacidad y enfoque local
 
 - **Se ejecuta en su dispositivo de forma predeterminada:** la limpieza, la vista previa estructurada, la conversión, el ensamblado determinista de prompts, la revisión estática y las exportaciones no necesitan cuenta, clave ni red.
 - **El navegador guarda su archivo en el navegador:** el worker Web procesa localmente el archivo seleccionado y el flujo de trabajo no sube contenidos. Cargar la página alojada sigue contactando con su anfitrión.
-- **La red es opcional y explícita:** el interruptor de red del escritorio gobierna las descargas de modelos y todas las peticiones a la nube. Una petición a un proveedor muestra el texto seleccionado, el proveedor, el modelo y el tamaño, y solo se envía tras su confirmación.
+- Compruebe el proveedor, el modelo y el contenido seleccionado antes de confirmar la solicitud a la nube. La instrucción puede incluir fragmentos de los adjuntos elegidos.
 - **Las claves se quedan en el sistema operativo:** las claves API van al almacén de credenciales del sistema donde está soportado, o viven solo en la sesión actual. Nunca se escriben en el JSON de ajustes.
 - **Lo que guardan los proveedores en la nube** sigue sus términos y políticas de privacidad; el análisis de contenidos sensibles es de mejor esfuerzo, así que revise el texto antes de enviarlo.
 - **Los modelos locales** ejecutan la inferencia en su máquina; los pesos del modelo se descargan aparte, se verifican con SHA-256 fijada y mantienen sus términos Apache-2.0.
@@ -293,7 +294,7 @@ Lea la documentación de [privacidad](docs/PRIVACY.md), [uso de datos con IA](do
 
 ## Arquitectura
 
-Una sola interfaz React del espacio de trabajo funciona en ambos entornos. La aplicación de escritorio la incrusta en Tauri 2 y alcanza el motor de Python mediante un host Rust y un sidecar de JSON Lines. El cliente Web ejecuta la limpieza y la conversión compatible en workers de TypeScript.
+Ambas versiones comparten la interfaz de React y TypeScript. Tauri 2 se comunica con el motor Python mediante JSON Lines. Los workers del navegador ejecutan el analizador de tablas de Rust en WebAssembly. La CLI y el servidor MCP usan la biblioteca nativa. [Rust · WASM](docs/architecture/structure-core.md)
 
 ```mermaid
 flowchart LR
@@ -303,6 +304,10 @@ flowchart LR
     SHELL -->|web| WORKERS[Workers Web<br/>limpieza y conversión en el navegador]
     SIDECAR --> MODELS[Modelos locales mediante llama.cpp<br/>GGUF con SHA-256 fijada]
     SIDECAR --> CLOUD[Proveedores BYOK<br/>OpenAI · DeepSeek · Anthropic · Gemini · compatibles]
+    CLI["cts / cts-mcp"] --> PY["Python"]
+    PY --> NATIVE["cts-structure · Rust"]
+    SIDECAR --> NATIVE
+    WORKERS --> WASM["cts-structure · WebAssembly"]
 ```
 
 ```text
@@ -310,6 +315,7 @@ web/src/                 Interfaz React, workers TypeScript, localización
 web/src-tauri/           Host Rust/Tauri 2 de escritorio
 web/src-tauri/python/    Puente JSON Lines al sidecar de Python
 src/cleantext_studio/    Motor Python: cleaners, document, math, intelligence, llm
+engine/                  Rust · cts-structure · WASM
 evaluation/              Casos deterministas del Estudio de instrucciones
 ```
 
@@ -319,15 +325,12 @@ El escritorio heredado PySide6 (`python -m cleantext_studio.main`) es la aplicac
 
 ## Calidad e ingeniería
 
-[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
+[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
 
 - Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - Evaluación determinista del Estudio de instrucciones (Prompt Studio): 152 de 152 casos (`evaluation/intelligence_cases.json`). Mide el comportamiento basado en reglas, no la calidad de salida de un modelo real.
 - Doce catálogos de traducción con 929 claves, coherencia del idioma de la interfaz, auditorías de cadenas visibles al usuario, comprobaciones de comportamiento de limpieza congelado y revisión de seguridad de dependencias se ejecutan en CI.
-- Aceptación nativa en ejecutores reales: Windows (instalación limpia, rutas personalizadas y con espacios, recuperación de rutas protegidas, actualización desde una carga 2.5.5 verificada por suma, arranque y prueba rápida, desinstalación, reinstalación, persistencia de IndexedDB), macOS arm64 (instalación del DMG, comprobaciones de arquitectura, prueba rápida, conservación de datos) y Ubuntu 24.04 (instalación del DEB, prueba rápida, conservación de datos). Las evidencias JSON se publican con la versión.
-- Cada activo de la publicación lleva un `BUILD_MANIFEST.json` (commit, etiqueta, anfitrión, estado del árbol) y `SHA256SUMS.txt` cubre el conjunto completo de activos; el archivo Web incluye un SBOM CycloneDX.
-
-La cobertura y la evaluación determinista son puertas de control sobre las superficies analizadas, no una afirmación sobre la calidad general del producto ni sobre el comportamiento del modelo.
+- La publicación incluye informes de instalación de Windows, macOS y Linux, un manifiesto de compilación por plataforma, sumas SHA-256 y un inventario de componentes de la versión web.
 
 <!-- topic:faq -->
 
@@ -351,7 +354,7 @@ OpenAI, DeepSeek, Anthropic, Gemini y cualquier endpoint compatible con OpenAI, 
 
 **¿Los modelos locales necesitan GPU?**
 
-Los modelos GGUF Q4_K_M Qwen3.5-2B y Qwen3.5-4B incluidos se ejecutan en CPU mediante llama.cpp; Ajustes muestra el hardware detectado y recomienda un nivel. Otros archivos de modelo no los gestiona la aplicación.
+En el escritorio, descargue por separado Qwen3.5-2B o Qwen3.5-4B (GGUF) y el entorno de ejecución llama.cpp. Los modelos funcionan en CPU. La configuración recomienda uno según el equipo.
 
 **¿Se suben mis archivos?**
 
@@ -359,7 +362,7 @@ No. La limpieza y la conversión se ejecutan en local en ambos clientes. Solo un
 
 **¿Puede convertir archivos de Word y ecuaciones?**
 
-DOCX está admitido en ambos clientes con distinta fidelidad. El escritorio puede conservar la estructura compatible y exportar las ecuaciones reconocidas como ecuaciones editables de Word; Web puede simplificar objetos de Word y emite el texto de las fórmulas. El `.doc` binario requiere escritorio y LibreOffice local.
+Ambas versiones exportan las ecuaciones compatibles como objetos editables de Word. La versión web admite parte de OMML y conserva las expresiones no compatibles como texto con un aviso. Compruebe los documentos complejos en la aplicación de escritorio.
 
 **¿Por qué un documento Word exportado se ve distinto?**
 
@@ -399,6 +402,7 @@ rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # servidor de desarrollo Vite, modo web
 npm run typecheck && npm test && npm run build
+npx playwright install chromium firefox webkit
 npm run e2e        # Playwright, Chromium/Firefox/WebKit
 ```
 
@@ -407,8 +411,10 @@ Desarrollo de escritorio, primero desde la raíz del repositorio y luego desde `
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
 cd web
+rustup target add wasm32-unknown-unknown
+npm ci
 python src-tauri/build_sidecar.py   # compilación nativa para su sistema operativo
 npm run tauri:dev                    # ejecutar la aplicación de escritorio
 npm run tauri:build                  # empaquetar los instaladores
@@ -421,11 +427,8 @@ Las compilaciones de escritorio en Windows usan WebView2 y MSVC, y el instalador
 ## Límites conocidos
 
 - La conversión consciente de la estructura no garantiza viajes de ida y vuelta sin pérdidas ni visualmente idénticos; revise los diagnósticos y abra las exportaciones importantes en la aplicación de destino.
-- Web procesa un archivo por vez con un límite de 20 MiB, sin `.doc`, sin gestión de modelos y sin inferencia.
-- La importación DOCX en Web puede simplificar objetos de Word; la salida de fórmulas es texto, no OMML editable.
 - La conversión de `.doc` en escritorio requiere una instalación local de LibreOffice.
 - Solo las fórmulas compatibles se convierten en ecuaciones editables de Word; las expresiones mal formadas o no admitidas exigen revisión.
-- La inferencia local cubre los modelos GGUF Qwen3.5-2B y Qwen3.5-4B incluidos a través del runtime llama.cpp fijado; otros archivos de modelo no se gestionan.
 - Las peticiones a la nube dependen de la disponibilidad, los términos y los cargos de su proveedor.
 - Los paquetes de Windows no están firmados; el paquete de macOS tiene firma ad hoc y no está notarizado.
 - La evaluación determinista del Estudio de instrucciones (Prompt Studio) mide el comportamiento basado en reglas, no la calidad de salida de un modelo real.

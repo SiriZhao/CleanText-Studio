@@ -24,8 +24,7 @@ BADGE_PREFIXES = (
     "https://github.com/SiriZhao/CleanText-Studio/actions/",
     "https://img.shields.io/github/",
 )
-# Every localized page must present the same core product tour (the v3.0.0
-# documentation overhaul kept equal information across all twelve languages).
+# Every localized page must present the same core product tour.
 REQUIRED_SHOTS = (
     "v3-cleanup-light.png",
     "v3-conversion.png",
@@ -56,6 +55,20 @@ def _release_assets() -> dict[str, str]:
     if len(parts) != 2:
         raise ValueError("missing assets block in release.yml")
     return dict(re.findall(r"(?m)^\s+(\w+):\s*(\S.*?)\s*$", parts[1]))
+
+
+def _download_errors(name: str, destinations: list[str], tag_url: str) -> list[str]:
+    """Check download targets independently of the displayed filenames."""
+    repository, tag = tag_url.rsplit("/releases/tag/", 1)
+    base = f"{repository}/releases/download/"
+    expected = {f"{base}{tag}/{asset}" for asset in _release_assets().values()}
+    actual = {url for url in destinations if url.startswith(base)}
+    errors = []
+    if missing := expected - actual:
+        errors.append(f"{name}: missing current release links {sorted(missing)}")
+    if stale := {url for url in actual if not url.startswith(f"{base}{tag}/")}:
+        errors.append(f"{name}: stale release links {sorted(stale)}")
+    return errors
 
 
 def _scalar(path: Path, key: str) -> str:
@@ -225,6 +238,7 @@ def _errors_for(
         if f"/releases/tag/v{facts['application_version']}" in content:
             errors.append(f"{name}: links to an unpublished v{facts['application_version']} tag")
     else:
+        errors.extend(_download_errors(name, destinations, tag_url))
         if not re.search(rf"\[{re.escape(facts['release_tag'])}\]\({re.escape(tag_url)}\)", content):
             errors.append(f"{name}: missing current release-tag link")
         if f"**CleanText Studio {facts['application_version']}**" not in content:

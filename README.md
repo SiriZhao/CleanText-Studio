@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="CleanText Studio"></p>
+<p align="center"><img src="assets/logo/cleantext-studio.png" width="72" alt="CleanText Studio"></p>
 
 <h1 align="center">CleanText Studio</h1>
 
-<p align="center"><strong>A local-first, open-source workspace for text, documents, AI writing, and prompt engineering.</strong></p>
+<p align="center"><strong>Clean copied text, turn Markdown into editable Word documents and review AI edits locally.</strong></p>
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
@@ -12,56 +12,37 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/SiriZhao/CleanText-Studio" alt="MIT license"></a>
 </p>
 
-<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Open the Web workspace</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Download for desktop</a> · <a href="docs/USER_GUIDE.md">User guide</a></p>
-
-<!-- release:begin -->
-**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [Latest release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
-<!-- release:end -->
+<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/"><strong>Open the Web workspace</strong></a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><strong>Download for desktop</strong></a> · <a href="#quick-start">Quick start</a> · <a href="#cli--mcp">CLI &amp; MCP</a></p>
 
 <!-- topic:product -->
 
+Paste a chat reply or open a Markdown, TXT or DOCX file. Compare the original with a structured preview, keep the tables and equations you need, then copy the result or export a file. Cleanup and conversion run on your device without an account, API key or model.
+
 ![The v3.5.0 Text cleanup workspace with source text and a structured document preview](assets/screenshots/current/v3-cleanup-light.png)
-
-CleanText Studio turns pasted text and working documents into clean, structured Markdown, TXT, and Word files — and then keeps going where a plain cleaner stops. Five connected workspaces run on your device: **Text cleanup** with rule control and side-by-side review, **File conversion** that preserves Word tables and equations, **AI Writing** with proofreading, polishing, rewriting, and diff-based review, **Prompt Studio** for building, testing, and versioning structured prompts, and **Settings & About** for models, providers, languages, themes, storage, and updates.
-
-Cloud requests happen only when you configure your own provider and confirm each send. The core workflows need no account, no API key, and no model download.
-
-[**TRY IT IN THE BROWSER**](https://sirizhao.github.io/CleanText-Studio/) · [**DOWNLOAD THE DESKTOP APP**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [Read the user guide](docs/USER_GUIDE.md)
-
-If CleanText Studio helps with your work, [give the project a star](https://github.com/SiriZhao/CleanText-Studio) so others can find it.
 
 <!-- topic:toc -->
 
 ## On this page
 
-[What's new](#whats-new-in-v350) · [Core workspaces](#core-workspaces) · [Product tour](#product-tour) · [Desktop vs Web](#desktop-vs-web) · [Download & install](#download--install) · [Quick start](#quick-start) · [Privacy](#privacy-and-local-first) · [Architecture](#architecture) · [Quality](#quality--engineering) · [FAQ](#frequently-asked-questions) · [Contribute](#contribute) · [Developers](#for-developers)
+[What's new](#whats-new-in-v350) · [Try a table with a missing divider](#try-a-table-with-a-missing-divider) · [Core workspaces](#core-workspaces) · [Product tour](#product-tour) · [Desktop vs Web](#desktop-vs-web) · [Download & install](#download--install) · [Quick start](#quick-start) · [CLI & MCP](#cli--mcp) · [Privacy](#privacy-and-local-first) · [Architecture](#architecture) · [Quality](#quality--engineering) · [FAQ](#frequently-asked-questions) · [Contribute](#contribute) · [Developers](#for-developers)
 
 <!-- topic:whats-new -->
 
 ## What's new in v3.5.0
 
-Review changes one at a time in AI Writing. In Prompt Studio, describe the task, choose a template, then open the library or inspector when needed.
+- The shared Rust table parser recovers missing dividers in supported tables and keeps pipes inside code and equations. Word export preserves more merged cells, links and formatting.
+- **AI Writing** lets you focus on one pane or review changes side by side. **Prompt Studio** opens with a task and a choice of templates. Variables and review tools open when you need them.
+- Use `cts` for batch conversion or connect `cts-mcp` to a local client. Both use the same document engine as the desktop app.
 
-Recover tables and export supported equations as editable Word objects. The source build adds a shared Rust/WASM scanner, a CLI and a local MCP server.
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
-
-- **AI Writing** — proofread, polish, shorten, expand, rewrite in a style, translate, and custom instructions with per-tool controls, content protections, selection-only processing, and Diff review before changes reach your text.
-- **Prompt Studio** — a structured prompt workbench: 90 built-in templates in nine categories, sections and variables, attachments with selected ranges, token budgeting, static review, assertions, second-model comparison, revisions, and asset import/export.
-- **Local model management** — hardware-aware recommendations, Qwen3.5-2B and Qwen3.5-4B GGUF downloads with pinned SHA-256 verification, progress and cancel, a selectable storage directory, and inference through the bundled llama.cpp runtime.
-- **Cloud providers, BYOK** — OpenAI, DeepSeek, Anthropic, Gemini, and any OpenAI-compatible endpoint. Keys live in the operating-system credential store or the current session, never in settings files.
-- **One switch for all network access** — turning the network setting off stops model downloads and every cloud request.
-- **Update channels** — stable and beta checks against GitHub Releases with the matching platform asset and checksum.
-- **A lighter workspace shell** — the shared thin width separator across resizable panes, drafts preserved when switching workspaces, and Prompt Studio persistence that survives reinstall (verified in the Windows acceptance evidence).
-- **Three-platform release** — Windows x64 Setup, macOS arm64 DMG, and Linux x86_64 DEB with an offline Web ZIP, each carrying a build manifest and covered by native install/launch/upgrade/uninstall acceptance in CI.
+[v3.5.0 · EN](docs/release/v3.5.0.en.md) · [v3.5.0 · 中文](release-notes.md) · [Changelog](CHANGELOG.md) · [User guide (中文)](docs/USER_GUIDE.md)
 
 <!-- topic:why -->
 
-## Why this shape
+## Try a table with a missing divider
 
-Text copied from a browser, chat, or AI tool arrives with broken line wraps, stray Markdown marks, and inconsistent lists. In Word, a heading, table cell, or equation is more than a sequence of characters, and a plain find-and-replace cannot reliably tell useful structure from formatting noise. CleanText Studio models the document instead: headings, lists, tables, links, code, and supported formulas stay visible in Preview, survive conversion where the format allows, and reach export as native Word tables and editable OMML equations.
+Open [field-notes.md](evaluation/showcase/field-notes.md?plain=1) in File conversion and export it as DOCX. Compare it with [the example Word document](reports/showcase/automation/direct.docx?raw=1). The table has three rows and three columns. The code `a|b` stays in one cell, and you can edit the two equations in the table and the sum below it.
 
-The same structure-first view carries into AI work. Writing requests show what will be sent and return results as reviewable diffs. Prompts are assembled from sections, variables, and selected context with a token budget you can see. Nothing leaves the device unless you configure a provider and confirm the request.
+[Web · DOCX](reports/showcase/web-field-notes.docx?raw=1) · [Desktop · DOCX](reports/showcase/desktop/desktop.docx?raw=1) · [MCP · DOCX](reports/showcase/automation/agent.docx?raw=1) · [Markdown](reports/showcase/web-field-notes.md?plain=1)
 
 <!-- topic:features -->
 
@@ -73,34 +54,34 @@ Choose how Markdown marks, emoji, fragmented action labels, standalone URLs, par
 
 ### File conversion
 
-Markdown, TXT, and DOCX convert in every direction on both clients. Desktop adds the file queue, legacy binary `.doc` through a local LibreOffice bridge, native Word tables with supported merged cells, and recognized LaTeX-like or OMML equations exported as editable Word equations. Diagnostics flag content that may need review; conversion never promises pixel-identical layout. Details in the [conversion guide](docs/DOCUMENT_CONVERSION.md).
+Queue up to 100 files in either client and switch between drafts. Convert Markdown, TXT and DOCX, then check the preview and any warnings. For legacy `.doc` files, use the desktop app with LibreOffice installed. [Markdown ↔ DOCX](docs/DOCUMENT_CONVERSION.md)
 
 ### AI Writing
 
 - **Tools:** Proofread, Polish, Shorten, Expand, Rewrite in a style, Translate, language fixes, and a custom instruction. Advanced controls set intensity, audience, goal, length, and output structure per tool.
 - **Protections:** headings, lists, Markdown, tables, and names can be pinned so a rewrite does not flatten them.
 - **Selection-first:** enable *Process selected text* to send only what you highlighted; the request preview shows provider, model, and size before you confirm.
-- **Review, don't overwrite:** results land in a separate Result pane with Compare and Diff views; accept or reject changes, apply them to the source, or export.
+- **Review changes** results land in a separate Result pane with Compare and Diff views; accept or reject changes, apply them to the source, or export.
 - **State that holds:** drafts persist when you switch workspaces; Focus mode and the shared lightweight separator keep long sessions readable.
-- **Web vs desktop:** editing, organizing, and exporting run in the browser; model setup and inference are desktop features.
+- **Model access** editing, organizing, and exporting run in the browser; model setup and inference are desktop features.
 
 ### Prompt Studio
 
 - **Asset library:** prompts, templates, projects, profiles, policies, tests, and workflows with search, favorites, sorting, import, and asset-pack export.
 - **Structured building:** start from an objective and let the quick builder lay down Objective, Workflow, Requirements, and Acceptance Criteria sections; 13 variable types fill the placeholders at assembly time.
 - **90 built-in templates in nine categories:** coding (implement a feature, fix a bug, architecture and refactors, API changes, database migrations, code review, security review), academic, research, assistant, image-generation instructions, multi-step workflows, token optimization, configuration, and custom.
-- **Context that fits:** attach files with selected ranges and summaries, pull project context, and apply delegate profiles, policies, and workflow nodes.
+- **Context** attach files with selected ranges and summaries, pull project context, and apply delegate profiles, policies, and workflow nodes.
 - **Budget and optimize:** live token estimates against a per-prompt budget, with deterministic optimization passes.
 - **Test before you ship:** static review with findings and one-click fixes, assertion rules (`contains:`, `json`, `maxLength:`), test inputs, second-model comparison, and temperature for model runs.
 - **Versioned work:** save a version, restore it, and inspect field-level differences.
-- **Honest scope:** templates prepare prompts for use with Codex, Claude Code, or other agents. CleanText Studio does not call, control, or officially integrate with them.
+- **Agent templates** templates prepare prompts for use with Codex, Claude Code, or other agents. CleanText Studio does not call, control, or officially integrate with them.
 
 ### Settings & model management
 
 - **Appearance:** system, light, or dark theme; twelve interface languages including right-to-left Arabic.
-- **AI & models:** hardware summary and recommended tier; Qwen3.5-2B (about 1.4 GB) and Qwen3.5-4B (about 3.0 GB) Q4_K_M GGUF downloads with progress, cancel, and SHA-256 verification; selectable model directory; default model choice.
+- **AI & models:** On desktop, download Qwen3.5-2B or Qwen3.5-4B (GGUF) and the llama.cpp runtime separately. You can run them on the CPU. Settings recommends a model for your hardware.
 - **Providers:** bring-your-own-key setup for OpenAI, DeepSeek, Anthropic, Gemini, and OpenAI-compatible endpoints, with per-provider default base URLs and restore-defaults.
-- **Privacy:** one network switch governing model downloads and all cloud requests, plus data-boundary notes.
+- The desktop AI network setting controls model and runtime downloads and cloud requests. Update checks have their own setting.
 - **Storage:** workspace backup export and import, cache clearing.
 - **About & updates:** version, release notes, update channel (stable/beta), and manual check.
 
@@ -108,15 +89,15 @@ Markdown, TXT, and DOCX convert in every direction on both clients. Desktop adds
 
 ## Product tour
 
-Captures from the shipped v3.5.0 workspace (Web build; the desktop app uses the same interface).
+Web workspace in English. The desktop app shares the same interface.
 
 | AI Writing | Prompt Studio |
 | --- | --- |
 | ![AI Writing workspace with proofread, polish, shorten, expand, and rewrite tools](assets/screenshots/current/v3-ai-writing.png) | ![Prompt Studio with a task, sections and a saved version](assets/screenshots/current/v3-prompt-studio.png) |
 
-| Model management | Text cleanup, dark theme |
+| Review a paragraph in AI Writing | Text cleanup, dark theme |
 | --- | --- |
-| ![Model management with local model downloads and provider settings](assets/screenshots/current/v3-model-settings.png) | ![Text cleanup workspace in dark theme](assets/screenshots/current/v3-cleanup-dark.png) |
+| ![Reviewing word-level changes in AI Writing](assets/screenshots/current/v3-ai-writing-dark.png) | ![Text cleanup workspace in dark theme](assets/screenshots/current/v3-cleanup-dark.png) |
 
 <details>
 <summary>More views: conversion, settings, mobile, right-to-left</summary>
@@ -125,6 +106,10 @@ Captures from the shipped v3.5.0 workspace (Web build; the desktop app uses the 
 
 ![Settings workspace with appearance and language controls](assets/screenshots/current/v3-settings.png)
 
+![Web settings explain which model features require the desktop app](assets/screenshots/current/v3-model-settings.png)
+
+![CleanText Studio · v3.5.0](assets/screenshots/current/v3-about.png)
+
 ![Web workspace on a phone viewport](assets/screenshots/current/v3-mobile.png)
 
 ![Arabic right-to-left interface on a phone viewport](assets/screenshots/current/v3-arabic-rtl.png)
@@ -132,6 +117,7 @@ Captures from the shipped v3.5.0 workspace (Web build; the desktop app uses the 
 </details>
 
 <!-- topic:desktop -->
+
 <!-- topic:web -->
 
 ## Desktop vs Web
@@ -141,10 +127,10 @@ Captures from the shipped v3.5.0 workspace (Web build; the desktop app uses the 
 | Text cleanup with rule controls and preview | Yes | Yes |
 | Markdown, TXT, DOCX input and output | Yes | Yes |
 | Legacy binary `.doc` | Yes, with local LibreOffice | No |
-| Multiple files | File queue | One file at a time |
-| Per-file size limit | Depends on system resources | 20 MiB |
+| Multiple files | File queue (100) | File queue (100) |
+| Per-file size limit | 20 MiB | 20 MiB |
 | Word tables and merged cells | Native tables and supported merges | Imported structures may be normalized |
-| Word equations | Supported OMML stays editable in exports | 3.5 supports an OMML subset with text fallback and warnings |
+| Word equations | Supported OMML stays editable in exports | Supported OMML is editable. Other expressions fall back to text with a warning. |
 | AI Writing editing, drafts, Diff review, export | Yes | Yes |
 | AI Writing model runs | Yes, with your model or provider | No |
 | Prompt Studio authoring and deterministic assembly | Yes | Yes |
@@ -153,29 +139,33 @@ Captures from the shipped v3.5.0 workspace (Web build; the desktop app uses the 
 | Cloud provider (BYOK) configuration | Yes | No |
 | Workspace data | Local app storage, survives reinstall (verified) | Browser storage for this device |
 | Clipboard and native file dialogs | Yes | Browser permissions apply |
-| Update checks and channels | Yes | Deployed by the maintainer |
+| Update checks and channels | GitHub Releases · stable / beta | `version.json` |
 | Languages and themes | 12; light, dark, system | 12; light, dark, system |
 
-The Web client is a static app: its worker processes the selected file inside the browser, and the cleanup and conversion workflow does not upload contents. Loading the hosted page still contacts its host, and offline operation is not guaranteed. Choose Web for a quick single-file task; choose desktop for queues, legacy `.doc`, fuller Word fidelity, models, and inference.
+The browser processes files locally, up to 20 MiB each. You can edit drafts, compare revisions and assemble prompts there. Use the desktop app to run a local model or send a confirmed request to your own provider.
 
 <!-- topic:download -->
 
 ## Download & install
 
-The [v3.5.0 release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) ships standard installers only:
+<!-- release:begin -->
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [Latest release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+<!-- release:end -->
 
 | Platform | Asset | Install |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | Run Setup; choose per-user or all-users; uninstall from Windows settings |
-| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | Open the DMG and drag the app to Applications; remove it to uninstall |
-| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`; remove with your package manager |
-| Offline Web archive | `CleanText-Studio-v3.5.0-Web.zip` | Extract and serve the static files locally |
+| Windows x64 | [`CleanText-Studio-v3.5.0-Windows-x64-Setup.exe`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Windows-x64-Setup.exe) | Run Setup; choose per-user or all-users; uninstall from Windows settings |
+| macOS Apple Silicon (arm64) | [`CleanText-Studio-v3.5.0-macOS-arm64.dmg`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-macOS-arm64.dmg) | Open the DMG and drag the app to Applications; remove it to uninstall |
+| Linux x86_64 (Ubuntu 24.04) | [`CleanText-Studio-v3.5.0-Linux-x86_64.deb`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Linux-x86_64.deb) | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`; remove with your package manager |
+| Offline Web archive | [`CleanText-Studio-v3.5.0-Web.zip`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Web.zip) | Extract the ZIP and serve the files over HTTP at `/CleanText-Studio/`. |
 
-From v3.0.0, desktop distribution no longer includes portable ZIP, macOS ZIP, or Linux tar.gz packages; earlier builds remain in the [release history](https://github.com/SiriZhao/CleanText-Studio/releases). Each package carries a `BUILD_MANIFEST.json` with its exact source commit and tag.
+**Python 3.12 · CLI & MCP**
+
+[Windows x64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-win_amd64.whl) · [macOS 15+ arm64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-macosx_15_0_arm64.whl) · [Linux x86_64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-linux_x86_64.whl)
 
 Windows packages are unsigned. The macOS package is ad-hoc signed and not notarized, so the system may show a security warning. Confirm the download came from the official release and verify its checksum; do not disable system protections. On first launch, allow the app to reach the network only if you plan to download a model or use a cloud provider.
 
-Check integrity with `SHA256SUMS.txt` from the same release. On Windows PowerShell:
+Check integrity with [`SHA256SUMS.txt`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/SHA256SUMS.txt) from the same release. On Windows PowerShell:
 
 ```powershell
 Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
@@ -204,13 +194,13 @@ Open **Text cleanup**, paste the draft, pick the rules that match its source, an
 
 In **File conversion**, add a `.md` file, set the target to DOCX, choose a structure preset, and convert. Review the summary and warnings, export, and open the result in Word; tables and equations are reported by the diagnostics if anything was simplified.
 
-### Proofread with AI Writing
+### Review a paragraph in AI Writing
 
-Select text in **AI Writing**, enable *Process selected text*, choose **Proofread**, and run **Generate**. On desktop with a configured model, the request preview shows what will be sent; confirm, then review the result in the Diff view and apply only what you accept.
+Send a selected paragraph to AI Writing. In a browser, choose **Revise from source** and edit the result. On desktop, you can also select **Proofread** and generate a revision. In **Diff**, accept individual changes before applying them to the source.
 
 ### Build a prompt in Prompt Studio
 
-Pick a template (for example *Fix a bug* under coding), fill the objective and variables, attach the relevant code range, check the token estimate against the budget, run static review, and export the assembled prompt. Save versions as the prompt evolves.
+Describe a task, pick a template and create a prompt. Check the assembled text in **Preview**, then run **Review**. Save a snapshot with `Ctrl+S` or `⌘S` and compare or restore it under **Versions**.
 
 ### Prepare agent workflow context
 
@@ -219,6 +209,18 @@ Use the **Agent-ready Markdown** preset in File conversion to restructure number
 ### Set up a model (desktop)
 
 Open **Settings & About → AI & models** to download a local Qwen3.5 model (hardware-aware recommendation included), or **Providers** to add your own OpenAI, DeepSeek, Anthropic, Gemini, or OpenAI-compatible key. The network switch gates both.
+
+### CLI & MCP
+
+Install the wheel for your platform in a Python 3.12 virtual environment. Add the `mcp` extra for the local server. Desktop installers do not put these commands on your PATH. Run the example from the repository root with a new output filename.
+
+```sh
+cts inspect evaluation/showcase/field-notes.md
+cts convert evaluation/showcase/field-notes.md -o notes.docx
+cts inspect notes.docx
+```
+
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](scripts/showcase_automation.py)
 
 <!-- topic:scenarios -->
 
@@ -235,7 +237,7 @@ Open **Settings & About → AI & models** to download a local Qwen3.5 model (har
 | Prompt engineering | Build and test a reusable task prompt | Run static review and assertions before shipping |
 | Using coding agents | Prepare task instructions and project context | Export Agent-ready Markdown and check code and paths |
 | Developing software | Organize specifications and repository notes | Keep headings, links, lists, and fenced code readable |
-| Running local models | Proofread without sending text out | Download Qwen3.5 on desktop and keep the network switch off |
+| Running local models | Proofread without sending text out | Run Qwen3.5 locally after downloading the model and runtime |
 
 <!-- topic:conversion -->
 
@@ -272,8 +274,6 @@ Describe the audience and scope.
 Keep the source files unchanged.
 ```
 
-A plain action list stays a list. For a supported equation such as `$x^2 + y^2 = z^2$`, the desktop DOCX path may export an editable Word equation; Web output represents formulas as text.
-
 In Prompt Studio, a *Fix a bug* template assembles Objective, Workflow, Requirements, and Acceptance Criteria from your variables, attaches the selected code range, reports the token estimate against the budget, and runs assertions like `contains:reproduction steps` before you ship it.
 
 <!-- topic:privacy -->
@@ -281,8 +281,8 @@ In Prompt Studio, a *Fix a bug* template assembles Objective, Workflow, Requirem
 ## Privacy and local-first
 
 - **Runs on your device by default:** cleanup, structured preview, conversion, deterministic prompt assembly, static review, and exports need no account, key, or network.
-- **The browser keeps your file in the browser:** the Web worker processes the selected file locally; the workflow does not upload contents. Loading the hosted page still contacts its host.
-- **Network is opt-in and explicit:** the desktop network switch gates model downloads and every cloud request. A provider request shows the selected text, provider, model, and size, and sends only after you confirm.
+- **Browser processing** the Web worker processes the selected file locally; the workflow does not upload contents. Loading the hosted page still contacts its host.
+- Check the provider, model and selected content before confirming a cloud request. A prompt may include text from the attachments you chose.
 - **Keys stay in the OS:** API keys go to the operating-system credential store where supported, or live only in the current session. They are never written to settings JSON.
 - **What cloud providers keep** follows their terms and privacy policies; sensitive-content scanning is best-effort, so review text before sending.
 - **Local models** run inference on your machine; model weights are downloaded separately, verified by pinned SHA-256, and remain under their Apache-2.0 terms.
@@ -294,7 +294,7 @@ Read [privacy](docs/PRIVACY.md), [AI data handling](docs/AI_PRIVACY.md), and [AP
 
 ## Architecture
 
-One React workspace UI runs in both shells. The desktop app embeds it in Tauri 2 and reaches the Python engine through a Rust host and a JSON Lines sidecar. The Web client runs cleanup and supported conversion in TypeScript workers.
+React and TypeScript power both clients. The Tauri 2 desktop app talks to a Python engine over JSON Lines. Browser workers run the same Rust table parser as WebAssembly. The CLI and MCP server use the native library. [Rust · WASM](docs/architecture/structure-core.md)
 
 ```mermaid
 flowchart LR
@@ -304,6 +304,10 @@ flowchart LR
     SHELL -->|web| WORKERS[Web Workers<br/>browser cleaning and conversion]
     SIDECAR --> MODELS[Local models via llama.cpp<br/>GGUF with pinned SHA-256]
     SIDECAR --> CLOUD[BYOK providers<br/>OpenAI · DeepSeek · Anthropic · Gemini · compatible]
+    CLI["cts / cts-mcp"] --> PY["Python"]
+    PY --> NATIVE["cts-structure · Rust"]
+    SIDECAR --> NATIVE
+    WORKERS --> WASM["cts-structure · WebAssembly"]
 ```
 
 ```text
@@ -311,6 +315,7 @@ web/src/                 React UI, TypeScript workers, localization
 web/src-tauri/           Rust/Tauri 2 desktop host
 web/src-tauri/python/    JSON Lines bridge to the Python sidecar
 src/cleantext_studio/    Python engine: cleaners, document, math, intelligence, llm
+engine/                  Rust · cts-structure · WASM
 evaluation/              deterministic Prompt Studio cases
 ```
 
@@ -320,15 +325,12 @@ The legacy PySide6 desktop (`python -m cleantext_studio.main`) is the historical
 
 ## Quality & engineering
 
-[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
+[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
 
 - Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - Deterministic Prompt Studio evaluation: 152 of 152 cases (`evaluation/intelligence_cases.json`). This measures rule-based behavior, not real-model output quality.
 - Twelve translation catalogs with 929 keys, UI-language consistency, user-visible-string audits, frozen cleaning-behavior checks, and dependency security review run in CI.
-- Native acceptance on real runners: Windows (fresh install, custom and spaced paths, protected-path recovery, upgrade from a checksum-verified 2.5.5 payload, launch and smoke, uninstall, reinstall, IndexedDB persistence), macOS arm64 (DMG install, architecture checks, smoke, data retention), Ubuntu 24.04 (DEB install, smoke, data retention). Evidence JSONs ship with the release.
-- Every release asset carries a `BUILD_MANIFEST.json` (commit, tag, host, dirty state), and `SHA256SUMS.txt` covers the full asset set; the Web archive includes a CycloneDX SBOM.
-
-Coverage and deterministic evaluation are gates on the tested surfaces, not a claim about overall product quality or model behavior.
+- The release includes installer test reports for Windows, macOS and Linux, one build manifest per platform, SHA-256 checksums and a Web software bill of materials.
 
 <!-- topic:faq -->
 
@@ -352,7 +354,7 @@ OpenAI, DeepSeek, Anthropic, Gemini, and any OpenAI-compatible endpoint, each wi
 
 **Do local models need a GPU?**
 
-The bundled Qwen3.5-2B/4B Q4_K_M GGUF models run on CPU through llama.cpp; Settings shows detected hardware and recommends a tier. Other model files are not managed by the app.
+On desktop, download Qwen3.5-2B or Qwen3.5-4B (GGUF) and the llama.cpp runtime separately. You can run them on the CPU. Settings recommends a model for your hardware.
 
 **Are my files uploaded?**
 
@@ -360,7 +362,7 @@ No. Cleanup and conversion run locally on both clients. Only a confirmed AI requ
 
 **Can it convert Word files and equations?**
 
-DOCX is supported on both clients with different fidelity. Desktop can preserve supported structure and export recognized equations as editable Word equations; Web may simplify Word objects and emits formula text. Binary `.doc` requires desktop and local LibreOffice.
+Both clients export supported equations as editable Word objects. The browser supports a subset of OMML and falls back to text with a warning for unsupported expressions. Check complex Word documents in the desktop app.
 
 **Why does an exported Word document look different?**
 
@@ -400,6 +402,7 @@ rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # Vite dev server, web mode
 npm run typecheck && npm test && npm run build
+npx playwright install chromium firefox webkit
 npm run e2e        # Playwright, Chromium/Firefox/WebKit
 ```
 
@@ -408,8 +411,10 @@ Desktop development, from the repository root first, then `web/`:
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
 cd web
+rustup target add wasm32-unknown-unknown
+npm ci
 python src-tauri/build_sidecar.py   # native build for your OS
 npm run tauri:dev                    # run the desktop app
 npm run tauri:build                  # package installers
@@ -422,11 +427,8 @@ Windows desktop builds use WebView2 and MSVC; the installer needs Inno Setup. Co
 ## Known limits
 
 - Structure-aware conversion does not guarantee lossless or pixel-identical round-tripping; review diagnostics and open important exports in the target application.
-- Web processes one file at a time with a 20 MiB limit, without `.doc`, model management, or inference.
-- Web DOCX import may simplify Word objects; formula output is text, not editable OMML.
 - Desktop `.doc` conversion requires a local LibreOffice installation.
 - Only supported formulas parse into editable Word equations; malformed or unsupported expressions need review.
-- Local inference covers the bundled Qwen3.5-2B/4B GGUF models through the pinned llama.cpp runtime; other model files are not managed.
 - Cloud requests depend on your provider's availability, terms, and charges.
 - Windows packages are unsigned; the macOS package is ad-hoc signed and not notarized.
 - The deterministic Prompt Studio evaluation measures rule-based behavior, not real-model output quality.

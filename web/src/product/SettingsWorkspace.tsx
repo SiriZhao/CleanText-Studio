@@ -137,9 +137,9 @@ export default function SettingsWorkspace(p: Props) {
         {page?.id === "ai" && (isDesktop
           ? <ModelSettings t={t} catalog={p.catalog} setCatalog={p.setCatalog} model={p.model} select={p.selectModel}
             catalogError={p.catalogError} catalogLoading={p.catalogLoading} refresh={p.refresh} />
-          : <><p>{t("ai.desktop_required")}</p>{preferences}</>)}
+          : <><p>{t("product.ai.web")}</p>{preferences}</>)}
         {page?.id === "providers" && (isDesktop ? <ProviderSettings t={t} refresh={p.refresh} />
-          : <><p>{t("ai.desktop_required")}</p>{preferences}</>)}
+          : <><p>{t("product.ai.web")}</p>{preferences}</>)}
         {page?.id === "privacy" && <>
           <p>{t("product.privacy.onDevice")}</p><p>{t("product.privacy.cloud")}</p><p>{t("settings.privacy_updates")}</p>
           {isDesktop && <Setting title={t("product.privacy.network")} detail={t("product.privacy.networkDetail")}>

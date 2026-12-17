@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="CleanText Studio"></p>
+<p align="center"><img src="assets/logo/cleantext-studio.png" width="72" alt="CleanText Studio"></p>
 
 <h1 align="center">CleanText Studio</h1>
 
-<p align="center"><strong>テキスト、ドキュメント、AI ライティング、プロンプト設計のための、ローカルファーストなオープンソースのワークスペース。</strong></p>
+<p align="center"><strong>コピーした文章を整え、Markdown を編集可能な Word 文書に変換。AI の修正案も手元で一つずつ確認できます。</strong></p>
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
@@ -12,56 +12,37 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/SiriZhao/CleanText-Studio" alt="MIT ライセンス"></a>
 </p>
 
-<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web ワークスペースを開く</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">デスクトップ版をダウンロード</a> · <a href="docs/USER_GUIDE.md">ユーザーガイド</a></p>
-
-<!-- release:begin -->
-**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
-<!-- release:end -->
+<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/"><strong>Web ワークスペースを開く</strong></a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><strong>デスクトップ版をダウンロード</strong></a> · <a href="#クイックスタート">クイックスタート</a> · <a href="#cli--mcp">CLI &amp; MCP</a></p>
 
 <!-- topic:product -->
 
+チャットの回答を貼り付けるか、Markdown、TXT、DOCX ファイルを開きます。原文とプレビューを見比べ、見出しや表、数式を確認してからコピーまたは書き出しができます。整形と変換は端末内で完結し、アカウントも API キーもモデルも不要です。
+
 ![v3.5.0 のテキスト整形ワークスペース：元テキストと構造化ドキュメントプレビュー](assets/screenshots/current/v3-cleanup-light.png)
-
-CleanText Studio は、貼り付けたテキストや作業用ドキュメントを、クリーンで構造化された Markdown・TXT・Word ファイルに整え、通常のクリーナーが止まる場所から先まで進みます。5 つのワークスペースが 1 つのアプリでつながり、すべてデバイス上で動作します。ルールを細かく制御できる**テキスト整形**、Word の表や数式を保真する**ファイル変換**、校正・推敲・書き換えを Diff レビューで安全に行う**AI ライティング（AI Writing）**、構造化プロンプトを作成・検証・バージョン管理する**プロンプトスタジオ（Prompt Studio）**、モデル・プロバイダー・言語・テーマ・保存先・更新をまとめる**設定**。
-
-クラウドへの送信は、自分のプロバイダーを設定し、送信をその都度確認した場合にのみ発生します。主要なワークフローにアカウント、API キー、モデルのダウンロードは不要です。
-
-[**ブラウザで試す**](https://sirizhao.github.io/CleanText-Studio/) · [**デスクトップ版をダウンロード**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [ユーザーガイドを読む](docs/USER_GUIDE.md)
-
-CleanText Studio が仕事に役立ったら、[スターを付けて](https://github.com/SiriZhao/CleanText-Studio)もっと多くの人に届けてください。
 
 <!-- topic:toc -->
 
 ## このページの構成
 
-[新機能](#v350-の新機能) · [ワークスペース](#ワークスペース) · [製品ツアー](#製品ツアー) · [デスクトップと Web](#デスクトップと-web) · [ダウンロードとインストール](#ダウンロードとインストール) · [クイックスタート](#クイックスタート) · [プライバシー](#プライバシーとローカルファースト) · [アーキテクチャ](#アーキテクチャ) · [品質](#品質とエンジニアリング) · [FAQ](#よくある質問) · [コントリビュート](#コントリビュート) · [開発者向け](#開発者向け)
+[新機能](#v350-の新機能) · [区切り行が抜けた表で試す](#区切り行が抜けた表で試す) · [ワークスペース](#ワークスペース) · [製品ツアー](#製品ツアー) · [デスクトップと Web](#デスクトップと-web) · [ダウンロードとインストール](#ダウンロードとインストール) · [クイックスタート](#クイックスタート) · [CLI & MCP](#cli--mcp) · [プライバシー](#プライバシーとローカルファースト) · [アーキテクチャ](#アーキテクチャ) · [品質](#品質とエンジニアリング) · [FAQ](#よくある質問) · [コントリビュート](#コントリビュート) · [開発者向け](#開発者向け)
 
 <!-- topic:whats-new -->
 
 ## v3.5.0 の新機能
 
-AI Writing では変更を一つずつ確認して原文に反映できます。Prompt Studio ではタスクを入力してテンプレートを選び、必要なときにライブラリや設定を開けます。
+- 共通の Rust パーサーが一部の表で欠けた区切り行を復元し、コードや数式内の縦線を保持します。Word への変換では、結合セル、リンク、文字の書式をより忠実に保持します。
+- **AI Writing** では片側の編集に集中したり、左右で変更を比べたりできます。**Prompt Studio** ではタスクとテンプレートを選び、必要なときに変数やチェック用のパネルを開きます。
+- `cts` で一括変換でき、`cts-mcp` でローカルのクライアントに接続できます。どちらもデスクトップ版と同じ文書エンジンを使用します。
 
-区切り行が欠けた表を復元し、対応する数式を編集可能な Word 数式として出力します。ソース版には共通の Rust/WASM 解析処理、CLI、ローカル MCP サーバーを追加しました。
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
-
-- **AI ライティング（AI Writing）** — 校正、推敲、短縮、拡張、スタイル変換、翻訳、カスタム指示。ツールごとの詳細設定、コンテンツ保護、選択範囲だけの処理、変更を本文に反映する前の Diff レビューに対応。
-- **プロンプトスタジオ（Prompt Studio）** — 構造化プロンプトの作業台：9 カテゴリ 90 の内蔵テンプレート、セクションと変数、行範囲指定付きの添付、トークン予算、静的レビュー、アサーション、第 2 モデルとの比較、リビジョン管理、アセットのインポート/エクスポート。
-- **ローカルモデル管理** — ハードウェアを考慮した推奨、Qwen3.5-2B と Qwen3.5-4B の GGUF を SHA-256 固定検証付きでダウンロード、進捗表示とキャンセル、保存ディレクトリの選択、同梱の llama.cpp ランタイムでの推論。
-- **クラウドプロバイダー（BYOK）** — OpenAI、DeepSeek、Anthropic、Gemini、OpenAI 互換エンドポイントに対応。キーは OS の資格情報ストアまたはセッション内にのみ保持され、設定ファイルには書き込みません。
-- **ネットワーク一括スイッチ** — ネットワーク設定をオフにすると、モデルのダウンロードもすべてのクラウドリクエストも止まります。
-- **アップデートチャネル** — stable と beta の 2 チャネルで GitHub Releases を確認し、プラットフォームに一致するアセットとチェックサムを検証。
-- **軽くなったワークスペース** — 共通の細い幅調整バー、ワークスペースを切り替えても保持される下書き、再インストールを生き延びる Prompt Studio のデータ（Windows の受け入れ検証記録で確認済み）。
-- **3 プラットフォーム正式リリース** — Windows x64 インストーラー、macOS arm64 DMG、Linux x86_64 DEB、そしてオフライン Web ZIP。各パッケージにビルドマニフェストを同梱し、CI でインストール・起動・アップグレード・アンインストールの実機検証を実施。
+[v3.5.0 · EN](docs/release/v3.5.0.en.md) · [v3.5.0 · 中文](release-notes.md) · [変更履歴](CHANGELOG.md) · [ユーザーガイド (中文)](docs/USER_GUIDE.md)
 
 <!-- topic:why -->
 
-## このような設計にした理由
+## 区切り行が抜けた表で試す
 
-ブラウザやチャット、AI ツールからコピーしたテキストは、崩れた改行、余計な Markdown 記号、不揃いな列表を連れてきます。Word において見出し、表のセル、数式は単なる文字列の並びではなく、単純な検索置換では「役に立つ構造」と「整形のノイズ」を確実に見分けられません。CleanText Studio はドキュメントをモデルとして扱います。見出し、列表、表、リンク、コード、対応する数式はプレビューで構造的に表示され、フォーマットが許す限り変換を通過し、書き出し時には Word ネイティブの表と編集可能な OMML 数式になります。
+「ファイル変換」で [field-notes.md](evaluation/showcase/field-notes.md?plain=1) を開き、DOCX に変換して[サンプルの Word 文書](reports/showcase/automation/direct.docx?raw=1)と比べてください。表は 3 行 3 列で、コード `a|b` は一つのセルに収まります。表内の数式 2 個とその下の総和の式は Word で編集できます。
 
-この構造優先の視点は AI の場面にも続きます。ライティングのリクエストは送信内容を事前に表示し、結果はレビュー可能な Diff として返ります。プロンプトはセクション、変数、選択したコンテキストから組み立てられ、トークン予算が常に見えます。プロバイダーを設定して送信を確定しない限り、テキストがデバイスから外部に出ることはありません。
+[Web · DOCX](reports/showcase/web-field-notes.docx?raw=1) · [Desktop · DOCX](reports/showcase/desktop/desktop.docx?raw=1) · [MCP · DOCX](reports/showcase/automation/agent.docx?raw=1) · [Markdown](reports/showcase/web-field-notes.md?plain=1)
 
 <!-- topic:features -->
 
@@ -73,7 +54,7 @@ Markdown 記号、絵文字、分断されたアクションラベル、単独�
 
 ### ファイル変換
 
-Markdown、TXT、DOCX はどちらのクライアントでも双方向に変換できます。デスクトップではファイルキュー、ローカル LibreOffice 連携による旧来のバイナリ `.doc`、結合セルを含む Word ネイティブの表、認識した LaTeX 系・OMML 数式の編集可能な Word 数式としての書き出しが利用できます。要確認の内容は診断情報が示します。変換はピクセル単位で同じレイアウトを保証するものではありません。詳細は[変換ガイド](docs/DOCUMENT_CONVERSION.md)を参照してください。
+どちらの版でも変換キューに最大 100 ファイルを追加できます。ファイルを切り替えても下書きは残ります。Markdown、TXT、DOCX の相互変換後にプレビューと警告を確認してください。旧形式の `.doc` にはデスクトップ版とローカルの LibreOffice が必要です。 [Markdown ↔ DOCX](docs/DOCUMENT_CONVERSION.md)
 
 ### AI ライティング（AI Writing）
 
@@ -98,9 +79,9 @@ Markdown、TXT、DOCX はどちらのクライアントでも双方向に変換�
 ### 設定とモデル管理
 
 - **外観：** システム追従/ライト/ダークのテーマ、12 の表示言語（アラビア語は RTL レイアウト）。
-- **AI とモデル（デスクトップ）：** ローカルモデルカタログ、ダウンロードとキャンセル、保存ディレクトリ、既定モデルの選択。推論は同梱の llama.cpp ランタイムで実行。
+- **AI とモデル（デスクトップ）：** デスクトップ版では Qwen3.5-2B または Qwen3.5-4B（GGUF）と llama.cpp ランタイムを個別にダウンロードします。CPU で動作し、設定画面で端末に合ったモデルを確認できます。
 - **プロバイダー（デスクトップ）：** OpenAI、DeepSeek、Anthropic、Gemini、OpenAI 互換エンドポイントを BYOK で設定し、キーは OS の資格情報ストアへ。
-- **プライバシー：** ネットワークマスタースイッチとデータ境界の説明。
+- デスクトップ版の AI 通信設定でモデルとランタイムのダウンロードやクラウドへの送信を管理します。更新確認には別の設定があります。
 - **保存：** ワークスペースのバックアップ出力/読み込み、キャッシュ削除。
 - **情報とアップデート：** バージョン、リリースノート、アップデートチャネル（stable/beta）、手動確認。
 
@@ -108,15 +89,15 @@ Markdown、TXT、DOCX はどちらのクライアントでも双方向に変換�
 
 ## 製品ツアー
 
-リリース済みの v3.5.0 ワークスペースの実画面です（Web ビルド。デスクトップ版も同一のインターフェースを使用します）。
+英語表示の Web 版の画面です。デスクトップ版も同じインターフェースを使用します。
 
 | AI ライティング | プロンプトスタジオ |
 | --- | --- |
 | ![校正・推敲・短縮・拡張・書き換えツールを並べた AI Writing ワークスペース](assets/screenshots/current/v3-ai-writing.png) | ![Prompt Studio のタスクとセクション、保存したバージョン](assets/screenshots/current/v3-prompt-studio.png) |
 
-| モデル管理 | テキスト整形（ダークテーマ） |
+| AI ライティングで段落を見直す | テキスト整形（ダークテーマ） |
 | --- | --- |
-| ![ローカルモデルのダウンロードとプロバイダー設定画面](assets/screenshots/current/v3-model-settings.png) | ![ダークテーマのテキスト整形ワークスペース](assets/screenshots/current/v3-cleanup-dark.png) |
+| ![AI Writing で単語ごとの差分を確認して変更を選択](assets/screenshots/current/v3-ai-writing-dark.png) | ![ダークテーマのテキスト整形ワークスペース](assets/screenshots/current/v3-cleanup-dark.png) |
 
 <details>
 <summary>その他の画面：ファイル変換、設定、モバイル、右から左へ</summary>
@@ -125,6 +106,10 @@ Markdown、TXT、DOCX はどちらのクライアントでも双方向に変換�
 
 ![外観と言語の選択肢を表示する設定ワークスペース](assets/screenshots/current/v3-settings.png)
 
+![モデルの実行にはデスクトップ版が必要であることを示す Web 版の設定画面](assets/screenshots/current/v3-model-settings.png)
+
+![CleanText Studio · v3.5.0](assets/screenshots/current/v3-about.png)
+
 ![スマートフォンのビューポートで表示した Web ワークスペース](assets/screenshots/current/v3-mobile.png)
 
 ![スマートフォン表示でのアラビア語 RTL インターフェース](assets/screenshots/current/v3-arabic-rtl.png)
@@ -132,6 +117,7 @@ Markdown、TXT、DOCX はどちらのクライアントでも双方向に変換�
 </details>
 
 <!-- topic:desktop -->
+
 <!-- topic:web -->
 
 ## デスクトップと Web
@@ -141,8 +127,8 @@ Markdown、TXT、DOCX はどちらのクライアントでも双方向に変換�
 | ルール制御とプレビュー付きテキスト整形 | 対応 | 対応 |
 | Markdown・TXT・DOCX の入出力 | 対応 | 対応 |
 | 旧来のバイナリ `.doc` | 対応（ローカル LibreOffice が必要） | 非対応 |
-| 複数ファイル | ファイルキュー | 1 ファイルずつ |
-| ファイルごとのサイズ上限 | システムのリソースに依存 | 20 MiB |
+| 複数ファイル | ファイルキュー（100） | ファイルキュー（100） |
+| ファイルごとのサイズ上限 | 20 MiB | 20 MiB |
 | Word の表と結合セル | ネイティブの表と対応する結合 | 読み込み時に構造が正規化される場合あり |
 | Word の数式 | 対応する OMML は書き出し後も編集可能 | 3.5 では OMML の一部に対応。未対応時はテキストと警告 |
 | AI Writing の編集・下書き・Diff レビュー・出力 | 対応 | 対応 |
@@ -153,29 +139,33 @@ Markdown、TXT、DOCX はどちらのクライアントでも双方向に変換�
 | クラウドプロバイダー（BYOK）の設定 | 対応 | 非対応 |
 | ワークスペースのデータ | アプリのローカル保存、再インストールを保持（検証済み） | このデバイスのブラウザ保存 |
 | クリップボードとネイティブファイルダイアログ | 対応 | ブラウザの権限に従う |
-| アップデート確認とチャネル | 対応 | メンテナーがデプロイ |
+| アップデート確認とチャネル | GitHub Releases · stable / beta | `version.json` |
 | 言語とテーマ | 12 言語。ライト、ダーク、システム | 12 言語。ライト、ダーク、システム |
 
-Web クライアントは静的アプリで、ワーカーが選択したファイルをブラウザ内で処理し、整形・変換のワークフローはコンテンツをアップロードしません。ただしホスト済みページの読み込み自体はそのホストに接続するため、完全なオフライン動作は保証されません。単一の軽い作業なら Web、キュー処理、旧 `.doc`、より高い Word 保真度、モデルと推論はデスクトップを選んでください。
+ブラウザーでは 1 ファイルあたり 20 MiB まで端末内で処理します。下書きの編集、差分の比較、プロンプトの組み立てができます。ローカルモデルの実行や確認後のクラウドへの送信にはデスクトップ版を使います。
 
 <!-- topic:download -->
 
 ## ダウンロードとインストール
 
-[v3.5.0 リリース](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0)は標準インストーラーのみを配布します。
+<!-- release:begin -->
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+<!-- release:end -->
 
 | プラットフォーム | アセット | インストール方法 |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | Setup を実行し、ユーザー単位または全ユーザーを選択。アンインストールは Windows の設定から |
-| macOS Apple Silicon（arm64） | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | DMG を開いてアプリをアプリケーションフォルダへドラッグ。削除すればアンインストール完了 |
-| Linux x86_64（Ubuntu 24.04） | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`。削除はパッケージマネージャーで |
-| オフライン Web アーカイブ | `CleanText-Studio-v3.5.0-Web.zip` | 展開して静的ファイルをローカルで配信 |
+| Windows x64 | [`CleanText-Studio-v3.5.0-Windows-x64-Setup.exe`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Windows-x64-Setup.exe) | Setup を実行し、ユーザー単位または全ユーザーを選択。アンインストールは Windows の設定から |
+| macOS Apple Silicon（arm64） | [`CleanText-Studio-v3.5.0-macOS-arm64.dmg`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-macOS-arm64.dmg) | DMG を開いてアプリをアプリケーションフォルダへドラッグ。削除すればアンインストール完了 |
+| Linux x86_64（Ubuntu 24.04） | [`CleanText-Studio-v3.5.0-Linux-x86_64.deb`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Linux-x86_64.deb) | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`。削除はパッケージマネージャーで |
+| オフライン Web アーカイブ | [`CleanText-Studio-v3.5.0-Web.zip`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Web.zip) | ZIP を展開し、ローカル HTTP サーバーの `/CleanText-Studio/` で公開します。 |
 
-v3.0.0 からデスクトップ配布にポータブル ZIP、macOS ZIP、Linux tar.gz は含みません。過去ビルドは[リリース履歴](https://github.com/SiriZhao/CleanText-Studio/releases)に残っています。各パッケージには正確なソースコミットとタグを記録した `BUILD_MANIFEST.json` が同梱されます。
+**Python 3.12 · CLI & MCP**
+
+[Windows x64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-win_amd64.whl) · [macOS 15+ arm64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-macosx_15_0_arm64.whl) · [Linux x86_64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-linux_x86_64.whl)
 
 Windows パッケージは未署名です。macOS パッケージは ad-hoc 署名で公証（notarization）を受けていないため、システムが警告を表示する場合があります。ダウンロード元が公式リリースであることを確認し、チェックサムを検証してください。システムの保護機能は無効にしないでください。初回起動時は、モデルのダウンロードやクラウドプロバイダーの利用を予定する場合に限りネットワークアクセスを許可してください。
 
-同一リリースの `SHA256SUMS.txt` で完全性を確認できます。Windows PowerShell の例：
+同一リリースの [`SHA256SUMS.txt`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/SHA256SUMS.txt) で完全性を確認できます。Windows PowerShell の例：
 
 ```powershell
 Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
@@ -204,13 +194,13 @@ Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 
 **ファイル変換**で `.md` を追加し、出力先を DOCX にして構造プリセットを選び、変換を実行します。サマリーと警告を確認してから書き出し、Word で開きます。表や数式が簡略化された場合は診断情報が報告します。
 
-### AI ライティングで校正する
+### AI ライティングで段落を見直す
 
-**AI ライティング**でテキストを選択し、*選択テキストを処理*を有効にして**校正**を選び、**生成**を実行します。モデルを設定したデスクトップでは、送信内容プレビューを確認してから確定し、結果は Diff ビューでレビューして承認分だけ適用できます。
+段落を選んで AI Writing に送ります。ブラウザーでは原文を複製して修正し、デスクトップ版ではモデルによる校正も選べます。差分表示で採用する変更だけを選び、原文に反映します。
 
 ### Prompt Studio でプロンプトを作る
 
-テンプレート（例えばコーディングカテゴリの*バグを修正*）を選び、目的と変数を入力し、対象コード範囲を添付し、トークン見積もりを予算と照合し、静的レビューを回してから、組み立てたプロンプトを書き出します。プロンプトの進化に合わせてバージョンを保存してください。
+タスクを入力し、テンプレートを選んでプロンプトを作成します。組み立てた全文をプレビューし、静的チェックを実行します。`Ctrl+S` または `⌘S` で保存すると、履歴から比較や復元ができます。
 
 ### エージェント用の作業コンテキストを整える
 
@@ -219,6 +209,18 @@ Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 ### モデルを設定する（デスクトップ）
 
 **設定と情報 → AI とモデル**でローカルの Qwen3.5 モデルをダウンロードするか（利用環境を考慮した推奨付き）、**プロバイダー**で自分の OpenAI・DeepSeek・Anthropic・Gemini・OpenAI 互換キーを追加してください。ネットワークスイッチは両方を一括して制御します。
+
+### CLI & MCP
+
+Python 3.12 の仮想環境に OS に合った wheel をインストールします。ローカルサーバーには `mcp` オプションを追加します。デスクトップ版のインストーラーはこれらのコマンドを PATH に追加しません。リポジトリのルートで未使用の出力ファイル名を指定して実行してください。
+
+```sh
+cts inspect evaluation/showcase/field-notes.md
+cts convert evaluation/showcase/field-notes.md -o notes.docx
+cts inspect notes.docx
+```
+
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](scripts/showcase_automation.py)
 
 <!-- topic:scenarios -->
 
@@ -235,7 +237,7 @@ Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 | プロンプト設計 | 再利用可能なタスクプロンプトを作成・検証 | 納品前に静的レビューとアサーションを実行 |
 | コーディングエージェント利用 | タスク指示とプロジェクトコンテキストの準備 | エージェント向け Markdown を出力し、コードとパスを確認 |
 | ソフトウェア開発 | 仕様書やリポジトリメモの整備 | 見出し・リンク・列表・コードブロックを読みやすく維持 |
-| ローカルモデル運用 | テキストを外に出さずに校正 | デスクトップで Qwen3.5 をダウンロードし、ネットワークをオフに維持 |
+| ローカルモデル運用 | テキストを外に出さずに校正 | モデルとランタイムのダウンロード後に Qwen3.5 をオフラインで使う |
 
 <!-- topic:conversion -->
 
@@ -272,8 +274,6 @@ Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
 ソースファイルは変更しない。
 ```
 
-単なる作業リストはリストのまま残ります。`$x^2 + y^2 = z^2$` のような対応数式は、デスクトップの DOCX 経路で編集可能な Word 数式として出力される場合があります。Web 出力では数式はテキストになります。
-
 Prompt Studio では、*バグを修正*テンプレートが目的・手順・要件・受け入れ基準を変数から組み立て、選択したコード範囲を添付し、予算に対するトークン見積もりを報告し、`contains:再現手順` のようなアサーションを納品前に実行します。
 
 <!-- topic:privacy -->
@@ -282,7 +282,7 @@ Prompt Studio では、*バグを修正*テンプレートが目的・手順・�
 
 - **既定はデバイス内で完結：** 整形、構造化プレビュー、変換、決定論的なプロンプト組み立て、静的レビュー、書き出しにアカウント、キー、ネットワークは不要です。
 - **ブラウザはファイルをブラウザに置いたまま処理します：** Web ワーカーは選択したファイルをローカルで扱い、ワークフローはコンテンツをアップロードしません。ただしホスト済みページの読み込みは引き続きそのホストへ接続します。
-- **ネットワークはオプトインで明示的：** デスクトップのネットワークスイッチがモデルダウンロードとすべてのクラウドリクエストを締めます。プロバイダーへのリクエストは選択テキスト・プロバイダー・モデル・サイズを表示し、確定後に送信されます。
+- クラウドに送信する前に、プロバイダー、モデル、対象の文章を確認してください。プロンプトには添付ファイルから選択した部分が含まれることもあります。
 - **キーは OS に保持：** API キーは対応環境では OS の資格情報ストアへ、それ以外ではセッション内のみ。設定 JSON に書き込むことはありません。
 - **クラウドプロバイダー側の保持**はその利用規約とプライバシーポリシーに従います。機微コンテンツの検査はベストエフォートなので、送信前に自身の目で確認してください。
 - **ローカルモデル**の推論はあなたのマシン上で実行。重みは個別にダウンロードし、SHA-256 固定値で検証され、Apache-2.0 の条件の下で扱われます。
@@ -294,7 +294,7 @@ Prompt Studio では、*バグを修正*テンプレートが目的・手順・�
 
 ## アーキテクチャ
 
-1 つの React ワークスペース UI が両方のシェルで動きます。デスクトップは Tauri 2 に UI を埋め込み、Rust ホストと JSON Lines サイドカー経由で Python エンジンへ到達します。Web クライアントは整形と対応変換を TypeScript ワーカーで実行します。
+両方の版で React と TypeScript の画面を共有しています。Tauri 2 は JSON Lines で Python エンジンと通信します。ブラウザーの Worker は Rust 製の表パーサーを WebAssembly で実行し、CLI と MCP サーバーは同じコードのネイティブライブラリを使います。 [Rust · WASM](docs/architecture/structure-core.md)
 
 ```mermaid
 flowchart LR
@@ -304,6 +304,10 @@ flowchart LR
     SHELL -->|Web| WORKERS[Web ワーカー<br/>ブラウザ内の整形と変換]
     SIDECAR --> MODELS[llama.cpp によるローカル推論<br/>GGUF + SHA-256 固定]
     SIDECAR --> CLOUD[BYOK プロバイダー<br/>OpenAI · DeepSeek · Anthropic · Gemini · 互換]
+    CLI["cts / cts-mcp"] --> PY["Python"]
+    PY --> NATIVE["cts-structure · Rust"]
+    SIDECAR --> NATIVE
+    WORKERS --> WASM["cts-structure · WebAssembly"]
 ```
 
 ```text
@@ -311,6 +315,7 @@ web/src/                 React UI、TypeScript ワーカー、ローカライズ
 web/src-tauri/           Rust/Tauri 2 デスクトップホスト
 web/src-tauri/python/    Python サイドカーとの JSON Lines ブリッジ
 src/cleantext_studio/    Python エンジン：cleaners、document、math、intelligence、llm
+engine/                  Rust · cts-structure · WASM
 evaluation/              Prompt Studio の決定論的評価ケース
 ```
 
@@ -320,12 +325,12 @@ evaluation/              Prompt Studio の決定論的評価ケース
 
 ## 品質とエンジニアリング
 
-[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
+[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
 
 - Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - Prompt Studio の決定論的評価：152/152 件（`evaluation/intelligence_cases.json`）。これはルール動作の測定であり、実モデルの出力品質の評価ではありません。
 - 12 の翻訳カタログ 929 キー。UI 言語の一貫性、可視文字列監査、フリーズ整形動作の回帰、依存関係のセキュリティレビューは CI で実行。
-- リリースゲート：3 プラットフォームの実機インストール受け入れ（インストール・起動・アップグレード・アンインストール）、リリースマニフェスト、SHA256SUMS、SBOM、ビルド追溯性。
+- リリースには Windows、macOS、Linux のインストール検証記録、各環境のビルド情報、SHA-256 チェックサム、Web 版のソフトウェア部品表が含まれます。
 
 <!-- topic:faq -->
 
@@ -341,7 +346,7 @@ evaluation/              Prompt Studio の決定論的評価ケース
 
 **Web とデスクトップの変換品質は同じですか？**
 
-どちらも構造解析しますが保真度は異なります。デスクトップは対応構造を保持し、認識した数式を編集可能な Word 数式として出力できます。Web は Word 固有オブジェクトを簡略化する場合があり、数式はテキストで出力されます。バイナリ `.doc` はデスクトップとローカル LibreOffice が必要です。
+どちらの版でも対応する数式を編集可能な Word 数式として書き出せます。Web 版は OMML の一部に対応し、未対応の式はテキストで残して警告します。複雑な文書はデスクトップ版で確認してください。
 
 **書き出した Word が見た目が期待のはなぜですか？**
 
@@ -381,6 +386,7 @@ rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # Vite 開発サーバー（Web モード）
 npm run typecheck && npm test && npm run build
+npx playwright install chromium firefox webkit
 npm run e2e        # Playwright、Chromium/Firefox/WebKit
 ```
 
@@ -389,8 +395,10 @@ npm run e2e        # Playwright、Chromium/Firefox/WebKit
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
 cd web
+rustup target add wasm32-unknown-unknown
+npm ci
 python src-tauri/build_sidecar.py   # お使いの OS 向けネイティブビルド
 npm run tauri:dev                    # デスクトップアプリを実行
 npm run tauri:build                  # インストーラーをパッケージ
@@ -403,11 +411,8 @@ Windows のデスクトップビルドは WebView2 と MSVC を使い、イン�
 ## 既知の制限
 
 - 構造対応変換は可逆かつピクセル同一を保証しません。診断を確認し、重要な書き出しは対象アプリで開いて点検してください。
-- Web は 1 ファイルずつ、20 MiB 上限で、`.doc`・モデル管理・推論には対応しません。
-- ブラウザでの DOCX 読み込みは Word オブジェクトを簡略化する場合があります。数式出力は編集可能な OMML ではなくテキストです。
 - デスクトップでの `.doc` 変換はローカルにインストールした LibreOffice が必要です。
 - 編集可能な Word 数式へ変換できるのは対応する数式のみで、不正または非対応の式は手動確認が必要です。
-- ローカル推論は同梱の llama.cpp ランタイムが管理する Qwen3.5-2B/4B GGUF モデルが対象で、他のモデルファイルは管理しません。
 - クラウド送信はご利用のプロバイダーの稼働状況、規約、課金に依存します。
 - Windows パッケージは未署名、macOS パッケージは ad-hoc 署名で公証されていません。
 - Prompt Studio の決定論的評価はルール動作を測定するもので、実モデルの出力品質は測定しません。

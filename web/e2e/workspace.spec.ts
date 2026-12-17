@@ -162,8 +162,12 @@ test("switches theme, persists the sidebar, and fits a phone viewport", async ({
   await page.screenshot({ path: path.join(screenshotDirectory, "web-settings-light.png"), fullPage: true });
   await theme.selectOption("dark");
   await page.screenshot({ path: path.join(screenshotDirectory, "web-settings-dark.png"), fullPage: true });
+  const modelNotice = page.locator(".product-settings-content").getByText("Open the desktop app to run a model.", { exact: false });
   await page.getByRole("button", { name: "AI and models" }).click();
+  await expect(modelNotice).toBeVisible();
   await page.screenshot({ path: path.join(screenshotDirectory, "web-model-settings-platform.png"), fullPage: true });
+  await page.getByRole("button", { name: "Model providers" }).click();
+  await expect(modelNotice).toBeVisible();
   await page.getByRole("button", { name: "About and help" }).click();
   await page.screenshot({ path: path.join(screenshotDirectory, "web-about.png"), fullPage: true });
   await page.getByRole("button", { name: "Text cleanup" }).click();

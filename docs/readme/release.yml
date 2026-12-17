@@ -20,3 +20,9 @@ assets:
   linux_x86_64: CleanText-Studio-v3.5.0-Linux-x86_64.deb
   web: CleanText-Studio-v3.5.0-Web.zip
   checksums: SHA256SUMS.txt
+  wheel_windows: cleantext_studio-3.5.0-py3-none-win_amd64.whl
+  wheel_macos: cleantext_studio-3.5.0-py3-none-macosx_15_0_arm64.whl
+  wheel_linux: cleantext_studio-3.5.0-py3-none-linux_x86_64.whl
+  acceptance_windows: current-windows-installer-acceptance.json
+  acceptance_macos: current-macos-dmg-acceptance.json
+  acceptance_linux: current-linux-deb-acceptance.json

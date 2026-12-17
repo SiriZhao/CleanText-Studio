@@ -27,12 +27,8 @@ RELEASE_BLOCK = (
     "<!-- release:end -->"
 )
 
-ASSETS = (
-    "CleanText-Studio-v3.0.0-Windows-x64-Setup.exe",
-    "CleanText-Studio-v3.0.0-macOS-arm64.dmg",
-    "CleanText-Studio-v3.0.0-Linux-x86_64.deb",
-    "CleanText-Studio-v3.0.0-Web.zip",
-)
+RELEASE_ASSETS = gate._release_assets()
+ASSETS = tuple(RELEASE_ASSETS[key] for key in gate.ASSET_KEYS)
 
 SHOTS = "\n".join(
     f"![shot {i}](assets/screenshots/current/{name})"
@@ -123,8 +119,20 @@ def test_unlabelled_legacy_pyside6_entry_is_flagged() -> None:
 
 
 def test_missing_release_asset_names_is_flagged() -> None:
+    assert not any("release asset names" in error for error in _errors(VALID))
     content = VALID.replace(ASSETS[0], "old-portable-package.zip")
     assert any("release asset names" in error for error in _errors(content))
+
+
+def test_current_filenames_do_not_hide_old_or_missing_download_urls() -> None:
+    tag_url = gate._scalar(gate.RELEASE_CONFIG, "tag_release")
+    base = tag_url.replace("/releases/tag/", "/releases/download/")
+    urls = [f"{base}/{asset}" for asset in RELEASE_ASSETS.values()]
+    assert gate._download_errors("README.md", urls, tag_url) == []
+    urls[0] = f"{base.rsplit('/', 1)[0]}/v0.0.1/{ASSETS[0]}"
+    errors = gate._download_errors("README.md", urls, tag_url)
+    assert any("missing current release links" in error for error in errors)
+    assert any("stale release links" in error for error in errors)
 
 
 def test_missing_core_screenshots_is_flagged() -> None:

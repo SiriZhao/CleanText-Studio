@@ -4,13 +4,19 @@
 
 - [下载 v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [中文发行说明](../release-notes.md) · [English release notes](release/v3.5.0.en.md)
 - 在文本清理中打开文件或载入示例。清理完成后可在源码和渲染预览之间切换，再复制或导出。
-- 格式转换支持文件队列和目标格式预设。使用桌面版处理传统 DOC 文件及需要保留 Word 公式结构的文档。
+- 网页版和桌面版的转换队列都能容纳 100 个文件，单个文件上限为 20 MiB。两端都能导出可编辑的 Word 公式，网页版支持部分 OMML。处理传统 DOC 文件需要桌面版和本机安装的 LibreOffice。
 - AI 写作可从清理页带入选段。拖动分隔线调整原文和结果宽度，或进入专注模式编辑单栏。用差异视图逐项取舍修改，再应用到原文。浏览器支持本地改稿，模型生成需在桌面端配置。
 - 指令工坊可从任务描述、模板或空白指令开始。按需打开变量、预览和审查面板。用 Ctrl+S 或 ⌘S 保存快照，在历史记录中恢复旧版本。
-- 在「设置和关于 → AI 与模型」管理本地模型。模型下载与运行时获取在桌面版进行，推理使用随附的 llama.cpp 运行时。
+- 在桌面版的「设置和关于 → AI 与模型」中分别下载本地模型和 llama.cpp 运行时。下载完成后可离线推理。
 - 「设置和关于 → 存储与数据」支持导出备份和导入资产。AI 联网开关控制模型、运行时下载和云端生成。更新使用独立开关。
 
-下面的经典桌面版说明适用于 v2.x。
+## 试一次带公式的文档转换
+
+1. 打开[在线工作台](https://sirizhao.github.io/CleanText-Studio/)，将[示例笔记](../evaluation/showcase/field-notes.md?plain=1)的原文复制到「格式转换」，选择从 Markdown 转为 DOCX。
+2. 查看转换结果。示例的表头下方少了一行分隔符，转换后应得到 3 行 3 列，代码 `a|b` 位于同一个单元格中。
+3. 导出并用 Word 打开。对照[示例 DOCX](../reports/showcase/web-field-notes.docx?raw=1)，检查表格中的两条公式和下方的求和公式。使用命令行或本地 MCP 的步骤见[自动化指南](AUTOMATION.md)。
+
+## 经典桌面版（v2.x）
 
 ## DOCX Structure-Aware Workflow
 

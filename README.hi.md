@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/logo/cleantext-studio.png" width="88" alt="CleanText Studio"></p>
+<p align="center"><img src="assets/logo/cleantext-studio.png" width="72" alt="CleanText Studio"></p>
 
 <h1 align="center">CleanText Studio</h1>
 
-<p align="center"><strong>पाठ, दस्तावेज़, AI लेखन और प्रॉम्प्ट इंजीनियरिंग के लिए एक लोकल-फर्स्ट, ओपन-सोर्स वर्कस्पेस।</strong></p>
+<p align="center"><strong>कॉपी किया हुआ पाठ साफ़ करें, Markdown को संपादन योग्य Word दस्तावेज़ में बदलें और अपने डिवाइस पर AI के सुझाए बदलाव जाँचें।</strong></p>
 
 <p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.de.md">Deutsch</a> | <a href="README.pt-BR.md">Português (Brasil)</a> | <a href="README.ru.md">Русский</a> | <a href="README.ar.md">العربية</a> | <a href="README.hi.md">हिन्दी</a></p>
 
@@ -12,56 +12,37 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/SiriZhao/CleanText-Studio" alt="MIT लाइसेंस"></a>
 </p>
 
-<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">वेब वर्कस्पेस खोलें</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">डेस्कटॉप संस्करण डाउनलोड करें</a> · <a href="docs/USER_GUIDE.md">यूज़र गाइड</a></p>
-
-<!-- release:begin -->
-**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
-<!-- release:end -->
+<p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/"><strong>वेब वर्कस्पेस खोलें</strong></a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest"><strong>डेस्कटॉप संस्करण डाउनलोड करें</strong></a> · <a href="#त्वरित-शुरुआत">त्वरित शुरुआत</a> · <a href="#cli--mcp">CLI &amp; MCP</a></p>
 
 <!-- topic:product -->
 
+चैट का जवाब चिपकाएँ या Markdown, TXT या DOCX फ़ाइल खोलें। मूल पाठ और पूर्वावलोकन को साथ रखकर शीर्षक, तालिकाएँ और समीकरण जाँचें। फिर नतीजा कॉपी करें या फ़ाइल में सहेजें। सफ़ाई और रूपांतरण आपके डिवाइस पर ही होते हैं। इनके लिए खाते, API कुंजी या मॉडल की ज़रूरत नहीं है।
+
 ![v3.5.0 का पाठ सफ़ाई वर्कस्पेस: मूल पाठ और संरचित दस्तावेज़ पूर्वावलोकन](assets/screenshots/current/v3-cleanup-light.png)
-
-CleanText Studio चिपकाए गए पाठ और कार्य-दस्तावेज़ों को स्वच्छ, संरचित Markdown, TXT और Word फ़ाइलों में बदलता है — और जहाँ साधारण क्लीनर रुक जाते हैं, वहीं से आगे बढ़ता है। पाँच आपस में जुड़े वर्कस्पेस आपके डिवाइस पर चलते हैं: नियम-नियंत्रण और बग़ल-बग़ल समीकरण वाला **पाठ सफ़ाई**, Word तालिकाएँ व समीकरण सुरक्षित रखने वाला **फ़ाइल रूपांतरण**, शुद्धि-संशोधन-पुनर्लेखन और Diff समीक्षा वाला **AI लेखन (AI Writing)**, संरचित प्रॉम्प्ट बनाने-परखने-संस्करण-प्रबंधन का **प्रॉम्प्ट स्टूडियो (Prompt Studio)**, और मॉडल, प्रदाता, भाषा, थीम, स्टोरेज व अपडेट के लिए **सेटिंग्स व परिचय**।
-
-क्लाउड अनुरोध तभी होते हैं जब आप स्वयं प्रदाता सेट करें और हर भेजने की पुष्टि करें। मुख्य वर्कफ़्लो के लिए न कोई खाता चाहिए, न API कुंजी, न मॉडल डाउनलोड।
-
-[**ब्राउज़र में आज़माएँ**](https://sirizhao.github.io/CleanText-Studio/) · [**डेस्कटॉप ऐप डाउनलोड करें**](https://github.com/SiriZhao/CleanText-Studio/releases/latest) · [यूज़र गाइड पढ़ें](docs/USER_GUIDE.md)
-
-अगर CleanText Studio आपके काम आता है तो [प्रोजेक्ट को स्टार दें](https://github.com/SiriZhao/CleanText-Studio) ताकि दूसरों तक भी पहुँचे।
 
 <!-- topic:toc -->
 
 ## इस पृष्ठ पर
 
-[नया क्या है](#v350-में-नया-क्या-है) · [मुख्य वर्कस्पेस](#मुख्य-वर्कस्पेस) · [उत्पाद टूर](#उत्पाद-टूर) · [डेस्कटॉप बनाम वेब](#डेस्कटॉप-बनाम-वेब) · [डाउनलोड और इंस्टॉल](#डाउनलोड-और-इंस्टॉल) · [त्वरित शुरुआत](#त्वरित-शुरुआत) · [निजता](#निजता-और-लोकल-फर्स्ट) · [आर्किटेक्चर](#आर्किटेक्चर) · [गुणवत्ता](#गुणवत्ता-और-इंजीनियरिंग) · [सामान्य प्रश्न](#सामान्य-प्रश्न) · [योगदान](#योगदान) · [डेवलपर्स](#डेवलपर्स-के-लिए)
+[नया क्या है](#v350-में-नया-क्या-है) · [विभाजक पंक्ति के बिना एक तालिका आज़माएँ](#विभाजक-पंक्ति-के-बिना-एक-तालिका-आज़माएँ) · [मुख्य वर्कस्पेस](#मुख्य-वर्कस्पेस) · [उत्पाद टूर](#उत्पाद-टूर) · [डेस्कटॉप बनाम वेब](#डेस्कटॉप-बनाम-वेब) · [डाउनलोड और इंस्टॉल](#डाउनलोड-और-इंस्टॉल) · [त्वरित शुरुआत](#त्वरित-शुरुआत) · [CLI & MCP](#cli--mcp) · [निजता](#निजता-और-लोकल-फर्स्ट) · [आर्किटेक्चर](#आर्किटेक्चर) · [गुणवत्ता](#गुणवत्ता-और-इंजीनियरिंग) · [सामान्य प्रश्न](#सामान्य-प्रश्न) · [योगदान](#योगदान) · [डेवलपर्स](#डेवलपर्स-के-लिए)
 
 <!-- topic:whats-new -->
 
 ## v3.5.0 में नया क्या है
 
-AI Writing में हर बदलाव की अलग से समीक्षा करें और उसे मूल पाठ पर लागू करें। Prompt Studio में काम का विवरण दें, टेम्पलेट चुनें और ज़रूरत के अनुसार लाइब्रेरी या सेटिंग खोलें।
+- Rust में लिखा साझा पार्सर समर्थित तालिकाओं की ग़ायब विभाजक पंक्ति फिर से बनाता है और कोड व समीकरणों में खड़ी रेखाओं को सुरक्षित रखता है। Word में निर्यात करते समय जुड़े हुए सेल, लिंक और पाठ की फ़ॉर्मैटिंग अब बेहतर ढंग से बनी रहती है।
+- **AI Writing** में एक पैनल पर ध्यान दें या दोनों संस्करण साथ रखकर बदलाव देखें। **Prompt Studio** में काम का विवरण देकर टेम्पलेट चुनें। ज़रूरत पड़ने पर वेरिएबल और समीक्षा के साधन खोलें।
+- `cts` से कई फ़ाइलें एक साथ बदलें या `cts-mcp` से स्थानीय क्लाइंट जोड़ें। दोनों में डेस्कटॉप ऐप वाला ही दस्तावेज़ इंजन काम करता है।
 
-विभाजक पंक्ति के बिना तालिकाएँ पुनर्स्थापित करें और समर्थित समीकरणों को Word में संपादन योग्य रूप में निर्यात करें।  स्रोत में साझा Rust/WASM स्कैनर, CLI और स्थानीय MCP सर्वर जोड़े गए हैं।
-
-[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md) · [v3.5.0 (EN)](docs/release/v3.5.0.en.md)
-
-- **AI लेखन (AI Writing)** — शुद्धि, संस्कार, संक्षेप, विस्तार, शैली-परिवर्तन, अनुवाद और स्वतः निर्देश; प्रति-उपकरण नियंत्रण, सामग्री-सुरक्षा, केवल-चयनित-पाठ प्रक्रमण, और बदलाव मुख्य पाठ पर लगने से पहले Diff समीक्षा।
-- **प्रॉम्प्ट स्टूडियो (Prompt Studio)** — संरचित प्रॉम्प्ट कार्य-मेज़: नौ श्रेणियों के 90 अंतर्निहित टेम्पलेट, अनुभाग व वेरिएबल, श्रेणी-चयन संलग्नक, टोकन बजट, स्थिर समीक्षा, एसरशन, दूसरे मॉडल से तुलना, अवरितियाँ और संपत्ति आयात/निर्यात।
-- **स्थानीय मॉडल प्रबंधन** — हार्डवेयर-अनुकूल सिफ़ारिशें, Qwen3.5-2B व Qwen3.5-4B GGUF डाउनलोड pinned SHA-256 सत्यापन के साथ, प्रगति व रद्द करना, चुनने योग्य स्टोरेज डायरेक्टरी, और साथ आए llama.cpp रनटाइम से अनुमान।
-- **क्लाउड प्रदाता, BYOK** — OpenAI, DeepSeek, Anthropic, Gemini तथा कोई भी OpenAI-संगत एंडपॉइंट। कुंजियाँ OS क्रेडेंशियल स्टोर या वर्तमान सत्र में रहती हैं; सेटिंग फ़ाइलों में कभी नहीं।
-- **नेटवर्क के लिए एक ही स्विच** — नेटवर्क बंद करते ही मॉडल डाउनलोड और सभी क्लाउड अनुरोध रुक जाते हैं।
-- **अपडेट चैनल** — stable व beta, GitHub Releases से मंच-संगत संपत्ति व चेकसम मिलाकर जाँच।
-- **हल्का वर्कस्पेस ढाँचा** — सभी पैनलों में साझा पतली चौड़ाई-सेपरेटर, वर्कस्पेस बदलने पर ड्राफ़्ट सुरक्षित, और Prompt Studio डेटा पुनःइंस्टॉल से बचा रहता है (Windows स्वीकृति प्रमाण में सत्यापित)।
-- **तीन मंचों का आधिकारिक रिलीज़** — Windows x64 सेटअप, macOS arm64 DMG, Linux x86_64 DEB और ऑफ़लाइन Web ZIP; हर पैकेज में बिल्ड-मैनिफ़ेस्ट, और CI में मूल इंस्टॉल-लॉन्च-अपग्रेड-अनइंस्टॉल स्वीकृति।
+[v3.5.0 · EN](docs/release/v3.5.0.en.md) · [v3.5.0 · 中文](release-notes.md) · [बदलावों का विवरण](CHANGELOG.md) · [यूज़र गाइड (中文)](docs/USER_GUIDE.md)
 
 <!-- topic:why -->
 
-## यह रचना क्यों
+## विभाजक पंक्ति के बिना एक तालिका आज़माएँ
 
-ब्राउज़र, चैट या AI टूल से कॉपी किया पाठ टूटी लाइन-व्रेप, अतिरिक्त Markdown चिह्न और बिखरी सूचियों के साथ आता है। Word में शीर्षक, तालिका-सेल या समीकरण केवल अक्षरों की डोरी नहीं होते; साधारण खोज-प्रतिस्थापन उपयोगी संरचना को फ़ॉर्मैटिंग-शोर से विश्वसनीयता से अलग नहीं कर सकता। CleanText Studio दस्तावेज़ को मॉडल की तरह देखता है: शीर्षक, सूचियाँ, तालिकाएँ, लिंक, कोड और समर्थित समीकरण पूर्वावलोकन में दिखते हैं, जहाँ-जहाँ फ़ॉर्मैट अनुमति देता है रूपांतरण में बचे रहते हैं, और निर्यात में Word की मूल तालिकाएँ व संपादन-योग्य OMML समीकरण बनते हैं।
+फ़ाइल रूपांतरण में [field-notes.md](evaluation/showcase/field-notes.md?plain=1) खोलें और DOCX के रूप में निर्यात करें। इसकी तुलना [Word के नमूना दस्तावेज़](reports/showcase/automation/direct.docx?raw=1) से करें। तालिका में तीन पंक्तियाँ और तीन स्तंभ हैं। कोड `a|b` एक ही सेल में रहता है। तालिका के दोनों समीकरण और नीचे दिया गया योग Word में संपादित किए जा सकते हैं।
 
-यही संरचना-प्रधान दृष्टि AI कार्य में भी जारी रहती है: लेखन-अनुरोध दिखाते हैं कि क्या भेजा जाएगा, और परिणाम समीक्षणीय diff लौटते हैं। प्रॉम्प्ट अनुभागों, वेरिएबल और चुने संदर्भ से बनते हैं, दिखाई देने वाले टोकन बजट के साथ। जब तक आप प्रदाता सेट करके भेजने की पुष्टि न करें, कुछ भी डिवाइस से बाहर नहीं जाता।
+[Web · DOCX](reports/showcase/web-field-notes.docx?raw=1) · [Desktop · DOCX](reports/showcase/desktop/desktop.docx?raw=1) · [MCP · DOCX](reports/showcase/automation/agent.docx?raw=1) · [Markdown](reports/showcase/web-field-notes.md?plain=1)
 
 <!-- topic:features -->
 
@@ -73,7 +54,7 @@ AI Writing में हर बदलाव की अलग से समीक
 
 ### फ़ाइल रूपांतरण
 
-Markdown, TXT और DOCX दोनों क्लाइंटों पर हर दिशा में बदलते हैं। डेस्कटॉप पर अतिरिक्त: फ़ाइल कतार, स्थानीय LibreOffice सेतु से पुरानी बाइनरी `.doc`, समर्थित मर्ज-सेल सहित Word की मूल तालिकाएँ, और पहचाने गए LaTeX-शैली/OMML समीकरणों का संपादन-योग्य Word समीकरण के रूप में निर्यात। निदान उन विषयों को चिह्नित करते हैं जिनकी समीक्षा चाहिए; रूपांतरण कभी pixel-समान लेआउट का वचन नहीं देता। विवरण [रूपांतरण गाइड](docs/DOCUMENT_CONVERSION.md) में।
+दोनों संस्करणों में रूपांतरण की कतार में 100 फ़ाइलें तक जोड़ सकते हैं। फ़ाइल बदलने पर हर फ़ाइल का मसौदा बना रहता है। Markdown, TXT और DOCX के बीच रूपांतरण के बाद पूर्वावलोकन और चेतावनियाँ जाँचें। पुरानी `.doc` फ़ाइलों के लिए डेस्कटॉप ऐप और स्थानीय LibreOffice चाहिए। [Markdown ↔ DOCX](docs/DOCUMENT_CONVERSION.md)
 
 ### AI लेखन (AI Writing)
 
@@ -98,9 +79,9 @@ Markdown, TXT और DOCX दोनों क्लाइंटों पर ह
 ### सेटिंग्स व मॉडल प्रबंधन
 
 - **रूप:** सिस्टम/लाइट/डार्क थीम, बारह इंटरफ़ेस भाषाएँ (अरबी RTL लेआउट सहित)।
-- **AI व मॉडल (डेस्कटॉप):** स्थानीय मॉडल कैटलॉग, डाउनलोड व रद्द, स्टोरेज डायरेक्टरी, डिफ़ॉल्ट मॉडल; अनुमान साथ आए llama.cpp रनटाइम पर।
+- **AI व मॉडल (डेस्कटॉप):** डेस्कटॉप पर Qwen3.5-2B या Qwen3.5-4B (GGUF) और llama.cpp रनटाइम अलग-अलग डाउनलोड करें। मॉडल CPU पर भी चलते हैं। सेटिंग्स में आपके हार्डवेयर के लिए उपयुक्त मॉडल का सुझाव मिलता है।
 - **प्रदाता (डेस्कटॉप):** OpenAI, DeepSeek, Anthropic, Gemini या OpenAI-संगत BYOK सेटअप; कुंजियाँ OS क्रेडेंशियल स्टोर में।
-- **निजता:** नेटवर्क मास्टर-स्विच और डेटा-सीमा नोट।
+- AI की नेटवर्क सेटिंग मॉडल और रनटाइम के डाउनलोड और क्लाउड अनुरोधों को नियंत्रित करती है। अपडेट की जाँच के लिए अलग सेटिंग है।
 - **स्टोरेज:** वर्कस्पेस बैकअप निर्यात/आयात, कैश खाली करना।
 - **परिचय व अपडेट:** संस्करण, रिलीज़ नोट, चैनल (stable/beta), मैन्युअल जाँच।
 
@@ -108,15 +89,15 @@ Markdown, TXT और DOCX दोनों क्लाइंटों पर ह
 
 ## उत्पाद टूर
 
-ये छवियाँ जारी-हो चुके v3.5.0 वर्कस्पेस से हैं (Web build; डेस्कटॉप ऐप में वही इंटरफ़ेस)।
+ये वेब संस्करण के अंग्रेज़ी इंटरफ़ेस के स्क्रीनशॉट हैं। डेस्कटॉप ऐप में भी यही इंटरफ़ेस है।
 
 | AI लेखन | प्रॉम्प्ट स्टूडियो |
 | --- | --- |
 | ![शुद्धि, संस्कार, संक्षेप, विस्तार व पुनर्लेखन उपजों वाला AI Writing वर्कस्पेस](assets/screenshots/current/v3-ai-writing.png) | ![Prompt Studio में कार्य, अनुभाग और सहेजा गया संस्करण](assets/screenshots/current/v3-prompt-studio.png) |
 
-| मॉडल प्रबंधन | पाठ सफ़ाई, डार्क थीम |
+| AI Writing में एक अनुच्छेद की समीक्षा करें | पाठ सफ़ाई, डार्क थीम |
 | --- | --- |
-| ![स्थानीय मॉडल डाउनलोड व प्रदाता सेटिंग वाला मॉडल प्रबंधन](assets/screenshots/current/v3-model-settings.png) | ![डार्क थीम में पाठ सफ़ाई वर्कस्पेस](assets/screenshots/current/v3-cleanup-dark.png) |
+| ![AI Writing में शब्दों के स्तर पर बदलाव देखना और चुनना](assets/screenshots/current/v3-ai-writing-dark.png) | ![डार्क थीम में पाठ सफ़ाई वर्कस्पेस](assets/screenshots/current/v3-cleanup-dark.png) |
 
 <details>
 <summary>और दृश्य: रूपांतरण, सेटिंग्स, मोबाइल, RTL</summary>
@@ -125,6 +106,10 @@ Markdown, TXT और DOCX दोनों क्लाइंटों पर ह
 
 ![रूप व भाषा विकल्पों वाली सेटिंग्स](assets/screenshots/current/v3-settings.png)
 
+![वेब सेटिंग्स में मॉडल चलाने के लिए डेस्कटॉप ऐप की ज़रूरत का संदेश](assets/screenshots/current/v3-model-settings.png)
+
+![CleanText Studio · v3.5.0](assets/screenshots/current/v3-about.png)
+
 ![फ़ोन वियूपोर्ट में वेब वर्कस्पेस](assets/screenshots/current/v3-mobile.png)
 
 ![फ़ोन वियूपोर्ट में अरबी RTL इंटरफ़ेस](assets/screenshots/current/v3-arabic-rtl.png)
@@ -132,6 +117,7 @@ Markdown, TXT और DOCX दोनों क्लाइंटों पर ह
 </details>
 
 <!-- topic:desktop -->
+
 <!-- topic:web -->
 
 ## डेस्कटॉप बनाम वेब
@@ -141,8 +127,8 @@ Markdown, TXT और DOCX दोनों क्लाइंटों पर ह
 | नियम-नियंत्रण व पूर्वावलोकन सहित पाठ सफ़ाई | हाँ | हाँ |
 | Markdown, TXT, DOCX इन व आउट | हाँ | हाँ |
 | पुरानी बाइनरी `.doc` | हाँ, स्थानीय LibreOffice पर | नहीं |
-| कई फ़ाइलें | फ़ाइल कतार | एक बार में एक फ़ाइल |
-| प्रति-फ़ाइल आकार-सीमा | सिस्टम संसाधनों पर निर्भर | 20 MiB |
+| कई फ़ाइलें | फ़ाइल कतार (100) | फ़ाइल कतार (100) |
+| प्रति-फ़ाइल आकार-सीमा | 20 MiB | 20 MiB |
 | Word तालिकाएँ व मर्ज-सेल | मूल तालिकाएँ व समर्थित मर्ज | आयातित संरचनाएँ सामान्यीकृत हो सकती हैं |
 | Word समीकरण | समर्थित OMML निर्यात में संपादन-योग्य रहते हैं | 3.5 में चुनिंदा OMML समीकरण, अन्य के लिए पाठ और चेतावनी |
 | AI Writing संपादन, ड्राफ़्ट, Diff समीक्षा, निर्यात | हाँ | हाँ |
@@ -153,29 +139,33 @@ Markdown, TXT और DOCX दोनों क्लाइंटों पर ह
 | क्लाउड प्रदाता (BYOK) सेटअप | हाँ | नहीं |
 | वर्कस्पेस डेटा | ऐप का स्थानीय स्टोरेज; पुनःइंस्टॉल से सुरक्षित (सत्यापित) | इस डिवाइस के ब्राउज़र का स्टोरेज |
 | क्लिपबोर्ड व मूल फ़ाइल-संवाद | हाँ | ब्राउज़र अनुमतियाँ लागू |
-| अपडेट-जाँच व चैनल | हाँ | मेंटेनर द्वारा तैनात |
+| अपडेट-जाँच व चैनल | GitHub Releases · stable / beta | `version.json` |
 | भाषाएँ व थीम | 12; लाइट, डार्क, सिस्टम | 12; लाइट, डार्क, सिस्टम |
 
-वेब क्लाइंट एक स्थैतिक ऐप है: उसका worker चुनी फ़ाइल ब्राउज़र के अंदर प्रबंधित करता है, और सफ़ाई-रूपांतरण वर्कफ़्लो सामग्री अपलोड नहीं करता। इसके बावजूद होस्टेड पृष्ठ खुलना अपने होस्ट से संवाद करता है, और पूर्ण ऑफ़लाइन संचालन गारंटीभूत नहीं। जल्दी एकल-फ़ाइल कार्य के लिए वेब चुनें; कतार, पुरानी `.doc`, Word की उच्चतर वफ़ादारी, मॉडल व अनुमान के लिए डेस्कटॉप।
+ब्राउज़र हर फ़ाइल को डिवाइस पर ही संसाधित करता है। हर फ़ाइल की सीमा 20 MiB है। आप मसौदे संपादित कर सकते हैं, बदलावों की तुलना कर सकते हैं और प्रॉम्प्ट बना सकते हैं। स्थानीय मॉडल चलाने या पुष्टि के बाद अपने प्रदाता को अनुरोध भेजने के लिए डेस्कटॉप ऐप इस्तेमाल करें।
 
 <!-- topic:download -->
 
 ## डाउनलोड और इंस्टॉल
 
-[v3.5.0 रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) केवल मानक इंस्टॉलर देता है:
+<!-- release:begin -->
+**CleanText Studio 3.5.0** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
+<!-- release:end -->
 
 | मंच | रिलीज़ संपत्ति | इंस्टॉल विधि |
 | --- | --- | --- |
-| Windows x64 | `CleanText-Studio-v3.5.0-Windows-x64-Setup.exe` | Setup चलाएँ; प्रति-उपयोगिता या सभी-उपयोगकर्ता चुनें; Windows सेटिंग्स से अनइंस्टॉल |
-| macOS Apple Silicon (arm64) | `CleanText-Studio-v3.5.0-macOS-arm64.dmg` | DMG खोलकर ऐप Applications में खिसकाएँ; हटाने के लिए delete |
-| Linux x86_64 (Ubuntu 24.04) | `CleanText-Studio-v3.5.0-Linux-x86_64.deb` | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`; पैकेज मैनेजर से हटाएँ |
-| ऑफ़लाइन Web आर्काइव | `CleanText-Studio-v3.5.0-Web.zip` | खोलकर स्थैतिक फ़ाइलें लोकल serve करें |
+| Windows x64 | [`CleanText-Studio-v3.5.0-Windows-x64-Setup.exe`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Windows-x64-Setup.exe) | Setup चलाएँ; प्रति-उपयोगिता या सभी-उपयोगकर्ता चुनें; Windows सेटिंग्स से अनइंस्टॉल |
+| macOS Apple Silicon (arm64) | [`CleanText-Studio-v3.5.0-macOS-arm64.dmg`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-macOS-arm64.dmg) | DMG खोलकर ऐप Applications में खिसकाएँ; हटाने के लिए delete |
+| Linux x86_64 (Ubuntu 24.04) | [`CleanText-Studio-v3.5.0-Linux-x86_64.deb`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Linux-x86_64.deb) | `sudo apt install ./CleanText-Studio-v3.5.0-Linux-x86_64.deb`; पैकेज मैनेजर से हटाएँ |
+| ऑफ़लाइन Web आर्काइव | [`CleanText-Studio-v3.5.0-Web.zip`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/CleanText-Studio-v3.5.0-Web.zip) | ZIP खोलें और स्थानीय HTTP सर्वर पर `/CleanText-Studio/` पथ से फ़ाइलें उपलब्ध कराएँ। |
 
-v3.0.0 से डेस्कटॉप वितरण में portable ZIP, macOS ZIP या Linux tar.gz नहीं शामिल; पुरानी रिलीज़ [रिलीज़ इतिहास](https://github.com/SiriZhao/CleanText-Studio/releases) में उपलब्ध हैं। हर पैकेज में सटीक स्रोत commit व tag वाला `BUILD_MANIFEST.json` होता है।
+**Python 3.12 · CLI & MCP**
+
+[Windows x64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-win_amd64.whl) · [macOS 15+ arm64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-macosx_15_0_arm64.whl) · [Linux x86_64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-linux_x86_64.whl)
 
 Windows पैकेज अन-साइन्ड हैं; macOS पैकेज ad-hoc साइन्ड है और notarize नहीं — सिस्टम चेतावनी दिखा सकता है। जाँचें कि डाउनलोड आधिकारिक रिलीज़ पृष्ठ से है, और चेकसम सत्यापित करें; सिस्टम-सुरक्षा बंद न करें। पहली बार चलाते समय नेटवर्क तभी दें जब मॉडल डाउनलोड या क्लाउड प्रदाता का इरादा हो।
 
-इसी रिलीज़ की `SHA256SUMS.txt` से अखंडता जाँचें। Windows PowerShell उदाहरण:
+इसी रिलीज़ की [`SHA256SUMS.txt`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/SHA256SUMS.txt) से अखंडता जाँचें। Windows PowerShell उदाहरण:
 
 ```powershell
 Get-FileHash .\CleanText-Studio-v3.5.0-Windows-x64-Setup.exe -Algorithm SHA256
@@ -204,13 +194,13 @@ hash प्रकाशित चेकसम से मिलान की प�
 
 **फ़ाइल रूपांतरण** में `.md` जोड़ें, लक्ष्य DOCX चुनें, संरचना-प्रीसेट लगाएँ और रूपांतरण चलाएँ। सारांश व चेतावनियाँ देखें, निर्यात करें और Word में खोलें; तालिका या समीकरण सरल किए गए हों तो निदान बताएगा।
 
-### AI लेखन से शुद्धि
+### AI Writing में एक अनुच्छेद की समीक्षा करें
 
-**AI लेखन (AI Writing)** में पाठ चुनें, *प्रक्रिया चयनित पाठ* चालू करें, **शुद्धि** चुनें और **जनरेट** दबाएँ। डेस्कटॉप पर सेट-किए मॉडल के साथ अनुरोध-पूर्वावलोकन पहले दिखाता है कि क्या जाएगा; पुष्टि करें, फिर Diff दृश्य में देखकर केवल स्वीकृत बदलाव लागू करें।
+चुना हुआ अनुच्छेद AI Writing में भेजें। ब्राउज़र में मूल की प्रति बनाकर उसे संपादित करें। डेस्कटॉप पर आप मॉडल से प्रूफ़रीडिंग भी करा सकते हैं। अंतर देखकर तय करें कि कौन से बदलाव मूल पाठ पर लागू करने हैं।
 
 ### Prompt Studio में प्रॉम्प्ट बनाएँ
 
-टेम्पलेट चुनें (जैसे कोडिंग की *बग सुधारें*), लक्ष्य व वेरिएबल भरें, प्रासंगिक कोड-रेंज संलग्न करें, टोकन-अनुमान को बजट से मिलाएँ, स्थिर समीक्षा चलाएँ और असेंबल प्रॉम्प्ट निर्यात करें। जैसे-जैसे प्रॉम्प्ट बदले, संस्करण सहेजते जाएँ।
+काम का विवरण दें, टेम्पलेट चुनें और प्रॉम्प्ट बनाएँ। पूरा प्रॉम्प्ट देखकर स्थिर जाँच चलाएँ। `Ctrl+S` या `⌘S` से संस्करण सहेजें। बाद में इतिहास में उसकी तुलना कर सकते हैं या उसे वापस ला सकते हैं।
 
 ### एजेंट वर्कफ़्लो संदर्भ तैयार करें
 
@@ -219,6 +209,18 @@ hash प्रकाशित चेकसम से मिलान की प�
 ### मॉडल सेट करें (डेस्कटॉप)
 
 **सेटिंग्स व परिचय ← AI व मॉडल** से स्थानीय Qwen3.5 मॉडल डाउनलोड करें (हार्डवेयर-अनुकूल सिफ़ारिश सहित), या **प्रदाता** में अपना OpenAI, DeepSeek, Anthropic, Gemini या OpenAI-संगत कुंजी जोड़ें। नेटवर्क स्विच दोनों पर लगता है।
+
+### CLI & MCP
+
+Python 3.12 के वर्चुअल एनवायरमेंट में अपने प्लेटफ़ॉर्म का wheel पैकेज इंस्टॉल करें। स्थानीय सर्वर के लिए `mcp` विकल्प जोड़ें। डेस्कटॉप इंस्टॉलर इन कमांड को PATH में नहीं जोड़ता। रिपॉज़िटरी के मूल फ़ोल्डर से उदाहरण चलाएँ और आउटपुट के लिए नया फ़ाइल नाम दें।
+
+```sh
+cts inspect evaluation/showcase/field-notes.md
+cts convert evaluation/showcase/field-notes.md -o notes.docx
+cts inspect notes.docx
+```
+
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](scripts/showcase_automation.py)
 
 <!-- topic:scenarios -->
 
@@ -235,7 +237,7 @@ hash प्रकाशित चेकसम से मिलान की प�
 | प्रॉम्प्ट-इंजीनियर हैं | दोबारा-प्रयोज्य कार्य-प्रॉम्प्ट बनाते-परखते | भेजने से पूर्व स्थिर समीक्षा व एसरशन चलाएँ |
 | कोडिंग-एजेंट चलाते हैं | कार्य-निर्देश व प्रोजेक्ट-संदर्भ तैयार | Agent-ready Markdown निर्यात, कोड-पथ जाँचें |
 | सॉफ़्टवेयर बनाते हैं | स्पेसिफ़िकेशन व रेपो-नोट संवारें | शीर्षक, लिंक, सूची, कोड-ब्लॉक पठनीय रखें |
-| स्थानीय मॉडल चलाते हैं | पाठ बाहर भेजे बिना शुद्धि | डेस्कटॉप पर Qwen3.5 उतारें, नेटवर्क बंद रखें |
+| स्थानीय मॉडल चलाते हैं | पाठ बाहर भेजे बिना शुद्धि | मॉडल और रनटाइम डाउनलोड करने के बाद Qwen3.5 ऑफ़लाइन चलाएँ |
 
 <!-- topic:conversion -->
 
@@ -272,8 +274,6 @@ hash प्रकाशित चेकसम से मिलान की प�
 स्रोत फ़ाइलें अपरिवर्तित रखें।
 ```
 
-साधारण क्रिया-सूची सूची ही रहती है। `$x^2 + y^2 = z^2$` जैसे समर्थित समीकरण डेस्कटॉप DOCX पथ में संपादन-योग्य Word समीकरण बन सकते हैं; वेब में समीकरण पाठ बनते हैं।
-
 Prompt Studio में *बग सुधारें* टेम्पलेट आपके वेरिएबल से Objective, Workflow, Requirements और Acceptance Criteria असेंबल करता है, चुना कोड-रेंज जोड़ता है, बजट के विरुद्ध टोकन-अनुमान रिपोर्ट करता है, और भेजने से पूर्व `contains:पुनरुत्पादन चरण` जैसे एसरशन चलाता है।
 
 <!-- topic:privacy -->
@@ -282,7 +282,7 @@ Prompt Studio में *बग सुधारें* टेम्पलेट 
 
 - **डिफ़ॉल्ट डिवाइस पर:** सफ़ाई, संरचित पूर्वावलोकन, रूपांतरण, नियतात्मक प्रॉम्प्ट-असेंबली, स्थिर समीक्षा और निर्यात — न खाता, न कुंजी, न नेटवर्क।
 - **ब्राउज़र फ़ाइल को ब्राउज़र में रखता है:** वेब worker चुनी फ़ाइल स्थानीय रूप से प्रबंधित करता है; वर्कफ़्लो सामग्री अपलोड नहीं करता। होस्टेड पृष्ठ खुलना फिर भी अपने होस्ट से संवाद करता है।
-- **नेटवर्क opt-in और स्पष्ट:** डेस्कटॉप नेटवर्क-स्विच मॉडल-डाउनलोड व सभी क्लाउड-अनुरोध दोनों नियंत्रित करता है। प्रदाता-अनुरोध चयनित पाठ, प्रदाता, मॉडल और आकार दिखाकर पुष्टि पर ही भेजता है।
+- क्लाउड अनुरोध की पुष्टि करने से पहले प्रदाता, मॉडल और चुना हुआ पाठ जाँचें। प्रॉम्प्ट में संलग्न फ़ाइलों से चुने गए अंश भी शामिल हो सकते हैं।
 - **कुंजियाँ OS में:** API कुंजियाँ समर्थन पर OS क्रेडेंशियल स्टोर जाती हैं, अन्यथा वर्तमान सत्र तक; सेटिंग JSON में कभी नहीं।
 - **क्लाउड प्रदाता क्या सहेजता है** उसकी शर्तें व नीतियाँ तय करती हैं; संवेदनशील-विषय स्कैन best-effort है — भेजने से पहले स्वयं जाँचें।
 - **स्थानीय मॉडल** अनुमान आपके मशीन पर चलाते हैं; weights अलग डाउनलोड, pinned SHA-256 सत्यापित, और स्व- Apache-2.0 शर्तों में।
@@ -294,7 +294,7 @@ Prompt Studio में *बग सुधारें* टेम्पलेट 
 
 ## आर्किटेक्चर
 
-एक ही React वर्कस्पेस UI दोनों शेलों में चलता है। डेस्कटॉप उसे Tauri 2 में एम्बेड करता है और Rust होस्ट व JSON Lines साइडकार से Python इंजन तक पहुँचता है। वेब क्लाइंट सफ़ाई व समर्थित रूपांतरण TypeScript workers में चलाता है।
+दोनों संस्करणों का इंटरफ़ेस React और TypeScript से बना है। Tauri 2 और Python इंजन के बीच JSON Lines से डेटा आता-जाता है। ब्राउज़र के Web Workers में Rust का तालिका पार्सर WebAssembly के रूप में चलता है। CLI और MCP सर्वर इसी की नेटिव लाइब्रेरी इस्तेमाल करते हैं। [Rust · WASM](docs/architecture/structure-core.md)
 
 ```mermaid
 flowchart LR
@@ -304,6 +304,10 @@ flowchart LR
     SHELL -->|वेब| WORKERS[Web Worker<br/>ब्राउज़र-अंदर सफ़ाई व रूपांतरण]
     SIDECAR --> MODELS[llama.cpp स्थानीय मॉडल<br/>GGUF + pinned SHA-256]
     SIDECAR --> CLOUD[BYOK प्रदाता<br/>OpenAI · DeepSeek · Anthropic · Gemini · संगत]
+    CLI["cts / cts-mcp"] --> PY["Python"]
+    PY --> NATIVE["cts-structure · Rust"]
+    SIDECAR --> NATIVE
+    WORKERS --> WASM["cts-structure · WebAssembly"]
 ```
 
 ```text
@@ -311,6 +315,7 @@ web/src/                 React UI, TypeScript workers, स्थानीयक�
 web/src-tauri/           Rust/Tauri 2 डेस्कटॉप होस्ट
 web/src-tauri/python/    Python साइडकार से JSON Lines सेतु
 src/cleantext_studio/    Python इंजन: cleaners, document, math, intelligence, llm
+engine/                  Rust · cts-structure · WASM
 evaluation/              Prompt Studio नियतात्मक केस
 ```
 
@@ -320,12 +325,12 @@ evaluation/              Prompt Studio नियतात्मक केस
 
 ## गुणवत्ता और इंजीनियरिंग
 
-[v3.5.0 · GitHub Actions](https://github.com/SiriZhao/CleanText-Studio/actions/workflows/release.yml)
+[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
 
 - Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
 - Prompt Studio नियतात्मक मूल्यांकन: 152/152 (`evaluation/intelligence_cases.json`)। यह नियम-व्यवहार मापता है, वास्तविक-मॉडल आउटपुट-गुणवत्ता नहीं।
 - बारह अनुवाद-कैटलॉग, 929 कुंजियाँ; UI-भाषा सुसंगति, user-visible-string ऑडिट, frozen-cleaning regression और dependency-security CI में।
-- रिलीज़-गेट: तीन मंचों पर मूल इंस्टॉल स्वीकृति (इंस्टॉल, लॉन्च, अपग्रेड, अनइंस्टॉल), Release Manifest, SHA256SUMS, SBOM और build provenance।
+- रिलीज़ पेज पर Windows, macOS और Linux की इंस्टॉलेशन जाँच रिपोर्ट, हर प्लेटफ़ॉर्म का बिल्ड विवरण, SHA-256 चेकसम और वेब संस्करण के सॉफ़्टवेयर घटकों की सूची मिलती है।
 
 <!-- topic:faq -->
 
@@ -341,7 +346,7 @@ evaluation/              Prompt Studio नियतात्मक केस
 
 **क्या वेब व डेस्कटॉप रूपांतरण एक जैसे हैं?**
 
-दोनों संरचना पार्स करते हैं, वफ़ादारी भिन्न। डेस्कटॉप समर्थित संरचना रखता है और पहचाने समीकरण Word-समीकरण बनाता है; वेब Word-वस्तुएँ सरल कर सकता है और समीकरण पाठ देता है। बाइनरी `.doc` डेस्कटॉप व लोकल LibreOffice माँगता है।
+दोनों संस्करण समर्थित समीकरणों को Word में संपादन योग्य रूप में निर्यात करते हैं। वेब संस्करण OMML के कुछ रूपों का समर्थन करता है और बाक़ी को चेतावनी के साथ पाठ के रूप में रखता है। जटिल दस्तावेज़ डेस्कटॉप ऐप में जाँचें।
 
 **निर्यात Word फ़ाइल अपेक्षा से अलग क्यों?**
 
@@ -381,6 +386,7 @@ rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # Vite dev server, web mode
 npm run typecheck && npm test && npm run build
+npx playwright install chromium firefox webkit
 npm run e2e        # Playwright, Chromium/Firefox/WebKit
 ```
 
@@ -389,8 +395,10 @@ Desktop development, पहले repo root, फिर `web/`:
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
 cd web
+rustup target add wasm32-unknown-unknown
+npm ci
 python src-tauri/build_sidecar.py   # आपके OS के लिए native build
 npm run tauri:dev                    # डेस्कटॉप ऐप चलाएँ
 npm run tauri:build                  # इंस्टॉलर पैकेज
@@ -403,11 +411,8 @@ Windows desktop builds को WebView2 व MSVC चाहिए; installer ह�
 ## ज्ञात सीमाएँ
 
 - संरचना-जागरूक रूपांतरण lossless या pixel-समान round-trip की गारंटी नहीं देता; निदान देखें और महत्वपूर्ण निर्यात लक्ष्य-ऐप में खोलें।
-- वेब एक बार में एक फ़ाइल, 20 MiB सीमा, `.doc` नहीं, मॉडल-प्रबंधन नहीं, अनुमान नहीं।
-- ब्राउज़र DOCX-आयात Word-वस्तुएँ सरल कर सकता है; समीकरण-आउटपुट text है, editable OMML नहीं।
 - डेस्कटॉप `.doc` रूपांतरण को लोकल LibreOffice इंस्टॉल चाहिए।
 - केवल समर्थित समीकरण editable Word समीकरण बनते हैं; विकृत/असमर्थित expressions समीक्षा माँगते हैं।
-- स्थानीय अनुमान pinned llama.cpp रनटाइम के अंतर्गत bundled Qwen3.5-2B/4B GGUF तक सीमित; अन्य मॉडल-फ़ाइलें प्रबंधित नहीं।
 - क्लाउड-अनुरोध आपके प्रदाता की उपलब्धता, शर्तों व शुल्क पर निर्भर।
 - Windows पैकेज अन-साइन्ड; macOS पैकेज ad-hoc साइन्ड, बिना notarize।
 - Prompt Studio का नियतात्मक मूल्यांकन rule-व्यवहार मापता है, real-model output गुणवत्ता नहीं।
