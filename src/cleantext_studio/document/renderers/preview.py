@@ -7,6 +7,7 @@ import html
 from cleantext_studio.math import MathRenderService
 
 from ..ast import DocumentNode, DocumentTree, NodeType
+from ..links import safe_hyperlink
 
 
 class PreviewRenderer:
@@ -18,7 +19,8 @@ class PreviewRenderer:
 
     def _node(self, node: DocumentNode) -> str:
         if node.node_type == NodeType.TEXT_RUN:
-            return html.escape(node.normalized_text)
+            text = html.escape(node.normalized_text)
+            return f"<code>{text}</code>" if node.metadata.get("code") else text
         if node.node_type == NodeType.INLINE_MATH:
             math = node.metadata.get("math")
             ast = getattr(math, "metadata", {}).get("ast") if math is not None else None
@@ -77,6 +79,8 @@ class PreviewRenderer:
         if node.node_type == NodeType.HORIZONTAL_RULE:
             return "<hr>"
         if node.node_type == NodeType.LINK:
-            target = html.escape(str(getattr(node, "target", "")), quote=True)
-            return f'<a href="{target}">{body}</a>'
+            target = str(getattr(node, "target", ""))
+            if not safe_hyperlink(target):
+                return body
+            return f'<a href="{html.escape(target, quote=True)}">{body}</a>'
         return body

@@ -1,3 +1,9 @@
+# v3.1.0-rc.1 · 本地候选版
+
+[安装与兼容性](docs/release/v3.1.0-rc.1.en.md) · [文档处理演示](docs/showcase.md) · [CLI / MCP](docs/AUTOMATION.md)
+
+以下为已发布版本的历史说明。
+
 # CleanText Studio v3.0.0 发行说明
 
 > v3.0.0 是正式发行版本。三个桌面安装包的原生安装、启动、升级与卸载验收均已在 GitHub Actions 的 Windows、macOS 15 与 Ubuntu 24.04 原生运行器上通过，并由本发行工作流在带标签的提交上再次验证。

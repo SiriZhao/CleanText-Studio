@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import string
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass
@@ -61,7 +62,13 @@ OPENING_PUNCTUATION = frozenset("'\"‘“«‹「『【（《〈〔［{(")
 NO_SPACE_AROUND = frozenset("-/‐‑‒–—'’\\")
 
 
+_ASCII_LETTERS = string.ascii_letters.encode("ascii")
+
+
 def script_counts(text: str) -> Counter[Script]:
+    if text.isascii():
+        count = len(text) - len(text.encode("ascii").translate(None, _ASCII_LETTERS))
+        return Counter({Script.LATIN: count}) if count else Counter()
     return Counter(
         script
         for character in text

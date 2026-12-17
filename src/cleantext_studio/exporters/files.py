@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import os
 import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from typing import cast
 
 from docx import Document
 from docx.document import Document as DocumentType
@@ -14,11 +17,15 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.opc.constants import RELATIONSHIP_TYPE
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.parts.document import DocumentPart
 from docx.shared import Cm, Pt
-from docx.table import Table, _Cell
+from docx.table import _Cell
+from docx.text.paragraph import Paragraph
 
 from cleantext_studio.cleaners.tables import TableWidthPlanner
+from cleantext_studio.document.adapters.docx_package import check_grid
 from cleantext_studio.document.ast import DocumentNode, DocumentTree, NodeType
+from cleantext_studio.document.links import safe_hyperlink
 from cleantext_studio.document.parser import DocumentParser
 from cleantext_studio.document.scripts import Script, ScriptContext
 from cleantext_studio.math import OMMLConversionResult, OMMLConverter
@@ -70,7 +77,8 @@ def evaluate_export_quality(blocks: list[TextBlock], renderer: DocxRenderer) -> 
 
 def export_txt(text: str, path: Path, encoding: str = "utf-8", newline: str = "\r\n") -> None:
     data = text.replace("\r\n", "\n").replace("\r", "\n").replace("\n", newline)
-    path.write_text(data, encoding=encoding, newline="")
+    with atomic_output(path) as temporary:
+        temporary.write_text(data, encoding=encoding, newline="")
 
 
 def _font(run: object, name: str, size: float, bold: bool = False) -> None:
@@ -152,10 +160,13 @@ class DocxRenderer:
         return max(
             (
                 max(
-                    int(getattr(cell, "column", index))
-                    + max(1, int(getattr(cell, "col_span", 1)))
-                    for index, cell in enumerate(row.children)
-                )
+                    (
+                        int(getattr(cell, "column", index))
+                        + max(1, int(getattr(cell, "col_span", 1)))
+                        for index, cell in enumerate(row.children)
+                    ),
+                    default=cast(int, row.metadata.get("grid_before", 0)),
+                ) + cast(int, row.metadata.get("grid_after", 0))
                 for row in node.children
             ),
             default=0,
@@ -200,7 +211,7 @@ class DocxRenderer:
             elif block.math is not None:
                 self._math_paragraph(doc, block)
             else:
-                self._paragraph(doc, block)
+                self._paragraph(doc, block, node.children)
             return
         if node.node_type in {
             NodeType.HEADING,
@@ -222,10 +233,17 @@ class DocxRenderer:
         for child in node.children:
             self._tree_node(doc, child)
 
-    def _ast_inline(self, paragraph: object, nodes: list[DocumentNode]) -> None:
+    def _ast_inline(self, paragraph: Paragraph, nodes: list[DocumentNode]) -> None:
         for node in nodes:
             if node.node_type == NodeType.TEXT_RUN:
-                run = paragraph.add_run(node.normalized_text)  # type: ignore[attr-defined]
+                run = paragraph.add_run(node.normalized_text)
+                if node.metadata.get("code"):
+                    styles = cast(DocumentPart, run.part).styles
+                    if "InlineCode" not in styles:
+                        styles.add_style("InlineCode", WD_STYLE_TYPE.CHARACTER)
+                    run.style = "InlineCode"
+                    run.font.name = "Consolas"
+                    continue
                 _font(
                     run,
                     self.template.body_font,
@@ -233,31 +251,22 @@ class DocxRenderer:
                     bool(node.metadata.get("bold")),
                 )
                 run.font.italic = bool(node.metadata.get("italic"))
-            elif node.node_type == NodeType.INLINE_MATH:
-                formula = node.metadata.get("math")
-                if formula is None:
-                    continue
-                self._record_math_node(formula)
-                expression = getattr(formula, "expression_source", "") or node.normalized_text
-                result = self._convert_formula(formula, expression)
-                if result.converted and result.element is not None:
-                    paragraph._p.append(result.element)  # type: ignore[attr-defined]
-                    self.formulas_as_omml += 1
-                else:
-                    run = paragraph.add_run(result.fallback_text)  # type: ignore[attr-defined]
-                    _font(run, "Cambria Math", self.template.body_size)
-                    self.formulas_as_text += 1
-            elif node.node_type == NodeType.MATH_BLOCK:
+            elif node.node_type in {NodeType.INLINE_MATH, NodeType.MATH_BLOCK}:
                 formula = node.metadata.get("math")
                 if formula is not None:
                     self._record_math_node(formula)
                 expression = getattr(formula, "expression_source", "") or node.normalized_text
-                result = self._convert_formula(formula, expression, display=True)
-                if result.converted and result.element is not None:
-                    paragraph._p.append(result.element)  # type: ignore[attr-defined]
+                result = self._convert_formula(
+                    formula, expression, display=node.node_type == NodeType.MATH_BLOCK
+                )
+                if (
+                    self.math_export_mode == MathExportMode.WORD_OMML
+                    and result.converted and result.element is not None
+                ):
+                    paragraph._p.append(result.element)
                     self.formulas_as_omml += 1
                 else:
-                    run = paragraph.add_run(result.fallback_text)  # type: ignore[attr-defined]
+                    run = paragraph.add_run(result.fallback_text)
                     _font(run, "Cambria Math", self.template.body_size)
                     self.formulas_as_text += 1
             elif node.node_type == NodeType.LINK:
@@ -265,138 +274,113 @@ class DocxRenderer:
             else:
                 self._ast_inline(paragraph, node.children)
 
-    def _hyperlink(self, paragraph: object, node: DocumentNode) -> None:
+    def _hyperlink(self, paragraph: Paragraph, node: DocumentNode) -> None:
         target = str(getattr(node, "target", ""))
-        text = "".join(child.normalized_text for child in node.children) or node.normalized_text
-        if not target:
-            run = paragraph.add_run(text)  # type: ignore[attr-defined]
-            _font(run, self.template.body_font, self.template.body_size)
+        if not safe_hyperlink(target):
+            self._ast_inline(paragraph, node.children)
+            if not node.children:
+                paragraph.add_run(node.normalized_text)
             return
-        relationship = paragraph.part.relate_to(  # type: ignore[attr-defined]
-            target, RELATIONSHIP_TYPE.HYPERLINK, is_external=True
-        )
         hyperlink = OxmlElement("w:hyperlink")
-        hyperlink.set(qn("r:id"), relationship)
-        run_element = OxmlElement("w:r")
-        text_element = OxmlElement("w:t")
-        text_element.text = text
-        run_element.append(text_element)
-        hyperlink.append(run_element)
-        paragraph._p.append(hyperlink)  # type: ignore[attr-defined]
+        if target.startswith("#"):
+            hyperlink.set(qn("w:anchor"), target[1:])
+        else:
+            relationship = paragraph.part.relate_to(
+                target, RELATIONSHIP_TYPE.HYPERLINK, is_external=True
+            )
+            hyperlink.set(qn("r:id"), relationship)
+        # Render child runs and math in order; text-only reconstruction loses OMML.
+        content = Paragraph(OxmlElement("w:p"), paragraph._parent)
+        if node.children:
+            self._ast_inline(content, node.children)
+        else:
+            content.add_run(node.normalized_text)
+        hyperlink.extend(list(content._p))
+        paragraph._p.append(hyperlink)
 
-    def _ast_table(self, doc: DocumentType, node: DocumentNode) -> None:
+    def _ast_table(self, doc: DocumentType | _Cell, node: DocumentNode) -> None:
         rows = node.children
-        if not rows:
+        columns = self._table_columns(node)
+        if not rows or not columns:
             return
-        columns = max(
-            (
-                max(
-                    (
-                        int(getattr(cell, "column", index))
-                        + max(1, int(getattr(cell, "col_span", 1)))
-                        for index, cell in enumerate(row.children)
-                    ),
-                    default=0,
-                )
-                for row in rows
-            ),
-            default=0,
-        )
-        if columns == 0:
-            return
-        table: Table = doc.add_table(rows=len(rows), cols=columns)
+        check_grid(len(rows), columns)
+        table = doc.add_table(rows=len(rows), cols=columns)
         table.style = "Table Grid"
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
-        for row_index, row in enumerate(rows):
-            row_element = table.rows[row_index]._tr
-            physical_nodes = [
-                cell_node
-                for cell_node in row.children
-                if not (
-                    bool(getattr(cell_node, "is_merge_continuation", False))
-                    and getattr(cell_node, "merge_origin", None) is not None
-                    and getattr(cell_node, "merge_origin", (0, 0))[0] == row_index
-                )
-            ]
-            while len(row_element.tc_lst) > len(physical_nodes):
-                row_element.remove(row_element.tc_lst[-1])
-            for physical_index, cell_node in enumerate(physical_nodes):
-                tc = row_element.tc_lst[physical_index]
+        # HTML describes all covered coordinates. DOCX stores one physical
+        # continuation per row, with the same gridSpan as the anchor.
+        widths: dict[tuple[int, int], int] = {}
+        for row_index, (row, target) in enumerate(zip(rows, table.rows, strict=True)):
+            row_element = target._tr
+            for tag, key in (("w:gridBefore", "grid_before"), ("w:gridAfter", "grid_after")):
+                skipped = row.metadata.get(key, 0)
+                if skipped:
+                    element = OxmlElement(tag)
+                    element.set(qn("w:val"), str(skipped))
+                    row_element.get_or_add_trPr().append(element)
+            if row.metadata.get("explicit_header") or (
+                node.source_format != "docx" and getattr(row, "header", False)
+            ):
+                header = OxmlElement("w:tblHeader")
+                if not getattr(row, "header", False):
+                    header.set(qn("w:val"), "0")
+                row_element.get_or_add_trPr().append(header)
+            physical = row_element.tc_lst
+            used = 0
+            for cell_node in row.children:
+                col = int(getattr(cell_node, "column", used))
+                span = int(getattr(cell_node, "col_span", 1))
+                merge = None
+                if getattr(cell_node, "is_merge_continuation", False):
+                    origin = getattr(cell_node, "merge_origin", None)
+                    if origin is not None:
+                        if origin[0] == row_index or col != origin[1]:
+                            continue
+                        if origin in widths:
+                            span = span or widths[origin]
+                            merge = "continue"
+                elif getattr(cell_node, "row_span", 1) > 1:
+                    widths[row_index, col] = span
+                    merge = "restart"
+                tc = physical[used]
+                used += 1
+                if span > 1:
+                    tc.grid_span = span
+                    if tc.width is not None:
+                        tc.width *= span
+                if merge:
+                    tc.vMerge = merge
                 self._ast_cell(_Cell(tc, table), cell_node)
-        self._apply_table_spans(table, rows)
-        if rows:
-            table.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+            for tc in physical[used:]:
+                row_element.remove(tc)
 
     def _ast_cell(self, cell: _Cell, cell_node: DocumentNode) -> None:
-        cell.text = ""
-        for paragraph_index, paragraph_node in enumerate(cell_node.children):
-            paragraph = cell.paragraphs[0] if paragraph_index == 0 else cell.add_paragraph()
-            self._ast_inline(paragraph, paragraph_node.children or [paragraph_node])
-            _paragraph_direction(paragraph, paragraph_node.normalized_text)
+        # _Cell.add_table appends a required trailing paragraph. Reuse that
+        # paragraph for the next block rather than adding duplicate line breaks.
+        pending = cell.paragraphs[0]
+        for block in cell_node.children:
+            if block.node_type == NodeType.TABLE:
+                if pending is not None:
+                    cell._tc.remove(pending._p)
+                self._ast_table(cell, block)
+                pending = cell.paragraphs[-1]
+                continue
+            paragraph = pending if pending is not None else cell.add_paragraph()
+            pending = None
+            if block.node_type == NodeType.CODE_BLOCK:
+                style = cast(DocumentPart, cell.part).styles
+                if "Code" not in style:
+                    style.add_style("Code", WD_STYLE_TYPE.PARAGRAPH)
+                paragraph.style = "Code"
+                paragraph.add_run(block.normalized_text).font.name = "Consolas"
+            else:
+                self._ast_inline(paragraph, block.children or [block])
+            _paragraph_direction(paragraph, block.normalized_text)
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
 
-    @staticmethod
-    def _apply_table_spans(table: Table, rows: list[DocumentNode]) -> None:
-        for row_index, row in enumerate(rows):
-            row_element = table.rows[row_index]._tr
-            physical_nodes = [
-                cell_node
-                for cell_node in row.children
-                if not (
-                    bool(getattr(cell_node, "is_merge_continuation", False))
-                    and getattr(cell_node, "merge_origin", None) is not None
-                    and getattr(cell_node, "merge_origin", (0, 0))[0] == row_index
-                )
-            ]
-            for physical_index, cell_node in enumerate(physical_nodes):
-                if not bool(getattr(cell_node, "is_merge_anchor", True)):
-                    continue
-                col_span = int(getattr(cell_node, "col_span", 1))
-                row_span = int(getattr(cell_node, "row_span", 1))
-                tc = row_element.tc_lst[physical_index]
-                cell_properties = tc.get_or_add_tcPr()
-                if col_span > 1:
-                    grid_span = OxmlElement("w:gridSpan")
-                    grid_span.set(qn("w:val"), str(col_span))
-                    cell_properties.append(grid_span)
-                if row_span > 1:
-                    restart = OxmlElement("w:vMerge")
-                    restart.set(qn("w:val"), "restart")
-                    cell_properties.append(restart)
-                    for rr in range(row_index + 1, row_index + row_span):
-                        if rr >= len(rows):
-                            continue
-                        continuation_node = next(
-                            (
-                                child
-                                for child in rows[rr].children
-                                if not bool(getattr(child, "is_merge_anchor", True))
-                                and int(getattr(child, "column", 0)) == int(getattr(cell_node, "column", 0))
-                            ),
-                            None,
-                        )
-                        if continuation_node is None:
-                            continue
-                        next_physical_index = next(
-                            (
-                                index
-                                for index, child in enumerate(
-                                    child
-                                    for child in rows[rr].children
-                                    if not (
-                                        bool(getattr(child, "is_merge_continuation", False))
-                                        and getattr(child, "merge_origin", None) is not None
-                                        and getattr(child, "merge_origin", (0, 0))[0] == rr
-                                    )
-                                )
-                                if child is continuation_node
-                            ),
-                            int(getattr(cell_node, "column", 0)),
-                        )
-                        next_tc = table.rows[rr]._tr.tc_lst[next_physical_index]
-                        next_tc.get_or_add_tcPr().append(OxmlElement("w:vMerge"))
-
-    def _paragraph(self, doc: DocumentType, block: TextBlock) -> None:
+    def _paragraph(
+        self, doc: DocumentType, block: TextBlock, children: list[DocumentNode] | None = None
+    ) -> None:
         heading_styles = {
             TextBlockType.TITLE: "Title",
             TextBlockType.HEADING_1: "Heading 1",
@@ -424,7 +408,10 @@ class DocxRenderer:
             if text.startswith(marker):
                 text = text[len(marker) :].lstrip()
                 runs = self._strip_run_prefix(runs, marker)
-        if runs and any(item.type == InlineRunType.INLINE_MATH for item in runs):
+        if children and any(n.metadata.get("code") or n.node_type == NodeType.LINK for n in children):
+            self._ast_inline(paragraph, children)
+            run = None
+        elif runs and any(item.type == InlineRunType.INLINE_MATH for item in runs):
             self._inline_runs(paragraph, runs)
             run = None
         else:
@@ -589,6 +576,8 @@ class DocxRenderer:
     ) -> OMMLConversionResult:
         metadata = getattr(formula, "metadata", {})
         ast = metadata.get("ast") if isinstance(metadata, dict) else None
+        if isinstance(metadata, dict) and metadata.get("parse_status") == "unsupported_omml":
+            return OMMLConversionResult(None, False, expression, "unsupported_omml")
         if isinstance(ast, FormulaNode):
             return self.math_converter.convert_ast(
                 ast,
@@ -610,16 +599,23 @@ class DocxRenderer:
             paragraph._p.append(field)
 
 
-def _atomic_save(document: DocumentType, path: Path) -> None:
+@contextmanager
+def atomic_output(path: Path) -> Iterator[Path]:
+    """Commit a complete sibling file in one replace, leaving failed outputs untouched."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd, name = tempfile.mkstemp(suffix=".docx", dir=path.parent)
+    fd, name = tempfile.mkstemp(suffix=path.suffix, dir=path.parent)
     os.close(fd)
     temporary = Path(name)
     try:
-        document.save(str(temporary))
+        yield temporary
         os.replace(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def _atomic_save(document: DocumentType, path: Path) -> None:
+    with atomic_output(path) as temporary:
+        document.save(str(temporary))
 
 
 def export_docx_blocks(

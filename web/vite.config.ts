@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => ({
         order: "pre",
         handler(html, context) {
           if (!context.server) return html;
-          return html.replace("script-src 'self';", "script-src 'self' 'unsafe-inline';").replace(
+          return html.replace("script-src 'self' 'wasm-unsafe-eval';", "script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline';").replace(
             "connect-src 'self' https://api.github.com ipc: http://ipc.localhost;",
             "connect-src 'self' http://127.0.0.1:1420 ws://127.0.0.1:1420 https://api.github.com ipc: http://ipc.localhost;",
           );

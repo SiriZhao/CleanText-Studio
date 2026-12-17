@@ -15,6 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Abrir el espacio de trabajo Web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Descargar para escritorio</a> · <a href="docs/USER_GUIDE.md">Guía de uso</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 candidato**
+
+Recupera tablas sin separador y exporta las fórmulas compatibles como ecuaciones editables de Word. El código fuente añade un analizador común en Rust/WASM, CLI y un servidor MCP local. Las descargas son de v3.0.0.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Última versión](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -140,7 +146,7 @@ Capturas del espacio de trabajo v3.0.0 publicado (compilación Web; la aplicaci�
 | Varios archivos | Cola de archivos | Un archivo por vez |
 | Límite de tamaño por archivo | Depende de los recursos del sistema | 20 MiB |
 | Tablas y celdas combinadas de Word | Tablas nativas y combinaciones compatibles | Las estructuras importadas pueden normalizarse |
-| Ecuaciones de Word | El OMML compatible se mantiene editable en las exportaciones | El contenido de fórmulas se representa como texto |
+| Ecuaciones de Word | El OMML compatible se mantiene editable en las exportaciones | 3.1 RC admite parte de OMML y conserva el resto como texto con aviso |
 | Edición, borradores, revisión en Diff y exportación de AI Writing | Sí | Sí |
 | Ejecuciones de modelos de AI Writing | Sí, con su modelo o proveedor | No |
 | Autoría y ensamblado determinista en Prompt Studio | Sí | Sí |
@@ -391,6 +397,7 @@ La aplicación de escritorio publicada es Tauri 2 (Rust) que aloja el espacio de
 Desarrollo Web, desde `web/`:
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # servidor de desarrollo Vite, modo web
 npm run typecheck && npm test && npm run build

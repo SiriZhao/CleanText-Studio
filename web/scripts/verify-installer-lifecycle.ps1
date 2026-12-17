@@ -140,7 +140,7 @@ if ($ReleaseInstaller) {
     default_user_directory_lifecycle = 'passed'
     stale_protected_path_refusal = 'passed'
     protected_path_recovery = 'passed'
-    upgrade_check = $(if ($StablePayload) { 'stable_payload_upgrade_passed' } elseif ($PriorDiagnosticInstaller) { 'diagnostic_rc_upgrade_passed' } else { 'not_run_no_prior_payload_supplied' })
+    upgrade_check = $(if ($StablePayload) { 'stable_payload_upgrade_passed' } elseif ($PriorDiagnosticInstaller) { 'diagnostic_upgrade_passed' } else { 'not_run_no_prior_payload_supplied' })
     release_installer = $(if ($ReleaseInstaller) { 'installed_package_and_native_smoke_passed' } else { 'not_run_no_release_installer_supplied' })
     release_installer_sha256 = $(if ($ReleaseAcceptance) { $ReleaseAcceptance.installer_sha256 } else { $null })
 } | ConvertTo-Json

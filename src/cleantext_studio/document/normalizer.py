@@ -57,8 +57,18 @@ class SafeUnicodeNormalizer:
         ranges = self.scanner.scan(text)
         output: list[str] = []
         cursor = 0
+        # Reuse repeated short prose segments only within this document.
+        # Nothing from a document survives in global caches.
+        seen: dict[str, str] = {}
         for region in ranges:
-            output.append(self._normalize_prose(text[cursor : region.start]))
+            chunk = text[cursor : region.start]
+            if chunk in seen:
+                output.append(seen[chunk])
+            else:
+                value = self._normalize_prose(chunk)
+                if len(chunk) <= 1024 and len(seen) < 512:
+                    seen[chunk] = value
+                output.append(value)
             output.append(text[region.start : region.end])
             cursor = region.end
         output.append(self._normalize_prose(text[cursor:]))

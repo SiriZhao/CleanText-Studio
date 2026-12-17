@@ -15,6 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Open the Web workspace</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Download for desktop</a> · <a href="docs/USER_GUIDE.md">User guide</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 candidate**
+
+Recover tables and export supported equations as editable Word objects. The source build adds a shared Rust/WASM scanner, a CLI and a local MCP server. Downloads below are for v3.0.0.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Latest release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -140,7 +146,7 @@ Captures from the shipped v3.0.0 workspace (Web build; the desktop app uses the 
 | Multiple files | File queue | One file at a time |
 | Per-file size limit | Depends on system resources | 20 MiB |
 | Word tables and merged cells | Native tables and supported merges | Imported structures may be normalized |
-| Word equations | Supported OMML stays editable in exports | Formula content is represented as text |
+| Word equations | Supported OMML stays editable in exports | 3.1 RC supports an OMML subset with text fallback and warnings |
 | AI Writing editing, drafts, Diff review, export | Yes | Yes |
 | AI Writing model runs | Yes, with your model or provider | No |
 | Prompt Studio authoring and deterministic assembly | Yes | Yes |
@@ -392,6 +398,7 @@ The shipped desktop app is Tauri 2 (Rust) hosting the React/TypeScript workspace
 Web development, from `web/`:
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # Vite dev server, web mode
 npm run typecheck && npm test && npm run build

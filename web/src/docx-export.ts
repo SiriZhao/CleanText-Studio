@@ -1,71 +1,83 @@
-import { marked, type Token, type Tokens } from "marked";
-import type { Paragraph, Table, TextRun } from "docx";
+import { documentWarning } from "./document-warnings";
+import { type Token, type Tokens } from "marked";
+import * as docx from "docx";
+import type { Paragraph, ParagraphChild, Table } from "docx";
+import { documentTokens, BLOCK_MATH, INLINE_MATH } from "./document-markdown";
+import { nativeEquation } from "./docx-math";
 
-function plainText(markdown: string): string {
-  return marked.lexer(markdown).map((token) => {
-    if (token.type === "code") return token.text;
-    if (token.type === "list") {
-      const list = token as Tokens.List;
-      return list.items.map((item, index) => `${list.ordered ? `${index + 1}.` : "-"} ${item.text}`).join("\n");
-    }
-    if (token.type === "html") return token.text.replace(/<[^>]*>/g, "");
-    if ("text" in token && typeof token.text === "string") return token.text;
-    if ("tokens" in token && token.tokens) return token.tokens.map((child) => "text" in child ? child.text : "").join("");
-    return "";
-  }).filter(Boolean).join("\n\n");
+interface Context {
+  warnings: string[];
+  location: string;
 }
 
-type DocxModule = typeof import("docx");
+type Style = Pick<docx.IRunOptions, "bold" | "italics" | "strike">;
 
-function inlineRuns(tokens: Token[] | undefined, docx: DocxModule): TextRun[] {
-  const runs: TextRun[] = [];
+function inlineRuns(tokens: Token[] | undefined, context: Context, style: Style = {}): ParagraphChild[] {
+  const runs: ParagraphChild[] = [];
   for (const token of tokens ?? []) {
-    if (token.type === "text" && "tokens" in token && token.tokens) {
-      runs.push(...inlineRuns(token.tokens, docx));
-    } else if (token.type === "text" || token.type === "escape") {
-      runs.push(new docx.TextRun({ text: token.text }));
-    } else if (token.type === "strong" || token.type === "em" || token.type === "del" || token.type === "codespan") {
-      runs.push(new docx.TextRun({
-        text: token.text,
-        bold: token.type === "strong",
-        italics: token.type === "em",
-        strike: token.type === "del",
-        font: token.type === "codespan" ? "Consolas" : undefined,
-      }));
+    if (token.type === INLINE_MATH || token.type === BLOCK_MATH) {
+      const native = nativeEquation(token.text, token.type === BLOCK_MATH);
+      if (native) runs.push(native);
+      else {
+        context.warnings.push(documentWarning("formula", context.location));
+        runs.push(new docx.TextRun({ text: token.raw.trimEnd(), style: "CleanTextEquation" }));
+      }
+    } else if (token.type === "strong" || token.type === "em" || token.type === "del") {
+      const key = token.type === "strong" ? "bold" : token.type === "em" ? "italics" : "strike";
+      runs.push(...inlineRuns(token.tokens, context, { ...style, [key]: true }));
+    } else if (token.type === "codespan") {
+      runs.push(new docx.TextRun({ ...style, text: token.text, style: "CleanTextInlineCode" }));
     } else if (token.type === "link") {
-      runs.push(...inlineRuns(token.tokens ?? [], docx));
-      runs.push(new docx.TextRun({ text: ` (${token.href})`, font: "Consolas" }));
+      // Keep the destination inert unless it uses an explicitly permitted protocol.
+      if (/^(?:https?:\/\/|mailto:)/i.test(token.href) && !/[\s\u0000-\u001f]/.test(token.href)) {
+        runs.push(new docx.ExternalHyperlink({
+          link: token.href,
+          children: inlineRuns(token.tokens, context, style),
+        }));
+      } else {
+        runs.push(...inlineRuns(token.tokens, context, style));
+        runs.push(new docx.TextRun({ text: " (" + token.href + ")" }));
+        context.warnings.push(documentWarning("link", context.location));
+      }
     } else if (token.type === "image") {
-      runs.push(new docx.TextRun({ text: `[Image: ${token.text || "embedded resource"}]` }));
-    } else if (token.type === "br") {
+      context.warnings.push(documentWarning("image", context.location));
+      runs.push(new docx.TextRun({ text: "[Image: " + (token.text || "embedded resource") + "]" }));
+    } else if (token.type === "br" || (token.type === "html" && /^<br\s*\/?>$/i.test(token.text))) {
       runs.push(new docx.TextRun({ break: 1 }));
     } else if ("tokens" in token && token.tokens) {
-      runs.push(...inlineRuns(token.tokens, docx));
+      runs.push(...inlineRuns(token.tokens, context, style));
     } else if ("text" in token && typeof token.text === "string") {
-      runs.push(new docx.TextRun({ text: token.text }));
+      runs.push(new docx.TextRun({ ...style, text: token.text }));
     }
   }
   return runs;
 }
 
-function blockParagraph(token: Token, warnings: string[], docx: DocxModule, listDepth = 0): Paragraph[] {
+function blockParagraph(token: Token, context: Context, listDepth = 0): (Paragraph | Table)[] {
+  if (token.type === "table") return [tableFromToken(token as Tokens.Table, context)];
+  if (token.type === BLOCK_MATH) return [new docx.Paragraph({
+    children: inlineRuns([token], context), alignment: docx.AlignmentType.CENTER,
+  })];
   if (token.type === "heading") {
     const levels = [docx.HeadingLevel.HEADING_1, docx.HeadingLevel.HEADING_2, docx.HeadingLevel.HEADING_3,
       docx.HeadingLevel.HEADING_4, docx.HeadingLevel.HEADING_5, docx.HeadingLevel.HEADING_6];
-    return [new docx.Paragraph({ heading: levels[Math.max(0, Math.min(5, token.depth - 1))], children: inlineRuns(token.tokens ?? [], docx) })];
+    return [new docx.Paragraph({ heading: levels[Math.max(0, Math.min(5, token.depth - 1))], children: inlineRuns(token.tokens ?? [], context) })];
   }
   if (token.type === "paragraph" || token.type === "text") {
-    if (/\$\$?[\s\S]+?\$\$?/.test(token.text)) warnings.push("LaTeX math is preserved as text in browser DOCX output. Desktop export supports native OMML conversion.");
-    return [new docx.Paragraph({ children: inlineRuns(token.tokens, docx) })];
+    return [new docx.Paragraph({ children: inlineRuns(token.tokens, context) })];
   }
+
   if (token.type === "blockquote") {
-    return (token.tokens ?? []).map((child) => new docx.Paragraph({
-      children: child.type === "paragraph" || child.type === "text" ? inlineRuns(child.tokens, docx) : [],
-      indent: { left: 360 },
-      border: { left: { style: docx.BorderStyle.SINGLE, size: 8, color: "738196", space: 8 } },
-    }));
+    return (token.tokens ?? []).flatMap((child: Token) =>
+      child.type === "paragraph" || child.type === "text"
+        ? [new docx.Paragraph({
+          children: inlineRuns(child.tokens, context), indent: { left: 360 },
+          border: { left: { style: docx.BorderStyle.SINGLE, size: 8, color: "738196", space: 8 } },
+        })]
+        : blockParagraph(child, context, listDepth));
   }
   if (token.type === "code") {
+    if ("irregularTable" in token) context.warnings.push(documentWarning("table", context.location));
     const output: Paragraph[] = [];
     if (token.lang) output.push(new docx.Paragraph({
       style: "CleanTextCodeLanguage",
@@ -81,22 +93,20 @@ function blockParagraph(token: Token, warnings: string[], docx: DocxModule, list
     return output;
   }
   if (token.type === "list") {
-    const output: Paragraph[] = [];
+    const output: (Paragraph | Table)[] = [];
     const list = token as Tokens.List;
     for (const item of list.items) {
       const level = Math.min(listDepth, 8);
-      const itemBlocks = (item.tokens ?? []).filter((child) => child.type !== "list");
-      const first = itemBlocks[0];
-      const itemTokens = first && (first.type === "paragraph" || first.type === "text") ? first.tokens : [];
+      const [first, ...rest] = item.tokens;
+      const hasLabel = first && (first.type === "paragraph" || first.type === "text");
       output.push(new docx.Paragraph({
-        children: inlineRuns(itemTokens, docx),
+        children: hasLabel ? inlineRuns(first.tokens, context) : [],
         bullet: list.ordered ? undefined : { level },
         numbering: list.ordered ? { reference: "ordered", level } : undefined,
         indent: { left: 360 + level * 240 },
       }));
-      for (const extra of itemBlocks.slice(1)) output.push(...blockParagraph(extra, warnings, docx));
-      for (const nested of (item.tokens ?? []).filter((child): child is Tokens.List => child.type === "list")) {
-        output.push(...blockParagraph(nested, warnings, docx, listDepth + 1));
+      for (const extra of hasLabel ? rest : item.tokens) {
+        output.push(...blockParagraph(extra, context, listDepth + 1));
       }
     }
     return output;
@@ -104,19 +114,21 @@ function blockParagraph(token: Token, warnings: string[], docx: DocxModule, list
   if (token.type === "hr") return [new docx.Paragraph({ thematicBreak: true })];
   if (token.type === "space") return [new docx.Paragraph("")];
   if (token.type === "html") {
-    warnings.push("Raw HTML is not executed or imported into browser DOCX output.");
-    return [new docx.Paragraph({ text: plainText(token.text) })];
+    context.warnings.push(documentWarning("html", context.location));
+    return [new docx.Paragraph({ text: token.raw })];
   }
   return [];
 }
 
-function tableFromToken(token: Tokens.Table, docx: DocxModule): Table {
+function tableFromToken(token: Tokens.Table, context: Context): Table {
   const border = { style: docx.BorderStyle.SINGLE, size: 4, color: "CBD3DC" };
   const borders = { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border };
   const rows = [token.header, ...token.rows].map((row, rowIndex) => new docx.TableRow({
     tableHeader: rowIndex === 0,
-    children: row.map((cell) => new docx.TableCell({
-      children: [new docx.Paragraph({ children: inlineRuns(cell.tokens, docx), alignment: docx.AlignmentType.LEFT })],
+    children: row.map((cell, columnIndex) => new docx.TableCell({
+      children: [new docx.Paragraph({ children: inlineRuns(cell.tokens, {
+        ...context, location: context.location + " R" + (rowIndex + 1) + "C" + (columnIndex + 1),
+      }), alignment: cell.align ?? docx.AlignmentType.LEFT })],
       width: { size: Math.floor(100 / Math.max(1, row.length)), type: docx.WidthType.PERCENTAGE },
       shading: rowIndex === 0 ? { fill: "F1F4F7" } : undefined,
     })),
@@ -125,24 +137,17 @@ function tableFromToken(token: Tokens.Table, docx: DocxModule): Table {
 }
 
 export async function generateDocx(markdown: string): Promise<{ blob: Blob; warnings: string[] }> {
-  const docx = await import("docx");
   const warnings: string[] = [];
-  if (/!\[[^\]]*\]\([^)]+\)/.test(markdown)) {
-    warnings.push("Images are represented by their alt text in browser DOCX output. Use desktop export for embedded image resources.");
-  }
-  if (/\$\$?[\s\S]+?\$\$?/.test(markdown)) {
-    warnings.push("LaTeX formulas remain text in browser DOCX output. Desktop export supports native OMML conversion.");
-  }
-  if (/\]\(\s*(?:javascript|data|vbscript):/i.test(markdown)) {
-    warnings.push("Unsafe link targets are shown as text and are not made clickable.");
-  }
   const body: Array<Paragraph | Table> = [];
-  for (const token of marked.lexer(markdown)) {
-    if (token.type === "table") body.push(tableFromToken(token as Tokens.Table, docx));
-    else body.push(...blockParagraph(token, warnings, docx));
+  for (const [index, token] of documentTokens(markdown).entries()) {
+    body.push(...blockParagraph(token, { warnings, location: "B" + (index + 1) }));
   }
   const document = new docx.Document({
     styles: {
+      characterStyles: [
+        { id: "CleanTextInlineCode", name: "CleanText Inline Code", run: { font: "Consolas" } },
+        { id: "CleanTextEquation", name: "CleanText Equation" },
+      ],
       paragraphStyles: [
         {
           id: "CleanTextCode",

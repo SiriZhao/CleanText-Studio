@@ -39,7 +39,7 @@ for extension in ('png', 'jpg', 'jpeg', 'webp'):
     if list(Path('assets/sponsors').glob(f'*.{extension}')):
         datas.append((f'assets/sponsors/*.{extension}', 'assets/sponsors'))
 
-a = Analysis(['src/cleantext_studio/main.py'], pathex=['src'], binaries=[], datas=datas, hiddenimports=hidden_imports, hookspath=[], runtime_hooks=[], excludes=['PySide6.QtVirtualKeyboard', 'PySide6.QtVirtualKeyboard.Styles'], noarchive=False)
+a = Analysis(['src/cleantext_studio/main.py'], pathex=['src'], binaries=[('src/cleantext_studio/_native/*', 'cleantext_studio/_native')], datas=datas, hiddenimports=hidden_imports, hookspath=[], runtime_hooks=[], excludes=['PySide6.QtVirtualKeyboard', 'PySide6.QtVirtualKeyboard.Styles'], noarchive=False)
 GPL_ONLY_QT_MODULES = (
     'qt6canvaspainter',
     'qt6coap',

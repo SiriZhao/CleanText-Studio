@@ -11,26 +11,23 @@ from .ast import (
     Fraction,
     Function,
     GreekLetter,
-    Group,
     Identifier,
     Limit,
-    MathAccent,
-    MathDelimiter,
-    MathStyled,
     Matrix,
     Nary,
     Number,
     Operator,
     Relation,
     Root,
-    Sequence,
     Subscript,
     SubSuperscript,
     Superscript,
     Text,
+    formula_children,
+    within_depth_limit,
 )
 from .delimiters import strip_formula_delimiters
-from .parser import FormulaParseError, FormulaParser
+from .parser import FormulaParser
 from .render_service import MathRenderService
 from .renderers import UnicodeFormulaRenderer
 from .validator import FormulaValidator
@@ -175,35 +172,9 @@ class FormulaIntegrityChecker:
         if node is None:
             return []
         result = [node]
-        for child in self._node_children(node):
+        for child in formula_children(node):
             result.extend(self._walk(child))
         return result
-
-    @staticmethod
-    def _node_children(node: FormulaNode) -> list[FormulaNode]:
-        if isinstance(node, Sequence):
-            return node.children
-        if isinstance(node, (Group, MathStyled, MathAccent, MathDelimiter)):
-            return [node.content]
-        if isinstance(node, Fraction):
-            return [node.numerator, node.denominator]
-        if isinstance(node, Root):
-            return ([node.degree] if node.degree is not None else []) + [node.radicand]
-        if isinstance(node, Subscript):
-            return [node.base, node.subscript]
-        if isinstance(node, Superscript):
-            return [node.base, node.exponent]
-        if isinstance(node, SubSuperscript):
-            return [node.base, node.subscript, node.exponent]
-        if isinstance(node, (Nary, Limit)):
-            return (
-                ([node.lower] if node.lower is not None else [])
-                + ([node.upper] if node.upper is not None else [])
-                + [node.body]
-            )
-        if isinstance(node, (Matrix, Cases)):
-            return [cell for row in node.rows for cell in row]
-        return []
 
     def _tokens(self, node: FormulaNode | None) -> list[str]:
         if node is None:
@@ -215,9 +186,9 @@ class FormulaIntegrityChecker:
             return [node.name]
         if isinstance(node, Limit):
             return [node.operator] + [
-                token for child in self._node_children(node) for token in self._tokens(child)
+                token for child in formula_children(node) for token in self._tokens(child)
             ]
-        return [token for child in self._node_children(node) for token in self._tokens(child)]
+        return [token for child in formula_children(node) for token in self._tokens(child)]
 
     def _element_tokens(self, element: Any) -> list[str]:
         return [
@@ -257,23 +228,19 @@ class OMMLConverter:
         source = delimited.expression_source
         if len(source) > 20000:
             return OMMLConversionResult(None, False, source, "公式超过安全长度限制")
-        validation = self.validator.validate(expression)
-        if not validation.valid:
+        validation = self.validator.validate(expression, parser=self.parser)
+        if not validation.valid or validation.ast is None:
             return OMMLConversionResult(
                 None,
                 False,
                 source,
                 "; ".join(validation.errors),
             )
-        try:
-            ast = self.parser.parse(source)
-            return self.convert_ast(
-                ast,
-                display=display or delimited.display,
-                fallback_source=source,
-            )
-        except (FormulaParseError, ValueError, TypeError, RecursionError) as exc:
-            return OMMLConversionResult(None, False, source, str(exc))
+        return self.convert_ast(
+            validation.ast,
+            display=display or delimited.display,
+            fallback_source=source,
+        )
 
     def convert_ast(
         self,
@@ -283,6 +250,8 @@ class OMMLConverter:
         fallback_source: str = "",
     ) -> OMMLConversionResult:
         """Render the authoritative AST already consumed by Preview/DocumentTree."""
+        if not within_depth_limit(ast):
+            return OMMLConversionResult(None, False, fallback_source, "formula nesting limit")
         try:
             fallback = self.fallback.render(ast)
             element = self.renderer.render_omml(ast, display=display)

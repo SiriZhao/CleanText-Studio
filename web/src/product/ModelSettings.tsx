@@ -140,9 +140,13 @@ export function ProviderSettings({ t, refresh }: { t: Translate; refresh: () => 
   const [busy, setBusy] = useState(false);
   const [choices, setChoices] = useState<string[]>([]);
   const [current, setCurrent] = useState("");
+  const saved = configured.find((entry) => entry.name === form.name);
+  const endpointChanged = !!saved && (saved.provider_type !== form.provider_type ||
+    saved.base_url !== form.base_url.replace(/\/+$/, ""));
   const reload = () => void nativeIntelligence<ProviderForm[]>("providers").then(setConfigured, (cause) => setNotice(errorKey(cause)));
   useEffect(reload, []);
   function field<K extends keyof ProviderForm>(key: K, value: ProviderForm[K]) {
+    if (key === "base_url") { setSecret(""); setChoices([]); }
     setForm((draft) => ({ ...draft, [key]: value }));
   }
   function open(name: string) {
@@ -176,19 +180,21 @@ export function ProviderSettings({ t, refresh }: { t: Translate; refresh: () => 
       <label>{t("product.provider.name")}<input required maxLength={80} value={form.name} readOnly={!!current} onChange={(event) => field("name", event.target.value)} /></label>
       <label>{t("product.provider.type")}<select value={form.provider_type} onChange={(event) => {
         const provider_type = event.target.value;
+        setSecret(""); setChoices([]);
         setForm((old) => ({ ...old, provider_type, base_url: endpoints[provider_type] }));
       }}>{Object.keys(endpoints).map((id) => <option value={id} key={id}>{brand[id] ?? t("product.provider.compatible")}</option>)}</select></label>
       <label>{t("product.provider.endpoint")}<input type="url" required value={form.base_url} onChange={(event) => field("base_url", event.target.value)} dir="ltr" /></label>
       <label>{t("product.provider.model")}<input required maxLength={200} list="provider-models" value={form.model} onChange={(event) => field("model", event.target.value)} dir="ltr" />
         <datalist id="provider-models">{choices.map((choice) => <option key={choice} value={choice} />)}</datalist></label>
-      <label>{t("product.provider.key")}<input type="password" value={secret} onChange={(event) => setSecret(event.target.value)} autoComplete="new-password" /></label>
+      <label>{t("product.provider.key")}<input type="password" required={endpointChanged} value={secret} onChange={(event) => setSecret(event.target.value)} autoComplete="new-password" /></label>
+      {endpointChanged && !secret.trim() && <p role="status">{t("product.error.credential_missing")}</p>}
       <label>{t("product.provider.timeout")} <input type="number" min={5} max={600} value={form.timeout} onChange={(event) => field("timeout", event.target.valueAsNumber)} /></label>
       <label>{t("product.ai.maxOutput")} <input type="number" min={128} max={100000} value={form.max_output_tokens} onChange={(event) => field("max_output_tokens", event.target.valueAsNumber)} /></label>
       <label>{t("product.ai.temperature")} <input type="number" min={0} max={2} step={0.1} value={form.temperature} onChange={(event) => field("temperature", event.target.valueAsNumber)} /></label>
       <label className="product-checkbox"><input type="checkbox" checked={form.structured_output} onChange={(event) => field("structured_output", event.target.checked)} />{t("product.provider.structured")}</label>
     </div>
     <div className="product-actions"><button type="submit" className="product-primary" disabled={busy}>{t("product.save")}</button>
-      <button type="button" disabled={!current || busy} onClick={() => void run("providerTest")}>{t("product.provider.test")}</button>
+      <button type="button" disabled={!current || busy || endpointChanged || !!secret} onClick={() => void run("providerTest")}>{t("product.provider.test")}</button>
       <button type="button" disabled={!current || busy} onClick={() => { if (window.confirm(t("product.provider.confirmRemove"))) void run("providerRemove"); }}>{t("product.remove")}</button></div>
     {notice && <p role="status">{t(notice)}</p>}
   </form>;

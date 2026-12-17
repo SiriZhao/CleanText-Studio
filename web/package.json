@@ -1,6 +1,6 @@
 {
   "name": "cleantext-studio-web",
-  "version": "3.0.0",
+  "version": "3.1.0-rc.1",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -17,7 +17,14 @@
     "e2e": "playwright test",
     "tauri": "tauri",
     "tauri:dev": "tauri dev --config src-tauri/tauri.conf.json",
-    "tauri:build": "tauri build --config src-tauri/tauri.conf.json"
+    "tauri:build": "tauri build --config src-tauri/tauri.conf.json",
+    "predev": "node scripts/build-structure.mjs",
+    "predev:desktop": "node scripts/build-structure.mjs",
+    "prebuild": "node scripts/build-structure.mjs",
+    "prebuild:desktop": "node scripts/build-structure.mjs",
+    "prebuild:e2e": "node scripts/build-structure.mjs",
+    "pretest": "node scripts/build-structure.mjs",
+    "pretypecheck": "node scripts/build-structure.mjs"
   },
   "dependencies": {
     "@cfworker/json-schema": "4.1.7",
@@ -35,6 +42,7 @@
     "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-clipboard-manager": "^2.5.0",
     "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@xmldom/xmldom": "0.8.15",
     "diff": "9.0.0",
     "docx": "9.16.1",
     "dompurify": "3.5.0",

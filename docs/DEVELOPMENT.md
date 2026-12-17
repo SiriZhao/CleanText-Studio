@@ -1,8 +1,33 @@
 # 开发
 
+## 3.1.0-rc.1 从源码开始
+
+准备 Python 3.12、Node 24、Rust stable 和本机链接器。先创建并激活独立虚拟环境。在 Windows 使用 MSVC 和 WebView2。源码安装由 Hatch 构建 Rust 动态库，前端构建钩子把相同内核编译为 WASM。修改 Rust 后重新执行构建脚本，重启已加载动态库的进程。
+
+```sh
+rustup target add wasm32-unknown-unknown
+python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
+python scripts/build_structure.py
+cargo test --locked --manifest-path engine/Cargo.toml
+python scripts/verify_cleaning_freeze.py
+python scripts/benchmark_structure.py src build/structure.json --gate
+python scripts/showcase_automation.py --output build/automation
+python -m pytest
+cd web
+npm ci
+npm test
+npm run build
+npx playwright install chromium firefox webkit
+npm run e2e
+python src-tauri/build_sidecar.py
+npm run tauri:build -- --no-bundle
+```
+
+首次运行需要下载依赖。自动化演示每次使用新的空目录。Web 预览可用 `npm run dev`。Windows 上在 web 目录运行 `./scripts/build-installer.ps1`，依赖 Inno Setup 6。正式 AppId 已注册时请使用独立的诊断安装包和 `verify-installer-lifecycle.ps1`。构建平台、兼容范围与证据见[候选说明](release/v3.1.0-rc.1.en.md)。[协议与配置](AUTOMATION.md)包含命令行和本地服务示例。
+
 ## Python 桌面端与核心
 
-使用 Python 3.12，执行 `pip install -e ".[dev]"`。旧版 PySide6 入口为 `python -m cleantext_studio.main`。版本单一来源为 `src/cleantext_studio/version.py`。清洗规则和残留检测位于 `cleaners`，会话与块模型位于 `models`，导入导出彼此隔离。核心回归使用项目配置的覆盖率门槛。
+使用 Python 3.12，按上方命令准备依赖。旧版 PySide6 入口为 `python -m cleantext_studio.main`。版本单一来源为 `src/cleantext_studio/version.py`。清洗规则和残留检测位于 `cleaners`，会话与块模型位于 `models`，导入导出彼此隔离。核心回归使用项目配置的覆盖率门槛。
 
 Windows 下将核心覆盖率套件与 GUI 套件分开运行。GUI 脚本会为每个 `tests/gui` 模块启动独立 Python 进程，并保存逐模块日志和汇总 JSON，避免 Qt 进程在汇总退出时异常终止影响已通过的断言结果。
 

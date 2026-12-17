@@ -1,0 +1,67 @@
+[
+  {
+    "id": "framed",
+    "text": "| A | B |\n| 1 | `a|b` |\n| 2 | $P(A|B)$ |",
+    "kind": "markdown",
+    "rows": 3,
+    "columns": 2,
+    "recovered": true
+  },
+  {
+    "id": "tsv",
+    "text": "ع\t東京\t\nβ\tO₂\t1.00",
+    "kind": "tsv",
+    "rows": 2,
+    "columns": 3,
+    "recovered": false
+  },
+  {
+    "id": "aligned",
+    "text": "Group   Score\nA   10\nB   12",
+    "kind": "aligned",
+    "rows": 3,
+    "columns": 2,
+    "recovered": false
+  },
+  {
+    "id": "md",
+    "text": "｜a｜b｜\n｜-｜-｜\n｜c｜d｜",
+    "kind": "markdown",
+    "rows": 3,
+    "columns": 2,
+    "recovered": false
+  },
+  {
+    "id": "pipe",
+    "text": "|a|b|\n|-|-|\n|a\\|b|$\\|x\\|$|",
+    "kind": "markdown",
+    "rows": 3,
+    "columns": 2,
+    "recovered": false
+  },
+  {
+    "id": "code",
+    "text": "~~~~\n|a|b|\n|-|-|\n~~~~",
+    "kind": null
+  },
+  {
+    "id": "prose",
+    "text": "One.  Two.\nThree.  Four.\nFive.  Six.",
+    "kind": null
+  },
+  {
+    "id": "ambiguous",
+    "text": "|a|b|\n|c|d|",
+    "kind": null
+  },
+  {
+    "id": "logic",
+    "text": "if x | y\nz | b\np | v",
+    "kind": null
+  },
+  {
+    "id": "math",
+    "text": "$P(A | B)$ is conditional.",
+    "kind": null
+  }
+]

@@ -19,6 +19,7 @@ class CredentialStore:
             return False
         try:
             keyring.set_password(SERVICE, config_name, key)
+            self.session.pop(config_name, None)
             return True
         except KeyringError:
             self.session[config_name] = key

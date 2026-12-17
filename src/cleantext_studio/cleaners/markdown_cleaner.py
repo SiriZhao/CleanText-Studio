@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from cleantext_studio.document.literals import INLINE_LITERAL
 from cleantext_studio.models import LinkMode, ListMode
 
 HEADING = re.compile(r"^[\s\u3000]*([#＃]{1,6})(?!\d)[\s\u3000]*")
@@ -90,3 +91,33 @@ class MarkdownCleaner:
             list_marker,
             ordered_index,
         )
+
+
+class InlineLiterals:
+    """Isolate code, URLs and opaque substrings before modifying prose."""
+
+    _literal = INLINE_LITERAL
+
+    def __init__(self, text: str) -> None:
+        self.values: list[str] = []
+        self.prefix = "CTSLITERAL"
+        while self.prefix in text:
+            self.prefix += "X"
+
+    def mask(self, text: str, *, plain: bool = False) -> str:
+        if "`" not in text and "://" not in text:
+            return text
+
+        def substitute(match: re.Match[str]) -> str:
+            value = match.group()
+            if plain and match[1] and value.strip("`").isalnum():
+                value = value.strip("`")
+            self.values.append(value)
+            return f"{self.prefix}{len(self.values)}TOKEN"
+
+        return self._literal.sub(substitute, text)
+
+    def restore(self, text: str) -> str:
+        if not self.values:
+            return text
+        return re.sub(self.prefix + r"(\d+)TOKEN", lambda m: self.values[int(m[1]) - 1], text)

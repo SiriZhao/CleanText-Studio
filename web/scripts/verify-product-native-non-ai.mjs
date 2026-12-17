@@ -3,6 +3,7 @@ import { execFile, spawn } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, expect } from "@playwright/test";
@@ -129,6 +130,23 @@ try {
     return { structuredTable: true, renderedMathBlocks: 3 };
   });
 
+  await stage("recover a damaged mixed-language table and nested equations", async () => {
+    const example = fileURLToPath(new URL("../../evaluation/showcase/field-notes.md", import.meta.url));
+    const content = await readFile(example, "utf8");
+    const source = page.getByTestId("source-editor");
+    await source.fill(content);
+    await activate(button("Clean text"));
+    const preview = page.getByTestId("result-preview");
+    await expect(preview.locator("tr")).toHaveCount(3, { timeout: 25_000 });
+    await expect(preview.locator("td math")).toHaveCount(2);
+    await expect(preview.locator("math")).toHaveCount(3);
+    await expect(preview.locator("td code")).toHaveText("a|b");
+    await expect(preview).toContainText("0.025 mg");
+    await expect(preview).not.toContainText("🚀");
+    await page.screenshot({ path: path.join(output, "desktop-field-notes.png") });
+    return { inputSha256: createHash("sha256").update(content).digest("hex"), tableRows: 3, tableEquations: 2, totalEquations: 3 };
+  });
+
   await stage("resize AI Writing panes with pointer and keyboard", async () => {
     await page.getByRole("navigation", { name: "Workspace" })
       .getByRole("button", { name: "AI Writing", exact: true }).click();
@@ -241,8 +259,9 @@ try {
       && promptResult.result.aiWritingPasteRoundTripMatches;
   const noPageErrors = diagnostics.pageErrors.length === 0 && diagnostics.consoleErrors.length === 0;
   const installedVersion = (await page.locator(".status-version").textContent())?.trim() ?? "";
-  if (installedVersion !== "v3.0.0") {
-    throw new Error(`The installed application's status bar showed '${installedVersion}' instead of 'v3.0.0'.`);
+  const metadata = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+  if (installedVersion !== "v" + metadata.version) {
+    throw new Error(`The installed application's status bar showed '${installedVersion}' instead of 'v${metadata.version}'.`);
   }
   const report = {
     date: new Date().toISOString(),

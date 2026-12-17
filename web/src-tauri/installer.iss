@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "3.0.0"
+  #define AppVersion "3.1.0-rc.1"
 #endif
 #ifndef BuildLabel
   #define BuildLabel AppVersion
@@ -16,7 +16,7 @@
   #endif
 #endif
 #ifndef AppVersionInfo
-  #define AppVersionInfo "3.0.0.0"
+  #define AppVersionInfo "3.1.0.1"
 #endif
 #ifndef NativeDir
   #define NativeDir "target\release"
@@ -101,6 +101,7 @@ Name: "desktopicon"; Description: "{cm:desktopicon}"; Flags: unchecked
 Source: "{#NativeDir}\cleantext-studio.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#NativeDir}\cleantext-engine.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#NativeDir}\cleantext-engine-runtime\*"; DestDir: "{app}\cleantext-engine-runtime"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: ".tmp\licenses\RUST_ENGINE_LICENSES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "cleantext-installed"; DestDir: "{app}"
 Source: "..\..\LICENSE"; DestDir: "{app}"
 Source: "..\..\THIRD_PARTY_LICENSES.md"; DestDir: "{app}"

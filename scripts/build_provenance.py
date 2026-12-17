@@ -96,6 +96,11 @@ def main() -> None:
             if args.target == "web"
             else {"python": sys.version.split()[0]}
         ),
+        "additional_locks": {
+            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            for name in (["engine/Cargo.lock"] if args.target == "web" else
+                         ["engine/Cargo.lock", "web/src-tauri/Cargo.lock", "web/package-lock.json"])
+        },
         "dependency_lock": {
             "path": lock,
             "sha256": hashlib.sha256((ROOT / lock).read_bytes()).hexdigest(),

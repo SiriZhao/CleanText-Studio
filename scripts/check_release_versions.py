@@ -59,7 +59,7 @@ def main() -> int:
         if f"v{version}" not in text or "releases/latest" not in text:
             raise SystemExit(f"{readme.name} does not advertise v{version} and the current download entry point.")
 
-    for path in (ROOT / "CHANGELOG.md", ROOT / "release-notes.md", ROOT / "docs" / "release" / "v3.0.0.en.md"):
+    for path in (ROOT / "CHANGELOG.md", ROOT / "release-notes.md", ROOT / "docs" / "release" / f"v{version}.en.md"):
         if not path.is_file() or version not in path.read_text(encoding="utf-8"):
             raise SystemExit(f"{path.relative_to(ROOT)} is missing the current release version.")
 

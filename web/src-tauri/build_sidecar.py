@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import os
 import platform
+import runpy
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -34,6 +36,11 @@ def main() -> int:
     args = parser.parse_args()
 
     repository = ENGINE_ROOT.parents[1]
+    library = runpy.run_path(str(repository / "scripts" / "build_structure.py"))["build"]()
+    subprocess.run([
+        sys.executable, str(repository / "scripts" / "build_rust_inventory.py"),
+        "--offline", "--engine-only", "--output", str(ENGINE_ROOT / ".tmp" / "licenses"),
+    ], check=True)
     bridge = ENGINE_ROOT / "python" / "bridge.py"
     name = f"cleantext-engine-{args.target}"
     args.output.mkdir(parents=True, exist_ok=True)
@@ -46,6 +53,10 @@ def main() -> int:
 
     arguments = [
         str(bridge),
+        "--add-binary",
+        f"{library}{os.pathsep}cleantext_studio/_native",
+        "--add-data",
+        f"{ENGINE_ROOT / '.tmp' / 'licenses'}{os.pathsep}licenses/structure",
         "--clean",
         "--noconfirm",
         "--onedir" if windows else "--onefile",

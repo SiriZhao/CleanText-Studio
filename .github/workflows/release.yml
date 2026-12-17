@@ -45,7 +45,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libx11-xcb1 libxfixes3 libxi6 libsm6 libice6 libdbus-1-3 libfontconfig1 libfreetype6 xvfb
-      - run: pip install -e ".[dev]" -c requirements.lock
+      - run: pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
       - name: Verify tag version
         shell: bash
         run: |
@@ -115,10 +115,17 @@ jobs:
           fi
           test -n "$identity" || { echo "::error::No Developer ID Application identity was imported."; exit 1; }
           echo "APPLE_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"
+      - run: rustup target add wasm32-unknown-unknown
       - run: npm ci
         working-directory: web
       - run: python src-tauri/build_sidecar.py
         working-directory: web
+      - name: Verify packaged desktop engine and native Word XML
+        shell: bash
+        run: |
+          engine="$(find web/src-tauri/binaries -maxdepth 1 -type f -name 'cleantext-engine-*' -print -quit)"
+          test -n "$engine"
+          python scripts/verify_packaged_engine.py "$engine" build/packaged-engine
       - name: Windows x64 installer
         if: runner.os == 'Windows'
         shell: pwsh
@@ -147,7 +154,7 @@ jobs:
             -Compiler (Get-Command ISCC.exe -ErrorAction Stop).Source `
             -ReleaseInstaller $setup.FullName `
             -StablePayload $stableExecutable.Directory.FullName `
-            -ReleaseEvidencePath "../reports/evidence/v3.0.0-windows-installer-acceptance.json"
+            -ReleaseEvidencePath "../reports/evidence/current-windows-installer-acceptance.json"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Report Windows WebView2 runtime state
         if: always() && runner.os == 'Windows'
@@ -176,7 +183,7 @@ jobs:
           dmg="$(find src-tauri/target/release/bundle/dmg -type f -name '*.dmg' -print -quit)"
           test -n "$dmg"
           version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
-          bash ./scripts/verify-macos-dmg.sh "$dmg" "$version" "../reports/evidence/v3.0.0-macos-dmg-acceptance.json" "$REQUIRE_MACOS_NOTARIZATION"
+          bash ./scripts/verify-macos-dmg.sh "$dmg" "$version" "../reports/evidence/current-macos-dmg-acceptance.json" "$REQUIRE_MACOS_NOTARIZATION"
           out="../dist/release/$CLEANTEXT_RELEASE_TAG"
           mkdir -p "$out"
           cp -- "$dmg" "$out/CleanText-Studio-$CLEANTEXT_RELEASE_TAG-macOS-arm64.dmg"
@@ -196,7 +203,7 @@ jobs:
           deb="$(find src-tauri/target/release/bundle/deb -type f -name '*.deb' -print -quit)"
           test -n "$deb"
           version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
-          bash ./scripts/verify-linux-deb.sh "$deb" "$version" "../reports/evidence/v3.0.0-linux-deb-acceptance.json"
+          bash ./scripts/verify-linux-deb.sh "$deb" "$version" "../reports/evidence/current-linux-deb-acceptance.json"
           out="../dist/release/$CLEANTEXT_RELEASE_TAG"
           mkdir -p "$out"
           cp -- "$deb" "$out/CleanText-Studio-$CLEANTEXT_RELEASE_TAG-Linux-x86_64.deb"
@@ -205,15 +212,19 @@ jobs:
         run: |
           out="dist/release/$CLEANTEXT_RELEASE_TAG"
           target="$(printf %s "$RUNNER_OS" | tr '[:upper:]' '[:lower:]')"
+          python scripts/build_rust_inventory.py --output "$out"
+          for file in RUST_DEPENDENCIES.json RUST_ENGINE_LICENSES.txt; do
+            mv "$out/$file" "$out/CleanText-Studio-$CLEANTEXT_RELEASE_TAG-$RUNNER_OS-$file"
+          done
           python scripts/build_provenance.py --target "$target" --version "${CLEANTEXT_RELEASE_TAG#v}" --output "$out/CleanText-Studio-$CLEANTEXT_RELEASE_TAG-$RUNNER_OS-BUILD_MANIFEST.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-${{ matrix.name }}
           path: |
             dist/release/v*/*
-            reports/evidence/v3.0.0-windows-installer-acceptance.json
-            reports/evidence/v3.0.0-macos-dmg-acceptance.json
-            reports/evidence/v3.0.0-linux-deb-acceptance.json
+            reports/evidence/current-windows-installer-acceptance.json
+            reports/evidence/current-macos-dmg-acceptance.json
+            reports/evidence/current-linux-deb-acceptance.json
   web:
     name: Web browser workspace
     runs-on: ubuntu-latest
@@ -236,6 +247,7 @@ jobs:
           version="$(node -p "require('./web/src-tauri/tauri.conf.json').version")"
           [[ "$RELEASE_TAG" == "v${version}" || "$RELEASE_TAG" == "v${version}"-r* && "${RELEASE_TAG##*-r}" =~ ^[1-9][0-9]*$ ]]
           test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+      - run: rustup target add wasm32-unknown-unknown
       - run: npm ci
         working-directory: web
       - run: npm audit --omit=dev --audit-level=high
@@ -258,6 +270,7 @@ jobs:
         run: |
           version="${CLEANTEXT_RELEASE_TAG#v}"
           (cd web && npm sbom --sbom-format cyclonedx --omit=dev > dist/SBOM.cdx.json && node scripts/enrich-sbom.mjs dist/SBOM.cdx.json)
+          python scripts/build_rust_inventory.py --engine-only --output web/dist
           python scripts/build_provenance.py --target web --version "$version" --output web/dist/BUILD_MANIFEST.json
           python scripts/package_web.py --version "$version"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

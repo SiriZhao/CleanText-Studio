@@ -1,3 +1,4 @@
+import { documentWarning } from "./document-warnings";
 import DOMPurify from "dompurify";
 import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
@@ -44,7 +45,7 @@ export function htmlToMarkdown(sourceHtml: string): { markdown: string; warnings
   gfm(service);
 
   if (parsed.querySelector("img")) {
-    warnings.push("Browser import keeps image descriptions. Use the desktop app to package image files.");
+    warnings.push(documentWarning("image"));
     for (const image of parsed.querySelectorAll("img")) {
       image.replaceWith(parsed.createTextNode(image.alt ? `[Image: ${image.alt}]` : "[Image omitted]"));
     }
@@ -67,6 +68,12 @@ export function htmlToMarkdown(sourceHtml: string): { markdown: string; warnings
       return `\n\n${fence}${language}\n${text}\n${fence}\n\n`;
     },
   });
+  service.addRule("cleantextEquation", {
+    filter: (node) => node.matches("span.cleantext-equation"),
+    replacement(_content, node) {
+      return node.textContent ?? "";
+    },
+  });
   service.addRule("wordTables", {
     filter: "table",
     replacement(_content, node) {
@@ -78,12 +85,13 @@ export function htmlToMarkdown(sourceHtml: string): { markdown: string; warnings
         Array.from(row.cells).some((cell) => cell.querySelectorAll("p").length > 1),
       );
       if (!width || !hasHeader || isComplex || hasMultipleParagraphs || rows.some((row) => row.cells.length !== width)) {
-        warnings.push("A Word table that cannot be represented as a Markdown pipe table was retained as HTML.");
+        warnings.push(documentWarning("htmlTable"));
         return `\n\n${node.outerHTML}\n\n`;
       }
       const lines = rows.map((row) =>
         Array.from(row.cells).map((cell) =>
-          service.turndown(cell.innerHTML).replace(/\|/g, "\\|").replace(/\n+/g, "<br>"),
+          service.turndown(cell.innerHTML).replace(/(\x60+)[^\n]*?\1|\$[^\n$]+\$|\|/g, (match) =>
+            match === "|" ? "\\|" : match).replace(/\n+/g, "<br>"),
         ),
       );
       lines.splice(1, 0, Array<string>(width).fill("---"));

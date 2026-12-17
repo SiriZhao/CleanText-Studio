@@ -1,4 +1,5 @@
 import { diffArrays, diffChars, diffLines, diffWordsWithSpace } from "diff";
+import { sensitiveText } from "./persistence";
 
 export const writingTools = ["proofread", "polish", "style", "shorten", "expand", "custom", "translate", "language",
   "restructure", "outline", "keyPoints", "paragraph", "list", "title", "alternatives"] as const;
@@ -136,6 +137,18 @@ export function protectWriting(source: string, vocabulary: string[], settings: r
     return { text, lost };
   };
   return { text: replaced, restore };
+}
+
+/** Check the selected passage before token protection and the exact outbound
+ * messages afterwards. Masking for editing fidelity is not redaction. */
+export function prepareWritingRequest(provider: string | undefined, original: string, tool: WritingTool,
+  parameters: WritingParameters, protections: readonly WritingProtection[], vocabulary: string[]) {
+  const cloud = provider !== "local";
+  const system = writingInstructions(tool, parameters, protections);
+  if (cloud && (sensitiveText(original) || sensitiveText(system))) return;
+  const masked = protectWriting(original, vocabulary, protections);
+  if (cloud && sensitiveText(masked.text)) return;
+  return { cloud, system, ...masked };
 }
 
 export interface EditSegment { original: string; replacement: string; changed: boolean }

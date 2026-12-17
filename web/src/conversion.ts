@@ -1,4 +1,6 @@
-import { marked, type Token, type Tokens } from "marked";
+import { documentWarning } from "./document-warnings";
+import type { Token, Tokens } from "marked";
+import { BLOCK_MATH, documentTokens, INLINE_MATH, normalizedTable } from "./document-markdown";
 import { validateDocxArchive } from "./zip-safety";
 
 export type SourceFormat = "md" | "txt" | "docx" | "doc";
@@ -26,8 +28,6 @@ export interface ConversionResponse {
   warnings: string[];
   error?: string;
 }
-
-marked.setOptions({ gfm: true, breaks: false, async: false });
 
 export function textToMarkdown(text: string, mode: ConversionMode): string {
   const normalized = text.replace(/\r\n?/g, "\n");
@@ -81,70 +81,117 @@ export function textToMarkdown(text: string, mode: ConversionMode): string {
   return output.join("\n");
 }
 
-function inlineText(tokens: Token[] | undefined): string {
+type Literal = (token: Token, text: string) => string;
+
+function inlineText(tokens: Token[] | undefined, protect: Literal): string {
   return (tokens ?? []).map((token) => {
-    if (token.type === "link") return `${inlineText(token.tokens ?? [])} (${token.href})`;
+    if (token.type === INLINE_MATH) return protect(token, token.raw);
+    if (token.type === "codespan") return protect(token, token.text);
+    if (token.type === "link") return `${inlineText(token.tokens ?? [], protect)} (${token.href})`;
     if (token.type === "image") return `Image: ${token.text || token.href}`;
     if (token.type === "br") return "\n";
-    if ("tokens" in token && token.tokens) return inlineText(token.tokens);
+    if ("tokens" in token && token.tokens) return inlineText(token.tokens, protect);
     if ("text" in token && typeof token.text === "string") return token.text;
     return "";
   }).join("");
 }
 
-function blockText(token: Token): string {
-  if (token.type === "code") return token.text;
+function blockText(token: Token, protect: Literal): string {
+  if (token.type === BLOCK_MATH) return protect(token, token.raw.trimEnd());
+  if (token.type === "code") return protect(token, token.text);
   if (token.type === "list") {
     const list = token as Tokens.List;
     return list.items.map((item, index) => {
       const marker = list.ordered ? `${Number(list.start ?? 1) + index}.` : "-";
-      return `${marker} ${(item.tokens ?? []).map(blockText).join(" ").trim()}`;
+      return `${marker} ${(item.tokens ?? []).map((child) => blockText(child, protect)).join(" ").trim()}`;
     }).join("\n");
   }
   if (token.type === "table") {
     const table = token as Tokens.Table;
     const rows = [table.header, ...table.rows];
-    return rows.map((row) => row.map((cell) => inlineText(cell.tokens)).join("\t")).join("\n");
+    // Treat a delimiter as data. Trimming a tab erases the empty cell it
+    // delimits, including at the very beginning and end of a document.
+    const delimiter = protect(token, "\t");
+    return rows.map((row) => row.map((cell) => inlineText(cell.tokens, protect)).join(delimiter)).join("\n");
   }
-  if (token.type === "blockquote") return (token.tokens ?? []).map(blockText).join("\n");
+  if (token.type === "blockquote") return (token.tokens ?? []).map((child) => blockText(child, protect)).join("\n");
   if (token.type === "hr") return "---";
   if (token.type === "html") return token.text.replace(/<[^>]*>/g, "");
   if (token.type === "space") return "";
-  if ("tokens" in token && token.tokens) return inlineText(token.tokens);
+  if ("tokens" in token && token.tokens) return inlineText(token.tokens, protect);
   if ("text" in token && typeof token.text === "string") return token.text;
   return "";
 }
 
-export function stripMarkdown(markdown: string): string {
-  return marked.lexer(markdown).map(blockText).filter(Boolean).join("\n\n")
-    .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+export function stripMarkdown(markdown: string, protect: Literal = (_, value) => value): string {
+  return documentTokens(markdown).map((child) => blockText(child, protect)).filter(Boolean).join("\n\n")
+    .replace(/ +\n/g, "\n").replace(/\n{3,}/g, "\n\n").replace(/^[ \n]+|[ \n]+$/g, "");
 }
 
-export function cleanText(text: string): string {
-  return stripMarkdown(text)
+export function cleanText(text: string, protect?: Literal): string {
+  return stripMarkdown(text, protect)
     .split("\n")
     .filter((line) => !/^\s*(?:-{3,}|_{3,}|\*{3,})\s*$/.test(line))
-    .map((line) => line.replace(/[ \t]+$/g, ""))
+    .map((line) => line.replace(/ +$/g, ""))
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
-    .trim();
+    .replace(/^[ \n]+|[ \n]+$/g, "");
+}
+
+// Keep literal spans intact when subsequent rules strip emoji and wrappers.
+// Use the original source slices so Markdown outside those spans stays exact.
+function protectBlock(token: Token, protect: Literal): string {
+  if (token.type === "code" || token.type === BLOCK_MATH || token.type === INLINE_MATH || token.type === "codespan") {
+    return protect(token, token.raw.trimEnd()) + (token.raw.match(/\s+$/)?.[0] ?? "");
+  }
+  const children = token.type === "list" ? token.items as Tokens.ListItem[]
+    : token.type === "table" ? [token.header, ...token.rows].flatMap((row: Tokens.TableCell[]) => row.flatMap((cell) => cell.tokens))
+      : "tokens" in token ? token.tokens : undefined;
+  let cursor = 0;
+  let result = "";
+  for (const child of children ?? []) {
+    const start = token.raw.indexOf(child.raw, cursor);
+    if (start < 0) continue;
+    result += token.raw.slice(cursor, start) + protectBlock(child, protect);
+    cursor = start + child.raw.length;
+  }
+  return result + token.raw.slice(cursor);
 }
 
 /** Clean structural noise without flattening headings, lists, tables or code. */
-export function cleanMarkdown(text: string): string {
+export function cleanMarkdown(text: string, protect?: Literal): string {
   const source = text.replace(/\r\n?/g, "\n");
   let cursor = 0;
   let retained = 0;
   let result = "";
-  for (const token of marked.lexer(source)) {
+  for (const token of documentTokens(source)) {
     const start = source.indexOf(token.raw, cursor);
     if (start < 0) continue;
     cursor = start + token.raw.length;
-    if (token.type !== "hr") continue;
+    if (!protect && token.type !== "hr" && token.type !== "table") continue;
     result += source.slice(retained, start);
+    if (token.type === "table") {
+      const table = normalizedTable(token as Tokens.Table);
+      result += protect ? protectBlock({ ...token, raw: table }, protect) : table;
+    } else if (token.type !== "hr" && protect) {
+      result += protectBlock(token, protect);
+    }
     retained = cursor;
   }
   return (result + source.slice(retained)).trimEnd();
+}
+
+function repairTables(source: string): string {
+  const normalized = source.replace(/\r\n?/g, "\n");
+  let cursor = 0;
+  let result = "";
+  for (const token of documentTokens(normalized)) {
+    const start = normalized.indexOf(token.raw, cursor);
+    if (start < 0) continue;
+    result += normalized.slice(cursor, start) + (token.type === "table" ? normalizedTable(token as Tokens.Table) : token.raw);
+    cursor = start + token.raw.length;
+  }
+  return result + normalized.slice(cursor);
 }
 
 export async function handleConversion(request: ConversionRequest): Promise<ConversionResponse> {
@@ -158,25 +205,29 @@ export async function handleConversion(request: ConversionRequest): Promise<Conv
     if (request.sourceFormat === "docx") {
       if (!request.bytes) throw new Error("The DOCX file could not be read.");
       validateDocxArchive(request.bytes);
-      const { default: mammoth } = await import("mammoth");
+      const [{ default: mammoth }, { prepareWordEquations }] = await Promise.all([
+        import("mammoth"), import("./docx-import"),
+      ]);
+      const bytes = prepareWordEquations(request.bytes, warnings);
       const input = typeof Buffer === "undefined"
-        ? { arrayBuffer: request.bytes }
-        : { arrayBuffer: request.bytes, buffer: Buffer.from(request.bytes) };
+        ? { arrayBuffer: bytes }
+        : { arrayBuffer: bytes, buffer: Buffer.from(bytes) };
       const imported = await mammoth.convertToHtml(
         input,
         {
           externalFileAccess: false,
           includeEmbeddedStyleMap: false,
           styleMap: [
+            "r.CleanTextEquation => span.cleantext-equation:fresh",
+            "r.CleanTextInlineCode => code:fresh",
             "p[style-name='CleanText Code'] => pre.cleantext-code:fresh",
             "p[style-name='CleanText Code Language'] => p.cleantext-code-language:fresh",
           ],
           convertImage: mammoth.images.imgElement(async () => ({ src: "" })),
         },
       );
-      for (const message of imported.messages) warnings.push(message.message);
-      if (imported.messages.length) warnings.push("Some Word styles or objects were simplified during browser import.");
-      warnings.push("Browser DOCX import may simplify native OMML equations, headers, footers, comments, and text boxes.");
+      // Mammoth messages can include user-supplied style names and values.
+      warnings.push(documentWarning("import"));
       return { id: request.id, ok: true, html: imported.value, warnings };
     }
 
@@ -187,6 +238,7 @@ export async function handleConversion(request: ConversionRequest): Promise<Conv
     let output = source;
     if (request.targetFormat === "md") {
       if (request.sourceFormat === "txt") output = textToMarkdown(source, request.mode);
+      if (request.mode !== "faithful") output = repairTables(output);
     } else if (request.targetFormat === "txt") {
       output = request.sourceFormat === "md" ? stripMarkdown(source) : source;
     } else {

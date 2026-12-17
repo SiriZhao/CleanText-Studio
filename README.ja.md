@@ -15,6 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web ワークスペースを開く</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">デスクトップ版をダウンロード</a> · <a href="docs/USER_GUIDE.md">ユーザーガイド</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 候補版**
+
+区切り行が欠けた表を復元し、対応する数式を編集可能な Word 数式として出力します。ソース版には共通の Rust/WASM 解析処理、CLI、ローカル MCP サーバーを追加しました。ダウンロードは v3.0.0 用です。
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [最新リリース](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -140,7 +146,7 @@ Markdown、TXT、DOCX はどちらのクライアントでも双方向に変換�
 | 複数ファイル | ファイルキュー | 1 ファイルずつ |
 | ファイルごとのサイズ上限 | システムのリソースに依存 | 20 MiB |
 | Word の表と結合セル | ネイティブの表と対応する結合 | 読み込み時に構造が正規化される場合あり |
-| Word の数式 | 対応する OMML は書き出し後も編集可能 | 数式の内容はテキストとして出力 |
+| Word の数式 | 対応する OMML は書き出し後も編集可能 | 3.1 RC では OMML の一部に対応。未対応時はテキストと警告 |
 | AI Writing の編集・下書き・Diff レビュー・出力 | 対応 | 対応 |
 | AI Writing のモデル実行 | 対応（自分のモデルまたはプロバイダー） | 非対応 |
 | Prompt Studio の作成と決定論的アセンブル | 対応 | 対応 |
@@ -373,6 +379,7 @@ Windows パッケージは未署名で、macOS パッケージは ad-hoc 署名�
 Web 開発（`web/` ディレクトリ）：
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # Vite 開発サーバー（Web モード）
 npm run typecheck && npm test && npm run build

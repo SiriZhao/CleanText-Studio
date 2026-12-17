@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.0-rc.1 (unreleased)
+
+Shared Rust/WASM table recovery, editable equation and merge fidelity fixes, and local CLI / MCP tools. [Build and compatibility notes](docs/release/v3.1.0-rc.1.en.md).
+
 ## 3.0.0 - 2026-12-10
 
 Stable release. Native install, launch, upgrade, and uninstall acceptance passed for all three desktop installers on GitHub Actions' Windows, macOS 15, and Ubuntu 24.04 runners.

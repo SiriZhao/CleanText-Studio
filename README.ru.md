@@ -15,6 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Открыть веб-версию</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Скачать для десктопа</a> · <a href="docs/USER_GUIDE.md">Руководство пользователя</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 кандидат**
+
+Восстановление таблиц без разделителя и экспорт поддерживаемых формул в редактируемые уравнения Word. В исходниках добавлены общий сканер Rust/WASM, CLI и локальный сервер MCP. Загрузки относятся к v3.0.0.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Последний выпуск](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -140,7 +146,7 @@ Markdown, TXT и DOCX конвертируются в любых направл�
 | Несколько файлов | Очередь файлов | По одному файлу |
 | Ограничение размера файла | Зависит от ресурсов системы | 20 МиБ |
 | Таблицы Word и объединённые ячейки | Нативные таблицы и поддерживаемые слияния | Импортируемые структуры могут нормализоваться |
-| Формулы Word | Поддерживаемые OMML остаются редактируемыми при экспорте | Содержимое формул представляется текстом |
+| Формулы Word | Поддерживаемые OMML остаются редактируемыми при экспорте | 3.1 RC поддерживает часть OMML, иначе текст и предупреждение |
 | ИИ-редактор: правки, черновики, diff, экспорт | Да | Да |
 | ИИ-редактор: запуск моделей | Да, через вашу модель или провайдера | Нет |
 | Prompt Studio: создание и детерминированная сборка | Да | Да |
@@ -373,6 +379,7 @@ Word допускает вёрстку и объекты, которые Markdow
 Веб-разработка, из каталога `web/`:
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # dev-сервер Vite, веб-режим
 npm run typecheck && npm test && npm run build

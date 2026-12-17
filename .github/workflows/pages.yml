@@ -57,6 +57,7 @@ jobs:
           [[ "$RELEASE_TAG" == "v${version}" || "$RELEASE_TAG" == "v${version}"-r* && "${RELEASE_TAG##*-r}" =~ ^[1-9][0-9]*$ ]]
           test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
           test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" = false
+      - run: rustup target add wasm32-unknown-unknown
       - run: npm ci
         working-directory: web
       - run: npm run build
@@ -64,6 +65,7 @@ jobs:
       - name: Record Web build inputs
         run: |
           (cd web && npm sbom --sbom-format cyclonedx --omit=dev > dist/SBOM.cdx.json && node scripts/enrich-sbom.mjs dist/SBOM.cdx.json)
+          python scripts/build_rust_inventory.py --engine-only --output web/dist
           python scripts/build_provenance.py --target web --version "$(node -p "require('./web/package.json').version")" --output web/dist/BUILD_MANIFEST.json
       - name: Preserve Pages base path
         run: touch web/dist/.nojekyll

@@ -15,6 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Ouvrir l'espace Web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Télécharger l'application de bureau</a> · <a href="docs/USER_GUIDE.md">Guide d'utilisation</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 candidat**
+
+Restaurez les tableaux sans séparateur et exportez les équations prises en charge au format Word modifiable. Le code source ajoute un analyseur Rust/WASM commun, une CLI et un serveur MCP local. Les téléchargements concernent la version v3.0.0.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Dernière version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -140,7 +146,7 @@ Captures réalisées depuis l'espace de travail v3.0.0 livré (compilation Web ;
 | Plusieurs fichiers | File d'attente de fichiers | Un fichier à la fois |
 | Taille maximale par fichier | Selon les ressources du système | 20 MiB |
 | Tableaux Word et cellules fusionnées | Tableaux natifs et fusions prises en charge | Les structures importées peuvent être normalisées |
-| Équations Word | L'OMML pris en charge reste modifiable dans les exports | Le contenu des formules est représenté en texte |
+| Équations Word | L'OMML pris en charge reste modifiable dans les exports | 3.1 RC prend en charge un sous-ensemble OMML, sinon texte et avertissement |
 | Édition AI Writing, brouillons, revue Diff, export | Oui | Oui |
 | Exécutions de modèles pour AI Writing | Oui, avec votre modèle ou votre fournisseur | Non |
 | Rédaction et assemblage déterministe dans Prompt Studio | Oui | Oui |
@@ -392,6 +398,7 @@ L'application de bureau livrée est Tauri 2 (Rust) hébergeant l'espace de trava
 Développement Web, depuis `web/` :
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # serveur de développement Vite, mode web
 npm run typecheck && npm test && npm run build

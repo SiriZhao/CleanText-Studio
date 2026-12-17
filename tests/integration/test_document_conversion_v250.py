@@ -5,6 +5,8 @@ from types import SimpleNamespace
 
 import pytest
 from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 
 from cleantext_studio.converters import (
     ConversionError,
@@ -34,6 +36,102 @@ from cleantext_studio.document.ast import (
     TableRowNode,
     TextRunNode,
 )
+from cleantext_studio.math import OMMLConverter
+
+
+def test_showcase_semantic_roundtrip_keeps_pipe_code_links_and_math(tmp_path: Path) -> None:
+    converter = DocumentConverter()
+    source = Path("evaluation/showcase/field-notes.md")
+    first = tmp_path / "first.docx"
+    middle = tmp_path / "roundtrip.md"
+    final = tmp_path / "final.docx"
+    result = converter.convert_file(source, first)
+    assert result.stats == {"tables": 1, "formulas": 3}
+    assert all("Run 07" not in message and "A-01" not in message for message in result.warnings)
+    assert any(item.kind == "table:inferred_divider" for item in result.residuals)
+    converter.convert_file(first, middle)
+    markdown = middle.read_text(encoding="utf-8")
+    assert "`a|b`" in markdown
+    assert r"$\frac{1}{\sqrt{x_{i}}}$" in markdown
+    assert r"$$" + "\n" + r"\sum_{i=1}^{n}{x_{i}}" + "\n$$" in markdown
+    converter.convert_file(middle, final)
+    for path in (first, final):
+        doc = Document(path)
+        assert len(doc.tables) == 1
+        cell = doc.tables[0].cell(1, 2)
+        assert cell.text == "a|b"
+        assert cell.paragraphs[0].runs[0].style.name == "InlineCode"
+        assert len(list(doc.element.iter(qn("m:oMath")))) == 3
+        assert len(list(doc.element.iter(qn("m:nary")))) == 1
+        assert len(list(doc.element.iter(qn("m:sSubSup")))) == 1
+        assert [link.address for p in doc.paragraphs for link in p.hyperlinks] == [
+            "https://example.org/run?trial=7"
+        ]
+
+
+def test_native_markdown_diagnostics_cover_nested_merged_and_unsupported_content(
+    tmp_path: Path,
+) -> None:
+    source = tmp_path / "mixed.docx"
+    doc = Document()
+    cell = doc.add_table(rows=2, cols=2).cell(0, 0)
+    cell = cell.merge(doc.tables[0].cell(1, 0))
+    cell.text = "x"
+    cell.add_table(rows=1, cols=1).cell(0, 0).text = "nested"
+    cell.paragraphs[-1]._p.append(OMMLConverter().convert(r"\frac{1}{2}").element)
+    unsupported = OxmlElement("m:oMath")
+    unsupported.append(OxmlElement("m:phant"))
+    doc.add_paragraph()._p.append(unsupported)
+    doc.save(source)
+    result = DocumentConverter().convert_file(source, tmp_path / "out.md")
+    assert result.lossy
+    assert result.residuals[0].kind == "unsupported_omml"
+    assert result.residuals[0].block_id
+    assert result.content and result.content.count("<table>") == 2
+    assert r"$\frac{1}{2}$" in result.content
+    assert "<m:phant" in result.content
+
+
+def test_merged_word_html_contains_formatted_code_and_only_safe_link_targets() -> None:
+    def span(value: str, **metadata: object) -> TextRunNode:
+        return TextRunNode(NodeType.TEXT_RUN, normalized_text=value, metadata=metadata)
+
+    cell = TableCellNode(
+        NodeType.TABLE_CELL,
+        col_span=2,
+        children=[
+            ParagraphNode(NodeType.PARAGRAPH, children=[
+                LinkNode(
+                    NodeType.LINK, target="https://example.org/?a=1&b=2",
+                    children=[span("open", bold=True, italic=True)],
+                ),
+                LinkNode(NodeType.LINK, target="file:///private", children=[span("label")]),
+            ]),
+            CodeBlockNode(NodeType.CODE_BLOCK, normalized_text="<literal>"),
+        ],
+    )
+    row = TableRowNode(NodeType.TABLE_ROW, children=[cell])
+    tree = DocumentTree([TableNode(NodeType.TABLE, children=[row])])
+    value = tree_to_markdown(tree)
+    assert 'href="https://example.org/?a=1&amp;b=2"' in value
+    assert "<em><strong>open</strong></em>" in value
+    assert "label<br><code>&lt;literal&gt;</code>" in value
+    assert "file:///" not in value
+
+
+def test_word_import_rejects_text_sources_and_unsupported_doc_outputs(tmp_path: Path) -> None:
+    converter = DocumentConverter()
+    with pytest.raises(ConversionError, match="requires DOCX or DOC"):
+        converter.read_markdown(tmp_path / "example.md")
+    word = tmp_path / "original.docx"
+    Document().save(word)
+    # Existing binary target is never touched by unsupported legacy output.
+    binary = tmp_path / "legacy.doc"
+    content = bytes.fromhex("D0CF11E0A1B11AE1") + b"original"
+    binary.write_bytes(content)
+    with pytest.raises(ConversionError, match="Unsupported conversion path"):
+        converter.convert_file(word, binary)
+    assert binary.read_bytes() == content
 
 
 def test_txt_to_markdown_agent_ready_preserves_code_and_paths(tmp_path: Path) -> None:

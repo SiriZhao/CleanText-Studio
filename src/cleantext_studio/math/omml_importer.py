@@ -20,6 +20,7 @@ from .ast import (
     Limit,
     MathAccent,
     MathDelimiter,
+    MathStyled,
     Matrix,
     Nary,
     Root,
@@ -29,6 +30,7 @@ from .ast import (
     Superscript,
     Text,
 )
+from .parser import FUNCTIONS
 
 MATH_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 ACCENT_CHARS = {
@@ -81,7 +83,15 @@ class OMMLImporter:
         if name in {"oMathPara", "oMath", "e", "num", "den", "sub", "sup", "deg", "lim"}:
             return self._parse_children(element)
         if name == "r":
-            return Text(self._text(element))
+            text = Text(self._text(element))
+            style = self._property_value(element, "rPr", "sty")
+            script = self._property_value(element, "rPr", "scr")
+            if script in {"script", "double-struck"}:
+                return MathStyled(script, text)
+            if style == "p" and text.value in FUNCTIONS:
+                return Function(text.value)
+            styles = {"p": "roman", "b": "bold", "i": "italic"}
+            return MathStyled(styles[style], text) if style in styles else text
         if name == "f":
             return Fraction(self._required(element, "num"), self._required(element, "den"))
         if name == "sSub":
@@ -98,18 +108,25 @@ class OMMLImporter:
             degree = self._optional(element, "deg")
             return Root(self._required(element, "e"), degree)
         if name == "acc":
-            char = self._property_value(element, "accPr", "chr") or "^"
-            return MathAccent(ACCENT_CHARS.get(char, "hat"), self._required(element, "e"))
+            char = self._property_value(element, "accPr", "chr") or "ˆ"
+            if char not in ACCENT_CHARS:
+                raise UnsupportedOmml("m:acc character")
+            return MathAccent(ACCENT_CHARS[char], self._required(element, "e"))
         if name == "bar":
             position = self._property_value(element, "barPr", "pos") or "top"
             kind = "underline" if position == "bot" else "bar"
             return MathAccent(kind, self._required(element, "e"))
         if name == "d":
-            begin = self._property_value(element, "dPr", "begChr") or "("
-            end = self._property_value(element, "dPr", "endChr") or ")"
+            begin = self._property_value(element, "dPr", "begChr", "(")
+            end = self._property_value(element, "dPr", "endChr", ")")
+            if len(self._children(element, "e")) != 1:
+                raise UnsupportedOmml("m:d argument count")
             content = self._parse_children(element)
-            if begin == "{" and isinstance(content, Matrix):
-                return Cases(content.rows)
+            if isinstance(content, Matrix) and not content.delimiter:
+                if begin == "{" and not end:
+                    return Cases(content.rows)
+                if (begin, end) in {("(", ")"), ("[", "]")}:
+                    return Matrix(content.rows, begin + end)
             return MathDelimiter(begin, content, end)
         if name == "nary":
             symbol = self._property_value(element, "naryPr", "chr") or "\u2211"
@@ -120,14 +137,7 @@ class OMMLImporter:
         if name == "func":
             return self._function(element)
         if name == "m":
-            rows = self._matrix_rows(element)
-            parent = element.getparent()
-            begin = ""
-            if parent is not None and self._name(parent) == "d":
-                begin = self._property_value(parent, "dPr", "begChr") or ""
-            if begin == "{":
-                return Cases(rows)
-            return Matrix(rows, "()" if begin in {"(", "["} else begin + self._property_value(parent, "dPr", "endChr") or "")
+            return Matrix(self._matrix_rows(element), "")
         if name in {
             "oMathParaPr",
             "oMathPr",
@@ -156,10 +166,11 @@ class OMMLImporter:
             raise UnsupportedOmml("m:func without fName/e")
         low = name_element.find(f"{{{MATH_NS}}}limLow")
         upper = name_element.find(f"{{{MATH_NS}}}limUpp")
+        if upper is not None and low is None:
+            low = upper.find(f"{{{MATH_NS}}}e/{{{MATH_NS}}}limLow")
         if low is not None or upper is not None:
-            first_operator = next(
-                (item for item in name_element.iter(f"{{{MATH_NS}}}e")), None
-            )
+            wrapper = low if low is not None else upper
+            first_operator = self._child(wrapper, "e")
             operator = (
                 self._text(first_operator)
                 if first_operator is not None
@@ -238,14 +249,16 @@ class OMMLImporter:
         return None if isinstance(parsed, Text) and not parsed.value else parsed
 
     @classmethod
-    def _property_value(cls, element: Any, properties_name: str, value_name: str) -> str:
+    def _property_value(
+        cls, element: Any, properties_name: str, value_name: str, default: str = ""
+    ) -> str:
         properties = cls._child(element, properties_name)
         if properties is None:
-            return ""
+            return default
         value = cls._child(properties, value_name)
         if value is None:
-            return ""
-        return str(value.get(f"{{{MATH_NS}}}val") or "")
+            return default
+        return str(value.get(f"{{{MATH_NS}}}val", default))
 
     @staticmethod
     def _text(element: Any) -> str:

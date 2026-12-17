@@ -8,12 +8,18 @@ import tempfile
 from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote
 
 from cleantext_studio.cleaners import clean_text
 from cleantext_studio.document.adapters.docx import DocxSourceAdapter
 from cleantext_studio.document.ast import DocumentNode, DocumentTree, NodeType
-from cleantext_studio.exporters import export_docx_tree
+from cleantext_studio.document.links import safe_hyperlink
+from cleantext_studio.document.literals import CODE_SPAN
+from cleantext_studio.exporters import export_docx_tree, export_txt
+from cleantext_studio.exporters.files import atomic_output
+from cleantext_studio.math.ast import FormulaNode
+from cleantext_studio.math.delimiters import strip_formula_delimiters
+from cleantext_studio.math.latex import to_latex
 from cleantext_studio.models import (
     CleanOptions,
     IndependentURLMode,
@@ -22,6 +28,7 @@ from cleantext_studio.models import (
     MathOutputMode,
     MergeLevel,
     ParagraphBreakMode,
+    ResidualWarning,
 )
 
 
@@ -55,6 +62,7 @@ class ConversionResult:
     warnings: list[str] = field(default_factory=list)
     stats: dict[str, int] = field(default_factory=dict)
     tree: DocumentTree | None = None
+    residuals: list[ResidualWarning] = field(default_factory=list)
 
     @property
     def lossy(self) -> bool:
@@ -72,7 +80,10 @@ def detect_format(path: Path | str, data: bytes | None = None) -> ConversionForm
     if suffix == ".docx":
         return ConversionFormat.DOCX
     if suffix == ".doc":
-        payload = data if data is not None else value.read_bytes()[:8]
+        if data is None:
+            with value.open("rb") as stream:
+                data = stream.read(8)
+        payload = data
         if payload.startswith(bytes.fromhex("D0CF11E0A1B11AE1")):
             return ConversionFormat.DOC
         raise ConversionError("The .doc file is not an OLE Compound File binary document")
@@ -104,28 +115,65 @@ def _escape_markdown(value: str) -> str:
     return re.sub(r"([`*_{}\[\]<>])", r"\\\1", value)
 
 
+def _inline_code(value: str) -> str:
+    width = max((len(m.group()) for m in re.finditer("`+", value)), default=0) + 1
+    fence = "`" * width
+    pad = " " if value.startswith(("`", " ")) or value.endswith(("`", " ")) else ""
+    return f"{fence}{pad}{value}{pad}{fence}"
+
+
+def _math_markdown(node: DocumentNode, *, standalone: bool = False) -> str:
+    math = node.metadata.get("math")
+    metadata = getattr(math, "metadata", {})
+    value = getattr(math, "source_text", "") or node.normalized_text
+    if metadata.get("source_format") == "omml":
+        ast = metadata.get("ast")
+        if not isinstance(ast, FormulaNode):
+            return _inline_code(value)
+        expression = to_latex(ast)
+    else:
+        delimited = strip_formula_delimiters(value)
+        if not standalone and delimited.delimiter_type != "none":
+            return value
+        expression = delimited.expression_source
+    if node.node_type == NodeType.MATH_BLOCK:
+        return "$$\n" + expression + "\n$$" if standalone else "$$" + expression + "$$"
+    return "$" + expression + "$"
+
+
 def _inline_markdown(node: DocumentNode) -> str:
     if node.node_type == NodeType.TEXT_RUN:
+        if node.metadata.get("code"):
+            return _inline_code(node.normalized_text)
         value = _escape_markdown(node.normalized_text)
         if node.metadata.get("bold"):
             value = f"**{value}**"
         if node.metadata.get("italic"):
             value = f"*{value}*"
         return value
-    if node.node_type == NodeType.INLINE_MATH:
-        math = node.metadata.get("math")
-        value = getattr(math, "source_text", "") or node.normalized_text
-        return value if any(token in value for token in ("$", "\\(", "\\[")) else f"${value}$"
+    if node.node_type in {NodeType.INLINE_MATH, NodeType.MATH_BLOCK}:
+        return _math_markdown(node)
+    if node.node_type == NodeType.CODE_BLOCK:
+        return _inline_code(node.normalized_text)
+    if node.node_type == NodeType.TABLE_CELL:
+        return "<br>".join(_inline_markdown(child) for child in node.children)
     if node.node_type == NodeType.LINK:
         text = "".join(_inline_markdown(child) for child in node.children) or node.normalized_text
         target = str(getattr(node, "target", ""))
-        if urlsplit(target).scheme.casefold() not in {"", "http", "https", "mailto"}:
-            return f"{text} (`{target}`)"
+        if not safe_hyperlink(target):
+            return f"{text} ({_inline_code(target)})" if target else text
+        target = quote(target, safe=":/?#@!$&'*+,;=%-._~")
         return f"[{text}]({target})"
     return "".join(_inline_markdown(child) for child in node.children)
 
 
 def _inline_html(node: DocumentNode) -> str:
+    if node.node_type == NodeType.TABLE:
+        return "".join(_render_table(node, [], force_html=True))
+    if node.node_type == NodeType.TABLE_CELL:
+        return "<br>".join(_inline_html(child) for child in node.children)
+    if node.node_type == NodeType.CODE_BLOCK or node.metadata.get("code"):
+        return "<code>" + html.escape(node.normalized_text, quote=False) + "</code>"
     if node.node_type == NodeType.TEXT_RUN:
         value = html.escape(node.normalized_text, quote=False)
         if node.metadata.get("bold"):
@@ -133,16 +181,14 @@ def _inline_html(node: DocumentNode) -> str:
         if node.metadata.get("italic"):
             value = f"<em>{value}</em>"
         return value
-    if node.node_type == NodeType.INLINE_MATH:
-        math = node.metadata.get("math")
-        value = getattr(math, "source_text", "") or node.normalized_text
-        return html.escape(value, quote=False)
+    if node.node_type in {NodeType.INLINE_MATH, NodeType.MATH_BLOCK}:
+        return html.escape(_math_markdown(node), quote=False)
     if node.node_type == NodeType.LINK:
         label = "".join(_inline_html(child) for child in node.children) or html.escape(
             node.normalized_text, quote=False
         )
         target = str(getattr(node, "target", ""))
-        if urlsplit(target).scheme.casefold() not in {"", "http", "https", "mailto"}:
+        if not safe_hyperlink(target):
             return label
         href = html.escape(target, quote=True)
         return f'<a href="{href}" rel="noreferrer">{label}</a>'
@@ -155,7 +201,20 @@ def _node_text(node: DocumentNode) -> str:
     return "".join(_node_text(child) for child in node.children)
 
 
-def _render_table(node: DocumentNode, warnings: list[str]) -> list[str]:
+def _pipe_cell(cell: DocumentNode) -> str:
+    value = _inline_markdown(cell).replace("\n", "<br>")
+    # A pipe inside a code span is already protected by the table scanner.
+    # Adding an escape here would write a literal backslash on the next DOCX export.
+    pieces: list[str] = []
+    cursor = 0
+    for match in CODE_SPAN.finditer(value):
+        pieces.extend((value[cursor:match.start()].replace("|", r"\|"), match[0]))
+        cursor = match.end()
+    pieces.append(value[cursor:].replace("|", r"\|"))
+    return "".join(pieces)
+
+
+def _render_table(node: DocumentNode, warnings: list[str], *, force_html: bool = False) -> list[str]:
     rows = [row for row in node.children if row.node_type == NodeType.TABLE_ROW]
     if not rows:
         return []
@@ -166,8 +225,15 @@ def _render_table(node: DocumentNode, warnings: list[str]) -> list[str]:
         for row in rows
         for cell in row.children
     )
-    if merged:
-        warnings.append("Complex table merges exported as HTML table")
+    nested = any(
+        block.node_type == NodeType.TABLE
+        for row in rows for cell in row.children for block in cell.children
+    )
+    if merged or nested or force_html:
+        if merged:
+            warnings.append("Complex table merges exported as HTML table")
+        if nested:
+            warnings.append(f"{node.node_id}: nested_table_as_html")
         output = ["<table>"]
         for row_index, row in enumerate(rows):
             output.append("  <tr>")
@@ -188,13 +254,7 @@ def _render_table(node: DocumentNode, warnings: list[str]) -> list[str]:
             output.append("  </tr>")
         output.append("</table>")
         return output
-    values = [
-        [
-            _inline_markdown(cell).replace("|", r"\|").replace("\n", "<br>")
-            for cell in row.children
-        ]
-        for row in rows
-    ]
+    values = [[_pipe_cell(cell) for cell in row.children] for row in rows]
     width = max(len(row) for row in values)
     values = [row + [""] * (width - len(row)) for row in values]
     lines = ["| " + " | ".join(values[0]) + " |", "| " + " | ".join("---" for _ in range(width)) + " |"]
@@ -202,15 +262,34 @@ def _render_table(node: DocumentNode, warnings: list[str]) -> list[str]:
     return lines
 
 
-def tree_to_markdown(tree: DocumentTree, warnings: list[str] | None = None) -> str:
+def tree_to_markdown(
+    tree: DocumentTree,
+    warnings: list[str] | None = None,
+    *,
+    residuals: list[ResidualWarning] | None = None,
+) -> str:
     warnings = warnings if warnings is not None else []
     lines: list[str] = []
+
+    def collect(node: DocumentNode, line: int) -> None:
+        for warning in node.warnings:
+            kind = warning.partition(":")[0]
+            warnings.append(f"{node.node_id}: {kind}")
+            if residuals is not None:
+                residuals.append(ResidualWarning(line, kind, "", block_id=node.node_id))
+        for child in node.children:
+            collect(child, child.source_range[0] + 1 if node is tree else line)
+
+    collect(tree, 1)
 
     def visit(node: DocumentNode, prefix: str = "") -> None:
         if node.node_type == NodeType.HEADING:
             lines.append("#" * max(1, min(6, int(getattr(node, "level", 1)))) + " " + _inline_markdown(node))
         elif node.node_type == NodeType.PARAGRAPH:
-            lines.append(prefix + _inline_markdown(node))
+            if len(node.children) == 1 and node.children[0].node_type == NodeType.MATH_BLOCK:
+                lines.append(_math_markdown(node.children[0], standalone=True))
+            else:
+                lines.append(prefix + _inline_markdown(node))
         elif node.node_type == NodeType.QUOTE:
             lines.extend("> " + item for item in _inline_markdown(node).splitlines() or [""])
         elif node.node_type == NodeType.CODE_BLOCK:
@@ -232,10 +311,8 @@ def tree_to_markdown(tree: DocumentTree, warnings: list[str] | None = None) -> s
             lines.extend(_render_table(node, warnings))
         elif node.node_type == NodeType.HORIZONTAL_RULE:
             lines.append("---")
-        elif node.node_type in {NodeType.MATH_BLOCK}:
-            math = node.metadata.get("math")
-            value = getattr(math, "source_text", "") or node.normalized_text
-            lines.extend(["$$", value, "$$"])
+        elif node.node_type == NodeType.MATH_BLOCK:
+            lines.append(_math_markdown(node, standalone=True))
         else:
             for child in node.children:
                 visit(child, prefix)
@@ -324,22 +401,50 @@ class DocumentConverter:
         if source_format == ConversionFormat.TEXT and target_format == ConversionFormat.MARKDOWN:
             value, warnings = txt_to_markdown(text, mode)
             return ConversionResult(source_format, target_format, value, warnings=warnings)
-        if source_format == ConversionFormat.MARKDOWN and target_format == ConversionFormat.TEXT:
+        if source_format == ConversionFormat.MARKDOWN and target_format in {
+            ConversionFormat.TEXT, ConversionFormat.DOCX
+        }:
             cleaned = clean_text(text, _markdown_clean_options())
-            return ConversionResult(source_format, target_format, cleaned.text, warnings=[w.excerpt for w in cleaned.residuals], stats={"tables": cleaned.stats.tables_detected, "formulas": cleaned.stats.formulas_detected})
+            return ConversionResult(
+                source_format,
+                target_format,
+                cleaned.text if target_format == ConversionFormat.TEXT else None,
+                warnings=[f"{w.kind}:{w.line}:{w.column}" for w in cleaned.residuals],
+                stats={"tables": cleaned.stats.tables_detected, "formulas": cleaned.stats.formulas_detected},
+                tree=cleaned.document_tree if isinstance(cleaned.document_tree, DocumentTree) else None,
+                residuals=cleaned.residuals,
+            )
         if source_format == ConversionFormat.TEXT and target_format == ConversionFormat.DOCX:
             markdown, warnings = txt_to_markdown(text, mode)
             converted = self.convert_text(markdown, ConversionFormat.MARKDOWN, ConversionFormat.DOCX, mode)
+            converted.source_format = source_format
             converted.warnings[:0] = warnings
             return converted
-        if source_format == ConversionFormat.MARKDOWN and target_format == ConversionFormat.DOCX:
-            cleaned = clean_text(text, _markdown_clean_options())
-            result = ConversionResult(source_format, target_format, warnings=[w.excerpt for w in cleaned.residuals], stats={"tables": cleaned.stats.tables_detected, "formulas": cleaned.stats.formulas_detected}, tree=cleaned.document_tree if isinstance(cleaned.document_tree, DocumentTree) else None)
-            return result
         if target_format == ConversionFormat.TEXT:
             intermediate = self.convert_text(text, source_format, ConversionFormat.MARKDOWN, mode)
             return self.convert_text(intermediate.content or "", ConversionFormat.MARKDOWN, target_format, mode)
         raise ConversionError(f"Unsupported conversion path: {source_format} -> {target_format}")
+
+    def read_markdown(self, source: Path) -> ConversionResult:
+        """Import Word content without staging a plaintext copy on the filesystem."""
+        source_format = detect_format(source)
+        if source_format == ConversionFormat.DOC:
+            with tempfile.TemporaryDirectory(prefix="cleantext-doc-") as temp:
+                converted = Path(temp) / (source.stem + ".docx")
+                self._convert_legacy_doc(source, converted)
+                result = self.read_markdown(converted)
+                result.source_format = source_format
+                return result
+        if source_format != ConversionFormat.DOCX:
+            raise ConversionError("Word import requires DOCX or DOC")
+        tree = DocxSourceAdapter().read_tree(source)
+        warnings: list[str] = []
+        residuals: list[ResidualWarning] = []
+        markdown = tree_to_markdown(tree, warnings, residuals=residuals)
+        return ConversionResult(
+            source_format, ConversionFormat.MARKDOWN, markdown,
+            warnings=warnings, tree=tree, residuals=residuals,
+        )
 
     def convert_file(
         self,
@@ -349,26 +454,32 @@ class DocumentConverter:
     ) -> ConversionResult:
         source_format = detect_format(source)
         target_format = detect_format(target)
+        if source_format in {ConversionFormat.DOC, ConversionFormat.DOCX} and target_format in {
+            ConversionFormat.MARKDOWN, ConversionFormat.TEXT
+        }:
+            imported = self.read_markdown(source)
+            if target_format == ConversionFormat.MARKDOWN:
+                return self._write_text_result(source_format, target_format, target, imported)
+            result = self.convert_text(
+                imported.content or "", ConversionFormat.MARKDOWN, ConversionFormat.TEXT, mode
+            )
+            result.warnings[:0] = imported.warnings
+            result.residuals[:0] = imported.residuals
+            return self._write_text_result(source_format, target_format, target, result)
         if source_format == ConversionFormat.DOC:
-            with tempfile.TemporaryDirectory(prefix="cleantext-doc-", dir=str(source.parent)) as temp:
+            with tempfile.TemporaryDirectory(prefix="cleantext-doc-") as temp:
                 converted = Path(temp) / (source.stem + ".docx")
                 self._convert_legacy_doc(source, converted)
                 result = self.convert_file(converted, target, mode)
                 result.source_format = ConversionFormat.DOC
                 return result
         if source_format == ConversionFormat.DOCX:
-            tree = DocxSourceAdapter().read_tree(source)
-            if target_format == ConversionFormat.MARKDOWN:
-                warnings: list[str] = []
-                content = tree_to_markdown(tree, warnings)
-                target.write_text(content, encoding="utf-8", newline="\n")
-                return ConversionResult(source_format, target_format, content, target, warnings)
-            if target_format == ConversionFormat.TEXT:
-                markdown = tree_to_markdown(tree, [])
-                return self._write_text_result(source_format, target_format, target, self.convert_text(markdown, ConversionFormat.MARKDOWN, ConversionFormat.TEXT, mode))
             if target_format == ConversionFormat.DOCX:
-                shutil.copy2(source, target)
+                DocxSourceAdapter().read_tree(source)
+                with atomic_output(target) as temporary:
+                    shutil.copyfile(source, temporary)
                 return ConversionResult(source_format, target_format, output_path=target)
+            raise ConversionError(f"Unsupported conversion path: {source_format} -> {target_format}")
         text = source.read_text(encoding="utf-8-sig")
         result = self.convert_text(text, source_format, target_format, mode)
         if target_format == ConversionFormat.DOCX:
@@ -384,13 +495,13 @@ class DocumentConverter:
             result.output_path = target
             result.content = None
         else:
-            target.write_text(result.content or "", encoding="utf-8", newline="\n")
+            export_txt(result.content or "", target, newline="\n")
             result.output_path = target
         return result
 
     @staticmethod
     def _write_text_result(source_format: ConversionFormat, target_format: ConversionFormat, target: Path, result: ConversionResult) -> ConversionResult:
-        target.write_text(result.content or "", encoding="utf-8", newline="\n")
+        export_txt(result.content or "", target, newline="\n")
         result.source_format = source_format
         result.target_format = target_format
         result.output_path = target

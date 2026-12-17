@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import logging
 import sys
-import tempfile
 import threading
 from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor
@@ -15,9 +14,10 @@ from typing import Any
 from cleantext_studio import __version__
 from cleantext_studio.cleaners import clean_text
 from cleantext_studio.converters.engine import ConversionFormat, ConversionMode, DocumentConverter
-from cleantext_studio.exporters.files import export_txt
+from cleantext_studio.document.tables.native import library
+from cleantext_studio.exporters.files import DocxRenderer, atomic_output
 from cleantext_studio.importers.files import import_file
-from cleantext_studio.models import CleanOptions
+from cleantext_studio.models import CleanOptions, ResidualWarning
 
 PROTOCOL_VERSION = 1
 MAX_FRAME_BYTES = 20 * 1024 * 1024
@@ -80,6 +80,16 @@ def _format(value: Any) -> ConversionFormat:
         raise ValueError("Unsupported source or target format.") from error
 
 
+def _diagnostics(residuals: list[ResidualWarning]) -> list[dict[str, Any]]:
+    return [
+        {
+            "code": item.kind, "severity": item.severity,
+            "line": item.line, "column": item.column, "blockId": item.block_id,
+        }
+        for item in residuals
+    ]
+
+
 def _import_document(path: Path, context: RequestContext) -> dict[str, Any]:
     if not path.is_file():
         raise FileNotFoundError("The selected document is no longer available.")
@@ -88,15 +98,15 @@ def _import_document(path: Path, context: RequestContext) -> dict[str, Any]:
     suffix = path.suffix.casefold()
     context.check_cancelled()
     if suffix in {".docx", ".doc"}:
-        with tempfile.TemporaryDirectory(prefix="cleantext-import-") as temporary:
-            target = Path(temporary) / f"{path.stem}.md"
-            converted = DocumentConverter().convert_file(path, target)
-            return {
-                "name": path.name,
-                "format": suffix.lstrip("."),
-                "text": target.read_text(encoding="utf-8"),
-                "warnings": converted.warnings,
-            }
+        converted = DocumentConverter().read_markdown(path)
+        context.check_cancelled()
+        return {
+            "name": path.name,
+            "format": suffix.lstrip("."),
+            "text": converted.content,
+            "warnings": converted.warnings,
+            "diagnostics": _diagnostics(converted.residuals),
+        }
     if suffix not in {".txt", ".md", ".markdown"}:
         raise ValueError("Choose a Markdown, TXT, DOCX, or DOC document.")
     text = import_file(path)
@@ -121,31 +131,29 @@ def _export_document(payload: Mapping[str, Any], context: RequestContext) -> dic
     if expected_suffix is None or path.suffix.casefold() != expected_suffix:
         raise ValueError("The selected destination does not match the requested export format.")
     context.check_cancelled()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary_path: Path | None = None
-    try:
-        with tempfile.NamedTemporaryFile(
-            prefix=f".{path.stem}-",
-            suffix=expected_suffix,
-            dir=path.parent,
-            delete=False,
-        ) as temporary_file:
-            temporary_path = Path(temporary_file.name)
-        if target_format == ConversionFormat.TEXT:
-            export_txt(text, temporary_path, newline="\n")
-        elif target_format == ConversionFormat.MARKDOWN:
-            temporary_path.write_text(text, encoding="utf-8", newline="\n")
+    result: dict[str, Any] = {"path": str(path), "format": target_format.value}
+    with atomic_output(path) as temporary_path:
+        if target_format == ConversionFormat.DOCX:
+            converted = DocumentConverter().convert_text(
+                text, ConversionFormat.MARKDOWN, ConversionFormat.DOCX,
+            )
+            if converted.tree is None:
+                raise ValueError("Unable to construct a document tree for DOCX export")
+            context.check_cancelled()
+            renderer = DocxRenderer()
+            renderer.render_tree(converted.tree).save(temporary_path)
+            result["diagnostics"] = _diagnostics(converted.residuals)
+            result["warnings"] = converted.warnings
+            result["statistics"] = {
+                **converted.stats, "nativeFormulas": renderer.formulas_as_omml,
+                "fallbackFormulas": renderer.formulas_as_text,
+            }
         else:
-            with tempfile.TemporaryDirectory(prefix="cleantext-export-") as temporary:
-                source = Path(temporary) / "source.md"
-                source.write_text(text, encoding="utf-8", newline="\n")
-                DocumentConverter().convert_file(source, temporary_path)
+            if target_format == ConversionFormat.TEXT:
+                text = text.replace("\r\n", "\n").replace("\r", "\n")
+            temporary_path.write_text(text, encoding="utf-8", newline="\n")
         context.check_cancelled()
-        temporary_path.replace(path)
-    finally:
-        if temporary_path is not None:
-            temporary_path.unlink(missing_ok=True)
-    return {"path": str(path), "format": target_format.value, "bytes": path.stat().st_size}
+    return {**result, "bytes": path.stat().st_size}
 
 
 def handle_request(request: Any, context: RequestContext) -> dict[str, Any]:
@@ -162,7 +170,7 @@ def handle_request(request: Any, context: RequestContext) -> dict[str, Any]:
         return response(request_id, error={"code": "invalid_request", "message": "Payload must be a JSON object."})
     context.check_cancelled()
     if operation == "health":
-        return response(request_id, result={"engineVersion": __version__, "protocolVersion": PROTOCOL_VERSION})
+        return response(request_id, result={"engineVersion": __version__, "protocolVersion": PROTOCOL_VERSION, "structureAbi": library().cts_abi()})
     if operation == "legacyPreferences":
         from legacy_preferences import legacy_preferences, profile_override
 
@@ -203,11 +211,14 @@ def handle_request(request: Any, context: RequestContext) -> dict[str, Any]:
             request_id,
             result={
                 "text": result.text,
-                "warnings": [warning.excerpt for warning in result.residuals],
+                "warnings": [f"{w.kind}:{w.line}:{w.column}" for w in result.residuals],
+                "diagnostics": _diagnostics(result.residuals),
                 "statistics": {
                     "sourceCharacters": len(text),
                     "resultCharacters": len(result.text),
                     "blocks": len(result.blocks),
+                    "tables": result.stats.tables_detected,
+                    "formulas": result.stats.formulas_detected,
                     "elapsedMs": round(result.stats.elapsed_ms, 2),
                 },
             },
@@ -226,6 +237,7 @@ def handle_request(request: Any, context: RequestContext) -> dict[str, Any]:
             "format": target_format.value,
             "text": converted.content if converted.content is not None else text,
             "warnings": converted.warnings,
+            "diagnostics": _diagnostics(converted.residuals),
             "statistics": converted.stats,
         },
     )
@@ -279,7 +291,7 @@ def main() -> int:
         except CancelledOperation:
             emit(response(context.request_id, error={"code": "cancelled", "message": "The operation was cancelled."}), output_lock)
         except Exception:
-            logging.exception("Text processing request failed")
+            logging.error("engine_failure: document request failed")
             emit(response(context.request_id, error={"code": "engine_failure", "message": "The local engine could not process this request."}), output_lock)
         finally:
             if isinstance(request_id, str):
@@ -312,9 +324,15 @@ def main() -> int:
                     emit(response(request.get("requestId"), result={"cancelled": True, "requestId": target_id}), output_lock)
                 continue
             request_id = request.get("requestId") if isinstance(request, Mapping) else None
-            context = RequestContext(request_id if isinstance(request_id, str) else None)
+            if not isinstance(request_id, str) or not request_id or len(request_id) > 256:
+                emit(response(None, error={"code": "invalid_request", "message": "Invalid requestId."}), output_lock)
+                continue
+            context = RequestContext(request_id)
             if isinstance(request_id, str):
                 with contexts_lock:
+                    if len(contexts) >= MAX_WORKERS * 2:
+                        emit(response(request_id, error={"code": "busy", "message": "Engine queue full."}), output_lock)
+                        continue
                     if request_id in contexts:
                         emit(response(request_id, error={"code": "duplicate_request", "message": "requestId is already active."}), output_lock)
                         continue

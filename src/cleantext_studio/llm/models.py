@@ -1,4 +1,8 @@
+import hashlib
+import json
 from enum import StrEnum
+from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -31,14 +35,27 @@ class ProviderConfig(BaseModel):
     temperature: float = Field(0.1, ge=0, le=2)
     structured_output: bool = True
     custom_headers: dict[str, str] = Field(default_factory=dict)
+    # Older provider files used the display name as the keyring account.
+    credential_scope: Literal["endpoint"] | None = None
+
+    @property
+    def credential_name(self) -> str:
+        if self.credential_scope is None:
+            return self.name
+        identity = json.dumps([self.name, self.provider_type.value, self.base_url])
+        # Longer than any valid legacy profile name, avoiding account collisions.
+        return "cleantext:endpoint:v1:" + hashlib.sha256(identity.encode()).hexdigest()
 
     @field_validator("base_url")
     @classmethod
     def validate_url(cls, value: str, info: object) -> str:
-        if "\r" in value or "\n" in value:
-            raise ValueError("Base URL contains invalid newline")
-        if not value.startswith(
-            ("https://", "http://localhost", "http://127.0.0.1", "http://[::1]")
+        if any(c.isspace() or ord(c) < 32 or ord(c) == 127 or c in "\\?#" for c in value):
+            raise ValueError("Invalid provider endpoint")
+        target = urlsplit(value)
+        if not target.hostname or target.username is not None or target.port == 0:
+            raise ValueError("Invalid provider endpoint")
+        if target.scheme != "https" and not (
+            target.scheme == "http" and target.hostname in {"localhost", "127.0.0.1", "::1"}
         ):
             raise ValueError("Only HTTPS or local HTTP endpoints are allowed")
         return value.rstrip("/")

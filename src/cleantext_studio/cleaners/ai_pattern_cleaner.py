@@ -36,6 +36,8 @@ class AIPatternCleaner:
         meaningful = [i for i, block in enumerate(blocks) if block.text]
         for offset, index in enumerate(meaningful):
             block = blocks[index]
+            if block.protected:
+                continue
             if FIELD_LABEL.fullmatch(block.text):
                 next_text = (
                     blocks[meaningful[offset + 1]].text if offset + 1 < len(meaningful) else ""
@@ -48,6 +50,8 @@ class AIPatternCleaner:
         meaningful = [i for i, block in enumerate(blocks) if block.text]
         for index in meaningful[:3]:
             block = blocks[index]
+            if block.protected:
+                continue
             changed = START_PREFIX.sub("", block.text, count=1).strip()
             if changed != block.text:
                 block.text = changed
@@ -58,6 +62,8 @@ class AIPatternCleaner:
         meaningful = [i for i, block in enumerate(blocks) if block.text]
         for index in reversed(meaningful[-3:]):
             block = blocks[index]
+            if block.protected:
+                continue
             if block.type == TextBlockType.PARAGRAPH and END_PHRASE.fullmatch(block.text):
                 block.text = ""
                 block.modified = True

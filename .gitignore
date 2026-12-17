@@ -1,4 +1,8 @@
 /.venv/
+/.serena/
+/engine/target/
+/web/src/structure-binary.ts
+/src/cleantext_studio/_native/
 /.worktrees/
 /.cargo-home/
 /.npm-cache/
@@ -14,7 +18,7 @@ web/src-tauri/binaries/cleantext-engine-*-apple-darwin
 web/src-tauri/binaries/cleantext-engine-*-linux-gnu
 web/.npm-cache/
 web/test-results/
-web/test-results-run*/
+web/test-results-*/
 web/playwright-report/
 web/.tmp/
 web/web.SBOM.cdx.json

@@ -15,6 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Web-Arbeitsplatz öffnen</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Desktop-Version herunterladen</a> · <a href="docs/USER_GUIDE.md">Benutzerhandbuch</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 Kandidat**
+
+Tabellen ohne Trennzeile wiederherstellen und unterstützte Formeln in Word bearbeiten. Der Quellcode enthält einen gemeinsamen Rust/WASM-Scanner, eine CLI und einen lokalen MCP-Server. Die Downloads gelten für v3.0.0.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Neueste Version](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -140,7 +146,7 @@ Aufnahmen aus dem ausgelieferten v3.0.0-Arbeitsplatz (Web-Build; die Desktop-App
 | Mehrere Dateien | Datei-Warteschlange | Eine Datei nach der anderen |
 | Größenlimit pro Datei | Abhängig von den Systemressourcen | 20 MiB |
 | Word-Tabellen und zusammengeführte Zellen | Native Tabellen und unterstützte Merges | Importierte Strukturen können normalisiert werden |
-| Word-Formeln | Unterstützte OMML bleiben im Export editierbar | Formelinhalte werden als Text dargestellt |
+| Word-Formeln | Unterstützte OMML bleiben im Export editierbar | 3.1 RC unterstützt eine OMML-Teilmenge, sonst Text mit Hinweis |
 | AI Writing: Bearbeiten, Entwürfe, Diff-Prüfung, Export | Ja | Ja |
 | AI Writing: Modelläufe | Ja, mit eigenem Modell oder Anbieter | Nein |
 | Prompt Studio: Aufbau und deterministische Montage | Ja | Ja |
@@ -373,6 +379,7 @@ Die ausgelieferte Desktop-App ist Tauri 2 (Rust) mit der React/TypeScript-Oberfl
 Web-Entwicklung, aus `web/`:
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # Vite-Dev-Server, Web-Modus
 npm run typecheck && npm test && npm run build

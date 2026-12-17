@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import re
 import time
+from bisect import bisect_right
 from collections import Counter
+from dataclasses import replace
 
 import emoji
 from bs4 import BeautifulSoup
@@ -12,7 +14,7 @@ from cleantext_studio.document.scripts import (
     Script,
     ScriptContext,
     is_sentence_complete,
-    join_text,
+    needs_joining_space,
     script_counts,
 )
 from cleantext_studio.document.structure import HeadingDetector
@@ -40,10 +42,10 @@ from cleantext_studio.models import (
 
 from .ai_pattern_cleaner import AIPatternCleaner
 from .layout import ParagraphLayoutEngine
-from .markdown_cleaner import MarkdownCleaner
+from .markdown_cleaner import InlineLiterals, MarkdownCleaner
 from .paragraph_formatter import ParagraphFormatter
 from .residuals import detect_block_residuals
-from .tables import consolidate_table_blocks
+from .tables import TableCellCleaningPipeline, parse_table
 from .url_cleaner import URLCleaner
 
 NUMBERED = re.compile(
@@ -112,7 +114,9 @@ def _should_merge(
     previous: TextBlock,
     current: TextBlock,
     level: MergeLevel,
-    previous_script_counts: Counter[Script] | None = None,
+    previous_script_counts: Counter[Script] | None,
+    tail: str,
+    length: int,
 ) -> bool:
     protected = {
         TextBlockType.CODE,
@@ -124,30 +128,89 @@ def _should_merge(
         TextBlockType.MATH_PARAGRAPH,
         TextBlockType.EQUATION_GROUP,
     }
-    if previous.type in protected or current.type in protected:
+    if (
+        previous.protected
+        or current.protected
+        or previous.type in protected
+        or current.type in protected
+    ):
         return False
     if "#" in previous.text or "#" in current.text:
         return False
     if previous.type.value.startswith("heading") or current.type.value.startswith("heading"):
         return False
     a, b = previous.text, current.text
-    if not a or not b or is_sentence_complete(a) or STEP.match(b) or REFERENCE.match(a) or REFERENCE.match(b):
+    if (
+        not a
+        or not b
+        or is_sentence_complete(tail)
+        or STEP.match(b)
+        or REFERENCE.match(a)
+        or REFERENCE.match(b)
+    ):
         return False
-    if a.endswith(("，", "、", "：", ",", ":", "和", "与", "及", "或")):
+    if tail.endswith(("，", "、", "：", ",", ":", "和", "与", "及", "或")):
         return True
-    context = ScriptContext.analyze(a + b) if previous_script_counts is None else ScriptContext.from_counts(
-        previous_script_counts + script_counts(b)
+    context = (
+        ScriptContext.analyze(a + b)
+        if previous_script_counts is None
+        else ScriptContext.from_counts(previous_script_counts + script_counts(b))
     )
-    if context.rtl_required or any(script.value in {"latin", "cyrillic", "devanagari", "hangul"} for script in context.dominant_scripts):
+    if context.rtl_required or any(
+        script.value in {"latin", "cyrillic", "devanagari", "hangul"}
+        for script in context.dominant_scripts
+    ):
         return True
     limit = {MergeLevel.CONSERVATIVE: 24, MergeLevel.STANDARD: 60, MergeLevel.AGGRESSIVE: 100}[
         level
     ]
-    return len(a) < limit and not STEP.match(a)
+    return length < limit and not STEP.match(a)
 
 
-def _join(a: str, b: str) -> str:
-    return join_text(a, b)
+def _merge_fragments(blocks: list[TextBlock], level: MergeLevel) -> list[TextBlock]:
+    """Accumulate fragments and their runs once, even for long soft-wrapped prose."""
+    compact: list[TextBlock] = []
+    i = 0
+    while i < len(blocks):
+        first = blocks[i]
+        compact.append(first)
+        i += 1
+        start = i
+        tail = first.text
+        size = len(tail)
+        counts: Counter[Script] | None = None
+        pieces: list[str] = []
+        runs: list[InlineRun] = []
+        while i < len(blocks) and _should_merge(first, blocks[i], level, counts, tail, size):
+            block = blocks[i]
+            if counts is None:
+                counts = script_counts(first.text)
+            counts.update(script_counts(block.text))
+            if needs_joining_space(tail, block.text):
+                pieces.append(" ")
+                runs.append(InlineRun(InlineRunType.TEXT, " "))
+                size += 1
+            pieces.append(block.text)
+            size += len(block.text)
+            tail = block.text
+            runs.extend(block.runs)
+            old_math = first.metadata.get("inline_math")
+            new_math = block.metadata.get("inline_math")
+            if isinstance(old_math, list) and isinstance(new_math, list):
+                old_math.extend(new_math)
+            i += 1
+        if start == i:
+            continue
+        first.source_end = blocks[i - 1].source_end
+        first.original_text = "\n".join(b.original_text for b in blocks[start - 1 : i])
+        first.text += "".join(pieces)
+        if first.metadata.get("inline_math"):
+            first.runs.extend(runs)
+        else:
+            first.runs = [InlineRun(InlineRunType.TEXT, first.text)]
+        first.modified = True
+        first.reasons.append("fragment_linebreak")
+    return compact
 
 
 def _inline_runs(text: str, formulas: list[ProtectedMath]) -> list[InlineRun]:
@@ -195,6 +258,33 @@ def _promote_short_headings(blocks: list[TextBlock]) -> None:
             block.metadata["heading_reasons"] = assessment.reasons
 
 
+def _project_code(blocks: list[TextBlock], remove_markdown: bool) -> list[TextBlock]:
+    result = []
+    i = 0
+    while i < len(blocks):
+        block = blocks[i]
+        i += 1
+        if block.type != TextBlockType.CODE:
+            result.append(block)
+            continue
+        group = block.metadata["code_block_id"]
+        lines = [block.text]
+        while i < len(blocks) and blocks[i].metadata.get("code_block_id") == group:
+            lines.append(blocks[i].text)
+            i += 1
+        if (
+            remove_markdown
+            and len(lines) == 1
+            and not re.search(r"[`$|*#~<>\\]|^\s*[-+>]", lines[0])
+        ):
+            result.append(block)
+            continue
+        fence = str(block.metadata["fence"])
+        language = str(block.metadata["code_language"])
+        result.append(replace(block, text="\n".join([fence + language, *lines, fence])))
+    return result
+
+
 def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     """Run deterministic block-aware cleaning without changing document meaning."""
     started = time.perf_counter()
@@ -202,10 +292,20 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     original = text
     normalized = _normalize(text)
     source_lines = normalized.split("\n") if HTML_TABLE.search(normalized) else []
-    html_regions = [
-        region for region in TableDetector().detect(source_lines) if region.source_type == TableSourceType.HTML
-    ] if source_lines else []
-    text = "\n".join(_convert_non_table_html(source_lines, html_regions)) if html_regions else _html_to_text(normalized)
+    html_regions = (
+        [
+            region
+            for region in TableDetector().detect(source_lines)
+            if region.source_type == TableSourceType.HTML
+        ]
+        if source_lines
+        else []
+    )
+    text = (
+        "\n".join(_convert_non_table_html(source_lines, html_regions))
+        if html_regions
+        else _html_to_text(normalized)
+    )
     # Scan explicit formula spans before Markdown, emoji, punctuation, table,
     # list or whitespace processing. These stable source objects are bound to
     # the resulting AST after structural parsing.
@@ -220,10 +320,10 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     code_block_id: int | None = None
     code_language = ""
     raw_lines = text.split("\n")
-    table_lines: dict[int, str] = {}
-    for region in TableDetector().detect(raw_lines):
-        for line_index in range(region.start, region.end):
-            table_lines[line_index] = region.source_type.value
+    regions = {r.start: r for r in TableDetector().detect(raw_lines)}
+    cell_cleaner = TableCellCleaningPipeline()
+    diagnostics: list[ResidualWarning] = []
+    fence_marker = ""
     line_offsets: list[int] = []
     cursor_offset = 0
     for raw_line in raw_lines:
@@ -233,15 +333,20 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     while position < len(raw_lines):
         raw = raw_lines[position]
         line = raw.rstrip()
-        if re.match(r"^\s*```", line):
+        marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if marker and (
+            not in_code
+            or (marker[1].startswith(fence_marker) and not line.strip()[len(marker[1]) :])
+        ):
             if in_code:
                 in_code = False
                 code_block_id = None
                 code_language = ""
             else:
+                fence_marker = marker[1]
                 in_code = True
                 code_block_id = position
-                fence = re.match(r"^\s*```(?P<info>[^\s`]*)", line)
+                fence = re.match(r"^\s*(?:`{3,}|~{3,})(?P<info>[^\s`]*)", line)
                 code_language = fence.group("info") if fence else ""
             markdown_count += len(line.strip())
             position += 1
@@ -257,16 +362,60 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                     block_id=f"b{position}",
                     source_start=position,
                     source_end=position,
-                    metadata={"code_block_id": code_block_id, "code_language": code_language},
+                    metadata={
+                        "code_block_id": code_block_id,
+                        "code_language": code_language,
+                        "fence": fence_marker,
+                    },
                 )
             )
             position += 1
+            continue
+        region = regions.get(position)
+        if region is not None:
+            lines = raw_lines[position : region.end]
+            source = "\n".join(lines)
+            data_table = parse_table(
+                lines, region.source_type.value, region=region, cleaner=cell_cleaner
+            )
+            if data_table is None or region.recovered:
+                kind = "table:unresolved" if data_table is None else "table:inferred_divider"
+                diagnostics.append(
+                    ResidualWarning(
+                        position + 1,
+                        kind,
+                        source[:120],
+                        severity="warning" if data_table is None else "info",
+                        block_id=f"b{position}",
+                    )
+                )
+            blocks.append(
+                TextBlock(
+                    TextBlockType.TABLE if data_table else TextBlockType.PARAGRAPH,
+                    source,
+                    data_table.source if data_table else source,
+                    position,
+                    table=data_table,
+                    protected=True,
+                    block_id=f"b{position}",
+                    source_start=position,
+                    source_end=region.end - 1,
+                    metadata={"table_source_type": region.source_type.value},
+                    modified=region.recovered,
+                    reasons=["table:inferred_divider"] if region.recovered else [],
+                )
+            )
+            position = region.end
             continue
         if options.detect_math:
             stripped = line.strip()
             display_end: str | None = None
             content_start = ""
-            environment = math_detector.environment_start(stripped)
+            environment = (
+                math_detector.environment_start(stripped)
+                if stripped.startswith(r"\begin{")
+                else None
+            )
             if stripped.startswith("$$"):
                 display_end, content_start = "$$", stripped[2:]
             elif stripped.startswith(r"\["):
@@ -279,9 +428,16 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                     and len(content_start) > len(display_end)
                 ):
                     content = content_start[: -len(display_end)].strip()
+                elif environment and math_detector.environment_ended(stripped, environment):
+                    content = stripped
                 else:
                     cursor = position + 1
+                    closed = False
                     while cursor < len(raw_lines) and cursor - position < 1000:
+                        if cursor in regions or raw_lines[cursor].lstrip().startswith(
+                            ("```", "~~~", "# ")
+                        ):
+                            break
                         collected.append(raw_lines[cursor])
                         if (
                             display_end
@@ -293,8 +449,32 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                             environment
                             and math_detector.environment_ended(raw_lines[cursor], environment)
                         ):
+                            closed = True
                             break
                         cursor += 1
+                    if not closed:
+                        diagnostics.append(
+                            ResidualWarning(
+                                position + 1,
+                                "math:unclosed_display",
+                                raw[:120],
+                                block_id=f"b{position}",
+                            )
+                        )
+                        blocks.append(
+                            TextBlock(
+                                TextBlockType.PARAGRAPH,
+                                raw,
+                                raw,
+                                position,
+                                protected=True,
+                                source_start=position,
+                                source_end=position,
+                                block_id=f"b{position}",
+                            )
+                        )
+                        position += 1
+                        continue
                     position = cursor
                     source = "\n".join(collected)
                     if display_end:
@@ -346,26 +526,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                 )
                 position += 1
                 continue
-            # Markdown tables have precedence over un-delimited display math.
-            # A formula inside a row may contain Unicode symbols or an equality;
-            # classifying the whole row as a math block would split its columns.
-            if position in table_lines:
-                blocks.append(
-                    TextBlock(
-                        TextBlockType.TABLE,
-                        raw,
-                        line,
-                        position,
-                        protected=True,
-                        block_id=f"b{position}",
-                        source_start=position,
-                        source_end=position,
-                        metadata={"table_source_type": table_lines[position]},
-                    )
-                )
-                position += 1
-                continue
-            standalone = math_detector.detect_line(line)
+            standalone = None if "`" in line or "://" in line else math_detector.detect_line(line)
             if standalone and standalone.display_mode.value == "block":
                 normalized = (
                     MathNormalizer().normalize(standalone.content)
@@ -394,22 +555,6 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                 )
                 position += 1
                 continue
-        if position in table_lines:
-            blocks.append(
-                TextBlock(
-                    TextBlockType.TABLE,
-                    raw,
-                    line,
-                    position,
-                    protected=True,
-                    block_id=f"b{position}",
-                    source_start=position,
-                    source_end=position,
-                    metadata={"table_source_type": table_lines[position]},
-                )
-            )
-            position += 1
-            continue
         if markdown_cleaner.is_separator(line):
             separator_count += 1
             markdown_count += len(line.strip())
@@ -427,6 +572,8 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
             )
             position += 1
             continue
+        literal = InlineLiterals(line)
+        line = literal.mask(line, plain=options.remove_markdown)
         inline_math: list[ProtectedMath] = []
         if options.detect_math and options.protect_math:
             line, inline_math = math_protector.protect_inline(line, line_offsets[position])
@@ -442,7 +589,6 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
             markdown_level = parsed_markdown.heading_level
             markdown_count += parsed_markdown.removed
             links_processed += parsed_markdown.links_processed
-        line = math_protector.restore(line, inline_math)
         quote_level = 0
         quote = re.match(r"^\s*(>+)\s*", line)
         if quote:
@@ -465,6 +611,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
         if options.normalize_punctuation:
             line = re.sub(r"([!?！？。])\1+", r"\1", line)
             line = re.sub(r"(?<=[\u4e00-\u9fff]),(?=[\u4e00-\u9fff])", "，", line)
+        line = literal.restore(math_protector.restore(line, inline_math))
         heading_assessment = HeadingDetector().assess(line, markdown_level=markdown_level)
         if not line:
             block_type = TextBlockType.BLANK
@@ -513,7 +660,15 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
                 blocks[-1].reasons.append("whitespace_normalization")
         position += 1
     _promote_short_headings(blocks)
-    blocks = consolidate_table_blocks(blocks)
+    if in_code and code_block_id is not None:
+        diagnostics.append(
+            ResidualWarning(
+                code_block_id + 1,
+                "code:unclosed_fence",
+                raw_lines[code_block_id][:120],
+                block_id=f"b{code_block_id}",
+            )
+        )
     pending_blank = 0
     previous_nonblank: TextBlock | None = None
     for block in blocks:
@@ -527,30 +682,35 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
         previous_nonblank = block
     ai_pattern_count = AIPatternCleaner().clean(blocks) if options.clean_instructional_labels else 0
     ai_pattern_count += URLCleaner().clean(blocks, options.independent_url_mode)
-    merged = 0
+    original_count = len(blocks)
     if options.merge_fragments:
-        compact: list[TextBlock] = []
-        merge_script_counts: Counter[Script] | None = None
-        for block in blocks:
-            if compact and _should_merge(compact[-1], block, options.merge_level, merge_script_counts):
-                if merge_script_counts is None:
-                    merge_script_counts = script_counts(compact[-1].text)
-                merge_script_counts.update(script_counts(block.text))
-                compact[-1].text = _join(compact[-1].text, block.text)
-                compact[-1].modified = True
-                compact[-1].reasons.append("fragment_linebreak")
-                merged += 1
-            else:
-                compact.append(block)
-                merge_script_counts = None
-        blocks = compact
-    formatted = ParagraphFormatter().format(blocks)
+        blocks = _merge_fragments(blocks, options.merge_level)
+    merged = original_count - len(blocks)
+    # Keep a fenced group intact in the text projection. Re-import must
+    # never interpret code as headings, equations or data rows.
+    rendered_blocks = _project_code(blocks, options.remove_markdown)
+    formatted = ParagraphFormatter().format(rendered_blocks)
     result_text = formatted.text
     if options.paragraph_break_mode.value == "compact":
-        layout = ParagraphLayoutEngine().render(blocks, options.paragraph_break_mode)
+        layout = ParagraphLayoutEngine().render(rendered_blocks, options.paragraph_break_mode)
         result_text = layout.text
         merged += layout.removed_breaks
-    residuals = detect_block_residuals(blocks, result_text)
+    flagged = 0
+    for source_math in source_math_nodes:
+        if not source_math.warnings:
+            continue
+        number = bisect_right(line_offsets, source_math.source_start)
+        flagged += 1
+        diagnostics.append(
+            ResidualWarning(
+                number,
+                f"math:{source_math.parse_status.value}",
+                source_math.source_latex[:120],
+                source_math.source_start - line_offsets[number - 1] + 1,
+                block_id=f"b{number - 1}",
+            )
+        )
+    residuals = diagnostics + detect_block_residuals(blocks, result_text)
     math_warnings = []
     for block in blocks:
         if block.type not in {TextBlockType.CODE, TextBlockType.TABLE}:
@@ -572,7 +732,10 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     table_formula_count = sum(
         sum(
             run.type == InlineRunType.INLINE_MATH
-            for cell in [*block.table.header_cells, *(cell for row in block.table.cell_rows for cell in row)]
+            for cell in [
+                *block.table.header_cells,
+                *(cell for row in block.table.cell_rows for cell in row),
+            ]
             for run in cell.runs
         )
         if block.table.header_cells or block.table.cell_rows
@@ -599,6 +762,7 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
         for block in blocks
         if block.modified and block.original_text != block.text
     ]
+    # Report timings after AST construction and validation as well.
     stats = CleanStats(
         original_chars=len(original),
         result_chars=len(result_text),
@@ -639,11 +803,13 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
             bool(block.math and block.math.normalized_text != block.math.source_text)
             for block in blocks
         ),
-        formula_warnings=len(math_warnings),
+        formula_warnings=len(math_warnings) + flagged,
         code_blocks_detected=sum(block.type == TextBlockType.CODE for block in blocks),
         complex_math_blocks_detected=sum(
             block.math is not None
-            and ("\\begin{" in block.math.expression_source or "\\\\" in block.math.expression_source)
+            and (
+                "\\begin{" in block.math.expression_source or "\\\\" in block.math.expression_source
+            )
             for block in blocks
         ),
     )
@@ -675,4 +841,5 @@ def clean_text(text: str, options: CleanOptions | None = None) -> CleanResult:
     result.structure_report["output_math_nodes"] = output_count
     result.structure_report["dropped_math_nodes"] = max(0, source_count - output_count)
     result.structure_report["duplicated_math_nodes"] = max(0, output_count - source_count)
+    stats.elapsed_ms = (time.perf_counter() - started) * 1000
     return result

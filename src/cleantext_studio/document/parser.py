@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from cleantext_studio.math.span_scanner import MathSourceNode
+import re
+from typing import TYPE_CHECKING
+
 from cleantext_studio.models import (
     CleanResult,
     InlineRun,
@@ -19,6 +21,7 @@ from .ast import (
     DocumentTree,
     HeadingNode,
     InlineMathNode,
+    LinkNode,
     ListItemNode,
     ListNode,
     MathBlockNode,
@@ -31,6 +34,54 @@ from .ast import (
     TableRowNode,
     TextRunNode,
 )
+from .links import safe_hyperlink
+from .literals import CODE_SPAN
+
+if TYPE_CHECKING:
+    from cleantext_studio.math.span_scanner import MathSourceNode
+
+_MARKDOWN_LINK = re.compile(r"(?<!!)\[([^\]\n]+)\]\(([^)\s]+)\)")
+
+
+def _literal_nodes(text: str, original: str) -> list[DocumentNode]:
+    """Lift protected spans into editable Word runs without changing plain output."""
+    def literal(value: str) -> TextRunNode:
+        return TextRunNode(NodeType.TEXT_RUN, original_text=value, normalized_text=value)
+
+    nodes: list[DocumentNode] = []
+    cursor = 0
+    if "`" in text:
+        for match in CODE_SPAN.finditer(text):
+            if match.start() > cursor:
+                nodes.extend(_literal_nodes(text[cursor:match.start()], original))
+            width = len(match[1])
+            inner = match[0][width:-width]
+            if inner.startswith(" ") and inner.endswith(" ") and inner.strip():
+                inner = inner[1:-1]
+            nodes.append(TextRunNode(
+                NodeType.TEXT_RUN, original_text=match[0], normalized_text=inner,
+                metadata={"code": True},
+            ))
+            cursor = match.end()
+    if "](" in original and ("（" in text or "](" in text):
+        for link in _MARKDOWN_LINK.finditer(original):
+            label, target = link.groups()
+            if not safe_hyperlink(target):
+                continue
+            value = link[0] if link[0] in text[cursor:] else f"{label}（{target}）"
+            start = text.find(value, cursor)
+            if start < 0:
+                continue
+            if start > cursor:
+                nodes.append(literal(text[cursor:start]))
+            nodes.append(LinkNode(
+                NodeType.LINK, target=target, children=[literal(label)],
+                original_text=link[0], normalized_text=label,
+            ))
+            cursor = start + len(value)
+    if cursor < len(text) or not nodes:
+        nodes.append(literal(text[cursor:]))
+    return nodes
 
 
 class DocumentParser:
@@ -171,7 +222,11 @@ class DocumentParser:
         if block.math is not None:
             return self._base(
                 block,
-                MathBlockNode(NodeType.MATH_BLOCK, metadata={"math": block.math}),
+                MathBlockNode(
+                    NodeType.MATH_BLOCK,
+                    metadata={"math": block.math},
+                    warnings=list(block.math.warnings),
+                ),
             )
         if block.type == TextBlockType.CODE:
             return self._base(block, CodeBlockNode(NodeType.CODE_BLOCK))
@@ -207,12 +262,13 @@ class DocumentParser:
                         if node_class is MathBlockNode
                         else NodeType.INLINE_MATH,
                         metadata={"math": run.math},
+                        warnings=list(run.math.warnings),
                         original_text=run.text,
                         normalized_text=run.math.normalized_text,
                     )
                 )
             else:
-                runs.append(TextRunNode(NodeType.TEXT_RUN, original_text=run.text, normalized_text=run.text))
+                runs.extend(_literal_nodes(run.text, block.original_text))
         return runs or [TextRunNode(NodeType.TEXT_RUN, original_text=block.text, normalized_text=block.text)]
 
     @staticmethod

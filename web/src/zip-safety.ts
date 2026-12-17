@@ -42,7 +42,8 @@ export function validateDocxArchive(buffer: ArrayBuffer): void {
   let totalExpandedBytes = 0;
   let hasDocumentBody = false;
   const seenPaths = new Set<string>();
-  const decoder = new TextDecoder("utf-8", { fatal: false });
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  const ranges: [number, number][] = [];
 
   for (let index = 0; index < entryCount; index += 1) {
     if (offset + 46 > directoryOffset + directorySize) fail("ZIP directory entry is truncated.");
@@ -64,8 +65,10 @@ export function validateDocxArchive(buffer: ArrayBuffer): void {
       fail("ZIP64 archives are not supported in the browser workspace.");
     }
 
-    const path = decoder.decode(bytes.slice(offset + 46, offset + 46 + nameLength)).replace(/\\/g, "/");
-    if (!path || path.startsWith("/") || /^[A-Za-z]:/.test(path) || path.split("/").includes("..")) {
+    const rawName = bytes.subarray(offset + 46, offset + 46 + nameLength);
+    const path = decoder.decode(rawName);
+    if (!path || /[\\\0]|^\/|^[A-Za-z]:/.test(path) || path.split("/").some((part) =>
+      part === "." || part === ".." || part === "__proto__" || part === "constructor" || part === "prototype")) {
       fail("Archive contains an unsafe path.");
     }
     if (seenPaths.has(path)) fail("Archive contains duplicate paths.");
@@ -73,6 +76,7 @@ export function validateDocxArchive(buffer: ArrayBuffer): void {
     if (path === "word/document.xml") hasDocumentBody = true;
 
     if (expandedBytes > MAX_ENTRY_BYTES) fail("A DOCX part exceeds the expanded-size limit.");
+    if (method === 0 && compressedBytes !== expandedBytes) fail("Stored entry sizes disagree.");
     totalExpandedBytes += expandedBytes;
     if (totalExpandedBytes > MAX_TOTAL_BYTES) fail("The archive exceeds the expanded-size limit.");
     if (compressedBytes === 0 ? expandedBytes > 0 : expandedBytes / compressedBytes > MAX_COMPRESSION_RATIO) {
@@ -86,9 +90,23 @@ export function validateDocxArchive(buffer: ArrayBuffer): void {
     const localExtraLength = view.getUint16(localOffset + 28, true);
     const dataOffset = localOffset + 30 + localNameLength + localExtraLength;
     if (dataOffset + compressedBytes > directoryOffset) fail("Compressed entry data exceeds its bounds.");
+    if (nameLength !== localNameLength || rawName.some((byte, i) => bytes[localOffset + 30 + i] !== byte)
+      || view.getUint16(localOffset + 6, true) !== flags || view.getUint16(localOffset + 8, true) !== method) {
+      fail("Local ZIP header conflicts with the directory.");
+    }
+    if (!(flags & 8) && (view.getUint32(localOffset + 14, true) !== view.getUint32(offset + 16, true)
+      || view.getUint32(localOffset + 18, true) !== compressedBytes
+      || view.getUint32(localOffset + 22, true) !== expandedBytes)) {
+      fail("Local ZIP size or checksum conflicts with the directory.");
+    }
+    ranges.push([localOffset, dataOffset + compressedBytes]);
 
     offset = entryEnd;
   }
 
+  ranges.sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < ranges.length; i++) {
+    if (ranges[i][0] < ranges[i - 1][1]) fail("ZIP entries overlap.");
+  }
   if (!hasDocumentBody) fail("The Word document body is missing.");
 }

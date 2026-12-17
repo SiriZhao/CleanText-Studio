@@ -20,6 +20,7 @@ from cleantext_studio.document.ast import (
 )
 from cleantext_studio.document.normalizer import SafeUnicodeNormalizer
 from cleantext_studio.document.parity import parity_records
+from cleantext_studio.document.projection import project_text
 from cleantext_studio.document.recovery import StructureRecoveryEngine
 from cleantext_studio.document.validator import StructuralValidator
 from cleantext_studio.models import (
@@ -38,32 +39,25 @@ def _clean_prose(text: str, options: CleanOptions) -> str:
         value = emoji.replace_emoji(value, replace="")
     if options.remove_decorations:
         value = value.translate(str.maketrans("", "", DECORATIONS))
-    value = re.sub(r"[ \t]+", " ", value).strip()
+    value = re.sub(r"[ \t]+", " ", value)
     if options.normalize_punctuation:
         value = re.sub(r"([!?\u3002\uff01\uff1f]){2,}", r"\1", value)
         value = re.sub(r"(?<=[\u4e00-\u9fff]),(?=[\u4e00-\u9fff])", "\uff0c", value)
     return value
 
 
-def _project_tree_text(tree: DocumentTree) -> str:
-    lines: list[str] = []
-    for node in tree.children:
-        if node.node_type == NodeType.TABLE:
-            for row in node.children:
-                lines.append(
-                    "\t".join(
-                        cell.normalized_text
-                        for cell in row.children
-                        if bool(getattr(cell, "is_merge_anchor", True))
-                    )
-                )
-        elif node.node_type == NodeType.LIST:
-            lines.extend(item.normalized_text for item in node.children)
-        elif node.node_type == NodeType.MATH_BLOCK:
-            lines.append(node.normalized_text)
-        else:
-            lines.append(node.normalized_text)
-    return "\n".join(lines)
+def _trim_paragraph(node: DocumentNode) -> None:
+    """Whitespace adjacent to a styled run or math belongs to the paragraph."""
+    previous_space = True
+    last: DocumentNode | None = None
+    for child in node.children:
+        if child.node_type == NodeType.TEXT_RUN and previous_space:
+            child.normalized_text = child.normalized_text.lstrip(" ")
+        if child.normalized_text:
+            last = child
+            previous_space = last.normalized_text.endswith(" ")
+    if last is not None and last.node_type == NodeType.TEXT_RUN:
+        last.normalized_text = last.normalized_text.rstrip(" ")
 
 
 def clean_tree(tree: DocumentTree, options: CleanOptions | None = None) -> CleanResult:
@@ -71,7 +65,7 @@ def clean_tree(tree: DocumentTree, options: CleanOptions | None = None) -> Clean
 
     started = time.perf_counter()
     options = options or CleanOptions()
-    original_projection = _project_tree_text(tree)
+    original_projection = project_text(tree)
     cleaned = copy.deepcopy(tree)
     formula_count = 0
     inline_formula_count = 0
@@ -80,6 +74,8 @@ def clean_tree(tree: DocumentTree, options: CleanOptions | None = None) -> Clean
 
     def visit(node: DocumentNode, inside_table: bool = False) -> None:
         nonlocal formula_count, inline_formula_count, block_formula_count, table_formula_count
+        if node.node_type == NodeType.CODE_BLOCK or node.metadata.get("code"):
+            return
         if node.node_type == NodeType.TEXT_RUN:
             cleaned_value = _clean_prose(node.normalized_text, options)
             if cleaned_value != node.normalized_text:
@@ -89,39 +85,41 @@ def clean_tree(tree: DocumentTree, options: CleanOptions | None = None) -> Clean
             formula_count += 1
             if inside_table:
                 table_formula_count += 1
-            elif node.node_type == NodeType.INLINE_MATH:
+            if node.node_type == NodeType.INLINE_MATH:
                 inline_formula_count += 1
             else:
                 block_formula_count += 1
-        elif node.node_type == NodeType.TABLE:
-            for row in node.children:
-                for cell in row.children:
-                    visit(cell, inside_table=True)
-            return
         for child in node.children:
-            visit(child, inside_table=inside_table)
+            visit(child, inside_table=inside_table or node.node_type == NodeType.TABLE)
+        if node.node_type in {
+            NodeType.PARAGRAPH, NodeType.HEADING, NodeType.LIST_ITEM, NodeType.QUOTE
+        }:
+            _trim_paragraph(node)
+        if node.children:
+            node.normalized_text = project_text(node)
 
     for node in cleaned.children:
         visit(node)
 
     StructureRecoveryEngine().recover(cleaned)
     validation = StructuralValidator().validate(cleaned)
-    result_projection = _project_tree_text(cleaned)
+    result_projection = project_text(cleaned)
 
     residuals: list[ResidualWarning] = []
 
-    def collect_warnings(node: DocumentNode) -> None:
+    def collect_warnings(node: DocumentNode, line: int = 1) -> None:
         for warning in node.warnings:
             residuals.append(
                 ResidualWarning(
-                    line=1,
+                    line=line,
                     kind="structured_source",
                     excerpt=str(warning),
                     block_id=node.node_id,
                 )
             )
         for child in node.children:
-            collect_warnings(child)
+            child_line = child.source_range[0] + 1 if node.node_type == NodeType.DOCUMENT else line
+            collect_warnings(child, child_line)
 
     collect_warnings(cleaned)
     report = StructureRecoveryEngine.report(cleaned)
@@ -129,6 +127,7 @@ def clean_tree(tree: DocumentTree, options: CleanOptions | None = None) -> Clean
     report["degraded_nodes"] = validation.degraded_nodes
     report["parity_records"] = len(parity_records(cleaned))
     report["source_math_nodes"] = formula_count
+    report["table_math_nodes"] = table_formula_count
     report["output_math_nodes"] = formula_count
     report["dropped_math_nodes"] = 0
     report["duplicated_math_nodes"] = 0
@@ -144,11 +143,15 @@ def clean_tree(tree: DocumentTree, options: CleanOptions | None = None) -> Clean
         tables_preserved=report.get("table", 0),
         list_items_detected=report.get("list_item", 0),
         links_processed=report.get("link", 0),
-        formulas_detected=formula_count + table_formula_count,
-        inline_formulas_detected=inline_formula_count + table_formula_count,
+        formulas_detected=formula_count,
+        inline_formulas_detected=inline_formula_count,
         display_formulas_detected=block_formula_count,
         formulas_normalized=0,
-        formula_warnings=sum(bool(node.warnings) for node in _walk(cleaned)),
+        formula_warnings=sum(
+            bool(node.warnings)
+            for node in _walk(cleaned)
+            if node.node_type in {NodeType.MATH_BLOCK, NodeType.INLINE_MATH}
+        ),
         code_blocks_detected=report.get("code_block", 0),
         complex_math_blocks_detected=0,
     )

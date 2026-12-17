@@ -87,6 +87,7 @@ jobs:
           test -n "$identity" || { echo "::error::No Developer ID Application identity was imported."; exit 1; }
           echo "APPLE_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"
       - run: python -m pip install -e ".[dev]" -c requirements.lock
+      - run: rustup target add wasm32-unknown-unknown
       - run: npm ci
         working-directory: web
       - name: Build target native Python sidecar

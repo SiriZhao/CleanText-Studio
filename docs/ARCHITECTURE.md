@@ -9,6 +9,10 @@ coverage and is not the shipped desktop entry. Both shells share product
 concepts and translation catalogs while keeping platform-specific file
 handling separate.
 
+## Shared structure scanner in 3.1.0-rc.1
+
+[Data flow, coordinate system and ownership](architecture/structure-core.md) cover the new Rust library, WASM module and their two host adapters. [CLI and local MCP](AUTOMATION.md) share the desktop processing services. Python remains responsible for the canonical document tree on desktop. Browser preview and Web export share Markdown tokens and use the same Rust table regions. The complete parsers are still different.
+
 ## Desktop processing
 
 `cleantext_studio.cleaners` contains the text-cleaning pipeline.
@@ -24,7 +28,7 @@ not been edited, the original tree can continue through processing and Word
 export. Editing invalidates the tree and returns the document to the normal
 text parsing path.
 
-Preview and DOCX export consume the same structured model. Supported Word
+The Python preview and DOCX renderer consume the same tree. React preview uses a text projection and shared browser parser, so inspect exported Word structure separately. Supported Word
 table spans are represented by coordinates and merge state. Supported OMML is
 imported into the formula AST and can be exported as native Word equations;
 unsupported content remains visible with diagnostics.

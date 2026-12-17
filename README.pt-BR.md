@@ -15,6 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">Abrir o espaço de trabalho na web</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">Baixar para desktop</a> · <a href="docs/USER_GUIDE.md">Guia do usuário</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 candidato**
+
+Recupere tabelas sem separador e exporte fórmulas compatíveis como equações editáveis no Word. O código-fonte inclui um analisador compartilhado em Rust/WASM, CLI e servidor MCP local. Os downloads são da v3.0.0.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Versão mais recente](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -140,7 +146,7 @@ Capturas do espaço de trabalho v3.0.0 já lançado (compilação web; o aplicat
 | Vários arquivos | Fila de arquivos | Um arquivo por vez |
 | Limite de tamanho por arquivo | Depende dos recursos do sistema | 20 MiB |
 | Tabelas do Word e células mescladas | Tabelas nativas e mesclagens suportadas | Estruturas importadas podem ser normalizadas |
-| Equações do Word | OMML suportado continua editável na exportação | O conteúdo das fórmulas é representado como texto |
+| Equações do Word | OMML suportado continua editável na exportação | 3.1 RC aceita parte do OMML e preserva o restante como texto com aviso |
 | Escrita com IA: edição, rascunhos, diff, exportação | Sim | Sim |
 | Escrita com IA: execução de modelos | Sim, com seu modelo ou provedor | Não |
 | Prompt Studio: autoria e montagem determinística | Sim | Sim |
@@ -373,6 +379,7 @@ O aplicativo desktop lançado é Tauri 2 (Rust) hospedando o espaço de trabalho
 Desenvolvimento web, a partir de `web/`:
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # servidor de desenvolvimento Vite, modo web
 npm run typecheck && npm test && npm run build

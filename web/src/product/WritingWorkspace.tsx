@@ -4,8 +4,8 @@ import { generate, errorKey, type NativeModel } from "./native-intelligence";
 import { usePersisted, type Translate } from "./persistence";
 import { useWorkspaceData } from "./workspace-storage";
 import ResizableSeparator from "./ResizableSeparator";
-import { applyWritingSelection, defaultWritingProtections, estimateTokens, missingWritingProtection, proofreadingChange, protectWriting,
-  writingDiff, writingInstructions, writingProtections, writingTools,
+import { applyWritingSelection, defaultWritingProtections, estimateTokens, missingWritingProtection, prepareWritingRequest, proofreadingChange,
+  writingDiff, writingProtections, writingTools,
   type WritingDiffMode, type WritingParameters, type WritingProtection, type WritingTool } from "./writing-tools";
 
 const initialParameters: WritingParameters = {
@@ -124,17 +124,19 @@ export default function WritingWorkspace({ t, locale, platform, models, model, s
     const end = selectedOnly ? source.current.selectionEnd : snapshot.length;
     const original = snapshot.slice(start, end);
     if (!original.trim()) { setNotice("product.writing.empty"); return; }
-    if (models.find((item) => item.id === model)?.provider !== "local" && !window.confirm(t("product.ai.cloudConfirm"))) return;
     const vocabulary = draft.vocabulary.split(/\r?\n/).map((token) => token.trim()).filter(Boolean);
-    const masked = protectWriting(original, vocabulary, protections);
+    const provider = models.find((item) => item.id === model)?.provider;
+    const prepared = prepareWritingRequest(provider, original, tool, options, protections, vocabulary);
+    if (!prepared) { setNotice("product.problem.sensitive"); return; }
+    if (prepared.cloud && !window.confirm(t("product.ai.cloudConfirm"))) return;
     const controller = new AbortController();
     request.current = controller;
     setBusy(true); setNotice(""); setStream(""); setMode("result");
     try {
-      const result = await generate(model, writingInstructions(tool, options, protections), masked.text,
+      const result = await generate(model, prepared.system, prepared.text,
         { segment: original.length > 5000, maxTokens, temperature }, controller.signal,
         (event) => { if (event.event === "delta" && event.text) setStream((value) => value + event.text); });
-      const clean = masked.restore(result.text);
+      const clean = prepared.restore(result.text);
       const item: Version = { id: crypto.randomUUID(), original, snapshot, start, end, text: clean.text,
         lost: clean.lost.length, model: result.modelId, tool, timestamp: new Date().toISOString(), usage: result.usage,
         protection: { kinds: protections, vocabulary } };

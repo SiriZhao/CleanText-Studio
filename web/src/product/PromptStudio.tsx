@@ -612,7 +612,8 @@ export default function PromptStudio({ t, locale, platform, models, model, setMo
               <pre>{adaptPrompt(asset.target, selectedText, profileGuidance)}</pre><pre>{adaptPrompt(target, selectedText, profileGuidance)}</pre>
             </div> : previewType === "plainPreview" ? <pre className="product-preview">{selectedText}</pre> :
               <Suspense fallback={<p>{t("product.loading")}</p>}>
-                <MarkdownPreview text={selectedText} limitMessage={t("product.preview.large")} />
+                <MarkdownPreview text={selectedText} limitMessage={t("product.preview.large")}
+                  resourceMessage={t("product.error.resource_limit")} failureMessage={t("dialog.processing_failed")} />
               </Suspense>}
           </>}
           <div className="prompt-task-actions">

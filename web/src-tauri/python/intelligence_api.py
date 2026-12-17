@@ -11,7 +11,6 @@ from dataclasses import asdict
 from pathlib import Path
 from threading import Event
 from typing import Any
-from urllib.parse import urlsplit
 
 from legacy_preferences import legacy_models_directory, profile_override
 from platformdirs import user_config_path, user_data_path
@@ -108,7 +107,7 @@ class IntelligenceService:
                 "provider": provider.provider_type.value,
                 "name": provider.name + " · " + provider.model,
                 "installed": True,
-                "lifecycle": "ready" if self.settings.get("network", True) and self.credentials.get(provider.name) else "available",
+                "lifecycle": "ready" if self.settings.get("network", True) and self.credentials.get(provider.credential_name) else "available",
             }
             for provider in configured
             if provider.provider_type != ProviderType.LOCAL
@@ -125,23 +124,24 @@ class IntelligenceService:
             config = ProviderConfig.model_validate(payload.get("config"))
             if config.provider_type == ProviderType.LOCAL:
                 raise ValueError("Use the model manager for local inference.")
-            target = urlsplit(config.base_url)
-            if target.username or target.password or target.query or target.fragment or not target.hostname:
-                raise ValueError("Invalid endpoint.")
-            if target.scheme != "https" and (
-                target.scheme != "http"
-                or target.hostname not in {"localhost", "127.0.0.1", "::1"}
-            ):
-                raise ValueError("Endpoint must use HTTPS or an explicit loopback host.")
             if config.custom_headers:
                 raise ValueError("The UI stores only standard provider metadata.")
         except ValueError as exc:
             raise IntelligenceError("invalid_provider") from exc
+        providers = self.providers.load()
+        previous = next((entry for entry in providers if entry.name == config.name), None)
         secret = payload.get("secret")
+        replacement = secret.strip() if isinstance(secret, str) else ""
+        if previous and not replacement and (
+            previous.provider_type != config.provider_type or previous.base_url != config.base_url
+        ):
+            raise IntelligenceError("credential_missing")
+        # The caller cannot request a legacy credential by injecting a scope.
+        config.credential_scope = previous.credential_scope if previous and not replacement else "endpoint"
         persistent = None
-        if isinstance(secret, str) and secret.strip():
-            persistent = self.credentials.save(config.name, secret.strip())
-        current = [provider for provider in self.providers.load() if provider.name != config.name]
+        if replacement:
+            persistent = self.credentials.save(config.credential_name, replacement)
+        current = [provider for provider in providers if provider.name != config.name]
         self.providers.save([*current, config])
         return {"persistent": persistent}
 
@@ -151,7 +151,7 @@ class IntelligenceService:
             config = next((item for item in self.providers.load() if item.name == model_id[9:]), None)
             if config is None or config.provider_type == ProviderType.LOCAL:
                 raise IntelligenceError("model_not_found")
-            secret = self.credentials.get(config.name)
+            secret = self.credentials.get(config.credential_name)
             if not secret:
                 raise IntelligenceError("credential_missing")
             return create_provider(config, secret)
@@ -201,14 +201,18 @@ class IntelligenceService:
                 for item in templates[:500]
             ]
         if operation == "intelligence.providers":
-            return [item.model_dump(mode="json", exclude={"custom_headers"}) for item in self.providers.load()]
+            return [item.model_dump(mode="json", exclude={"custom_headers", "credential_scope"}) for item in self.providers.load()]
         model_id = payload.get("modelId")
         if not isinstance(model_id, str):
             raise IntelligenceError("invalid_request")
         if operation == "intelligence.providerRemove" and model_id.startswith("provider:"):
             name = model_id[9:]
-            self.providers.save([item for item in self.providers.load() if item.name != name])
-            self.credentials.delete(name)
+            providers = self.providers.load()
+            selected = next((entry for entry in providers if entry.name == name), None)
+            if selected is None:
+                raise IntelligenceError("model_not_found")
+            self.providers.save([item for item in providers if item.name != name])
+            self.credentials.delete(selected.credential_name)
             return self.catalog()
         if operation == "intelligence.providerTest" and model_id.startswith("provider:"):
             provider = self._provider(model_id)

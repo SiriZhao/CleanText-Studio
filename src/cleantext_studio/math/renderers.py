@@ -63,7 +63,8 @@ class UnicodeFormulaRenderer:
         if isinstance(node, Fraction):
             return f"({self.render(node.numerator)})/({self.render(node.denominator)})"
         if isinstance(node, Root):
-            return f"√({self.render(node.radicand)})"
+            degree = f"[{self.render(node.degree)}]" if node.degree is not None else ""
+            return f"√{degree}({self.render(node.radicand)})"
         if isinstance(node, Nary):
             return self._bounded(node.symbol, node.lower, node.upper) + self.render(node.body)
         if isinstance(node, Limit):
@@ -140,7 +141,8 @@ class PreviewFormulaRenderer:
                 f'<tr><td align="center">{self._node(node.denominator)}</td></tr></table>'
             )
         if isinstance(node, Root):
-            return f'√<span style="border-top:1px solid">{self._node(node.radicand)}</span>'
+            degree = f"<sup>{self._node(node.degree)}</sup>" if node.degree is not None else ""
+            return f'{degree}√<span style="border-top:1px solid">{self._node(node.radicand)}</span>'
         if isinstance(node, Nary):
             return self._bounded(node.symbol, node.lower, node.upper) + self._node(node.body)
         if isinstance(node, Limit):
@@ -192,7 +194,7 @@ class WordOMMLRenderer:
         if isinstance(node, (Identifier, Number, Operator, Relation, Text, GreekLetter)):
             self._run(parent, node.value)
         elif isinstance(node, Function):
-            self._run(parent, node.name)
+            self._run(parent, node.name, "roman")
         elif isinstance(node, Sequence):
             for child in node.children:
                 self._append(parent, child)
@@ -218,6 +220,12 @@ class WordOMMLRenderer:
             content = OxmlElement("m:e")
             if node.degree:
                 self._append(degree, node.degree)
+            else:
+                properties = OxmlElement("m:radPr")
+                hidden = OxmlElement("m:degHide")
+                hidden.set(qn("m:val"), "1")
+                properties.append(hidden)
+                radical.append(properties)
             self._append(content, node.radicand)
             radical.extend((degree, content))
             parent.append(radical)
@@ -228,18 +236,13 @@ class WordOMMLRenderer:
         elif isinstance(node, Limit):
             self._limit(parent, node)
         elif isinstance(node, Matrix):
-            self._matrix(parent, node.rows)
+            if node.delimiter:
+                begin, end = node.delimiter[0], node.delimiter[1]
+                self._delimiter(parent, MathDelimiter(begin, Matrix(node.rows, ""), end))
+            else:
+                self._matrix(parent, node.rows)
         elif isinstance(node, Cases):
-            delimiter = OxmlElement("m:d")
-            props = OxmlElement("m:dPr")
-            begin = OxmlElement("m:begChr")
-            begin.set(qn("m:val"), "{")
-            props.append(begin)
-            delimiter.append(props)
-            content = OxmlElement("m:e")
-            self._matrix(content, node.rows)
-            delimiter.append(content)
-            parent.append(delimiter)
+            self._delimiter(parent, MathDelimiter("{", Matrix(node.rows, ""), ""))
         else:
             raise TypeError(type(node).__name__)
 
@@ -285,6 +288,9 @@ class WordOMMLRenderer:
     def _styled(self, parent: Any, node: MathStyled) -> None:
         # Office Math applies character styling on m:r.  Complex styled content
         # remains structurally native; leaf runs receive the requested style.
+        if isinstance(node.content, Group):
+            self._styled(parent, MathStyled(node.style, node.content.content))
+            return
         if isinstance(node.content, Sequence):
             for child in node.content.children:
                 self._styled(parent, MathStyled(node.style, child))
@@ -321,10 +327,10 @@ class WordOMMLRenderer:
         delimiter = OxmlElement("m:d")
         props = OxmlElement("m:dPr")
         for tag, value in (("m:begChr", node.begin), ("m:endChr", node.end)):
-            if value:
-                char = OxmlElement(tag)
-                char.set(qn("m:val"), value)
-                props.append(char)
+            # An absent property implies a default parenthesis in Word.
+            char = OxmlElement(tag)
+            char.set(qn("m:val"), value)
+            props.append(char)
         delimiter.append(props)
         content = OxmlElement("m:e")
         self._append(content, node.content)

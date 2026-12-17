@@ -10,7 +10,6 @@ from cleantext_studio.models import MathBlockData, MathDisplayMode, MathFormat, 
 from .delimiters import strip_formula_delimiters
 from .detector import MathDetector
 from .normalizer import MathNormalizer
-from .parser import FormulaParseError, FormulaParser
 from .validator import FormulaValidator
 
 
@@ -53,10 +52,7 @@ class MathProtector:
             )
             delimited = strip_formula_delimiters(region.source)
             validation = self.validator.validate(region.source)
-            try:
-                ast = FormulaParser().parse(delimited.expression_source) if validation.valid else None
-            except FormulaParseError:
-                ast = None
+            ast = validation.ast
             data = MathBlockData(
                 region.source,
                 normalized,
@@ -129,10 +125,7 @@ class MathProtector:
         # Validation must target the equation expression, not the display
         # delimiters or the separately represented equation number.
         validation = self.validator.validate(expression)
-        try:
-            ast = FormulaParser().parse(expression) if validation.valid else None
-        except FormulaParseError:
-            ast = None
+        ast = validation.ast
         return MathBlockData(
             source,
             normalized,

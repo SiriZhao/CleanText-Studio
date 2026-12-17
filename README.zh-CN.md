@@ -15,6 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">在线打开工作台</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">下载桌面版</a> · <a href="docs/USER_GUIDE.md">使用指南</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 候选版**
+
+恢复缺少分隔线的表格，将支持的公式导出为可编辑的 Word 对象。源码版新增 Rust/WASM 共享扫描器、CLI 和本地 MCP 服务。下方下载对应 v3.0.0。
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [最新发行版](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -140,7 +146,7 @@ Markdown、TXT、DOCX 在两端均可互相转换。桌面版额外提供文件�
 | 多文件处理 | 文件队列 | 一次一个文件 |
 | 单文件大小限制 | 取决于系统资源 | 20 MiB |
 | Word 表格与合并单元格 | 原生表格与受支持的合并 | 导入结构可能被规范化 |
-| Word 公式 | 受支持的 OMML 导出后仍可编辑 | 公式内容以文本表示 |
+| Word 公式 | 受支持的 OMML 导出后仍可编辑 | 3.1 RC 支持部分 OMML，超出范围时保留文本并提示 |
 | AI 写作编辑、草稿、Diff 审阅、导出 | 支持 | 支持 |
 | AI 写作模型运行 | 支持（自备模型或服务商） | 不支持 |
 | 指令工坊编写与确定性装配 | 支持 | 支持 |
@@ -373,6 +379,7 @@ Windows 包未签名，macOS 包为 ad-hoc 签名且未公证。请从官方发�
 Web 开发，位于 `web/`：
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # Vite 开发服务器（web 模式）
 npm run typecheck && npm test && npm run build

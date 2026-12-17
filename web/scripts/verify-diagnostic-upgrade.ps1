@@ -89,11 +89,11 @@ $FormalGuid = [Guid]::Parse('A8A01C8C-7B35-4F18-9C14-72CAEE75A811')
 $PriorAppId = '{' + $PriorGuid.ToString('D').ToUpperInvariant() + '}'
 if ($PriorIdentity.diagnostic -ne $true -or $PriorGuid -eq [Guid]::Empty -or $PriorGuid -eq $FormalGuid -or
     $PriorIdentity.app_id -cne $PriorAppId) {
-    throw 'The prior package must be a diagnostic RC with a random non-formal AppId.'
+    throw 'The prior package must be a diagnostic build with a random non-formal AppId.'
 }
-if ($PriorIdentity.build_label -notmatch '^\d+\.\d+\.\d+-rc\.\d+$' -or
+if ($PriorIdentity.build_label -notmatch '^\d+\.\d+\.\d+(?:-rc\.\d+)?$' -or
     $PriorIdentity.setup_file -cne (Split-Path -Leaf $PriorInstaller)) {
-    throw 'The prior package identity is not a named diagnostic release candidate.'
+    throw 'The prior package identity is not a named diagnostic release or candidate.'
 }
 if ($PriorIdentity.app_id_compile_define -cne ('/DAppGuid=' + $PriorAppId) -or
     $PriorIdentity.compiled_app_id_identity -cne ('CTS AppId=' + $PriorAppId) -or
@@ -118,11 +118,17 @@ if ((Test-Path -LiteralPath $UninstallKey) -or (Test-Path -LiteralPath $MachineU
 
 $Metadata = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '..\package.json') | ConvertFrom-Json
 $CurrentVersionInfo = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '..\src-tauri\tauri.conf.json') | ConvertFrom-Json
-if ($Metadata.version -ne $CurrentVersionInfo.version -or $Metadata.version -notmatch '^\d+\.\d+\.\d+$') {
-    throw 'The candidate desktop version must be a matching stable semantic version.'
+$VersionPattern = '^(\d+\.\d+\.\d+)(?:-rc\.(\d+))?$'
+if ($Metadata.version -ne $CurrentVersionInfo.version -or $Metadata.version -notmatch $VersionPattern) {
+    throw 'The candidate desktop version must match the Tauri manifest.'
 }
-$PriorCoreVersion = ([regex]::Match($PriorIdentity.build_label, '^(\d+\.\d+\.\d+)-rc\.\d+$')).Groups[1].Value
-if ($PriorCoreVersion -ne $Metadata.version) { throw 'The prior RC and candidate must share the same release version.' }
+$Prior = [regex]::Match($PriorIdentity.build_label, $VersionPattern)
+$Next = [regex]::Match($Metadata.version, $VersionPattern)
+$CoreOrder = ([version]$Next.Groups[1].Value).CompareTo([version]$Prior.Groups[1].Value)
+if ($CoreOrder -lt 0 -or ($CoreOrder -eq 0 -and (!$Prior.Groups[2].Success -or
+    ($Next.Groups[2].Success -and [int]$Next.Groups[2].Value -le [int]$Prior.Groups[2].Value)))) {
+    throw 'The upgrade must advance the release version or its candidate sequence.'
+}
 
 if (!$Compiler) { $Compiler = (Get-Command ISCC.exe -ErrorAction SilentlyContinue).Source }
 if (!$Compiler) {
@@ -146,7 +152,7 @@ $CandidateSetup = Join-Path $TestRoot ('CleanText-Studio-v' + $Metadata.version 
 $CandidateIdentityPath = Join-Path $TestRoot 'DIAGNOSTIC-BUILD-IDENTITY.json'
 $StableLaunchProcess = $null
 $EnvironmentNames = @('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP', 'WEBVIEW2_USER_DATA_FOLDER',
-    'WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS', 'CLEANTEXT_DATA_HOME', 'CLEANTEXT_CONFIG_HOME')
+    'WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS', 'CLEANTEXT_DATA_HOME', 'CLEANTEXT_CONFIG_HOME', 'CLEANTEXT_SKIP_NATIVE_CLIPBOARD')
 $OriginalEnvironment = @{}
 foreach ($Name in $EnvironmentNames) { $OriginalEnvironment[$Name] = [Environment]::GetEnvironmentVariable($Name, 'Process') }
 
@@ -171,16 +177,16 @@ try {
     $DataHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $DataFixture).Hash
 
     $InstallArguments = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /DIR="' + $Target + '"'
-    Invoke-FixtureInstaller $PriorInstaller $InstallArguments 'prior-rc-install.log'
-    if (!(Test-Path -LiteralPath $UninstallKey)) { throw 'The prior RC did not create its isolated per-user uninstall registration.' }
-    if (Test-Path -LiteralPath $MachineUninstallKey) { throw 'The prior RC unexpectedly created a machine-wide registration.' }
+    Invoke-FixtureInstaller $PriorInstaller $InstallArguments 'prior-install.log'
+    if (!(Test-Path -LiteralPath $UninstallKey)) { throw 'The prior build did not create its isolated per-user uninstall registration.' }
+    if (Test-Path -LiteralPath $MachineUninstallKey) { throw 'The prior build unexpectedly created a machine-wide registration.' }
     $PriorRegistration = Get-ItemProperty -LiteralPath $UninstallKey -ErrorAction Stop
     if ([IO.Path]::GetFullPath($PriorRegistration.InstallLocation).TrimEnd('\') -ine $Target.TrimEnd('\')) {
-        throw 'The prior RC registered an unexpected installation folder.'
+        throw 'The prior build registered an unexpected installation folder.'
     }
     $PriorExecutableHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $OldExecutable).Hash.ToLowerInvariant()
     if ($PriorExecutableHash -cne $PriorIdentity.native_executable_sha256.ToLowerInvariant()) {
-        throw 'The installed RC executable does not match the prior diagnostic package identity.'
+        throw 'The installed prior build executable does not match the prior diagnostic package identity.'
     }
 
     & $CandidateBuild -Compiler $Compiler -OutputDirectory $TestRoot -TestAppGuid $AppGuid
@@ -193,7 +199,7 @@ try {
     if ($CandidateIdentity.diagnostic -ne $true -or $CandidateIdentity.app_id -cne $PriorAppId -or
         $CandidateIdentity.build_label -cne $Metadata.version -or
         $CandidateIdentity.setup_sha256 -cne $CandidateSetupHash) {
-        throw 'The current candidate setup does not match the prior RC AppId, release version, or package checksum.'
+        throw 'The current candidate setup does not match the prior build AppId, release version, or package checksum.'
     }
 
     Invoke-FixtureInstaller $CandidateSetup $InstallArguments 'candidate-upgrade.log'
@@ -218,6 +224,19 @@ try {
     Stop-Process -Id $StableLaunchProcess.Id -Force
     $StableLaunchProcess = $null
 
+    $env:CLEANTEXT_SKIP_NATIVE_CLIPBOARD = '1'
+    $Evidence = Join-Path $TestRoot 'installed-proof'
+    if ((Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $Target 'cleantext-engine-runtime\cleantext_studio\_native\cts_structure.dll')).Hash -cne
+        (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $Workspace 'src\cleantext_studio\_native\cts_structure.dll')).Hash) {
+        throw 'The installed Rust library differs from the source build.'
+    }
+    & node (Join-Path $PSScriptRoot 'verify-product-native-non-ai.mjs') $CandidateExecutable $env:CLEANTEXT_DATA_HOME $Evidence
+    if ($LASTEXITCODE) { throw 'The upgraded installation failed the native document workflow.' }
+    $Smoke = Get-Content -Raw -LiteralPath (Join-Path $Evidence 'native-non-ai-acceptance.json') | ConvertFrom-Json
+    if ($Smoke.status -cne 'PASS' -or $Smoke.executableSha256 -cne $CandidateExecutableHash) {
+        throw 'Installed workflow evidence did not match the upgraded application.'
+    }
+
     $Uninstallers = @(Get-ChildItem -LiteralPath $Target -Filter 'unins*.exe' -File -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending)
     if ($Uninstallers.Count -eq 0) { throw 'The upgraded fixture has no uninstaller.' }
@@ -238,6 +257,8 @@ try {
         candidate_executable_sha256 = $CandidateExecutableHash
         same_app_id_in_place_upgrade = $true
         candidate_launch_survived = $true
+        installed_native_workflow = $Smoke.status
+        installed_structure_library_matches = $true
         prompt_variable_fixture_retained_after_upgrade_and_uninstall = $true
         real_data_migration_verified = $false
     } | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath (Join-Path $TestRoot 'diagnostic-upgrade-result.json')

@@ -3,6 +3,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .span_scanner import MathSpanScanner
+
 
 @dataclass(slots=True, frozen=True)
 class MathWarning:
@@ -27,10 +29,10 @@ def detect_math_warnings(text: str, block_id: str = "", line_number: int = 1) ->
                 "检查 $$ 块级公式定界符",
             )
         )
-    without_currency = re.sub(r"\$\s*\d+(?:[.,]\d+)?", "", text.replace("$$", ""))
-    single = without_currency.count("$")
-    # A single currency prefix such as $199 is not a math delimiter.
-    if single % 2:
+    if "$" in text and any(
+        delimiter == "dollar" and unclosed
+        for _, _, delimiter, _, unclosed in MathSpanScanner().boundaries(text)
+    ):
         warnings.append(
             MathWarning(
                 "unclosed_inline_dollar",

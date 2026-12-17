@@ -17,6 +17,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">افتح مساحة العمل على الويب</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">نزّل نسخة سطح المكتب</a> · <a href="docs/USER_GUIDE.md">دليل المستخدم</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 إصدار مرشح**
+
+استعد الجداول التي فقدت صف الفصل وصدّر المعادلات المدعومة بصيغة قابلة للتحرير في Word. تتضمن الشفرة ماسحًا مشتركًا بلغة Rust/WASM وواجهة CLI وخادم MCP محليًا. التنزيلات للإصدار v3.0.0.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [أحدث إصدار](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -142,7 +148,7 @@
 | عدة ملفات | قائمة ملفات | ملف واحد في كل مرة |
 | حد حجم الملف | بحسب موارد الجهاز | 20 MiB |
 | جداول Word والخلايا المدمجة | جداول أصلية ودمج مدعوم | قد تُطبَّع البنى المستوردة |
-| معادلات Word | معادلات OMML المدعومة تبقى قابلة للتحرير عند التصدير | تُعرض محتويات المعادلات كنص |
+| معادلات Word | معادلات OMML المدعومة تبقى قابلة للتحرير عند التصدير | 3.1 RC يدعم جزءًا من OMML ويحتفظ بالباقي كنص مع تنبيه |
 | تحرير AI Writing ومسوداته ومراجعة فروقاته وتصديره | نعم | نعم |
 | تشغيل نماذج AI Writing | نعم، بنموذجك أو مزودك | لا |
 | تأليف Prompt Studio وتجميعه الحتمي | نعم | نعم |
@@ -375,6 +381,7 @@ evaluation/              حالات اختبار PromptStudio الحتمية
 تطوير الويب، من مجلد `web/`:
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # خادم Vite للتطوير، وضع الويب
 npm run typecheck && npm test && npm run build

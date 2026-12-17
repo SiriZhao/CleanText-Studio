@@ -4,3 +4,8 @@ tests/fixtures/v1.6.0/*.md -whitespace
 tests/fixtures/v1.6.0/*.txt -whitespace
 tests/fixtures/v1.6.0/*.docx binary
 assets/licenses/*.txt text eol=lf
+
+evaluation/showcase/*.md text eol=lf
+reports/showcase/*.docx binary
+# Actual export bytes, including whitespace left by decoration removal.
+reports/showcase/*.md text eol=lf -whitespace

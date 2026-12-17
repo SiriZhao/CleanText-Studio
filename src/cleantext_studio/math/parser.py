@@ -25,6 +25,7 @@ from .ast import (
     SubSuperscript,
     Superscript,
     Text,
+    within_depth_limit,
 )
 
 GREEK = {
@@ -138,6 +139,15 @@ class FormulaParser:
             raise FormulaParseError("formula is empty")
         if len(source) > 20_000:
             raise FormulaParseError("formula exceeds the safe length limit")
+        try:
+            node = self._parse(source)
+        except RecursionError as exc:
+            raise FormulaParseError("formula nesting limit") from exc
+        if len(source) >= 64 and not within_depth_limit(node):
+            raise FormulaParseError("formula nesting limit")
+        return node
+
+    def _parse(self, source: str) -> FormulaNode:
         environment = ENVIRONMENT.fullmatch(source)
         if environment:
             return self._environment(environment.group(1), environment.group(2))
@@ -165,6 +175,8 @@ class FormulaParser:
             while self.position < len(self.source) and self.source[self.position] in "_^":
                 marker = self.source[self.position]
                 self.position += 1
+                if (marker == "_" and subscript is not None) or (marker == "^" and exponent is not None):
+                    raise FormulaParseError("duplicate script without an owner group")
                 script = self._script()
                 if marker == "_":
                     subscript = script
@@ -183,7 +195,8 @@ class FormulaParser:
         return children[0] if len(children) == 1 else Sequence(children)
 
     def _script(self) -> FormulaNode:
-        if self.position >= len(self.source):
+        self._skip_spaces()
+        if self.position >= len(self.source) or self.source[self.position] in "^_}":
             raise FormulaParseError("missing script value")
         if self.source[self.position] == "{":
             return self._group()
@@ -308,8 +321,10 @@ class FormulaParser:
         if self.source[self.position] != "\\":
             value = self.source[self.position]
             self.position += 1
-            return value
+            return "" if value == "." else value
         self.position += 1
+        if self.position == len(self.source):
+            raise FormulaParseError("missing escaped delimiter")
         match = re.match(r"[A-Za-z]+", self.source[self.position :])
         if not match:
             value = self.source[self.position]

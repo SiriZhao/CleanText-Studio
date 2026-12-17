@@ -1,24 +1,23 @@
-# Why CleanText Studio?
+# 从混合笔记到可编辑的 Word 公式
 
-AI-generated and copied text is often useful but poorly packaged. It can carry excessive headings, presentation-only Markdown, strange spacing, repeated labels, broken tables, and formulas that do not survive a normal copy-and-paste workflow.
+打开 [field-notes.md](../evaluation/showcase/field-notes.md)。这份人工编写的合成样本刻意省略了表头分隔行。第一行数据同时含有分式、根式、下标和代码竖线，末尾还有一段包含美元符号的 Python 字符串。读者可以直接核对列数、单位、字母和标点。
 
-CleanText Studio restores a professional document without presenting itself as a tool for bypassing AI or plagiarism detection. Its purpose is practical editorial cleanup: retain useful content and structure, review the result, and export a document that can be edited and shared.
+## 在工作台复现
 
-## A structure-first approach
+从[当前源码](DEVELOPMENT.md)启动 Web 或桌面版，导入样本。在清洗规则中保留 Markdown 标记并移除表情。执行清洗，检查 3 行 3 列、单元格里的两条公式、独立的求和公式及行内代码。导出 DOCX 后重新导入。将 `0.025 mg` 改为 `0.030 mg`，再次导出并核对该单元格。保留原文直接转换能保留更多样式和链接。
 
-Instead of flattening everything into plain text, the application keeps headings, lists, quotations, tables, code, links, and recognized formula runs as document blocks. That shared structure feeds both Preview mode and DOCX export.
+![Chromium 中的实际清洗与公式预览](../reports/showcase/web-field-notes.png)
 
-## Local-first by default
+浏览器实际下载的 [DOCX](../reports/showcase/web-field-notes.docx) 与 [Markdown](../reports/showcase/web-field-notes.md) 可供复核。浏览器导出测试见 [Playwright](../web/e2e/document-pipeline.spec.ts)。截图展示预览，原生对象由解包和 XML 断言验证。
 
-Basic cleanup, preview, and export stay on the device. Optional AI Writing and Prompt Studio runs are deliberate BYOK actions: the user chooses the provider, model, endpoint, and key. This distinction makes the data flow understandable before text leaves the machine.
+## 在终端复现
 
-## Professional delivery
+```sh
+cts inspect evaluation/showcase/field-notes.md
+cts convert evaluation/showcase/field-notes.md -o build/notes.docx
+python scripts/showcase_automation.py --output build/demo
+```
 
-The exporter writes structured DOCX documents, including native Word tables and supported editable OMML equations. TXT remains available when a simple UTF-8 handoff is the better fit.
+[演示脚本](../scripts/showcase_automation.py) 用同一输入依次跑 CLI、stdio MCP 工具发现和实际文件转换，拒绝越界路径，回读 DOCX，再独立检查 ZIP 和 XML。输出目录应为空。检查 `evidence.json` 和三份 Word 输出中的 `w:tbl`、9 个 `w:tc`、3 个 `m:oMath`。定位第一条数据的第二列，可见 `m:f/m:den/m:rad`。表格中 `a|b` 属于一个单元格，代码字符串里的 `$not_math$` 不能变成第 4 个公式。见[客户端配置](AUTOMATION.md)。
 
-## Who it helps
-
-- Writers and researchers cleaning copied notes before editing.
-- Knowledge workers turning web extracts into shareable documents.
-- Teams that need a local-first step before a controlled optional AI workflow.
-- Developers and translators who want a desktop open-source project with a focused, testable scope.
+这些断言限定在样本和所列结构上。字体替换、分页及 Word 实机排版需另外确认。

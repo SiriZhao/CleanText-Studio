@@ -133,3 +133,44 @@ class Matrix(FormulaNode):
 @dataclass(slots=True)
 class Cases(FormulaNode):
     rows: list[list[FormulaNode]]
+
+
+def formula_children(node: FormulaNode) -> list[FormulaNode]:
+    """Ordered semantic owners used by both the depth and integrity checks."""
+    if isinstance(node, Sequence):
+        return node.children
+    if isinstance(node, (Group, MathStyled, MathAccent, MathDelimiter)):
+        return [node.content]
+    if isinstance(node, Fraction):
+        return [node.numerator, node.denominator]
+    if isinstance(node, Root):
+        return ([node.degree] if node.degree is not None else []) + [node.radicand]
+    if isinstance(node, Subscript):
+        return [node.base, node.subscript]
+    if isinstance(node, Superscript):
+        return [node.base, node.exponent]
+    if isinstance(node, SubSuperscript):
+        return [node.base, node.subscript, node.exponent]
+    if isinstance(node, (Nary, Limit)):
+        return (
+            ([node.lower] if node.lower is not None else [])
+            + ([node.upper] if node.upper is not None else [])
+            + [node.body]
+        )
+    if isinstance(node, (Matrix, Cases)):
+        return [cell for row in node.rows for cell in row]
+    return []
+
+
+def within_depth_limit(root: FormulaNode) -> bool:
+    """Leave room for enclosing table, run and document tags in ordinary XML readers."""
+    stack = [(root, 0)]
+    while stack:
+        node, depth = stack.pop()
+        if depth > 180:
+            return False
+        children = formula_children(node)
+        if children:
+            cost = 6 if isinstance(node, (Limit, Matrix, Cases)) else 2
+            stack.extend((child, depth + cost) for child in children)
+    return True

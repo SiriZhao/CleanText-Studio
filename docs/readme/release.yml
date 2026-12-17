@@ -1,7 +1,7 @@
 release_tag: v3.0.0
-application_version: 3.0.0
+application_version: 3.1.0-rc.1
 release_revision: 0
-release_status: stable
+release_status: candidate
 repository: https://github.com/SiriZhao/CleanText-Studio
 latest_release: https://github.com/SiriZhao/CleanText-Studio/releases/latest
 tag_release: https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0

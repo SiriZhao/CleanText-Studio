@@ -47,6 +47,7 @@ import {
 } from "./updates";
 import { createPlatformAdapter, webDocumentSelections, type CleanOptions, type DocumentSelection, type ProductSection } from "./platform";
 import { DocumentQueue, type QueueEntry } from "./document-queue";
+import { localizeWarning } from "./document-warnings";
 import SourceEditor, { type SourceEditorHandle } from "./product/SourceEditor";
 import { editorDefaults, editorVariables, type EditorSettings } from "./product/editor-settings";
 import { useModelCatalog } from "./product/use-model-catalog";
@@ -78,6 +79,8 @@ function taskErrorKey(cause: unknown, fallback: string): string {
   const detail = typeof cause === "string" ? cause : cause instanceof Error ? cause.message : "";
   switch (detail.split(":")[0]) {
     case "legacy_doc": return "conversion.web_legacy_doc";
+    case "structure_input_limit":
+    case "structure_grid_limit": return "product.error.resource_limit";
     case "resource_limit": return "workspace.resource_limit";
     case "file_write_failed": return "workspace.export_failed";
     case "engine_timeout": return "workspace.task_timeout";
@@ -246,6 +249,8 @@ export default function App() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [warnings, setWarnings] = useState<string[]>([]);
+  const visibleWarnings = useMemo(() => warnings.map((warning) =>
+    warning === "invalid_utf8" ? t("workspace.invalid_utf8") : localizeWarning(warning, locale)), [warnings, locale, t]);
   const [split, setSplit] = useState(editor.split);
   useEffect(() => { setSplit(editor.split); }, [editor.split]);
   useEffect(() => {
@@ -486,9 +491,13 @@ export default function App() {
       if (controller.signal.aborted) return;
       setResult(cleaned);
       setResultBlob(null);
-      const removedCharacters = Math.max(0, Array.from(source).length - Array.from(cleaned).length);
-      const removedLineBreaks = Math.max(0, source.split(/\r?\n/).length - cleaned.split(/\r?\n/).length);
-      setNotice(t("status.cleaned", { count: removedCharacters, merged: removedLineBreaks }));
+      // Adding missing table separators can increase the result length.
+      // A net delta cannot tell how many symbols or line breaks were removed.
+      let characters = 0;
+      for (const _character of cleaned) characters += 1;
+      setNotice(t("workspace.result") + " · " + t("workspace.characters", {
+        count: new Intl.NumberFormat(locale.replace("_", "-")).format(characters),
+      }));
       setMobilePane("result");
     } catch (cause) {
       if (!controller.signal.aborted && !(cause instanceof DOMException && cause.name === "AbortError")) {
@@ -547,6 +556,8 @@ export default function App() {
       return;
     }
     stopCurrentTask();
+    const controller = platform.kind === "web" ? new AbortController() : null;
+    abortController.current = controller;
     pendingImport.current = true;
     setBusy(true);
     setTaskLabel("workspace.importing");
@@ -554,12 +565,13 @@ export default function App() {
     setError("");
     setNotice("");
     try {
-      const imported = await platform.importDocument(selection, setProgress);
+      const imported = await platform.importDocument(selection, setProgress, controller?.signal);
+      if (controller?.signal.aborted) return;
       setActiveDocument(inQueue ? selection.id : undefined);
       setSource(documentDrafts.current.get(selection.id) ?? imported.text);
       setSourceName(imported.name);
       setSourceFormat(imported.format === "txt" ? "txt" : "md");
-      setWarnings(imported.warnings.map((warning) => warning === "invalid_utf8" ? t("workspace.invalid_utf8") : warning));
+      setWarnings(imported.warnings);
       setResult("");
       setResultBlob(null);
       setNotice(imported.warnings.length ? t("conversion.importWarning") : t("status.ready"));
@@ -567,14 +579,18 @@ export default function App() {
       if (inQueue) setQueue((entries) => entries.map((entry) => entry.id === selection.id
         ? { ...entry, status: "ready", format: imported.format } : entry));
     } catch (cause) {
+      if (controller?.signal.aborted) return;
       setError(t(taskErrorKey(cause, "status.file_open_failed")));
       if (inQueue) setQueue((entries) => entries.map((entry) => entry.id === selection.id
         ? { ...entry, status: "error" } : entry));
     } finally {
       pendingImport.current = false;
       if (!inQueue) platform.releaseDocument?.(selection.id);
-      setBusy(false);
-      setProgress(undefined);
+      if (abortController.current === controller) {
+        abortController.current = null;
+        setBusy(false);
+        setProgress(undefined);
+      }
     }
   };
 
@@ -613,11 +629,30 @@ export default function App() {
   };
 
   const saveResult = async (format: "md" | "txt" | "docx"): Promise<void> => {
-    if (!result) return;
+    if (busy || !result) return;
+    const controller = platform.kind === "web" && format === "docx" && !resultBlob ? new AbortController() : null;
     try {
-      if (await platform.saveDocument(result, format, resultBlob ?? undefined)) setNotice(t("workspace.exported"));
+      let blob = resultBlob ?? undefined;
+      if (controller) {
+        abortController.current = controller;
+        setBusy(true);
+        setTaskLabel("workspace.converting");
+        setProgress(undefined);
+        const word = await platform.convert(result, "md", "docx", "faithful", controller.signal);
+        if (controller.signal.aborted) return;
+        if (!word.blob) throw new Error("engine_failure");
+        blob = word.blob;
+        setResultBlob(blob);
+        setWarnings((current) => Array.from(new Set([...current, ...word.warnings])));
+      }
+      if (await platform.saveDocument(result, format, blob)) setNotice(t("workspace.exported"));
     } catch (cause) {
-      setError(t(taskErrorKey(cause, "workspace.export_failed")));
+      if (!controller?.signal.aborted) setError(t(taskErrorKey(cause, "workspace.export_failed")));
+    } finally {
+      if (controller && abortController.current === controller) {
+        abortController.current = null;
+        setBusy(false);
+      }
     }
   };
 
@@ -850,7 +885,7 @@ export default function App() {
               saveResult={(format) => void saveResult(format)}
               error={error}
               notice={notice}
-              warnings={warnings}
+              warnings={visibleWarnings}
             />
           )}
 
@@ -897,11 +932,11 @@ export default function App() {
               saveResult={(format) => void saveResult(format)}
               error={error}
               notice={notice}
-              warnings={warnings}
+              warnings={visibleWarnings}
               targetFormat={targetFormat}
-              setTargetFormat={setTargetFormat}
+              setTargetFormat={(format) => { clearResult(); setTargetFormat(format); }}
               conversionMode={conversionMode}
-              setConversionMode={setConversionMode}
+              setConversionMode={(mode) => { clearResult(); setConversionMode(mode); }}
             />
           )}
 
@@ -1115,13 +1150,13 @@ function Workspace(props: WorkspaceProps) {
             <>
               <label className="toolbar-select">
                 <span>{t("conversion.target")}</span>
-                <select value={targetFormat} onChange={(event) => setTargetFormat?.(event.target.value as "md" | "txt" | "docx")}>
+                <select disabled={busy} value={targetFormat} onChange={(event) => setTargetFormat?.(event.target.value as "md" | "txt" | "docx")}>
                   <option value="md">Markdown</option><option value="txt">TXT</option><option value="docx">DOCX</option>
                 </select>
               </label>
               <label className="toolbar-select mode-select">
                 <span>{t("conversion.preset")}</span>
-                <select value={conversionMode} onChange={(event) => setConversionMode?.(event.target.value as ConversionMode)}>
+                <select disabled={busy} value={conversionMode} onChange={(event) => setConversionMode?.(event.target.value as ConversionMode)}>
                   <option value="faithful">{t("conversion.faithful")}</option>
                   <option value="agent-ready">{t("conversion.agent")}</option>
                   <option value="smart">{t("conversion.smart")}</option>
@@ -1218,7 +1253,8 @@ function Workspace(props: WorkspaceProps) {
           {result ? (
             <div id="result-preview" className="result-preview" data-testid="result-preview" role="region" aria-labelledby="result-title">
               {resultView === "preview" ? <Suspense fallback={<p role="status">{t("product.loading")}</p>}>
-                <MarkdownPreview text={result} limitMessage={t("product.preview.large")} />
+                <MarkdownPreview text={result} limitMessage={t("product.preview.large")}
+                  resourceMessage={t("product.error.resource_limit")} failureMessage={t("dialog.processing_failed")} />
               </Suspense> : <pre className="document-source" dir="auto">{result}</pre>}
             </div>
           ) : (
@@ -1231,7 +1267,12 @@ function Workspace(props: WorkspaceProps) {
           <div className="panel-footer result-footer">
             {!result && <span>{t("status.not_cleaned")}</span>}
             {error && <span className="inline-error" role="alert">{error}</span>}
-            {warnings.length > 0 && <span className="warning-count">{t("warnings", { n: warnings.length })}</span>}
+            {warnings.length > 0 && (
+              <details className="warning-count">
+                <summary>{t("warnings", { n: warnings.length })}</summary>
+                <ul>{warnings.map((warning, index) => <li key={index}><bdi>{warning}</bdi></li>)}</ul>
+              </details>
+            )}
             {props.notice && !error && !result && <span className="result-notice">{props.notice}</span>}
           </div>
         </section>
@@ -1280,11 +1321,12 @@ function Workspace(props: WorkspaceProps) {
 }
 
 function RuleToggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
+  const [title, ...description] = label.split("\n");
   return (
     <label className="rule-toggle">
       <input type="checkbox" checked={checked} onChange={onChange} />
-      <span className="toggle-track" aria-hidden="true"><span /></span>
-      <span>{label}</span>
+      <span className="toggle-track" aria-hidden="true" />
+      <span>{title}{description.length > 0 && <small>{description.join(" ")}</small>}</span>
     </label>
   );
 }

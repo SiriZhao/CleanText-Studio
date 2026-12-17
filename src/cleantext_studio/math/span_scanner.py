@@ -8,6 +8,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from enum import StrEnum
 
+from cleantext_studio.document.literals import CODE_SPAN
+
 from .ast import FormulaNode
 from .parser import FormulaParseError, FormulaParser
 
@@ -51,50 +53,56 @@ class MathSpanScanner:
     _environment_start = re.compile(
         r"\\begin\{(equation\*?|align\*?|aligned|cases|matrix|pmatrix|bmatrix)\}"
     )
-    _candidate = re.compile(r"[$\\\x60]")
+    _ticks = re.compile(r"`+|~+")
+    _candidate = re.compile(r"[$\\\x60~]")
     _currency_unit = re.compile(r"\$/[\u4e00-\u9fffA-Za-z]")
     _currency_prefix = re.compile(r"\$\s*\d+(?:[.,]\d+)?")
 
     def scan(self, text: str, *, offset: int = 0) -> list[MathSourceNode]:
         return [
             self._node(text, start, end, delimiter, kind, offset, unclosed)
-            for start, end, delimiter, kind, unclosed in self._boundaries(text)
+            for start, end, delimiter, kind, unclosed in self.boundaries(text)
         ]
 
     def ranges(self, text: str) -> Iterator[tuple[int, int]]:
         """Yield protected half-open ranges without parsing their contents."""
-        for start, end, *_ in self._boundaries(text):
+        for start, end, *_ in self.boundaries(text):
             yield start, end
 
-    def _boundaries(self, text: str) -> Iterator[tuple[int, int, str, str, bool]]:
+    def boundaries(self, text: str) -> Iterator[tuple[int, int, str, str, bool]]:
         index = 0
-        fenced = False
         while index < len(text):
             candidate = self._candidate.search(text, index)
             if candidate is None:
                 break
             index = candidate.start()
-            if self._at_fence(text, index):
-                fenced = not fenced
-                index = self._line_end(text, index)
+            if text[index] in "`~":
+                if (
+                    text.startswith(text[index] * 3, index)
+                    and not text[text.rfind("\n", 0, index) + 1 : index].strip()
+                ):
+                    line_end = self._line_end(text, index)
+                    count = len(text[index:line_end]) - len(
+                        text[index:line_end].lstrip(text[index])
+                    )
+                    closing_fence = re.compile(
+                        r"(?m)^[ \t]*" + text[index] + "{" + str(count) + r",}[ \t]*$"
+                    )
+                    closed = closing_fence.search(text, line_end)
+                    index = closed.end() if closed else len(text)
+                    continue
+                code = CODE_SPAN.match(text, index)
+                run = code or self._ticks.match(text, index)
+                index = run.end() if run else index + 1
                 continue
-            if fenced:
-                if text[index] != "\x60":
-                    next_backtick = text.find("\x60", index + 1)
-                    if next_backtick < 0:
-                        break
-                    index = next_backtick
-                else:
-                    index += 1
-                continue
-            if self._escaped(text, index):
-                index += 1
+            if text.startswith("\\\\", index):
+                index += 2
                 continue
             match = self._environment_start.match(text, index)
             if match:
                 end_token = f"\\end{{{match.group(1)}}}"
                 end = self._find_token(text, match.end(), end_token)
-                stop = len(text) if end < 0 else end + len(end_token)
+                stop = self._line_end(text, index) if end < 0 else end + len(end_token)
                 yield index, stop, "environment", "block", end < 0
                 index = stop
                 continue
@@ -117,7 +125,9 @@ class MathSpanScanner:
                 index += 1
                 continue
             end = self._find_token(text, index + len(opening), closing)
-            stop = len(text) if end < 0 else end + len(closing)
+            if kind == "inline" and end >= 0 and "\n" in text[index:end]:
+                end = -1
+            stop = self._line_end(text, index) if end < 0 else end + len(closing)
             yield index, stop, delimiter, kind, end < 0
             index = stop
 
@@ -136,9 +146,9 @@ class MathSpanScanner:
         tag = re.search(r"\\tag\{([^{}]+)\}", expression)
         equation_number = f"({tag.group(1)})" if tag else None
         parse_source = re.sub(r"\\tag\{[^{}]+\}", "", expression).strip()
-        digest = hashlib.sha256(
-            f"{offset + start}:{offset + end}:{source}".encode()
-        ).hexdigest()[:20]
+        digest = hashlib.sha256(f"{offset + start}:{offset + end}:{source}".encode()).hexdigest()[
+            :20
+        ]
         warnings: list[str] = []
         ast: FormulaNode | None = None
         status = MathParseStatus.NATIVE_AST
@@ -148,6 +158,9 @@ class MathSpanScanner:
         else:
             try:
                 ast = FormulaParser().parse(parse_source)
+            except RecursionError:
+                status = MathParseStatus.SAFE_FALLBACK
+                warnings.append("formula nesting limit")
             except FormulaParseError as exc:
                 status = MathParseStatus.SAFE_FALLBACK
                 warnings.append(str(exc))
@@ -204,13 +217,23 @@ class MathSpanScanner:
             line_end = len(text)
         closing = text.find("$", end, line_end)
         if closing >= 0:
+            if (
+                closing + 1 < len(text)
+                and text[closing + 1].isnumeric()
+                and ("|" in text[end:closing] or "｜" in text[end:closing])
+            ):
+                return True
             candidate = text[index + 1 : closing].strip()
             # Numeric constants and numeric tuples are valid explicit math.
             if re.fullmatch(r"\d+(?:[.,]\d+)*", candidate):
                 return False
             # A unit/description between two price markers is currency prose,
             # not one large mathematical span crossing table cells.
-            if re.search(r"[\u4e00-\u9fff]", candidate):
+            if re.search(r"[\u4e00-\u9fff]", candidate) or (
+                text[closing - 1].isspace()
+                and re.search(r"[A-Za-z]{2,}|[,;|]", candidate)
+                and not re.search(r"[=+^*/\\]", candidate)
+            ):
                 return True
         following = text[end : end + 2]
         if following.startswith("/") and len(following) > 1:
@@ -224,10 +247,6 @@ class MathSpanScanner:
         while cursor >= 0 and self._escaped(text, cursor):
             cursor = text.find(token, cursor + 1)
         return cursor
-
-    @staticmethod
-    def _at_fence(text: str, index: int) -> bool:
-        return (index == 0 or text[index - 1] == "\n") and text.startswith("```", index)
 
     @staticmethod
     def _line_end(text: str, index: int) -> int:

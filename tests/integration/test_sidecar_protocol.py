@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from docx import Document
+from docx.oxml.ns import qn
 
 ROOT = Path(__file__).resolve().parents[2]
 BRIDGE = ROOT / "web" / "src-tauri" / "python" / "bridge.py"
@@ -113,6 +114,35 @@ def test_docx_import_and_export_preserve_structured_document(tmp_path: Path) -> 
     assert output.is_file()
     assert output.stat().st_size > 0
     assert completed(frames, "docx-export")["result"]["bytes"] == output.stat().st_size
+
+
+def test_sidecar_showcase_reports_verified_math_and_preserves_code(tmp_path: Path) -> None:
+    source = (ROOT / "evaluation/showcase/field-notes.md").read_text(encoding="utf-8")
+    output = tmp_path / "field-notes.docx"
+    frames = run_engine({
+        "protocolVersion": 1,
+        "requestId": "showcase",
+        "operation": "export",
+        "payload": {"path": str(output), "format": "docx", "text": source},
+    })
+    outcome = completed(frames, "showcase")
+    assert outcome["ok"], outcome["error"]
+    result = outcome["result"]
+    doc = Document(output)
+    assert result["statistics"]["nativeFormulas"] == len(list(doc.element.iter(qn("m:oMath")))) == 3
+    assert result["statistics"]["fallbackFormulas"] == 0
+    assert result["statistics"]["tables"] == len(doc.tables) == 1
+    assert doc.tables[0].cell(1, 2).text == "a|b"
+    assert any(item["code"] == "table:inferred_divider" for item in result["diagnostics"])
+    assert "Run 07" not in json.dumps(result["warnings"])
+    frames = run_engine({
+        "protocolVersion": 1, "requestId": "import", "operation": "import",
+        "payload": {"path": str(output)},
+    })
+    content = completed(frames, "import")["result"]["text"]
+    assert r"$\frac{1}{\sqrt{x_{i}}}$" in content
+    assert "`a|b`" in content
+    assert "https://example.org/run?trial=7" in content
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="The native single-file PyInstaller build is verified on Windows.")

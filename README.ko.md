@@ -15,6 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">웹 작업 공간 열기</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">데스크톱 버전 다운로드</a> · <a href="docs/USER_GUIDE.md">사용 가이드</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 후보 버전**
+
+구분선이 누락된 표를 복원하고 지원되는 수식을 편집 가능한 Word 수식으로 내보냅니다. 소스 빌드에는 공통 Rust/WASM 스캐너, CLI 및 로컬 MCP 서버가 추가되었습니다. 다운로드 버전은 v3.0.0입니다.
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [최신 릴리스](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -140,7 +146,7 @@ Markdown, TXT, DOCX는 양쪽 클라이언트에서 모든 방향으로 변환�
 | 다중 파일 | 파일 대기열 | 파일 단위 처리 |
 | 파일 크기 제한 | 시스템 자원 좌우 | 20 MiB |
 | Word 표와 병합 셀 | 기본 표와 지원되는 병합 | 가져온 구조가 정규화될 수 있음 |
-| Word 수식 | 지원되는 OMML은 내보내기 후에도 편집 가능 | 수식 내용은 텍스트로 표현 |
+| Word 수식 | 지원되는 OMML은 내보내기 후에도 편집 가능 | 3.1 RC에서 일부 OMML 지원, 나머지는 경고와 함께 텍스트로 보존 |
 | AI Writing 편집·초안·Diff 검수·내보내기 | 지원 | 지원 |
 | AI Writing 모델 실행 | 지원(자체 모델 또는 제공자) | 미지원 |
 | Prompt Studio 작성과 결정적 조립 | 지원 | 지원 |
@@ -373,6 +379,7 @@ Windows 패키지는 서명되지 않았고, macOS 패키지는 ad-hoc 서명이
 웹 개발(`web/` 디렉터리):
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # Vite 개발 서버, 웹 모드
 npm run typecheck && npm test && npm run build

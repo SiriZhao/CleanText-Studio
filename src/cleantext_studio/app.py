@@ -1774,11 +1774,11 @@ class MainWindow(QMainWindow):
         if dialog.exec() != dialog.DialogCode.Accepted:
             return
         try:
-            config = dialog.config()
-            self.provider_store.save([config])
+            config = dialog.config().model_copy(update={"credential_scope": "endpoint"})
             stored = self.credential_store.save(
-                config.name, dialog.api_key.text(), dialog.remember.currentIndex() == 0
+                config.credential_name, dialog.api_key.text(), dialog.remember.currentIndex() == 0
             )
+            self.provider_store.save([config])
             message = (
                 self.tr("dialog.ai_config_saved_key")
                 if stored
@@ -1814,7 +1814,7 @@ class MainWindow(QMainWindow):
             )
             return
         config = providers[0]
-        key = self.credential_store.get(config.name)
+        key = self.credential_store.get(config.credential_name)
         if not key:
             QMessageBox.warning(
                 self,

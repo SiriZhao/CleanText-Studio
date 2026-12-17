@@ -2,10 +2,11 @@ import { expect, test } from "@playwright/test";
 import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
-const screenshotDirectory = path.resolve(process.cwd(), process.env.CLEANTEXT_SCREENSHOT_DIR
-  ?? "../reports/screenshots/v3.0.0-candidate");
+let screenshotDirectory: string;
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
+  screenshotDirectory = path.resolve(process.env.CLEANTEXT_SCREENSHOT_DIR ?? "test-results/screenshots", info.project.name);
+  await mkdir(screenshotDirectory, { recursive: true });
   await page.addInitScript(() => {
     if (sessionStorage.getItem("cleantext-e2e-storage-ready") === "1") return;
     localStorage.clear();
@@ -309,20 +310,20 @@ test("shows a clearly marked simulated release update", async ({ page }) => {
       contentType: "application/json",
       headers: { etag: '"candidate-fixture"' },
       body: JSON.stringify({
-        tag_name: "v3.0.1",
-        html_url: "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.1",
+        tag_name: "v3.1.1",
+        html_url: "https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.1.1",
         published_at: "2026-12-01T12:00:00Z",
         body: "Fix document export and improve the responsive editor layout.",
         prerelease: false,
         draft: false,
         assets: [
           {
-            name: "CleanText-Studio-3.0.1-windows-x64-setup.exe",
-            browser_download_url: "https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.0.1/CleanText-Studio-3.0.1-windows-x64-setup.exe",
+            name: "CleanText-Studio-3.1.1-windows-x64-setup.exe",
+            browser_download_url: "https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.1.1/CleanText-Studio-3.1.1-windows-x64-setup.exe",
           },
           {
             name: "SHA256SUMS.txt",
-            browser_download_url: "https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.0.1/SHA256SUMS.txt",
+            browser_download_url: "https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.1.1/SHA256SUMS.txt",
           },
         ],
       }),
@@ -333,7 +334,7 @@ test("shows a clearly marked simulated release update", async ({ page }) => {
   await page.getByRole("button", { name: "Notifications and updates" }).click();
   const dialog = page.getByRole("dialog");
   await page.getByRole("button", { name: "Check now" }).click();
-  await expect(dialog).toContainText("v3.0.1");
+  await expect(dialog).toContainText("v3.1.1");
   await expect(dialog).toContainText("No matching installer was found.");
   await page.evaluate(() => {
     const marker = document.createElement("div");
@@ -431,7 +432,7 @@ test("offers a Web build refresh without discarding unsaved text", async ({ page
   await page.route("**/version.json", (route) => route.fulfill({
     status: 200,
     contentType: "application/json",
-    body: JSON.stringify({ version: "3.0.1", buildId: "new-test-build" }),
+    body: JSON.stringify({ version: "3.1.1", buildId: "new-test-build" }),
   }));
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("./", { waitUntil: "domcontentloaded" });

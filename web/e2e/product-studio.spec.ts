@@ -34,7 +34,7 @@ test("keeps the Prompt Studio quick-start fields readable from desktop to phone 
     expect(templateBounds?.width).toBeGreaterThanOrEqual(160);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     if (viewport.width === 1453) {
-      const screenshots = path.resolve(process.cwd(), "../reports/screenshots/v3.0.0-candidate-final");
+      const screenshots = path.resolve(process.env.CLEANTEXT_SCREENSHOT_DIR ?? "test-results/screenshots", test.info().project.name);
       await mkdir(screenshots, { recursive: true });
       await page.screenshot({ path: path.join(screenshots, "prompt-studio-1453x865-quick-start.png"), fullPage: true });
     }
@@ -125,7 +125,7 @@ test("works offline with prompt assets, delegate roles and engineering exports",
   await scriptAttachment.locator("..").getByLabel("Include in context").check();
   await useButton("Agent skill").click();
   await studio.getByRole("textbox", { name: "Description", exact: true }).fill("Verify the documentation and examples.");
-  const screenshots = path.resolve(process.cwd(), "../reports/screenshots/v3-rc1");
+  const screenshots = path.resolve(process.env.CLEANTEXT_SCREENSHOT_DIR ?? "test-results/screenshots", test.info().project.name);
   await mkdir(screenshots, { recursive: true });
   await page.screenshot({ path: path.join(screenshots, "prompt-studio-agent-skill.png") });
   await studio.getByRole("combobox", { name: "verify.py", exact: true }).selectOption("scripts");
@@ -338,7 +338,7 @@ test("resizes AI Writing panes with pointer and keyboard while preserving text",
   await workspaceNavigation.getByRole("button", { name: "AI Writing", exact: true }).click();
   await expect(writing.locator(".product-pane textarea").first()).toHaveValue(original);
 
-  const screenshots = path.resolve(process.cwd(), "../reports/release/v3.0.0/evidence/ui");
+  const screenshots = path.resolve(process.env.CLEANTEXT_SCREENSHOT_DIR ?? "test-results/screenshots", test.info().project.name);
   await mkdir(screenshots, { recursive: true });
   await page.screenshot({ path: path.join(screenshots, "ai-writing-light.png") });
   await page.emulateMedia({ colorScheme: "dark" });

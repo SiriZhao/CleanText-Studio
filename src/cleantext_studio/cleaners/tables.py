@@ -5,7 +5,7 @@ from typing import Any
 import emoji
 from bs4 import BeautifulSoup
 
-from cleantext_studio.document.tables import TableDetector, TableSourceType
+from cleantext_studio.document.tables import TableDetector, TableRegion, TableSourceType
 from cleantext_studio.math.protector import MathProtector, ProtectedMath
 from cleantext_studio.models import (
     InlineRun,
@@ -15,13 +15,9 @@ from cleantext_studio.models import (
     TableCellData,
     TableCellType,
     TableData,
-    TextBlock,
-    TextBlockType,
 )
 
-from .markdown_cleaner import MarkdownCleaner
-
-SEPARATOR_CELL = re.compile(r"^:?-+:?$")
+from .markdown_cleaner import InlineLiterals, MarkdownCleaner
 
 
 def split_row(line: str) -> list[str]:
@@ -40,10 +36,22 @@ class TableCellCleaningPipeline:
 
     def clean_cell(self, value: str) -> TableCellData:
         raw_source = value
-        value = html.unescape(value)
+        # Plain cells dominate typical sheets. No parser or regex work is
+        # required for literal ASCII identifiers and numbers.
+        if value.isascii() and value.replace(" ", "").isalnum() and "  " not in value:
+            return TableCellData(
+                value,
+                value.strip(),
+                TableCellType.TEXT,
+                [InlineRun(InlineRunType.TEXT, value.strip())],
+            )
+        literal = InlineLiterals(value)
+        value = html.unescape(literal.mask(value))
         line_break = "CTSTABLEEXPLICITBREAKTOKEN"
+        while line_break in value:
+            line_break += "X"
         value = re.sub(r"<br\s*/?>", line_break, value, flags=re.IGNORECASE)
-        if re.search(r"</?[A-Za-z][^>]*>", value):
+        if re.search(r"</?(?:b|i|em|span|div|strong|code|a|p|sup|sub|u)\b[^>]*>", value, re.I):
             value = BeautifulSoup(value, "html.parser").get_text(" ")
         protected, formulas = self.math.protect_inline(value)
         cleaned = self.markdown.clean(
@@ -51,11 +59,12 @@ class TableCellCleaningPipeline:
             link_mode=LinkMode.TEXT_ONLY,
             list_mode=ListMode.KEEP,
         ).text
-        cleaned = emoji.replace_emoji(cleaned, replace="")
+        if not cleaned.isascii():
+            cleaned = emoji.replace_emoji(cleaned, replace="")
         cleaned = re.sub(r"[ \t]+", " ", cleaned)
         cleaned = re.sub(r"\s*\n\s*", " ", cleaned).strip()
         cleaned = cleaned.replace(line_break, "\n")
-        cleaned = self.math.restore(cleaned, formulas)
+        cleaned = literal.restore(self.math.restore(cleaned, formulas))
         return TableCellData(
             raw_source,
             cleaned,
@@ -94,7 +103,7 @@ class TableCellCleaningPipeline:
 class TablePostProcessor:
     """Remove presentation residue and columns made empty by configured cleanup."""
 
-    _decorative_headers = {"", "emoji", "图标", "符号", "icon"}
+    _decorative_headers = {"emoji", "图标", "符号", "icon"}
 
     def process(self, data: TableData) -> int:
         removable: list[int] = []
@@ -141,95 +150,73 @@ class TableWidthPlanner:
         return [score / total for score in scores]
 
 
-def parse_table(lines: list[str], source_type: str | None = None) -> TableData | None:
-    """Parse a high-confidence detected table without changing cell ownership."""
-    if len(lines) < 2 and not (lines and "<table" in lines[0].casefold()):
+def parse_table(
+    lines: list[str],
+    source_type: str | None = None,
+    *,
+    region: TableRegion | None = None,
+    cleaner: TableCellCleaningPipeline | None = None,
+) -> TableData | None:
+    """Materialize one detected region. Never truncate an over-wide row."""
+    if not lines:
         return None
-    kind = source_type or _infer_source_type(lines)
-    if kind == TableSourceType.HTML.value:
+    if source_type == TableSourceType.HTML or "<table" in lines[0].casefold():
         return _parse_html_table(lines)
-    if kind in {TableSourceType.TSV.value, TableSourceType.ALIGNED.value}:
-        return _parse_delimited_table(lines, kind)
-    cleaner = TableCellCleaningPipeline()
-    header_cells = [cleaner.clean_cell(cell) for cell in split_row(lines[0])]
-    header = [cell.text for cell in header_cells]
-    separator = split_row(lines[1])
-    if (
-        len(header) < 2
-        or len(separator) != len(header)
-        or not all(SEPARATOR_CELL.fullmatch(cell.replace(" ", "")) for cell in separator)
-    ):
+    if region is None:
+        regions = TableDetector().detect(lines)
+        if len(regions) != 1 or regions[0].start or regions[0].end != len(lines):
+            return None
+        region = regions[0]
+    if not region.rows:
         return None
-    alignments = [
-        (
-            "center"
-            if cell.startswith(":") and cell.endswith(":")
-            else "right"
-            if cell.endswith(":")
-            else "left"
-        )
-        for cell in separator
-    ]
-    rows: list[list[str]] = []
-    cell_rows: list[list[TableCellData]] = []
-    malformed_rows: list[int] = []
-    for row_number, line in enumerate(lines[2:], 3):
-        cells = [cleaner.clean_cell(cell) for cell in split_row(line)]
-        if len(cells) != len(header):
-            malformed_rows.append(row_number)
-        cells = (cells + [TableCellData("", "")] * len(header))[: len(header)]
-        cell_rows.append(cells)
-        rows.append([cell.text for cell in cells])
+    rows = region.rows
+    cleaner = cleaner or TableCellCleaningPipeline()
+    markdown = region.source_type == TableSourceType.MARKDOWN
+    divider = markdown and not region.recovered
+    width = max(map(len, rows))
+    if width * len(rows) > 250_000:
+        raise ValueError("Table grid exceeds 250000 cells.")
+    alignments = ["left"] * width
+    if divider:
+        for column, cell in enumerate(rows[1]):
+            if cell.endswith(":"):
+                alignments[column] = "center" if cell.startswith(":") else "right"
+    malformed = []
+
+    def materialize(row: list[str]) -> list[TableCellData]:
+        return [cleaner.clean_cell(cell) for cell in row] + [
+            TableCellData("", "") for _ in range(width - len(row))
+        ]
+
+    headers = materialize(rows[0])
+    start = 2 if divider else 1
+    cells = []
+    for index, values in enumerate(rows[start:], start + 1):
+        if len(values) != len(rows[0]) or (divider and values == rows[1]):
+            malformed.append(index)
+        cells.append(materialize(values))
+    if region.recovered:
+        lines = [lines[0], "|" + "---|" * width, *lines[1:]]
     data = TableData(
-        header,
-        rows,
+        [cell.text for cell in headers],
+        [[cell.text for cell in row] for row in cells],
         alignments,
         "\n".join(lines),
-        malformed_rows,
-        header_cells=header_cells,
-        cell_rows=cell_rows,
-        source_type=TableSourceType.MARKDOWN.value,
-        confidence=1.0,
+        malformed,
+        header_cells=headers,
+        cell_rows=cells,
+        source_type=region.source_type.value,
+        confidence=region.confidence,
     )
-    removed = TablePostProcessor().process(data)
-    if removed:
+    if markdown and not malformed and (removed := TablePostProcessor().process(data)):
         data.malformed_rows.append(-removed)
     return data
 
 
-def _infer_source_type(lines: list[str]) -> str:
-    if lines and "<table" in lines[0].casefold():
-        return TableSourceType.HTML.value
-    if lines and "\t" in lines[0]:
-        return TableSourceType.TSV.value
-    if lines and "|" not in lines[0] and "｜" not in lines[0]:
-        return TableSourceType.ALIGNED.value
-    return TableSourceType.MARKDOWN.value
-
-
-def _parse_delimited_table(lines: list[str], source_type: str) -> TableData | None:
-    splitter = (lambda value: value.split("\t")) if source_type == TableSourceType.TSV.value else (lambda value: re.split(r"\s{2,}", value.strip()))
-    rows = [[cell.strip() for cell in splitter(line)] for line in lines if line.strip()]
-    if len(rows) < 2 or len(rows[0]) < 2 or any(len(row) != len(rows[0]) for row in rows):
-        return None
-    cleaner = TableCellCleaningPipeline()
-    header_cells = [cleaner.clean_cell(cell) for cell in rows[0]]
-    cell_rows = [[cleaner.clean_cell(cell) for cell in row] for row in rows[1:]]
-    confidence = 0.98 if source_type == TableSourceType.TSV.value else 0.82
-    return TableData(
-        [cell.text for cell in header_cells],
-        [[cell.text for cell in row] for row in cell_rows],
-        ["left"] * len(header_cells),
-        "\n".join(lines),
-        header_cells=header_cells,
-        cell_rows=cell_rows,
-        source_type=source_type,
-        confidence=confidence,
-    )
-
-
 def _parse_html_table(lines: list[str]) -> TableData | None:
     soup = BeautifulSoup("\n".join(lines), "html.parser")
+    if len(soup.find_all("table", limit=2)) != 1:
+        return None
     row_tags = soup.find_all("tr")
     raw_rows = [row.find_all(["th", "td"], recursive=False) for row in row_tags]
     if not raw_rows:
@@ -293,7 +280,13 @@ def _build_html_grid(
             cell_index += 1
             row_span = max(1, int(tag.get("rowspan") or 1))
             col_span = max(1, int(tag.get("colspan") or 1))
-            cleaned = cleaner.clean_cell(str(tag.get_text("\n", strip=True)))
+            if (
+                row_index + row_span > len(raw_rows)
+                or column + col_span > 1024
+                or (column + col_span) * len(raw_rows) > 250_000
+            ):
+                raise ValueError("HTML table span exceeds the logical grid limits.")
+            cleaned = cleaner.clean_cell(str(tag.decode_contents()))
             cell = replace(
                 cleaned,
                 row=row_index,
@@ -308,7 +301,23 @@ def _build_html_grid(
             row.append(cell)
             for rr in range(row_index, row_index + row_span):
                 for cc in range(column, column + col_span):
+                    if (rr, cc) in occupied:
+                        raise ValueError("Overlapping HTML table spans.")
                     occupied[(rr, cc)] = (row_index, column)
+            for cc in range(column + 1, column + col_span):
+                row.append(
+                    TableCellData(
+                        "",
+                        "",
+                        is_merge_anchor=False,
+                        is_merge_continuation=True,
+                        merge_origin=(row_index, column),
+                        row_span=0,
+                        col_span=0,
+                        row=row_index,
+                        column=cc,
+                    )
+                )
             column += col_span
         max_width = max(max_width, column)
         grid_rows.append(row)
@@ -334,29 +343,3 @@ def _build_html_grid(
                 )
             )
     return grid_rows
-
-
-def consolidate_table_blocks(blocks: list[TextBlock]) -> list[TextBlock]:
-    output: list[TextBlock] = []
-    index = 0
-    while index < len(blocks):
-        if blocks[index].type != TextBlockType.TABLE:
-            output.append(blocks[index])
-            index += 1
-            continue
-        end = index
-        while end < len(blocks) and blocks[end].type == TextBlockType.TABLE:
-            end += 1
-        group = blocks[index:end]
-        source_type = str(group[0].metadata.get("table_source_type", "markdown"))
-        data = parse_table([block.text for block in group], source_type)
-        if data:
-            first = group[0]
-            first.text = data.source
-            first.table = data
-            first.modified = any(b.modified for b in group)
-            output.append(first)
-        else:
-            output.extend(group)
-        index = end
-    return output

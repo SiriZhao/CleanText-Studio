@@ -15,6 +15,12 @@
 <p align="center"><a href="https://sirizhao.github.io/CleanText-Studio/">वेब वर्कस्पेस खोलें</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/releases/latest">डेस्कटॉप संस्करण डाउनलोड करें</a> · <a href="docs/USER_GUIDE.md">यूज़र गाइड</a></p>
 
 <!-- release:begin -->
+**CleanText Studio v3.1.0-rc.1 उम्मीदवार संस्करण**
+
+विभाजक पंक्ति के बिना तालिकाएँ पुनर्स्थापित करें और समर्थित समीकरणों को Word में संपादन योग्य रूप में निर्यात करें। स्रोत में साझा Rust/WASM स्कैनर, CLI और स्थानीय MCP सर्वर जोड़े गए हैं। डाउनलोड v3.0.0 के हैं।
+
+[CLI / MCP](docs/AUTOMATION.md) · [Showcase](docs/showcase.md) · [Rust / WASM](docs/architecture/structure-core.md)
+
 **CleanText Studio 3.0.0** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [नवीनतम रिलीज़](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 <!-- release:end -->
 
@@ -140,7 +146,7 @@ Markdown, TXT और DOCX दोनों क्लाइंटों पर ह
 | कई फ़ाइलें | फ़ाइल कतार | एक बार में एक फ़ाइल |
 | प्रति-फ़ाइल आकार-सीमा | सिस्टम संसाधनों पर निर्भर | 20 MiB |
 | Word तालिकाएँ व मर्ज-सेल | मूल तालिकाएँ व समर्थित मर्ज | आयातित संरचनाएँ सामान्यीकृत हो सकती हैं |
-| Word समीकरण | समर्थित OMML निर्यात में संपादन-योग्य रहते हैं | समीकरण-विषय पाठ के रूप में |
+| Word समीकरण | समर्थित OMML निर्यात में संपादन-योग्य रहते हैं | 3.1 RC में चुनिंदा OMML समीकरण, अन्य के लिए पाठ और चेतावनी |
 | AI Writing संपादन, ड्राफ़्ट, Diff समीक्षा, निर्यात | हाँ | हाँ |
 | AI Writing मॉडल-रन | हाँ, आपके मॉडल/प्रदाता से | नहीं |
 | Prompt Studio रचना व नियतात्मक असेंबली | हाँ | हाँ |
@@ -373,6 +379,7 @@ Windows पैकेज अन-साइन्ड हैं, macOS पैके�
 Web development, `web/` से:
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm ci
 npm run dev        # Vite dev server, web mode
 npm run typecheck && npm test && npm run build

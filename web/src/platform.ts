@@ -51,7 +51,7 @@ export interface PlatformAdapter {
   pickDocuments?(multiple: boolean, filterLabel: string): Promise<DocumentSelection[]>;
   listenForDocumentDrops?(receive: (files: DocumentSelection[]) => void): Promise<UnlistenFn>;
   releaseDocument?(id: string): void;
-  importDocument(selection: DocumentSelection, progress?: OnProgress): Promise<ImportedDocument>;
+  importDocument(selection: DocumentSelection, progress?: OnProgress, signal?: AbortSignal): Promise<ImportedDocument>;
   convert(
     text: string,
     sourceFormat: SourceFormat,
@@ -69,33 +69,41 @@ export function webDocumentSelections(files: Iterable<File>): DocumentSelection[
 
 let nextWorkerRequest = 0;
 
-function browserConversion(request: Omit<ConversionRequest, "id">, signal?: AbortSignal): Promise<ConversionResponse> {
-  if (signal?.aborted) return Promise.reject(new DOMException("Cancelled", "AbortError"));
-  const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
-  const id = ++nextWorkerRequest;
+function runBrowserWorker<T>(worker: Worker, payload: unknown, signal?: AbortSignal, transfer: Transferable[] = []): Promise<T> {
   return new Promise((resolve, reject) => {
+    const timeout = window.setTimeout(() => fail(new Error("engine_timeout")), 120_000);
     const finish = (): void => {
+      window.clearTimeout(timeout);
       worker.terminate();
       signal?.removeEventListener("abort", cancel);
     };
-    const cancel = (): void => {
+    const fail = (reason: unknown): void => {
       finish();
-      reject(new DOMException("Cancelled", "AbortError"));
+      reject(reason);
     };
+    const cancel = (): void => fail(new DOMException("Cancelled", "AbortError"));
+    if (signal?.aborted) return cancel();
     signal?.addEventListener("abort", cancel, { once: true });
-    worker.onmessage = (event: MessageEvent<ConversionResponse>) => {
+    worker.onmessage = (event: MessageEvent<T>) => {
       finish();
-      if (event.data.ok) resolve(event.data);
-      else reject(new Error(event.data.error || "The document could not be processed."));
+      resolve(event.data);
     };
-    worker.onerror = () => {
-      finish();
-      reject(new Error("The local document worker stopped unexpectedly."));
-    };
-    const payload = { ...request, id } satisfies ConversionRequest;
-    if (payload.bytes) worker.postMessage(payload, [payload.bytes]);
-    else worker.postMessage(payload);
+    worker.onerror = worker.onmessageerror = () => fail(new Error("engine_failure"));
+    try {
+      worker.postMessage(payload, transfer);
+    } catch (cause) {
+      fail(cause);
+    }
   });
+}
+
+async function browserConversion(request: Omit<ConversionRequest, "id">, signal?: AbortSignal): Promise<ConversionResponse> {
+  signal?.throwIfAborted();
+  const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
+  const payload = { ...request, id: ++nextWorkerRequest } satisfies ConversionRequest;
+  const response = await runBrowserWorker<ConversionResponse>(worker, payload, signal, request.bytes ? [request.bytes] : []);
+  if (response.id !== payload.id || !response.ok) throw new Error(response.error || "engine_failure");
+  return response;
 }
 
 function sourceFormat(fileName: string): SourceFormat {
@@ -128,30 +136,12 @@ const browserAdapter: PlatformAdapter = {
     return navigator.clipboard.writeText(text);
   },
   async clean(text, options, signal) {
-    if (signal?.aborted) throw new DOMException("Cancelled", "AbortError");
-    return new Promise<string>((resolve, reject) => {
-      const worker = new Worker(new URL("./clean-worker.ts", import.meta.url), { type: "module" });
-      const finish = (): void => {
-        worker.terminate();
-        signal?.removeEventListener("abort", cancel);
-      };
-      const cancel = (): void => {
-        finish();
-        reject(new DOMException("Cancelled", "AbortError"));
-      };
-      signal?.addEventListener("abort", cancel, { once: true });
-      worker.onmessage = (event: MessageEvent<string>) => {
-        finish();
-        resolve(event.data);
-      };
-      worker.onerror = () => {
-        finish();
-        reject(new Error("engine_failure"));
-      };
-      worker.postMessage({ text, options });
-    });
+    signal?.throwIfAborted();
+    const worker = new Worker(new URL("./clean-worker.ts", import.meta.url), { type: "module" });
+    return runBrowserWorker<string>(worker, { text, options }, signal);
   },
-  async importDocument({ file }) {
+  async importDocument({ file }, _progress, signal) {
+    signal?.throwIfAborted();
     if (!file) throw new Error("file_access");
     if (file.size > 20 * 1024 * 1024) throw new Error("resource_limit");
     const format = sourceFormat(file.name);
@@ -163,12 +153,14 @@ const browserAdapter: PlatformAdapter = {
         targetFormat: "md",
         mode: "faithful",
         bytes: await file.arrayBuffer(),
-      });
+      }, signal);
       const { htmlToMarkdown } = await import("./document-html");
+      signal?.throwIfAborted();
       const converted = htmlToMarkdown(response.html ?? "");
       return { name: file.name, format, text: converted.markdown, warnings: [...response.warnings, ...converted.warnings] };
     }
     const bytes = await file.arrayBuffer();
+    signal?.throwIfAborted();
     let text: string;
     try {
       text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
@@ -184,7 +176,10 @@ const browserAdapter: PlatformAdapter = {
   },
   async saveDocument(text, format, preparedBlob) {
     if (format === "docx") {
-      const blob = preparedBlob ?? (await (await import("./docx-export")).generateDocx(text)).blob;
+      const blob = preparedBlob ?? (await browserConversion({
+        action: "convert", sourceFormat: "md", targetFormat: "docx", mode: "faithful", text,
+      })).blob;
+      if (!blob) throw new Error("engine_failure");
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;

@@ -216,8 +216,9 @@ async fn read_result(
     progress: Option<&Channel<Value>>,
     timeout: Duration,
 ) -> Result<Value, String> {
+    let deadline = tokio::time::Instant::now() + timeout;
     loop {
-        let event = tokio::time::timeout(timeout, process.events.recv())
+        let event = tokio::time::timeout_at(deadline, process.events.recv())
             .await
             .map_err(|_| "engine_timeout: The local engine timed out.".to_string())?
             .ok_or_else(|| "engine_exit: The local engine stopped unexpectedly.".to_string())?;
@@ -231,7 +232,7 @@ async fn read_result(
                 }
                 while let Some(end) = process.stdout_buffer.iter().position(|byte| *byte == b'\n') {
                     let line: Vec<u8> = process.stdout_buffer.drain(..=end).collect();
-                    let frame: Value =
+                    let mut frame: Value =
                         serde_json::from_slice(&line[..line.len() - 1]).map_err(|_| {
                             "engine_protocol: The local engine returned invalid JSON.".to_string()
                         })?;
@@ -248,7 +249,7 @@ async fn read_result(
                         continue;
                     }
                     if frame.get("ok").and_then(Value::as_bool) == Some(true) {
-                        return frame.get("result").cloned().ok_or_else(|| {
+                        return frame.get_mut("result").map(Value::take).ok_or_else(|| {
                             "engine_protocol: The local engine returned an empty result."
                                 .to_string()
                         });
@@ -571,8 +572,7 @@ const WEBVIEW_DEFAULT_BROWSER_ARGS: &str =
 
 fn requested_e2e_browser_args() -> Option<String> {
     if let Ok(port) = std::env::var("CLEANTEXT_E2E_CDP_PORT") {
-        let port = port.trim();
-        if !port.is_empty() {
+        if let Ok(port) = port.trim().parse::<std::num::NonZeroU16>() {
             return Some(format!(
                 "--remote-debugging-address=127.0.0.1 --remote-debugging-port={port}"
             ));

@@ -1,8 +1,6 @@
 # Document conversion
 
-CleanText Studio v3.0.0 keeps two explicit workflows. The v3.0.0 release completed native install, launch, upgrade, and uninstall
-acceptance on Windows, macOS, and Ubuntu runners; evidence is archived with the
-GitHub release.
+This matrix describes the 3.1.0-rc.1 source build. See the [worked example](showcase.md) and [processing contract](architecture/structure-core.md).
 
 ## Text Cleaning
 
@@ -32,8 +30,7 @@ reported as limitations instead of being silently discarded.
 
 `.doc` is detected as an OLE Compound File binary document. It is not treated
 as a renamed `.docx`. Desktop conversion uses a local `soffice` or
-`libreoffice` executable in headless mode. Macros and external links are never
-executed or fetched. Install LibreOffice using your platform package manager
+`libreoffice` executable in headless mode. Use only trusted legacy files with an up-to-date local installation. Install LibreOffice using your platform package manager
 when legacy Word input is needed. The browser workspace labels `.doc` as
 desktop-only because a static site has no safe local Office converter.
 
@@ -45,9 +42,9 @@ desktop-only because a static site has no safe local Office converter.
 | Markdown, TXT, DOCX output | Supported | Supported |
 | Legacy Word binary DOC input | Local LibreOffice bridge | Desktop only |
 | Markdown presets | Faithful, smart structure, Agent-ready | Faithful, smart structure, Agent-ready |
-| Text cleaning | Full structured cleaner | Basic Markdown cleanup |
+| Text cleaning | Full structured cleaner | Local Markdown cleanup with shared Rust/WASM table recovery |
 | Batch conversion | File queue | One document at a time |
-| Word equations | Supported OMML through the shared formula AST | Import may flatten equations. Export preserves LaTeX as text |
+| Word equations | Supported OMML through the shared formula AST | Supported subset through MathML/OMML. Review fallback warnings |
 | Word tables | Native tables and supported merged cells | Pipe tables and sanitized HTML fallbacks on import. Export supports Markdown pipe tables |
 | Images | Conversion may omit image resources and report a diagnostic | Available descriptions with export diagnostics |
 | Interface languages | Twelve, including Arabic with RTL | Twelve, including Arabic with RTL |
@@ -55,7 +52,7 @@ desktop-only because a static site has no safe local Office converter.
 
 The desktop uses the Python DocumentTree and math pipeline. The browser builds
 with Vite and runs document parsing and Word generation in a Web Worker.
-Mammoth reads Word, Marked parses Markdown, and DOMPurify sanitizes preview
+An OMML adapter and Mammoth read Word, Marked parses Markdown, and DOMPurify sanitizes preview
 HTML. The browser bundles its runtime dependencies with the site.
 
 Review conversion diagnostics for unsupported Word objects, images, and

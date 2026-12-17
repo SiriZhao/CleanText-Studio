@@ -3,7 +3,7 @@ import { unzipSync, strFromU8 } from "fflate";
 import { describe, expect, it } from "vitest";
 import { documentPreview } from "./MarkdownPreview";
 import { sampleDocument } from "./sample-document";
-import { applyWritingSelection, missingWritingProtection, proofreadingChange, protectWriting, writingDiff, writingInstructions } from "./writing-tools";
+import { applyWritingSelection, missingWritingProtection, prepareWritingRequest, proofreadingChange, protectWriting, writingDiff, writingInstructions } from "./writing-tools";
 import { applyReviewFix, assemble, attachmentText, compactPrompt, compareSnapshotFields, editSource, emptyStore, inspect, mergeStores, newAsset, newWorkflowNode,
   orderedWorkflow, parseStore, recordRevision, renderVariables, requiredEvidence, restoreRevision, reviewFindings, sourceText, storeText } from "./studio-domain";
 import { adaptPrompt, buildZip, engineeringFile, engineeringFiles, engineeringPath, packSkillResources, skillFiles, workflowFiles } from "./studio-export";
@@ -13,6 +13,23 @@ import { policyGuidance } from "./prompt-policy";
 import { updateProjectField } from "./project-context";
 
 describe("document preview and writing", () => {
+  it("blocks sensitive source and rendered instructions before a cloud writing request can be confirmed", () => {
+    const settings = { instruction: "", audience: "", language: "", length: "", goal: "", style: "", structure: "", intensity: "" };
+    const sensitive = "password=examplePassword123";
+    const code = "\x60" + sensitive + "\x60";
+    expect(protectWriting(code, [], ["code"]).text).not.toContain(sensitive);
+    expect(prepareWritingRequest("cloud", code, "polish", settings, ["code"], [])).toBeUndefined();
+    expect(prepareWritingRequest("byok", "Safe selection", "custom", { ...settings, instruction: sensitive }, [], [])).toBeUndefined();
+    expect(prepareWritingRequest(undefined, "Safe selection", "style", { ...settings, audience: sensitive }, [], [])).toBeUndefined();
+    const offline = prepareWritingRequest("local", code, "polish", settings, ["code"], []);
+    expect(offline?.cloud).toBe(false);
+    expect(offline?.restore(offline.text)).toEqual({ text: code, lost: [] });
+    const cloud = prepareWritingRequest("byok", "Safe selection", "polish", { ...settings, audience: sensitive }, [], []);
+    expect(cloud?.cloud).toBe(true);
+    expect(cloud?.system).not.toContain(sensitive);
+    expect(cloud?.text).toBe("Safe selection");
+  });
+
   it("renders the sample structure and refuses HTML, remote images and links", () => {
     const preview = documentPreview(sampleDocument("zh_CN") + '\n\n<img src="https://example.test/a" onerror="alert(1)">\n\n![x](https://example.test/x)\n\n[x](javascript:alert(1))');
     expect(preview).toContain("<table>");
