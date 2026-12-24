@@ -1,167 +1,95 @@
-name: CI
-on: [push, pull_request]
+name: Review distribution tree
+on:
+  pull_request:
 permissions:
   contents: read
 jobs:
-  web:
-    name: Web and browser tests
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: web
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "24.14.0"
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - run: rustup target add wasm32-unknown-unknown
-      - run: npm ci
-      - run: npm audit --omit=dev --audit-level=high
-      - run: npm test
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run e2e
-      - run: npm sbom --sbom-format cyclonedx --omit=dev > web.SBOM.cdx.json
-      - run: node scripts/enrich-sbom.mjs web.SBOM.cdx.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
-        with:
-          name: web-verification
-          path: |
-            web/web.SBOM.cdx.json
-            web/test-results/
   test:
-    name: ${{ matrix.name }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Windows
-            os: windows-latest
-            python: "3.12"
-          - name: macOS
-            os: macos-15
-            python: "3.12"
-          - name: Linux
-            os: ubuntu-latest
-            python: "3.12"
-    env:
-      QT_QPA_PLATFORM: offscreen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with: {python-version: "${{ matrix.python }}", cache: pip}
-      - name: Install Linux Qt runtime libraries
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libx11-xcb1 libxfixes3 libxi6 libsm6 libice6 libdbus-1-3 libfontconfig1 libfreetype6
-      - run: rustup component add rustfmt clippy
-      - run: cargo fmt --check --manifest-path engine/Cargo.toml
-      - run: cargo clippy --locked --all-targets --manifest-path engine/Cargo.toml -- -D warnings
-      - run: cargo test --locked --manifest-path engine/Cargo.toml
-      - run: pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-      - run: python scripts/benchmark_structure.py src build/structure.json --gate --runs 7
-      - run: python scripts/showcase_automation.py --output build/automation
-      - name: Exercise CLI and MCP from the native wheel
-        shell: bash
-        run: |
-          python -m pip wheel --no-deps --wheel-dir build/wheels .
-          python -m pip install --force-reinstall --no-deps build/wheels/cleantext_studio-*.whl
-          python scripts/showcase_automation.py --output build/wheel-showcase
-          python -m pip install --no-deps -e .
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: engine-${{ matrix.name }}
-          path: |
-            build/structure.json
-            build/automation/
-            build/wheel-showcase/
-      - run: python scripts/check_release_versions.py
-      - run: ruff check .
-      - run: mypy src
-      - run: python scripts/check_translations.py
-      - run: python scripts/check_ui_language_consistency.py
-      - run: python scripts/audit_user_visible_strings.py
-      - run: pip-audit -r requirements.lock
-      - run: python scripts/check_screenshot_quality.py
-      - run: python scripts/check_showcase_assets.py
-      - run: python scripts/verify_cleaning_freeze.py
-      - run: python -m pytest --junitxml=test-results.xml --cov=cleantext_studio.cleaners --cov=cleantext_studio.math --cov=cleantext_studio.document --cov=cleantext_studio.importers --cov=cleantext_studio.exporters --cov=cleantext_studio.i18n --cov-report=term --cov-report=json:coverage.json --cov-fail-under=85
-      - name: Evaluate deterministic Prompt Studio cases
-        run: python scripts/evaluate_intelligence.py
-      - run: python scripts/check_package_coverage.py coverage.json
-      - name: Check conversion coverage
-        run: python -m pytest -o addopts='' tests/integration/test_document_conversion_v250.py --cov=cleantext_studio.converters --cov-report=term --cov-fail-under=90
-      - name: Verify DOCX structure export
-        run: python -m pytest -o addopts='' tests/integration/test_docx_structure_export.py tests/unit/tables/test_table_docx_renderer.py tests/integration/test_math_docx_export.py tests/unit/math/test_omml_converter.py
-      - name: Secret pattern scan
-        shell: bash
-        run: |
-          hits="$(git grep -n -E '(sk-[A-Za-z0-9]{20,}|api[_-]?key\s*[:=]\s*["'"'"'][^"'"'"']+)' -- ':!*.md' || true)"
-          if [ -n "$hits" ]; then
-            printf '%s\n' "$hits"
-            exit 1
-          fi
-      - name: Create macOS icon
-        if: runner.os == 'macOS'
-        run: bash scripts/create_macos_icon.sh
-      - name: Install Inno Setup
-        if: runner.os == 'Windows'
-        run: choco install innosetup -y
-      - name: Windows package build
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: ./scripts/build_windows.ps1 -SkipChecks -LocalCandidate
-      - name: macOS package build
-        if: runner.os == 'macOS'
-        run: |
-          python -m PyInstaller --noconfirm --clean cleantext-studio.spec
-          python scripts/package_posix.py --platform macos --local-candidate
-      - name: Linux package build
-        if: runner.os == 'Linux'
-        run: |
-          python -m PyInstaller --noconfirm --clean cleantext-studio.spec
-          python scripts/package_posix.py --platform linux --local-candidate
-      - name: Verify Windows packaged application
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          if (!(Test-Path 'dist/CleanText Studio/_internal/PySide6/plugins/platforms/qwindows.dll')) { exit 1 }
-          $version = python -c "from cleantext_studio import __version__; print(__version__)"
-          $process = Start-Process 'dist/CleanText Studio/CleanText Studio.exe' -PassThru
-          Start-Sleep -Seconds 5
-          if ($process.HasExited) { throw "Packaged application exited unexpectedly" }
-          Stop-Process -Id $process.Id
-      - name: List packaged artifact
-        if: runner.os != 'Windows'
-        run: |
-          version="$(python -c 'from cleantext_studio import __version__; print(__version__)')"
-          ls -la "dist/release/v${version}"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
-        with:
-          name: test-results-${{ matrix.name }}
-          path: test-results.xml
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
-        with:
-          name: release-${{ matrix.name }}
-          path: dist/release/v*/*
-          if-no-files-found: warn
-  required-check:
-    name: test
-    if: always()
-    needs: [web, test]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require browser and platform jobs to pass
+      - name: Compare the proposed public tree with the reviewed file hashes
+        shell: python
         env:
-          BROWSER_RESULT: ${{ needs.web.result }}
-          PLATFORM_RESULT: ${{ needs.test.result }}
+          APPROVED: ${{ vars.CTS_APPROVED_FACADE }}
+          READ_TOKEN: ${{ github.token }}
         run: |
-          test "$BROWSER_RESULT" = success
-          test "$PLATFORM_RESULT" = success
+          import base64, hashlib, json, os, re, urllib.request
+          from pathlib import Path
+
+          repo = "SiriZhao/CleanText-Studio"
+          api = "https://api.github.com/repos/" + repo
+          folders = {".github", ".github/workflows", "docs"}
+          files = {".github/workflows/ci.yml", ".github/workflows/pages.yml", "CONTRIBUTING.md",
+                   "LICENSE", "README.md", "RELEASE.json", "SECURITY.md", "THIRD_PARTY_LICENSES.md",
+                   "docs/USER_GUIDE.md", "release-notes.md"}
+
+          def check(ok):
+              if not ok:
+                  raise ValueError("Public proposal does not match the approved distribution")
+
+          def oid(value):
+              check(re.fullmatch("[0-9a-f]{40}", value))
+              return value
+
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          def get(path):
+              request = urllib.request.Request(api + path, headers={
+                  "Authorization": "Bearer " + os.environ["READ_TOKEN"],
+                  "User-Agent": "CleanText-Distribution-Check",
+                  "Accept": "application/vnd.github+json"})
+              with urllib.request.build_opener(Direct()).open(request, timeout=15) as response:
+                  data = response.read((2 << 20) + 1)
+                  check(response.status == 200 and 0 < len(data) <= 2 << 20)
+                  return json.loads(data)
+
+          def review(event, approved, read):
+              check(re.fullmatch("[a-f0-9]{64}", approved))
+              pr = event["pull_request"]
+              base, head = pr["base"], pr["head"]
+              for source in [event["repository"], base["repo"], head["repo"]]:
+                  check(source["id"] == 1298004195 and source["owner"]["id"] == 125785085
+                        and source["full_name"] == repo and source["private"] is False)
+              check(base["ref"] == "main" and pr["commits"] == 1)
+              commit = read("/git/commits/" + oid(head["sha"]))
+              check(commit["sha"] == head["sha"] and len(commit["parents"]) == 1
+                    and commit["parents"][0]["sha"] == oid(base["sha"]))
+              tree = oid(commit["tree"]["sha"])
+              doc = read("/git/trees/" + tree + "?recursive=1")
+              rows = {item["path"]: item for item in doc["tree"]}
+              check(doc["truncated"] is False and doc["sha"] == tree and len(rows) == len(doc["tree"])
+                    and rows.keys() == folders | files)
+              for name in folders:
+                  check(rows[name]["type"] == "tree" and rows[name]["mode"] == "040000")
+              plan = {}
+              for name in sorted(files):
+                  row = rows[name]
+                  check(row["type"] == "blob" and row["mode"] == "100644" and 0 < row["size"] <= 1 << 20)
+                  blob = read("/git/blobs/" + oid(row["sha"]))
+                  check(blob["sha"] == row["sha"] and blob["encoding"] == "base64")
+                  data = base64.b64decode(blob["content"].replace("\n", ""), validate=True)
+                  check(len(data) == row["size"] and b"\0" not in data and b"\r" not in data)
+                  plan[name] = {"size":len(data), "sha256":hashlib.sha256(data).hexdigest()}
+                  if name == "RELEASE.json":
+                      record = json.loads(data)
+              encoded = (json.dumps(plan, sort_keys=True, allow_nan=False, indent=2) + "\n").encode()
+              check(hashlib.sha256(encoded).hexdigest() == approved)
+              if head["ref"] == "codex/distribution-bootstrap-v350":
+                  check(base["sha"] == "969255844d3288264da1c596d052a63b858247cb" and
+                        record["channel"] == "historical" and record["tag"] == "v3.5.0" and
+                        record["schema"] == 0)
+              else:
+                  check(record["channel"] == "stable" and record["schema"] == 1 and
+                        re.fullmatch(r"v3\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-r[1-9]\d*)?", record["tag"], re.ASCII)
+                        and head["ref"] == "distribution/" + record["tag"])
+                  if "signing" in record:
+                      check(record["tag"] == "v3.5.1" and record["signing"] == {
+                          "macos":"ad-hoc", "windows":"unconfigured",
+                          "linux":"unconfigured", "web":"unconfigured"})
+              print("Reviewed distribution files:", len(files))
+
+          if __name__ == "__main__":
+              review(json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes()), os.environ["APPROVED"], get)

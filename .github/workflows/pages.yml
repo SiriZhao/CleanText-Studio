@@ -1,76 +1,214 @@
-name: Deploy Web workspace
-
+name: Deploy verified Web archive
 on:
   release:
     types: [published]
-  workflow_call:
-    inputs:
-      release_tag:
-        required: true
-        type: string
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Published version tag to deploy
+        description: Published stable distribution tag for deployment or recovery
         required: true
         type: string
 
-permissions:
-  contents: read
-
+permissions: {}
 concurrency:
   group: pages
-  cancel-in-progress: true
-
+  cancel-in-progress: false
 jobs:
-  deploy:
-    if: inputs.release_tag != '' || github.event.release.prerelease == false
-    env:
-      RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
-      CLEANTEXT_RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
-    runs-on: ubuntu-latest
+  verify:
+    if: >-
+      github.repository == 'SiriZhao/CleanText-Studio' &&
+      github.repository_id == '1298004195' &&
+      ((github.event_name == 'release' && github.event.release.prerelease == false &&
+      github.event.release.tag_name != 'v3.5.1') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
+    steps:
+      - name: Verify the stable release, its public tag and the original ZIP
+        shell: python
+        env:
+          APPROVED_RECOVERY: ${{ vars.CTS_RECOVERY_ARCHIVE }}
+          RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
+        run: |
+          import base64, hashlib, io, json, os, re, stat, urllib.request, zipfile
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          repo = "SiriZhao/CleanText-Studio"
+          api = "https://api.github.com/repos/" + repo
+          home = "https://github.com/" + repo + "/releases/download/"
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+
+          def guard(ok):
+              if not ok:
+                  raise ValueError("Release or Web archive failed verification")
+
+          def trusted(url):
+              p = urlsplit(url)
+              guard(p.scheme == "https" and p.netloc in {"github.com", "api.github.com",
+                    "release-assets.githubusercontent.com", "objects.githubusercontent.com"})
+
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  trusted(newurl)
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+          def fetch(url, cap):
+              trusted(url)
+              req = urllib.request.Request(url, headers={"User-Agent": "CleanText-Pages"})
+              with urllib.request.build_opener(Redirect()).open(req, timeout=60) as response:
+                  trusted(response.url)
+                  guard(response.status == 200)
+                  data = response.read(cap + 1)
+                  guard(0 < len(data) <= cap)
+                  return data
+
+          def consume(tag, record, anchor, get, folder):
+              guard(re.fullmatch(r"v3\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-r[1-9]\d*)?", tag, re.ASCII))
+              guard(record["tag_name"] == tag and record["draft"] is False and record["prerelease"] is False)
+              build = anchor["build_id"]
+              guard(anchor["channel"] == "stable" and anchor["tag"] == tag and
+                    re.fullmatch(r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}", build))
+              entries = {a["name"]: a for a in record["assets"]}
+              guard(len(entries) == len(record["assets"]) == 26)
+              def download(name, expected, cap):
+                  a = entries[name]
+                  url = home + tag + "/" + name
+                  guard(a["browser_download_url"] == url and a["state"] == "uploaded" and
+                        a["size"] == expected["size"] and 0 < a["size"] <= cap and
+                        a["digest"] == "sha256:" + expected["sha256"])
+                  data = get(url, a["size"])
+                  guard(len(data) == a["size"] and digest(data) == expected["sha256"])
+                  return data
+              manifest = json.loads(download("RELEASE_MANIFEST.json", anchor["manifest"], 1 << 20))
+              signed = {"macos":"verified", "windows":"verified", "linux":"unconfigured", "web":"unconfigured"}
+              if "signing" in anchor:
+                  signed = {**signed, "macos":"ad-hoc", "windows":"unconfigured"}
+                  guard(tag == "v3.5.1" and anchor["signing"] == signed)
+              guard(manifest["schema"] == anchor["schema"] == 1 and manifest["tag"] == tag
+                    and manifest["version"] == tag[1:] and manifest["build_id"] == build
+                    and manifest["channel"] == "stable" and manifest["license"] == "MIT"
+                    and manifest["platforms"] == signed)
+              files = manifest["files"]
+              guard(set(files) | {"SHA256SUMS.txt", "RELEASE_MANIFEST.json"} == set(entries) and len(files) == 24)
+              for name, item in files.items():
+                  guard(entries[name]["state"] == "uploaded" and entries[name]["size"] == item["size"]
+                        and entries[name]["digest"] == "sha256:" + item["sha256"])
+              sums = download("SHA256SUMS.txt", anchor["checksums"], 1 << 20)
+              refs = {**files, "RELEASE_MANIFEST.json":anchor["manifest"]}
+              guard(sums == "".join(refs[k]["sha256"] + "  ./" + k + "\n" for k in sorted(refs)).encode())
+              web = "CleanText-Studio-" + tag + "-Web"
+              guard(files[web + ".zip"] == anchor["web"])
+              blob = download(web + ".zip", anchor["web"], 64 << 20)
+              extract(blob, folder)
+              for name in ("SBOM.cdx.json", "BUILD_MANIFEST.json"):
+                  guard(digest((folder/name).read_bytes()) == files[web + "-" + name]["sha256"])
+              identity = json.loads((folder/"BUILD_MANIFEST.json").read_bytes())
+              guard(identity["target"] == "web" and identity["tag"] == tag and identity["build_id"] == build)
+              guard(json.loads((folder/"version.json").read_bytes()) == {"version":tag[1:],"buildId":build})
+
+          def extract(blob, folder):
+              hashes = {}
+              legal = {"LICENSE","THIRD_PARTY_LICENSES.md","THIRD_PARTY_NOTICES.md","RUST_ENGINE_LICENSES.txt",
+                       "RUST_DEPENDENCIES.json","SBOM.cdx.json","BUILD_MANIFEST.json","index.html","version.json"}
+              seen = set()
+              total = 0
+              with zipfile.ZipFile(io.BytesIO(blob)) as z:
+                  guard(0 < len(z.infolist()) <= 3000 and not z.comment)
+                  folder.mkdir()
+                  for info in z.infolist():
+                      name = info.filename
+                      guard(name == info.orig_filename and not info.flag_bits & 1 and not info.comment and
+                            stat.S_IFMT(info.external_attr >> 16) in (0,stat.S_IFREG) and
+                            name.lower() not in seen and (name in legal or re.fullmatch(
+                            r"assets/[A-Za-z0-9_.-]+-[\w-]{8}\.(css|js|ttf|woff2?|jpg)", name, re.ASCII)))
+                      seen.add(name.lower())
+                      total += info.file_size
+                      guard(0 < info.file_size <= 32 << 20 and total <= 128 << 20)
+                      data = z.read(info)
+                      hashes[name] = digest(data)
+                      path = folder / name
+                      path.parent.mkdir(exist_ok=True)
+                      with path.open("xb") as f:
+                          f.write(data)
+              guard({s.lower() for s in legal} <= seen)
+              html = (folder/"index.html").read_text(encoding="utf8")
+              guard("/CleanText-Studio/assets/" in html and "worker-src 'self' blob:" in html and
+                    "script-src 'self' 'wasm-unsafe-eval';" in html and "'unsafe-eval'" not in html)
+              return hashes
+
+          def recover(tag, record, ref, commit, event, approved, get, folder):
+              # The previous deployment predates RELEASE_MANIFEST.json. Restore only its reviewed ZIP.
+              pin = "46759e100d107658d173023d75447c3119020d6de21d3a6d8ebc772d8444f21f"
+              published = "2322989c038402c432d933f8b64cd5d5e651aa9a"
+              guard(event == "workflow_dispatch" and approved == pin and tag == record["tag_name"] == "v3.5.0"
+                    and record["draft"] is False and record["prerelease"] is False
+                    and ref["type"] == "tag" and ref["sha"] == "ef3eaf71b1efdee39547cc707e5d17777b9f1383"
+                    and commit["type"] == "commit" and commit["sha"] == published)
+              entries = {a["name"]: a for a in record["assets"]}
+              guard(len(entries) == len(record["assets"]) == 23)
+              def load(name, size, sha):
+                  row = entries[name]
+                  url = home + tag + "/" + name
+                  guard(row["browser_download_url"] == url and row["state"] == "uploaded"
+                        and row["size"] == size and row["digest"] == "sha256:" + sha)
+                  data = get(url, size)
+                  guard(len(data) == size and digest(data) == sha)
+                  return data
+              name = "CleanText-Studio-v3.5.0-Web.zip"
+              sums = load("SHA256SUMS.txt", 2504, "3f4652f97bd039abebc9c009986b7a5c43b2f6dab1d4fc4eed26039d6b2bc833")
+              guard(sums.decode("ascii").splitlines().count(pin + "  ./" + name) == 1)
+              hashes = extract(load(name, 2677977, pin), folder)
+              plan = (json.dumps(hashes, sort_keys=True, indent=2) + "\n").encode()
+              guard(len(hashes) == 114 and digest(plan) == "87b65ebe0669448818dcfdfd6753d391612cd152c50715bc37784361073d6dfe")
+              guard(json.loads((folder/"version.json").read_bytes()) == {"version":"3.5.0","buildId":published})
+              identity = json.loads((folder/"BUILD_MANIFEST.json").read_bytes())
+              guard(identity["commit"] == published and identity["tag"] == tag and identity["target"] == "web"
+                    and identity["dirty"] is False and identity["local_candidate"] is False)
+
+          def main():
+              tag = os.environ["RELEASE_TAG"]
+              guard(re.fullmatch(r"v3\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-r[1-9]\d*)?", tag, re.ASCII))
+              if os.environ["GITHUB_EVENT_NAME"] == "release":
+                  guard(json.loads(fetch(api + "/releases/latest", 1 << 20))["tag_name"] == tag)
+              record = json.loads(fetch(api + "/releases/tags/" + tag, 1 << 20))
+              ref = json.loads(fetch(api + "/git/ref/tags/" + tag, 1 << 20))["object"]
+              guard(ref["type"] == "tag" and re.fullmatch("[a-f0-9]{40}", ref["sha"]))
+              commit = json.loads(fetch(api + "/git/tags/" + ref["sha"], 1 << 20))["object"]
+              guard(commit["type"] == "commit" and re.fullmatch("[a-f0-9]{40}", commit["sha"]))
+              if tag == "v3.5.0":
+                  recover(tag, record, ref, commit, os.environ["GITHUB_EVENT_NAME"],
+                          os.environ.get("APPROVED_RECOVERY"), fetch, Path("site"))
+                  return
+              data = json.loads(fetch(api + "/contents/RELEASE.json?ref=" + commit["sha"], 1 << 20))
+              if tag == "v3.5.1":
+                  guard(os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+                        and os.environ["GITHUB_REF"] == "refs/heads/main")
+                  main = json.loads(fetch(api + "/git/commits/" + os.environ["GITHUB_SHA"], 1 << 20))
+                  tagged = json.loads(fetch(api + "/git/commits/" + commit["sha"], 1 << 20))
+                  guard(main["sha"] == os.environ["GITHUB_SHA"] and tagged["sha"] == commit["sha"]
+                        and not tagged["parents"] and main["tree"]["sha"] == tagged["tree"]["sha"]
+                        and json.loads(fetch(api + "/releases/latest", 1 << 20))["tag_name"] == tag)
+              consume(tag, record, json.loads(base64.b64decode(data["content"])), fetch, Path("site"))
+
+          if __name__ == "__main__":
+              main()
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+          retention-days: 1
+  deploy:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          ref: refs/tags/${{ env.RELEASE_TAG }}
-          fetch-depth: 0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "24.14.0"
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - name: Verify the published tag
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git fetch --force --no-tags origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
-          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
-          version="$(node -p "require('./web/package.json').version")"
-          [[ "$RELEASE_TAG" == "v${version}" || "$RELEASE_TAG" == "v${version}"-r* && "${RELEASE_TAG##*-r}" =~ ^[1-9][0-9]*$ ]]
-          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
-          test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" = false
-      - run: rustup target add wasm32-unknown-unknown
-      - run: npm ci
-        working-directory: web
-      - run: npm run build
-        working-directory: web
-      - name: Record Web build inputs
-        run: |
-          (cd web && npm sbom --sbom-format cyclonedx --omit=dev > dist/SBOM.cdx.json && node scripts/enrich-sbom.mjs dist/SBOM.cdx.json)
-          python scripts/build_rust_inventory.py --engine-only --output web/dist
-          python scripts/build_provenance.py --target web --version "$(node -p "require('./web/package.json').version")" --output web/dist/BUILD_MANIFEST.json
-      - name: Preserve Pages base path
-        run: touch web/dist/.nojekyll
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: web/dist
       - id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

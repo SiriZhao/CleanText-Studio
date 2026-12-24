@@ -1,0 +1,13 @@
+{
+  "channel": "historical",
+  "checksums": {
+    "sha256": "3f4652f97bd039abebc9c009986b7a5c43b2f6dab1d4fc4eed26039d6b2bc833",
+    "size": 2504
+  },
+  "schema": 0,
+  "tag": "v3.5.0",
+  "web": {
+    "sha256": "46759e100d107658d173023d75447c3119020d6de21d3a6d8ebc772d8444f21f",
+    "size": 2677977
+  }
+}
