@@ -58,6 +58,7 @@ jobs:
           assets/icons/check.svg
           assets/icons/chevron-down.svg
           assets/licenses/CPython-3.12-LICENSE.txt
+          assets/licenses/GPL-3.0-only.txt
           assets/licenses/LGPL-3.0-only.txt
           assets/licenses/Qt-LGPL-3.0-NOTICE.md
           assets/licenses/webencodings-0.5.1-BSD-3-Clause.txt
@@ -196,10 +197,18 @@ jobs:
                   check(source["id"] == 1298004195 and source["owner"]["id"] == 125785085
                         and source["full_name"] == repo and source["private"] is False
                         and source["fork"] is False)
-              check(base["ref"] == "main" and pr["commits"] == 1)
+              check(base["ref"] == "main")
               commit = read("/git/commits/" + oid(head["sha"]))
-              check(commit["sha"] == head["sha"] and len(commit["parents"]) == 1
-                    and commit["parents"][0]["sha"] == oid(base["sha"]))
+              check(commit["sha"] == head["sha"] and len(commit["parents"]) == 1)
+              parent = oid(commit["parents"][0]["sha"])
+              if head["ref"] == "codex/public-guides-v3.5.1":
+                  # One fixed restoration commit followed by its reviewed corrections.
+                  check(pr["commits"] == 2 and parent == "e6d0873736962d2557a280b33d281fa8307b715c")
+                  initial = read("/git/commits/" + parent)
+                  check(initial["sha"] == parent and initial["tree"]["sha"] == "8b0bfb92723c59806488ed0872e4d5411a41fea6"
+                        and len(initial["parents"]) == 1 and initial["parents"][0]["sha"] == oid(base["sha"]))
+              else:
+                  check(pr["commits"] == 1 and parent == oid(base["sha"]))
               tree = oid(commit["tree"]["sha"])
               doc = read("/git/trees/" + tree + "?recursive=1")
               rows = {item["path"]: item for item in doc["tree"]}

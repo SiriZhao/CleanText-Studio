@@ -65,20 +65,20 @@ Queue up to 100 files in either client and switch between drafts. Convert Markdo
 - **Tools:** Proofread, Polish, Shorten, Expand, Rewrite in a style, Translate, language fixes, and a custom instruction. Advanced controls set intensity, audience, goal, length, and output structure per tool.
 - **Protections:** headings, lists, Markdown, tables, and names can be pinned so a rewrite does not flatten them.
 - **Selection-first:** enable *Process selected text* to send only what you highlighted; the request preview shows provider, model, and size before you confirm.
-- **Review changes** results land in a separate Result pane with Compare and Diff views; accept or reject changes, apply them to the source, or export.
+- **Review changes** in the Result pane. Use Compare and Diff to accept or reject individual edits, apply them to the source or export the result.
 - **State that holds:** drafts persist when you switch workspaces; Focus mode and the shared lightweight separator keep long sessions readable.
-- **Model access** editing, organizing, and exporting run in the browser; model setup and inference are desktop features.
+- You can edit, organize and export in the browser. Use the **desktop app** to set up and run models.
 
 ### Prompt Studio
 
 - **Asset library:** prompts, templates, projects, profiles, policies, tests, and workflows with search, favorites, sorting, import, and asset-pack export.
 - **Structured building:** start from an objective and let the quick builder lay down Objective, Workflow, Requirements, and Acceptance Criteria sections; 13 variable types fill the placeholders at assembly time.
 - **90 built-in templates in nine categories:** coding (implement a feature, fix a bug, architecture and refactors, API changes, database migrations, code review, security review), academic, research, assistant, image-generation instructions, multi-step workflows, token optimization, configuration, and custom.
-- **Context** attach files with selected ranges and summaries, pull project context, and apply delegate profiles, policies, and workflow nodes.
+- **Add context** by attaching selected file ranges or summaries. You can also include project context and apply delegate profiles, policies and workflow nodes.
 - **Budget and optimize:** live token estimates against a per-prompt budget, with deterministic optimization passes.
 - **Test before you ship:** static review with findings and one-click fixes, assertion rules (`contains:`, `json`, `maxLength:`), test inputs, second-model comparison, and temperature for model runs.
 - **Versioned work:** save a version, restore it, and inspect field-level differences.
-- **Agent templates** templates prepare prompts for use with Codex, Claude Code, or other agents. CleanText Studio does not call, control, or officially integrate with them.
+- **Agent templates** prepare prompts that you can copy into Codex, Claude Code or another agent. CleanText Studio does not call or control these tools.
 
 ### Settings & model management
 
@@ -285,10 +285,10 @@ In Prompt Studio, a *Fix a bug* template assembles Objective, Workflow, Requirem
 ## Privacy and local-first
 
 - **Runs on your device by default:** cleanup, structured preview, conversion, deterministic prompt assembly, static review, and exports need no account, key, or network.
-- **Browser processing** the Web worker processes the selected file locally; the workflow does not upload contents. Loading the hosted page still contacts its host.
+- **Browser processing** runs locally in a Web Worker. Opening the hosted page contacts the host, but this conversion step does not upload the selected file.
 - Check the provider, model and selected content before confirming a cloud request. A prompt may include text from the attachments you chose.
 - **Keys stay in the OS:** API keys go to the operating-system credential store where supported, or live only in the current session. They are never written to settings JSON.
-- **What cloud providers keep** follows their terms and privacy policies; sensitive-content scanning is best-effort, so review text before sending.
+- **Cloud providers** set their own retention policies. Review the selected text before sending it because sensitive-content checks can miss details.
 - **Local models** run inference on your machine; model weights are downloaded separately, verified by pinned SHA-256, and remain under their Apache-2.0 terms.
 - **Data lives locally:** desktop workspace data persists in app storage (verified across reinstall), Web data in this browser's storage. No telemetry, no CleanText Studio account.
 

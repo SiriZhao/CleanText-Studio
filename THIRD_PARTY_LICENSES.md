@@ -4,7 +4,7 @@
 
 See the [versioned notice](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/THIRD_PARTY_LICENSES.md), the [license materials](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0/assets/licenses) and the notices bundled with your download. Optional models and runtimes have separate terms.
 
-[图标与组件声明 / Component notices](THIRD_PARTY_NOTICES.md) · [Qt & PySide6](assets/licenses/Qt-LGPL-3.0-NOTICE.md) · [LGPL 3.0](assets/licenses/LGPL-3.0-only.txt) · [CPython](assets/licenses/CPython-3.12-LICENSE.txt) · [webencodings](assets/licenses/webencodings-0.5.1-BSD-3-Clause.txt)
+[图标与组件声明 / Component notices](THIRD_PARTY_NOTICES.md) · [Qt & PySide6](assets/licenses/Qt-LGPL-3.0-NOTICE.md) · [LGPL 3.0](assets/licenses/LGPL-3.0-only.txt) · [GPL 3.0](assets/licenses/GPL-3.0-only.txt) · [CPython](assets/licenses/CPython-3.12-LICENSE.txt) · [webencodings](assets/licenses/webencodings-0.5.1-BSD-3-Clause.txt)
 
 ## Historical packaging notes · v3.5.0
 

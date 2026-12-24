@@ -167,7 +167,7 @@ Der Browser verarbeitet Dateien bis 20 MiB pro Datei lokal. Du kannst Entwürfe 
 
 [Windows x64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-win_amd64.whl) · [macOS 15+ arm64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-macosx_15_0_arm64.whl) · [Linux x86_64](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/cleantext_studio-3.5.0-py3-none-linux_x86_64.whl)
 
-Windows-Pakete sind nicht signiert. Das macOS-Paket ist nur ad-hoc signiert und nicht notifiziert, das System kann also warnen. Prüfe, dass der Download von der offiziellen Seite stammt, und verifiziere die Prüfsumme; schalte Systemschutz nicht aus. Erlaube der App beim ersten Start nur dann Netzwerkzugriff, wenn du ein Modell laden oder einen Cloud-Anbieter nutzen willst.
+Windows-Pakete sind nicht signiert. Das macOS-Paket ist nur ad-hoc signiert und nicht notarisiert, das System kann also warnen. Prüfe, dass der Download von der offiziellen Seite stammt, und verifiziere die Prüfsumme; schalte Systemschutz nicht aus. Erlaube der App beim ersten Start nur dann Netzwerkzugriff, wenn du ein Modell laden oder einen Cloud-Anbieter nutzen willst.
 
 Prüfe die Integrität mit der [`SHA256SUMS.txt`](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/SHA256SUMS.txt) derselben Veröffentlichung. Windows PowerShell:
 
@@ -360,7 +360,7 @@ Word kann Layouts und Objekte enthalten, die Markdown oder der Konverter nicht a
 
 **Warum warnt mein System vor dem Installer?**
 
-Windows-Pakete sind nicht signiert; das macOS-Paket ist ad hoc signiert und nicht notifiziert. Lade von der offiziellen Seite, verifiziere die Prüfsumme und folge den Systemhinweisen, ohne Schutzmechanismen abzuschalten.
+Windows-Pakete sind nicht signiert; das macOS-Paket ist ad hoc signiert und nicht notarisiert. Lade von der offiziellen Seite, verifiziere die Prüfsumme und folge den Systemhinweisen, ohne Schutzmechanismen abzuschalten.
 
 **Wie wechsle ich Sprache, Thema und Update-Kanal?**
 
@@ -422,7 +422,7 @@ Windows-Desktop-Builds brauchen WebView2 und MSVC; für den Installer ist Inno S
 - Desktop-`.doc`-Konvertierung erfordert eine lokale LibreOffice-Installation.
 - Nur unterstützte Formeln werden zu editierbaren Word-Formeln; fehlerhafte oder nicht unterstützte Ausdrücke brauchen Nachschau.
 - Cloud-Anfragen hängen von Verfügbarkeit, Bedingungen und Kosten deines Anbieters ab.
-- Windows-Pakete sind nicht signiert; das macOS-Paket ist ad hoc signiert und nicht notifiziert.
+- Windows-Pakete sind nicht signiert; das macOS-Paket ist ad hoc signiert und nicht notarisiert.
 - Die deterministische Prompt-Studio-Auswertung misst Regelverhalten, nicht reale Modellausgabe.
 
 <!-- topic:license -->
