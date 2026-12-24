@@ -73,7 +73,11 @@ Queue up to 100 files in either client and switch between drafts. Convert Markdo
 
 - **Asset library:** prompts, templates, projects, profiles, policies, tests, and workflows with search, favorites, sorting, import, and asset-pack export.
 - **Structured building:** start from an objective and let the quick builder lay down Objective, Workflow, Requirements, and Acceptance Criteria sections; 13 variable types fill the placeholders at assembly time.
-- **90 built-in templates in nine categories:** coding (implement a feature, fix a bug, architecture and refactors, API changes, database migrations, code review, security review), academic, research, assistant, image-generation instructions, multi-step workflows, token optimization, configuration, and custom.
+- **90 built-in templates across 9 categories**
+
+  Coding agents (24) · General AI (8) · Deep research (10) · Academic research (10) · Multi-agent workflows (10) · Image creation (8) · Token and context optimization (7) · Agent configuration and skills (9) · Custom templates (4).
+
+  Use the coding templates to plan a feature, debug a problem or review an API change.
 - **Add context** by attaching selected file ranges or summaries. You can also include project context and apply delegate profiles, policies and workflow nodes.
 - **Budget and optimize:** live token estimates against a per-prompt budget, with deterministic optimization passes.
 - **Test before you ship:** static review with findings and one-click fixes, assertion rules (`contains:`, `json`, `maxLength:`), test inputs, second-model comparison, and temperature for model runs.

@@ -74,4 +74,4 @@ npm run tauri:dev
 npm run tauri:build
 ```
 
-Sidecar 必须在目标操作系统的原生 runner 上构建。`.github/workflows/unified-desktop-preview.yml` 生成预览包。推送带注释的 v3.5.0 标签后，`.github/workflows/release.yml` 构建并验证三个桌面安装包与 Web 归档。Windows 使用 Inno Setup 的 x64 配置。
+Sidecar 必须在目标操作系统的原生 runner 上构建。v3.5.0 当时的预览工作流生成预览包，发行工作流构建并验证三个桌面安装包与 Web 归档。Windows 使用 Inno Setup 的 x64 配置。

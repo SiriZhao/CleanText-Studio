@@ -73,7 +73,11 @@ Dans les deux versions, la file de conversion accepte jusqu’à 100 fichiers. C
 
 - **Bibliothèque de ressources :** prompts, modèles, projets, profils, règles, tests et flux de travail, avec recherche, favoris, tri, import et export de packs de ressources.
 - **Construction structurée :** partez d'un objectif et laissez l'assistant de démarrage poser les sections Objectif, Déroulé, Exigences et Critères d'acceptation ; 13 types de variables remplissent les espaces réservés à l'assemblage.
-- **90 modèles intégrés en neuf catégories :** programmation (implémenter une fonctionnalité, corriger un bogue, architecture et refontes, changements d'API, migrations de base de données, revue de code, revue de sécurité), académique, recherche, assistant, consignes de génération d'images, flux multi-étapes, optimisation de jetons, configuration et personnalisé.
+- **90 modèles répartis en 9 catégories**
+
+  Agents de programmation (24) · IA générale (8) · Recherche approfondie (10) · Recherche universitaire (10) · Travail multi-agents (10) · Création d’images (8) · Optimisation des jetons et du contexte (7) · Configuration et compétences des agents (9) · Modèles personnalisés (4).
+
+  Par exemple, préparez les étapes de reproduction d’un bogue ou une réponse aux évaluateurs d’un article.
 - **Un contexte qui tient :** joignez des fichiers avec plages sélectionnées et résumés, importez le contexte d'un projet, et appliquez profils délégués, règles et nœuds de flux de travail.
 - **Budget et optimisation :** estimation de jetons en direct contre un budget par prompt, avec passes d'optimisation déterministes.
 - **Tester avant de publier :** revue statique avec constats et correctifs en un clic, règles d'assertion (`contains:`, `json`, `maxLength:`), entrées de test, comparaison avec un second modèle, et température pour les exécutions de modèle.

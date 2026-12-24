@@ -73,7 +73,11 @@ Ambas versiones permiten poner hasta 100 archivos en la cola de conversión y ca
 
 - **Biblioteca de activos:** prompts, plantillas, proyectos, perfiles, políticas, pruebas y flujos de trabajo con búsqueda, favoritos, orden, importación y exportación de paquetes de activos.
 - **Construcción estructurada:** parta de un objetivo y deje que el constructor rápido cree las secciones Objetivo, Flujo de trabajo, Requisitos y Criterios de aceptación; 13 tipos de variables rellenan los marcadores en el ensamblado.
-- **90 plantillas integradas en nueve categorías:** programación (implementar una función, corregir un error, arquitectura y refactorizaciones, cambios de API, migraciones de base de datos, revisión de código, revisión de seguridad), académico, investigación, asistente, instrucciones de generación de imágenes, flujos de varios pasos, optimización de tokens, configuración y personalizado.
+- **90 plantillas integradas en 9 categorías**
+
+  Agentes de programación (24) · IA general (8) · Investigación en profundidad (10) · Investigación académica (10) · Flujos con varios agentes (10) · Creación de imágenes (8) · Optimización de tokens y contexto (7) · Configuración y habilidades de agentes (9) · Plantillas personalizadas (4).
+
+  Usa las plantillas para reproducir un error o preparar una respuesta a los revisores de un artículo.
 - **Contexto que cabe:** adjunte archivos con rangos seleccionados y resúmenes, incorpore contexto de proyecto y aplique perfiles delegados, políticas y nodos de flujo de trabajo.
 - **Presupuesto y optimización:** estimaciones de tokens en vivo frente a un presupuesto por prompt, con pasadas de optimización deterministas.
 - **Pruebe antes de publicar:** revisión estática con hallazgos y correcciones de un clic, reglas de aserción (`contains:`, `json`, `maxLength:`), entradas de prueba, comparación con un segundo modelo y temperatura para ejecuciones de modelo.

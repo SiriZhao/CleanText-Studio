@@ -6,6 +6,8 @@ See the [versioned notice](https://github.com/SiriZhao/CleanText-Studio/blob/v3.
 
 [图标与组件声明 / Component notices](THIRD_PARTY_NOTICES.md) · [Qt & PySide6](assets/licenses/Qt-LGPL-3.0-NOTICE.md) · [LGPL 3.0](assets/licenses/LGPL-3.0-only.txt) · [GPL 3.0](assets/licenses/GPL-3.0-only.txt) · [CPython](assets/licenses/CPython-3.12-LICENSE.txt) · [webencodings](assets/licenses/webencodings-0.5.1-BSD-3-Clause.txt)
 
+For Qt and PySide6 builds distributed under LGPLv3, retain both [LGPLv3](assets/licenses/LGPL-3.0-only.txt) and [GPLv3](assets/licenses/GPL-3.0-only.txt) with the [corresponding source and replacement instructions](assets/licenses/Qt-LGPL-3.0-NOTICE.md). These texts supplement the public documentation. Historical installers are unchanged.
+
 ## Historical packaging notes · v3.5.0
 
 CleanText Studio is distributed under the MIT License. Runtime dependencies

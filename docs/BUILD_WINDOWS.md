@@ -18,10 +18,10 @@ npm run tauri:build -- --no-bundle
 ./scripts/build-installer.ps1 -BuildLabel 3.5.0
 ```
 
-脚本需要 Inno Setup 6。桌面发行自 v3.0.0 起不再提供便携包。GitHub Actions 的 `.github/workflows/release.yml` 在各目标平台生成 Windows 安装器、macOS arm64 DMG、Ubuntu 24.04 x86_64 DEB，并单独打包 Web ZIP。
+脚本需要 Inno Setup 6。桌面发行自 v3.0.0 起不再提供便携包。v3.5.0 的发行工作流在各目标平台生成 Windows 安装器、macOS arm64 DMG、Ubuntu 24.04 x86_64 DEB，并单独打包 Web ZIP。
 
 SBOM 由 `scripts/build_sbom.py` 生成，包含 root component 的 direct dependency graph，并在生成后进行 schema 与依赖引用校验。
 
-`.github/workflows/unified-desktop-preview.yml` 用于检查三个平台的预览构建。正式安装包、平台 wheel 和校验值见[发行说明](RELEASE.md)。旧版桌面 ZIP 和 `.tar.gz` 仅在历史发行版中提供。
+旧版预览工作流曾用于检查三个平台的构建。正式安装包、平台 wheel 和校验值见[发行说明](RELEASE.md)。旧版桌面 ZIP 和 `.tar.gz` 仅在历史发行版中提供。
 
 已发布下载统一使用 [GitHub 最新 Release](https://github.com/SiriZhao/CleanText-Studio/releases/latest)。

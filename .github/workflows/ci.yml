@@ -202,10 +202,13 @@ jobs:
               check(commit["sha"] == head["sha"] and len(commit["parents"]) == 1)
               parent = oid(commit["parents"][0]["sha"])
               if head["ref"] == "codex/public-guides-v3.5.1":
-                  # One fixed restoration commit followed by its reviewed corrections.
-                  check(pr["commits"] == 2 and parent == "e6d0873736962d2557a280b33d281fa8307b715c")
-                  initial = read("/git/commits/" + parent)
-                  check(initial["sha"] == parent and initial["tree"]["sha"] == "8b0bfb92723c59806488ed0872e4d5411a41fea6"
+                  # The two already reviewed commits and one final documentation correction.
+                  check(pr["commits"] == 3 and parent == "eef8dcb89aa77cdc2ee3085711441d049427adb8")
+                  revision = read("/git/commits/" + parent)
+                  check(revision["sha"] == parent and revision["tree"]["sha"] == "6cb85bb32c544cbe8e35d60e34ab57a03669729e"
+                        and len(revision["parents"]) == 1 and revision["parents"][0]["sha"] == "e6d0873736962d2557a280b33d281fa8307b715c")
+                  initial = read("/git/commits/" + revision["parents"][0]["sha"])
+                  check(initial["sha"] == "e6d0873736962d2557a280b33d281fa8307b715c" and initial["tree"]["sha"] == "8b0bfb92723c59806488ed0872e4d5411a41fea6"
                         and len(initial["parents"]) == 1 and initial["parents"][0]["sha"] == oid(base["sha"]))
               else:
                   check(pr["commits"] == 1 and parent == oid(base["sha"]))

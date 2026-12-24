@@ -73,7 +73,11 @@ Nas duas versões, a fila de conversão aceita até 100 arquivos e mantém os ra
 
 - **Biblioteca de ativos:** prompts, modelos, projetos, perfis, políticas, testes e fluxos de trabalho, com busca, favoritos, ordenação, importação e exportação de pacotes de ativos.
 - **Construção estruturada:** comece por um objetivo e deixe o construtor rápido montar as seções Objetivo, Fluxo, Requisitos e Critérios de aceite; 13 tipos de variável preenchem os espaços na montagem.
-- **90 modelos em nove categorias:** código (implementar recurso, corrigir bug, revisar arquitetura, refatorar, testes, revisão de código), pesquisa (revisão de literatura, artigo com tese, resposta a revisores, revisão de método), delegação multiagente, tarefas de desenvolvimento no estilo Codex e Claude Code, geração de imagens, otimização de tokens, assistentes gerais e modelos personalizados. Os modelos preparam instruções para agentes de código externos; o aplicativo não chama, não controla e não possui integração oficial com Codex, Claude Code ou qualquer agente.
+- **90 modelos integrados em 9 categorias**
+
+  Agentes de programação (24) · IA geral (8) · Pesquisa aprofundada (10) · Pesquisa acadêmica (10) · Fluxos com vários agentes (10) · Criação de imagens (8) · Otimização de tokens e contexto (7) · Configuração e habilidades de agentes (9) · Modelos personalizados (4).
+
+  Por exemplo, prepare etapas para reproduzir um erro ou respostas a pareceristas. Você pode copiar as instruções para o Codex ou o Claude Code. O aplicativo não aciona nem controla essas ferramentas.
 - **Anexos e contexto:** anexe textos ou arquivos com intervalos de linhas selecionados e contexto do projeto para controlar exatamente o que vai ao modelo.
 - **Orçamento de tokens:** padrão de 8192, estimativa durante a montagem, repartição por seção e avisos escalonados acima do orçamento.
 - **Portões de qualidade:** a revisão estática lista problemas e corrige com um clique; asserções (`contains:`, `json`, `maxLength:`), entradas de teste, temperatura e comparação com um segundo modelo validam a montagem.

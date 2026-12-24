@@ -73,7 +73,11 @@ Beide Versionen nehmen bis zu 100 Dateien in die Warteschlange auf. Beim Wechsel
 
 - **Asset-Bibliothek:** Prompts, Vorlagen, Projekte, Profile, Richtlinien, Tests und Workflows mit Suche, Favoriten, Sortierung, Import und Asset-Pack-Export.
 - **Strukturierter Aufbau:** Starte mit einem Ziel, und der Schnellbauer legt Ziel, Ablauf, Anforderungen und Abnahmekriterien als Abschnitte an; 13 Variablentypen füllen die Platzhalter bei der Montage.
-- **90 Vorlagen in neun Kategorien:** Codierung (Feature umsetzen, Fehler beheben, Architektur, Refactoring, Tests, Code-Review), Forschung (Literaturübersicht, Thesenpapier, Begutachtungsantwort, Methodenprüfung), Multi-Agenten-Delegation, Codex- und Claude-Code-artige Entwicklungsaufgaben, Bildgenerierung, Token-Optimierung, allgemeine Assistenten und eigene Vorlagen. Die Vorlagen bereiten Anweisungen für externe Coding-Agenten auf; die App ruft keinen Agenten auf, steuert ihn nicht und ist offiziell mit Codex, Claude Code oder anderen Agenten nicht integriert.
+- **90 integrierte Vorlagen in 9 Kategorien**
+
+  Programmieragenten (24) · Allgemeine KI (8) · Vertiefte Recherche (10) · Wissenschaftliches Arbeiten (10) · Mehrere Agenten (10) · Bilderstellung (8) · Token- und Kontextoptimierung (7) · Agentenkonfiguration und Fähigkeiten (9) · Eigene Vorlagen (4).
+
+  Damit kannst du etwa Schritte zur Reproduktion eines Fehlers oder Antworten auf ein Gutachten schreiben. Du kannst die Anweisungen in Codex oder Claude Code einfügen. Die Ausführung in diesen Werkzeugen bleibt dir überlassen.
 - **Anhänge und Kontext:** Hänge Text oder Dateien an, wähle Zeilenbereiche und Projekt-Kontext, um exakt zu bestimmen, was ins Modell geht.
 - **Token-Budget:** Standard 8192, Schätzung während der Montage, Aufschlüsselung pro Abschnitt und gestufte Warnungen über dem Budget.
 - **Qualitätstore:** Statische Prüfung mit Findings und Ein-Klick-Fix; Assertions (`contains:`, `json`, `maxLength:`) plus Testeingabe, Temperatur und Modellvergleich für die Montageprüfung.
@@ -278,7 +282,7 @@ Beschreibe Publikum und Umfang.
 Quelldateien unverändert lassen.
 ```
 
-Im Prompt Studio montiert die Vorlage *Fehler beheben* Ziel, Ablauf, Anforderungen und Abnahmekriterien aus deinen Variablen, hängt den gewählten Codebereich an, meldet die Token-Schätzung gegen das Budget und läuft Assertions wie `contains:Schritte zur Reproduktion`, bevor du Versand gibst.
+Im Prompt Studio erstellt die Vorlage *Fehler beheben* aus deinen Angaben einen Entwurf mit Ziel, Ablauf, Anforderungen und Abnahmekriterien. Füge den ausgewählten Codeabschnitt hinzu, vergleiche die geschätzte Tokenzahl mit deinem Budget und prüfe den Entwurf mit Regeln wie `contains:Schritte zur Reproduktion`, bevor du ihn versendest.
 
 <!-- topic:privacy -->
 
