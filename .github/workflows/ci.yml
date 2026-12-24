@@ -14,15 +14,139 @@ jobs:
           APPROVED: ${{ vars.CTS_APPROVED_FACADE }}
           READ_TOKEN: ${{ github.token }}
         run: |
-          import base64, hashlib, json, os, re, urllib.request
+          import base64, hashlib, json, os, re, time, urllib.error, urllib.request
           from pathlib import Path
 
           repo = "SiriZhao/CleanText-Studio"
           api = "https://api.github.com/repos/" + repo
-          folders = {".github", ".github/workflows", "docs"}
-          files = {".github/workflows/ci.yml", ".github/workflows/pages.yml", "CONTRIBUTING.md",
-                   "LICENSE", "README.md", "RELEASE.json", "SECURITY.md", "THIRD_PARTY_LICENSES.md",
-                   "docs/USER_GUIDE.md", "release-notes.md"}
+          files = frozenset("""
+          .github/DISCUSSION_TEMPLATE/help.md
+          .github/DISCUSSION_TEMPLATE/ideas.md
+          .github/DISCUSSION_TEMPLATE/showcase.md
+          .github/ISSUE_TEMPLATE/bug_report.yml
+          .github/ISSUE_TEMPLATE/feature_request.yml
+          .github/PULL_REQUEST_TEMPLATE.md
+          .github/labels.md
+          .github/workflows/ci.yml
+          .github/workflows/pages.yml
+          CHANGELOG.md
+          CONTRIBUTING.md
+          LICENSE
+          README.ar.md
+          README.de.md
+          README.es.md
+          README.fr.md
+          README.hi.md
+          README.ja.md
+          README.ko.md
+          README.md
+          README.pt-BR.md
+          README.ru.md
+          README.zh-CN.md
+          README.zh-TW.md
+          RELEASE.json
+          SECURITY.md
+          THIRD_PARTY_LICENSES.md
+          THIRD_PARTY_NOTICES.md
+          assets/README.md
+          assets/demo.gif
+          assets/design-system/tokens.json
+          assets/icon.ico
+          assets/icon.png
+          assets/icon.svg
+          assets/icons/LUCIDE-LICENSE.txt
+          assets/icons/check.svg
+          assets/icons/chevron-down.svg
+          assets/licenses/CPython-3.12-LICENSE.txt
+          assets/licenses/LGPL-3.0-only.txt
+          assets/licenses/Qt-LGPL-3.0-NOTICE.md
+          assets/licenses/webencodings-0.5.1-BSD-3-Clause.txt
+          assets/logo/README.md
+          assets/logo/cleantext-studio.png
+          assets/logo/cleantext-studio.svg
+          assets/screenshots/current/v3-about.png
+          assets/screenshots/current/v3-ai-writing-dark.png
+          assets/screenshots/current/v3-ai-writing.png
+          assets/screenshots/current/v3-arabic-rtl.png
+          assets/screenshots/current/v3-cleanup-dark.png
+          assets/screenshots/current/v3-cleanup-light.png
+          assets/screenshots/current/v3-conversion.png
+          assets/screenshots/current/v3-mobile.png
+          assets/screenshots/current/v3-model-settings.png
+          assets/screenshots/current/v3-prompt-studio.png
+          assets/screenshots/current/v3-settings.png
+          assets/screenshots/v2.5.5/desktop-about.png
+          assets/screenshots/v2.5.5/desktop-collapsed.png
+          assets/screenshots/v2.5.5/desktop-conversion.png
+          assets/screenshots/v2.5.5/desktop-dark.png
+          assets/screenshots/v2.5.5/desktop-settings-language.png
+          assets/screenshots/v2.5.5/desktop-settings-theme.png
+          assets/screenshots/v2.5.5/locale-main-ar.png
+          assets/screenshots/v2.5.5/locale-main-de.png
+          assets/screenshots/v2.5.5/locale-main-en.png
+          assets/screenshots/v2.5.5/locale-main-es.png
+          assets/screenshots/v2.5.5/locale-main-fr.png
+          assets/screenshots/v2.5.5/locale-main-hi.png
+          assets/screenshots/v2.5.5/locale-main-ja.png
+          assets/screenshots/v2.5.5/locale-main-ko.png
+          assets/screenshots/v2.5.5/locale-main-pt-BR.png
+          assets/screenshots/v2.5.5/locale-main-ru.png
+          assets/screenshots/v2.5.5/locale-main-zh-CN.png
+          assets/screenshots/v2.5.5/locale-main-zh-TW.png
+          assets/screenshots/v2.5.5/web-about.png
+          assets/screenshots/v2.5.5/web-collapsed.png
+          assets/screenshots/v2.5.5/web-conversion.png
+          assets/screenshots/v2.5.5/web-dark.png
+          assets/screenshots/v2.5.5/web-export.png
+          assets/screenshots/v2.5.5/web-light.png
+          assets/screenshots/v2.5.5/web-mobile.png
+          assets/screenshots/v3.0.0/ai-writing-dark.png
+          assets/screenshots/v3.0.0/cleanup-light.png
+          assets/social-preview.png
+          assets/sponsors/README.md
+          assets/sponsors/alipay.jpg
+          assets/sponsors/config.json
+          assets/sponsors/wechat-pay.jpg
+          docs/AI_PRIVACY.md
+          docs/API_CONFIGURATION.md
+          docs/ARCHITECTURE.md
+          docs/AUTOMATION.md
+          docs/BUILD_WINDOWS.md
+          docs/DEVELOPMENT.md
+          docs/DOCUMENT_CONVERSION.md
+          docs/PRIVACY.md
+          docs/README.md
+          docs/README_TRANSLATION_STATUS.md
+          docs/RELEASE.md
+          docs/TRANSLATION_GLOSSARY.md
+          docs/TRANSLATION_GUIDE.md
+          docs/TRANSLATION_STATUS.md
+          docs/USER_GUIDE.md
+          docs/architecture/structure-core.md
+          docs/release/v3.0.0.en.md
+          docs/release/v3.1.0-rc.1.en.md
+          docs/release/v3.5.0.en.md
+          docs/release/v3.5.1.en.md
+          docs/release/v3.5.1.zh-CN.md
+          docs/showcase.md
+          evaluation/showcase/field-notes.md
+          release-notes.md
+          reports/showcase/automation/agent.docx
+          reports/showcase/automation/cleaned.docx
+          reports/showcase/automation/cleaned.txt
+          reports/showcase/automation/direct.docx
+          reports/showcase/automation/field-notes.md
+          reports/showcase/desktop-field-notes.png
+          reports/showcase/desktop/desktop.docx
+          reports/showcase/web-field-notes.docx
+          reports/showcase/web-field-notes.md
+          reports/showcase/web-field-notes.png
+          web/README.md
+          """.split())
+          folders = {str(parent) for name in files for parent in Path(name).parents if str(parent) != "."}
+          required_locales = {"ar", "de", "es", "fr", "hi", "ja", "ko", "pt-BR", "ru", "zh-CN", "zh-TW"}
+          guides = {"README.md"} | {"README." + loc + ".md" for loc in required_locales}
+          binary = {".png", ".jpg", ".gif", ".ico", ".docx"}
 
           def check(ok):
               if not ok:
@@ -41,18 +165,37 @@ jobs:
                   "Authorization": "Bearer " + os.environ["READ_TOKEN"],
                   "User-Agent": "CleanText-Distribution-Check",
                   "Accept": "application/vnd.github+json"})
-              with urllib.request.build_opener(Direct()).open(request, timeout=15) as response:
-                  data = response.read((2 << 20) + 1)
-                  check(response.status == 200 and 0 < len(data) <= 2 << 20)
-                  return json.loads(data)
+              for attempt in range(3):
+                  try:
+                      with urllib.request.build_opener(Direct()).open(request, timeout=15) as response:
+                          data = response.read((2 << 20) + 1)
+                          check(response.status == 200 and 0 < len(data) <= 2 << 20)
+                          return json.loads(data)
+                  except urllib.error.HTTPError as exc:
+                      if exc.code not in (500, 502, 503, 504) or attempt == 2:
+                          raise
+                  except (TimeoutError, urllib.error.URLError):
+                      if attempt == 2:
+                          raise
+                  time.sleep(2 ** attempt)
+
+          def check_guide(text):
+              links = re.findall(r'href="(README(?:[.][a-zA-Z-]+)?[.]md)"', text)
+              check(len(links) == len(guides) and set(links) == guides)
+              images = re.findall(r'!\[[^\]\n]*\]\((assets/screenshots/current/[^)]+)\)', text)
+              check(set(images) == {p for p in files if p.startswith("assets/screenshots/current/")})
+              check(text.count("<!-- topic:") >= 21 and "<!-- topic:download -->" in text
+                    and "<!-- topic:privacy -->" in text and "<!-- topic:contribute -->" in text)
 
           def review(event, approved, read):
+              check(guides <= files)
               check(re.fullmatch("[a-f0-9]{64}", approved))
               pr = event["pull_request"]
               base, head = pr["base"], pr["head"]
               for source in [event["repository"], base["repo"], head["repo"]]:
                   check(source["id"] == 1298004195 and source["owner"]["id"] == 125785085
-                        and source["full_name"] == repo and source["private"] is False)
+                        and source["full_name"] == repo and source["private"] is False
+                        and source["fork"] is False)
               check(base["ref"] == "main" and pr["commits"] == 1)
               commit = read("/git/commits/" + oid(head["sha"]))
               check(commit["sha"] == head["sha"] and len(commit["parents"]) == 1
@@ -71,16 +214,22 @@ jobs:
                   blob = read("/git/blobs/" + oid(row["sha"]))
                   check(blob["sha"] == row["sha"] and blob["encoding"] == "base64")
                   data = base64.b64decode(blob["content"].replace("\n", ""), validate=True)
-                  check(len(data) == row["size"] and b"\0" not in data and b"\r" not in data)
+                  check(len(data) == row["size"])
+                  if Path(name).suffix not in binary:
+                      check(b"\0" not in data and b"\r" not in data)
+                      text = data.decode("utf-8")
+                      if name in guides:
+                          check_guide(text)
+                  if name == "RELEASE.json" and head["ref"] == "codex/public-guides-v3.5.1":
+                      check(hashlib.sha256(data).hexdigest() == "3845a99564498d1d0b1990a155507e7f599ec2e005c400138fddaa92980e8c3f")
                   plan[name] = {"size":len(data), "sha256":hashlib.sha256(data).hexdigest()}
                   if name == "RELEASE.json":
                       record = json.loads(data)
               encoded = (json.dumps(plan, sort_keys=True, allow_nan=False, indent=2) + "\n").encode()
               check(hashlib.sha256(encoded).hexdigest() == approved)
-              if head["ref"] == "codex/distribution-bootstrap-v350":
-                  check(base["sha"] == "969255844d3288264da1c596d052a63b858247cb" and
-                        record["channel"] == "historical" and record["tag"] == "v3.5.0" and
-                        record["schema"] == 0)
+              if head["ref"] == "codex/public-guides-v3.5.1":
+                  check(base["sha"] == "b7168439b30c0332b4d823ae9938f6dafc082cdf" and record["channel"] == "historical"
+                        and record["tag"] == "v3.5.0" and record["schema"] == 0)
               else:
                   check(record["channel"] == "stable" and record["schema"] == 1 and
                         re.fullmatch(r"v3\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-r[1-9]\d*)?", record["tag"], re.ASCII)
