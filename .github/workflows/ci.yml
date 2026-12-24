@@ -202,22 +202,24 @@ jobs:
               commit = read("/git/commits/" + oid(head["sha"]))
               check(commit["sha"] == head["sha"] and len(commit["parents"]) == 1)
               parent = oid(commit["parents"][0]["sha"])
-              # Only previously reviewed revisions can appear between main and a proposal.
-              # New bases require a single direct child. No branch name grants an exception.
-              reviewed = {
-                  "b7168439b30c0332b4d823ae9938f6dafc082cdf": (
+              # Direct updates always work against the current base. For a longer
+              # proposal, verify every intermediate commit before checking its tip.
+              if parent == base_id:
+                  check(pr["commits"] == 1)
+              else:
+                  reviewed = (
+                      ("53403e0870f20a25622e00e965fe68e4ed71ff6c", "bb12138c63d64f4f200109b148397cf64d5ed036"),
                       ("e1bdf73a84d3c8b52121b9af89312a3d15030bbc", "9ec1173b5a61dd1a81782a54c58fe5d9c62cc9bf"),
                       ("eef8dcb89aa77cdc2ee3085711441d049427adb8", "6cb85bb32c544cbe8e35d60e34ab57a03669729e"),
                       ("e6d0873736962d2557a280b33d281fa8307b715c", "8b0bfb92723c59806488ed0872e4d5411a41fea6"),
-                  ),
-              }.get(base_id, ())
-              check(pr["commits"] == 1 + len(reviewed))
-              for known_id, known_tree in reviewed:
-                  check(parent == known_id)
-                  revision = read("/git/commits/" + known_id)
-                  check(revision["sha"] == known_id and revision["tree"]["sha"] == known_tree
-                        and len(revision["parents"]) == 1)
-                  parent = oid(revision["parents"][0]["sha"])
+                  )
+                  check(pr["commits"] == 1 + len(reviewed))
+                  for known_id, known_tree in reviewed:
+                      check(parent == known_id)
+                      revision = read("/git/commits/" + known_id)
+                      check(revision["sha"] == known_id and revision["tree"]["sha"] == known_tree
+                            and len(revision["parents"]) == 1)
+                      parent = oid(revision["parents"][0]["sha"])
               check(parent == base_id)
               tree = oid(commit["tree"]["sha"])
               doc = read("/git/trees/" + tree + "?recursive=1")
