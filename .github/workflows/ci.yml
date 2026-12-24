@@ -197,21 +197,28 @@ jobs:
                   check(source["id"] == 1298004195 and source["owner"]["id"] == 125785085
                         and source["full_name"] == repo and source["private"] is False
                         and source["fork"] is False)
-              check(base["ref"] == "main")
+              check(base["ref"] == "main" and head["ref"] and head["ref"] != "main")
+              base_id = oid(base["sha"])
               commit = read("/git/commits/" + oid(head["sha"]))
               check(commit["sha"] == head["sha"] and len(commit["parents"]) == 1)
               parent = oid(commit["parents"][0]["sha"])
-              if head["ref"] == "codex/public-guides-v3.5.1":
-                  # The two already reviewed commits and one final documentation correction.
-                  check(pr["commits"] == 3 and parent == "eef8dcb89aa77cdc2ee3085711441d049427adb8")
-                  revision = read("/git/commits/" + parent)
-                  check(revision["sha"] == parent and revision["tree"]["sha"] == "6cb85bb32c544cbe8e35d60e34ab57a03669729e"
-                        and len(revision["parents"]) == 1 and revision["parents"][0]["sha"] == "e6d0873736962d2557a280b33d281fa8307b715c")
-                  initial = read("/git/commits/" + revision["parents"][0]["sha"])
-                  check(initial["sha"] == "e6d0873736962d2557a280b33d281fa8307b715c" and initial["tree"]["sha"] == "8b0bfb92723c59806488ed0872e4d5411a41fea6"
-                        and len(initial["parents"]) == 1 and initial["parents"][0]["sha"] == oid(base["sha"]))
-              else:
-                  check(pr["commits"] == 1 and parent == oid(base["sha"]))
+              # Only previously reviewed revisions can appear between main and a proposal.
+              # New bases require a single direct child. No branch name grants an exception.
+              reviewed = {
+                  "b7168439b30c0332b4d823ae9938f6dafc082cdf": (
+                      ("e1bdf73a84d3c8b52121b9af89312a3d15030bbc", "9ec1173b5a61dd1a81782a54c58fe5d9c62cc9bf"),
+                      ("eef8dcb89aa77cdc2ee3085711441d049427adb8", "6cb85bb32c544cbe8e35d60e34ab57a03669729e"),
+                      ("e6d0873736962d2557a280b33d281fa8307b715c", "8b0bfb92723c59806488ed0872e4d5411a41fea6"),
+                  ),
+              }.get(base_id, ())
+              check(pr["commits"] == 1 + len(reviewed))
+              for known_id, known_tree in reviewed:
+                  check(parent == known_id)
+                  revision = read("/git/commits/" + known_id)
+                  check(revision["sha"] == known_id and revision["tree"]["sha"] == known_tree
+                        and len(revision["parents"]) == 1)
+                  parent = oid(revision["parents"][0]["sha"])
+              check(parent == base_id)
               tree = oid(commit["tree"]["sha"])
               doc = read("/git/trees/" + tree + "?recursive=1")
               rows = {item["path"]: item for item in doc["tree"]}
@@ -232,20 +239,30 @@ jobs:
                       text = data.decode("utf-8")
                       if name in guides:
                           check_guide(text)
-                  if name == "RELEASE.json" and head["ref"] == "codex/public-guides-v3.5.1":
-                      check(hashlib.sha256(data).hexdigest() == "3845a99564498d1d0b1990a155507e7f599ec2e005c400138fddaa92980e8c3f")
                   plan[name] = {"size":len(data), "sha256":hashlib.sha256(data).hexdigest()}
                   if name == "RELEASE.json":
                       record = json.loads(data)
               encoded = (json.dumps(plan, sort_keys=True, allow_nan=False, indent=2) + "\n").encode()
               check(hashlib.sha256(encoded).hexdigest() == approved)
-              if head["ref"] == "codex/public-guides-v3.5.1":
-                  check(base["sha"] == "b7168439b30c0332b4d823ae9938f6dafc082cdf" and record["channel"] == "historical"
-                        and record["tag"] == "v3.5.0" and record["schema"] == 0)
+              release = head["ref"].startswith("distribution/")
+              if not release:
+                  # A documentation update must preserve main's exact release record.
+                  ancestor = read("/git/commits/" + base_id)
+                  check(ancestor["sha"] == base_id)
+                  root = oid(ancestor["tree"]["sha"])
+                  listing = read("/git/trees/" + root)
+                  check(listing["truncated"] is False and listing["sha"] == root)
+                  current = [r for r in listing["tree"] if r["path"] == "RELEASE.json"]
+                  check(len(current) == 1 and current[0]["type"] == "blob" and current[0]["mode"] == "100644"
+                        and oid(current[0]["sha"]) == rows["RELEASE.json"]["sha"])
+              if record["channel"] == "historical":
+                  check(not release and record["schema"] == 0 and record["tag"] == "v3.5.0"
+                        and plan["RELEASE.json"]["sha256"] == "3845a99564498d1d0b1990a155507e7f599ec2e005c400138fddaa92980e8c3f")
               else:
                   check(record["channel"] == "stable" and record["schema"] == 1 and
-                        re.fullmatch(r"v3\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-r[1-9]\d*)?", record["tag"], re.ASCII)
-                        and head["ref"] == "distribution/" + record["tag"])
+                        re.fullmatch(r"v3\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-r[1-9]\d*)?", record["tag"], re.ASCII))
+                  if release:
+                      check(pr["commits"] == 1 and head["ref"] == "distribution/" + record["tag"])
                   if "signing" in record:
                       check(record["tag"] == "v3.5.1" and record["signing"] == {
                           "macos":"ad-hoc", "windows":"unconfigured",
