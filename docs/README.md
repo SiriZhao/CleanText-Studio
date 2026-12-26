@@ -23,8 +23,9 @@
 | 版本与许可 · Releases | [发行记录 / Releases](../release-notes.md) · [Changelog](../CHANGELOG.md) · [MIT](../LICENSE) · [第三方许可 / Licenses](../THIRD_PARTY_LICENSES.md) |
 | 语言与反馈 · Languages and feedback | [翻译 / Translation](TRANSLATION_GUIDE.md) · [术语 / Glossary](TRANSLATION_GLOSSARY.md) · [贡献 / Contribute](../CONTRIBUTING.md) · [安全 / Security](../SECURITY.md) |
 
-## 历史源码 · Historical source
+## 遇到问题时 · Get help
 
-The following guides cover the [v3.5.0 source tree](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0). 当前分支保留发行资料和可复现示例。构建旧版本时，请使用对应标签的源码。
+- [Windows 安装与升级 / Windows setup](WINDOWS.md) · [文件保存位置 / Where your files go](DATA_FLOW.md)
+- [表格与公式 / Table and equation checks](examples/tables.md) · [故障排查 / Troubleshooting](TROUBLESHOOTING.md)
 
-[Architecture](ARCHITECTURE.md) · [文档结构](architecture/structure-core.md) · [开发环境](DEVELOPMENT.md) · [Windows 构建](BUILD_WINDOWS.md) · [v3.5.0 release notes](release/v3.5.0.en.md)
+如果问题只在一份文档中出现，请先用虚构数据制作一个最小示例。For a problem with a specific file, replace personal details and share only the smallest example that reproduces it.

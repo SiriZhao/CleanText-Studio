@@ -20,6 +20,6 @@ Use [Discussions](https://github.com/SiriZhao/CleanText-Studio/discussions) for 
 
 ## 仓库与许可 · Repository and licensing
 
-本仓库提供发行资料和用户支持。后续开发在独立仓库进行。[v3.5.0 源码](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0)及其历史保留，已有 MIT 权利不受影响。
+本仓库提供发行资料、示例与用户支持。已有 MIT 授权保持有效。作者有权许可的新增部分继续采用 [MIT](LICENSE)，第三方组件见[相关声明](THIRD_PARTY_NOTICES.md)。
 
-The [historical source](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0) remains available under its existing terms. First-party material that the authors can license continues under [MIT](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for other components.
+This repository hosts releases, examples and user support. Earlier MIT grants remain in effect. New work the authors can license remains under [MIT](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for other components.

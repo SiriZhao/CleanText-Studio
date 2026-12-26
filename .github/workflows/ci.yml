@@ -110,10 +110,10 @@ jobs:
           assets/sponsors/wechat-pay.jpg
           docs/AI_PRIVACY.md
           docs/API_CONFIGURATION.md
-          docs/ARCHITECTURE.md
+          docs/DATA_FLOW.md
           docs/AUTOMATION.md
-          docs/BUILD_WINDOWS.md
-          docs/DEVELOPMENT.md
+          docs/WINDOWS.md
+          docs/TROUBLESHOOTING.md
           docs/DOCUMENT_CONVERSION.md
           docs/PRIVACY.md
           docs/README.md
@@ -123,7 +123,7 @@ jobs:
           docs/TRANSLATION_GUIDE.md
           docs/TRANSLATION_STATUS.md
           docs/USER_GUIDE.md
-          docs/architecture/structure-core.md
+          docs/examples/tables.md
           docs/release/v3.0.0.en.md
           docs/release/v3.1.0-rc.1.en.md
           docs/release/v3.5.0.en.md

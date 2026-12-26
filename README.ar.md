@@ -28,7 +28,7 @@
 
 ## محتويات هذه الصفحة
 
-[الجديد](#ما-الجديد-في-v350) · [جرّب تحويل جدول ينقصه صف الفواصل](#جرّب-تحويل-جدول-ينقصه-صف-الفواصل) · [مساحات العمل](#مساحات-العمل-الأساسية) · [جولة المنتج](#جولة-المنتج) · [سطح المكتب والويب](#سطح-المكتب-مقابل-الويب) · [التنزيل والتثبيت](#التنزيل-والتثبيت) · [البداية السريعة](#البداية-السريعة) · [CLI & MCP](#cli--mcp) · [الخصوصية](#الخصوصية-والأولوية-المحلية) · [البنية التقنية](#البنية-التقنية) · [الجودة](#الجودة-والهندسة) · [الأسئلة الشائعة](#الأسئلة-الشائعة) · [المساهمة](#المساهمة) · [للمطورين](#للمطورين)
+[الجديد](#ما-الجديد-في-v350) · [جرّب تحويل جدول ينقصه صف الفواصل](#جرّب-تحويل-جدول-ينقصه-صف-الفواصل) · [مساحات العمل](#مساحات-العمل-الأساسية) · [جولة المنتج](#جولة-المنتج) · [سطح المكتب والويب](#سطح-المكتب-مقابل-الويب) · [التنزيل والتثبيت](#التنزيل-والتثبيت) · [البداية السريعة](#البداية-السريعة) · [CLI & MCP](#cli--mcp) · [الخصوصية](#الخصوصية-والأولوية-المحلية) · [مكان حفظ المستندات](#مكان-حفظ-المستندات) · [التحقق من التصدير إلى Word](#التحقق-من-التصدير-إلى-word) · [الأسئلة الشائعة](#الأسئلة-الشائعة) · [المساهمة](#المساهمة) · [حل المشكلات](#حل-المشكلات)
 
 <!-- topic:whats-new -->
 
@@ -230,7 +230,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [مثال خطوة بخطوة](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -300,49 +300,21 @@ cts inspect notes.docx
 
 اقرأ أيضًا: [الخصوصية](docs/PRIVACY.md)، [معالجة البيانات بالذكاء الاصطناعي](docs/AI_PRIVACY.md)، [إعداد الـ API](docs/API_CONFIGURATION.md).
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## البنية التقنية
+## مكان حفظ المستندات
 
-يخصّ المخطط ونتائج الاختبارات الإصدار [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0).
+تجري عمليات التنظيف والتحويل على جهازك. يحفظ إصدار الويب مساحة العمل في الملف الشخصي الحالي للمتصفح، ويحتفظ تطبيق سطح المكتب ببياناته في مكان منفصل. للانتقال بينهما، صدّر الملف وافتح النسخة في التطبيق الآخر.
 
-تشترك النسختان في واجهة React وTypeScript. يتواصل Tauri 2 مع محرك Python عبر JSON Lines. يشغّل المتصفح محلّل الجداول المكتوب بلغة Rust داخل Web Workers بصيغة WebAssembly. تستخدم واجهة سطر الأوامر وخادم MCP المكتبة الأصلية. [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[واجهة مساحة العمل React<br/>TypeScript + Vite] --> SHELL{هيكل التشغيل}
-    SHELL -->|سطح المكتب| TAURI[مضيف Tauri 2 بلغة Rust]
-    TAURI -->|JSON Lines| SIDECAR[عامل مساعد Python 3.12<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|ويب| WORKERS[عمال الويب<br/>تنظيف وتحويل داخل المتصفح]
-    SIDECAR --> MODELS[نماذج محلية عبر llama.cpp<br/>GGUF مع SHA-256 مثبت]
-    SIDECAR --> CLOUD[مزودو BYOK<br/>OpenAI · DeepSeek · Anthropic · Gemini · متوافقون]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 واجهة React، عمال TypeScript، التعريب واللغات
-web/src-tauri/           مضيف سطح المكتب Rust/Tauri 2
-web/src-tauri/python/    جسر JSON Lines إلى العامل المساعد Python
-src/cleantext_studio/    محرك Python: cleaners، document، math، intelligence، llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              حالات اختبار PromptStudio الحتمية
-```
-
-تطبيق PySide6 القديم (`python -m cleantext_studio.main`) هو نسخة v2.x التاريخية، أبقيت لتغطية اختبارات الارتداد الأساسية، وليس نقطة دخول تطبيق v3.5.0 المطروح.
+عند استخدام نموذج سحابي، راجع النص والمرفقات قبل الإرسال. [كيفية معالجة الذكاء الاصطناعي للبيانات](docs/AI_PRIVACY.md)
 
 <!-- topic:quality -->
 
-## الجودة والهندسة
+## التحقق من التصدير إلى Word
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+افتح [الملاحظة التجريبية](evaluation/showcase/field-notes.md?plain=1) واحتفظ بتنسيق Markdown ثم صدّرها بصيغة DOCX. افتح الملف في Word وقارنه [بالمستند المرجعي](reports/showcase/automation/direct.docx?raw=1).
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- التقييم الحتمي لـ Prompt Studio: نجاح 152 من 152 حالة (`evaluation/intelligence_cases.json`). وهو يقيس سلوك القواعد، لا جودة مخرجات النماذج الحقيقية.
-- اثنتا عشرة قائمة ترجمة بواقع 929 مفتاحًا؛ وتنفذ CI اتساق لغة الواجهة، وتدقيق النصوص الظاهرة للمستخدم، وفحوصات التنظيف المجمّد، ومراجعة أمان الاعتماديات.
-- تشمل صفحة الإصدار تقارير اختبار التثبيت على Windows وmacOS وLinux، وبيانات البناء لكل منصة، وبصمات SHA-256، وقائمة بمكوّنات نسخة الويب.
+يجب أن يحتوي الجدول على ثلاثة صفوف وثلاثة أعمدة وأن تبقى العبارة `a|b` في خلية واحدة. جرّب تعديل مقام الكسر وتأكد من بقاء النص المحيط به كما هو.
 
 <!-- topic:faq -->
 
@@ -385,40 +357,13 @@ evaluation/              حالات اختبار PromptStudio الحتمية
 
 لا ترفق بالمسائل العامة مستندات خاصة ولا مفاتيح API ولا معلومات شخصية ولا سجلات غير محجوبة. وأبلغ عن الثغرات الأمنية سريًا وفق [SECURITY.md](SECURITY.md). وتساعد [نجمة GitHub](https://github.com/SiriZhao/CleanText-Studio) الآخرين في العثور على المشروع.
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## للمطورين
+## حل المشكلات
 
-> شغّل أوامر البناء التالية في مجلد [الشيفرة المصدرية للإصدار v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0). يضم هذا الفرع روابط التنزيل والأدلة والأمثلة. يستمر التطوير في مستودع منفصل وتبقى حقوق ترخيص MIT سارية. [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+إذا ظهر عمود إضافي، فتحقق من تطابق أزواج علامات الاقتباس الخلفية ومن تساوي عدد الأعمدة في كل صف. صحح الصف في نسخة من الملف ثم أعد التصدير.
 
-تطبيق سطح المكتب المطروح هو Tauri 2 (Rust) يستضيف مساحة عمل React/TypeScript مع عامل مساعد Python 3.12 عبر JSON Lines. وثبّتت CI إصدار Node.js 24.14.0 وRust مستقر.
-
-تطوير الويب، من مجلد `web/`:
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # خادم Vite للتطوير، وضع الويب
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright على Chromium/Firefox/WebKit
-```
-
-تطوير سطح المكتب، من جذر المستودع أولًا ثم `web/`:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # بناء أصلي لنظامك
-npm run tauri:dev                    # تشغيل تطبيق سطح المكتب
-npm run tauri:build                  # تجهيز المثبّتات
-```
-
-تتطلب builds سطح المكتب لنوافذ WebView2 وMSVC، ويحتاج المثبّت إلى Inno Setup. الفحوصات الجوهرية هي `ruff check .` و`mypy src` و`python -m pytest`؛ وتضيف CI بوابات التوطين والتنظيف المجمّد وارتدادات التحويل وأمان الاعتماديات والتغليف لكل منصة. ويبقى تطبيق PySide6 التراثي (`python -m cleantext_studio.main`) متاحًا لاختبارات الارتداد الأساسية، لا كنقطة دخول منتج v3.5.0.
+إذا تعذر فتح الملف الذي نزّلته، فتحقق من توافقه مع نظامك وقارن [قيمة SHA-256](docs/RELEASE.md). احتفظ بالأصل إلى أن تفتح المستند المصدّر وتتأكد من محتواه.
 
 <!-- topic:limitations -->
 

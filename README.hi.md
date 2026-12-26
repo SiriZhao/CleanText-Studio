@@ -26,7 +26,7 @@
 
 ## इस पृष्ठ पर
 
-[नया क्या है](#v350-में-नया-क्या-है) · [विभाजक पंक्ति के बिना एक तालिका आज़माएँ](#विभाजक-पंक्ति-के-बिना-एक-तालिका-आज़माएँ) · [मुख्य वर्कस्पेस](#मुख्य-वर्कस्पेस) · [उत्पाद टूर](#उत्पाद-टूर) · [डेस्कटॉप बनाम वेब](#डेस्कटॉप-बनाम-वेब) · [डाउनलोड और इंस्टॉल](#डाउनलोड-और-इंस्टॉल) · [त्वरित शुरुआत](#त्वरित-शुरुआत) · [CLI & MCP](#cli--mcp) · [निजता](#निजता-और-लोकल-फर्स्ट) · [आर्किटेक्चर](#आर्किटेक्चर) · [गुणवत्ता](#गुणवत्ता-और-इंजीनियरिंग) · [सामान्य प्रश्न](#सामान्य-प्रश्न) · [योगदान](#योगदान) · [डेवलपर्स](#डेवलपर्स-के-लिए)
+[नया क्या है](#v350-में-नया-क्या-है) · [विभाजक पंक्ति के बिना एक तालिका आज़माएँ](#विभाजक-पंक्ति-के-बिना-एक-तालिका-आज़माएँ) · [मुख्य वर्कस्पेस](#मुख्य-वर्कस्पेस) · [उत्पाद टूर](#उत्पाद-टूर) · [डेस्कटॉप बनाम वेब](#डेस्कटॉप-बनाम-वेब) · [डाउनलोड और इंस्टॉल](#डाउनलोड-और-इंस्टॉल) · [त्वरित शुरुआत](#त्वरित-शुरुआत) · [CLI & MCP](#cli--mcp) · [निजता](#निजता-और-लोकल-फर्स्ट) · [दस्तावेज़ कहाँ सहेजे जाते हैं](#दस्तावेज़-कहाँ-सहेजे-जाते-हैं) · [Word में निर्यात की जाँच](#word-में-निर्यात-की-जाँच) · [सामान्य प्रश्न](#सामान्य-प्रश्न) · [योगदान](#योगदान) · [समस्याओं का समाधान](#समस्याओं-का-समाधान)
 
 <!-- topic:whats-new -->
 
@@ -228,7 +228,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [चरणबद्ध उदाहरण](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -298,49 +298,21 @@ Prompt Studio में *बग सुधारें* टेम्पलेट 
 
 पढ़ें: [निजता](docs/PRIVACY.md), [AI डेटा-प्रबंधन](docs/AI_PRIVACY.md), [API सेटअप](docs/API_CONFIGURATION.md)।
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## आर्किटेक्चर
+## दस्तावेज़ कहाँ सहेजे जाते हैं
 
-नीचे दिए गए आरेख और परीक्षण परिणाम [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0) के हैं।
+सफ़ाई और रूपांतरण आपके डिवाइस पर होते हैं। वेब संस्करण कार्यक्षेत्र को ब्राउज़र की मौजूदा प्रोफ़ाइल में सहेजता है। डेस्कटॉप ऐप अपना डेटा अलग रखता है। एक से दूसरे पर जाने के लिए फ़ाइल निर्यात करें और उसकी कॉपी दूसरे ऐप में खोलें।
 
-दोनों संस्करणों का इंटरफ़ेस React और TypeScript से बना है। Tauri 2 और Python इंजन के बीच JSON Lines से डेटा आता-जाता है। ब्राउज़र के Web Workers में Rust का तालिका पार्सर WebAssembly के रूप में चलता है। CLI और MCP सर्वर इसी की नेटिव लाइब्रेरी इस्तेमाल करते हैं। [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[React वर्कस्पेस UI<br/>TypeScript + Vite] --> SHELL{रनटाइम शेल}
-    SHELL -->|डेस्कटॉप| TAURI[Tauri 2 Rust होस्ट]
-    TAURI -->|JSON Lines| SIDECAR[Python 3.12 साइडकार<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|वेब| WORKERS[Web Worker<br/>ब्राउज़र-अंदर सफ़ाई व रूपांतरण]
-    SIDECAR --> MODELS[llama.cpp स्थानीय मॉडल<br/>GGUF + pinned SHA-256]
-    SIDECAR --> CLOUD[BYOK प्रदाता<br/>OpenAI · DeepSeek · Anthropic · Gemini · संगत]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 React UI, TypeScript workers, स्थानीयकरण
-web/src-tauri/           Rust/Tauri 2 डेस्कटॉप होस्ट
-web/src-tauri/python/    Python साइडकार से JSON Lines सेतु
-src/cleantext_studio/    Python इंजन: cleaners, document, math, intelligence, llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              Prompt Studio नियतात्मक केस
-```
-
-विरासती PySide6 डेस्कटॉप (`python -m cleantext_studio.main`) v2.x का ऐतिहासिक ऐप है, मुख्य regression कवरेज हेतु सुरक्षित; यह जारी v3.5.0 डेस्कटॉप का प्रवेश-बिंदु नहीं है।
+क्लाउड मॉडल चुनने पर भेजने से पहले पाठ और अटैचमेंट जाँचें। [एआई आपके डेटा का उपयोग कैसे करता है](docs/AI_PRIVACY.md)
 
 <!-- topic:quality -->
 
-## गुणवत्ता और इंजीनियरिंग
+## Word में निर्यात की जाँच
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+[नमूना नोट](evaluation/showcase/field-notes.md?plain=1) खोलें, Markdown फ़ॉर्मैट बनाए रखें और DOCX में निर्यात करें। फ़ाइल को Word में खोलकर [नमूना दस्तावेज़](reports/showcase/automation/direct.docx?raw=1) से मिलाएँ।
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- Prompt Studio नियतात्मक मूल्यांकन: 152/152 (`evaluation/intelligence_cases.json`)। यह नियम-व्यवहार मापता है, वास्तविक-मॉडल आउटपुट-गुणवत्ता नहीं।
-- बारह अनुवाद-कैटलॉग, 929 कुंजियाँ; UI-भाषा सुसंगति, user-visible-string ऑडिट, frozen-cleaning regression और dependency-security CI में।
-- रिलीज़ पेज पर Windows, macOS और Linux की इंस्टॉलेशन जाँच रिपोर्ट, हर प्लेटफ़ॉर्म का बिल्ड विवरण, SHA-256 चेकसम और वेब संस्करण के सॉफ़्टवेयर घटकों की सूची मिलती है।
+तालिका में तीन पंक्तियाँ और तीन कॉलम होने चाहिए। `a|b` एक ही सेल में रहना चाहिए। भिन्न का हर बदलकर देखें कि आसपास का पाठ वैसा ही रहे।
 
 <!-- topic:faq -->
 
@@ -383,40 +355,13 @@ Windows पैकेज अन-साइन्ड हैं, macOS पैके�
 
 सार्वजनिक issues में निजी दस्तावेज़, API कुंजी, व्यक्तिगत सूचना या unredacted logs न लगाएँ। सुरक्षा-दुर्बलताएँ [SECURITY.md](SECURITY.md) से निजी रिपोर्ट करें। [GitHub स्टार](https://github.com/SiriZhao/CleanText-Studio) दूसरों को खोजने में मदद करता है।
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## डेवलपर्स के लिए
+## समस्याओं का समाधान
 
-> नीचे दिए गए बिल्ड कमांड [v3.5.0 के सोर्स कोड](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0) में चलाएँ। इस ब्रांच में डाउनलोड लिंक, गाइड और उदाहरण हैं। आगे का विकास अलग रिपॉज़िटरी में होता है। MIT लाइसेंस के तहत मिले अधिकार बरकरार हैं। [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+यदि तालिका में एक अतिरिक्त कॉलम दिखे, तो जाँचें कि बैकटिक जोड़े में हैं और हर पंक्ति में कॉलम की संख्या समान है। मूल फ़ाइल की कॉपी में उस पंक्ति को सुधारकर फिर से निर्यात करें।
 
-जारी डेस्कटॉप ऐप Tauri 2 (Rust) है, जो React/TypeScript वर्कस्पेस होस्ट करता है और JSON Lines पर Python 3.12 साइडकार चलाता है। CI Node.js 24.14.0 व Rust stable pinned हैं।
-
-Web development, `web/` से:
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # Vite dev server, web mode
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright, Chromium/Firefox/WebKit
-```
-
-Desktop development, पहले repo root, फिर `web/`:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # आपके OS के लिए native build
-npm run tauri:dev                    # डेस्कटॉप ऐप चलाएँ
-npm run tauri:build                  # इंस्टॉलर पैकेज
-```
-
-Windows desktop builds को WebView2 व MSVC चाहिए; installer हेतु Inno Setup। मुख्य जाँचें `ruff check .`, `mypy src`, `python -m pytest`; CI में localization, frozen-cleanup, conversion-regression, dependency-security व platform-packaging गेट अतिरिक्त। विरासती PySide6 ऐप (`python -m cleantext_studio.main`) core regression हेतु उपलब्ध है — v3.5.0 उत्पाद-प्रवेश नहीं।
+डाउनलोड की गई फ़ाइल न खुले तो प्लेटफ़ॉर्म जाँचें और [SHA-256 मान](docs/RELEASE.md) का मिलान करें। निर्यात की गई फ़ाइल खोलकर जाँचने तक मूल दस्तावेज़ सुरक्षित रखें।
 
 <!-- topic:limitations -->
 

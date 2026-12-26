@@ -26,7 +26,7 @@ Paste a chat reply or open a Markdown, TXT or DOCX file. Compare the original wi
 
 ## On this page
 
-[What's new](#whats-new-in-v350) · [Try a table with a missing divider](#try-a-table-with-a-missing-divider) · [Core workspaces](#core-workspaces) · [Product tour](#product-tour) · [Desktop vs Web](#desktop-vs-web) · [Download & install](#download--install) · [Quick start](#quick-start) · [CLI & MCP](#cli--mcp) · [Privacy](#privacy-and-local-first) · [Architecture](#architecture) · [Quality](#quality--engineering) · [FAQ](#frequently-asked-questions) · [Contribute](#contribute) · [Developers](#for-developers)
+[What's new](#whats-new-in-v350) · [Try a table with a missing divider](#try-a-table-with-a-missing-divider) · [Core workspaces](#core-workspaces) · [Product tour](#product-tour) · [Desktop vs Web](#desktop-vs-web) · [Download & install](#download--install) · [Quick start](#quick-start) · [CLI & MCP](#cli--mcp) · [Privacy](#privacy-and-local-first) · [Where your files go](#where-your-files-go) · [Check a Word export](#check-a-word-export) · [FAQ](#frequently-asked-questions) · [Contribute](#contribute) · [Troubleshooting](#troubleshooting)
 
 <!-- topic:whats-new -->
 
@@ -228,7 +228,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [Step-by-step example](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -298,49 +298,21 @@ In Prompt Studio, a *Fix a bug* template assembles Objective, Workflow, Requirem
 
 Read [privacy](docs/PRIVACY.md), [AI data handling](docs/AI_PRIVACY.md), and [API configuration](docs/API_CONFIGURATION.md).
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## Architecture
+## Where your files go
 
-The diagram and test results describe [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0).
+Text cleanup and conversion run on your device. The browser keeps its workspace in the current browser profile. The desktop app uses separate storage. To switch between them, export a file and open the copy in the other workspace.
 
-React and TypeScript power both clients. The Tauri 2 desktop app talks to a Python engine over JSON Lines. Browser workers run the same Rust table parser as WebAssembly. The CLI and MCP server use the native library. [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[React workspace UI<br/>TypeScript + Vite] --> SHELL{Runtime shell}
-    SHELL -->|desktop| TAURI[Tauri 2 Rust host]
-    TAURI -->|JSON Lines| SIDECAR[Python 3.12 sidecar<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|web| WORKERS[Web Workers<br/>browser cleaning and conversion]
-    SIDECAR --> MODELS[Local models via llama.cpp<br/>GGUF with pinned SHA-256]
-    SIDECAR --> CLOUD[BYOK providers<br/>OpenAI · DeepSeek · Anthropic · Gemini · compatible]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 React UI, TypeScript workers, localization
-web/src-tauri/           Rust/Tauri 2 desktop host
-web/src-tauri/python/    JSON Lines bridge to the Python sidecar
-src/cleantext_studio/    Python engine: cleaners, document, math, intelligence, llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              deterministic Prompt Studio cases
-```
-
-The legacy PySide6 desktop (`python -m cleantext_studio.main`) is the historical v2.x application, kept for core regression coverage. It is not the shipped v3.5.0 desktop entry point.
+When a cloud model is selected, review the text and attachments before sending them. Read [how AI handles data](docs/AI_PRIVACY.md).
 
 <!-- topic:quality -->
 
-## Quality & engineering
+## Check a Word export
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+Open the [sample note](evaluation/showcase/field-notes.md?plain=1), keep the Markdown formatting and export a DOCX. Open the result in Word next to the [example](reports/showcase/automation/direct.docx?raw=1).
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- Deterministic Prompt Studio evaluation: 152 of 152 cases (`evaluation/intelligence_cases.json`). This measures rule-based behavior, not real-model output quality.
-- Twelve translation catalogs with 929 keys, UI-language consistency, user-visible-string audits, frozen cleaning-behavior checks, and dependency security review run in CI.
-- The release includes installer test reports for Windows, macOS and Linux, one build manifest per platform, SHA-256 checksums and a Web software bill of materials.
+The table should have three rows and three columns. The text `a|b` belongs in one cell. You should be able to edit the denominator of the fraction without changing the surrounding text.
 
 <!-- topic:faq -->
 
@@ -399,40 +371,13 @@ You do not need to write code to help. Try a workflow, share a real use case, re
 
 Do not attach private documents, API keys, personal information, or unredacted logs to public issues. Report security vulnerabilities privately through [SECURITY.md](SECURITY.md). A [GitHub star](https://github.com/SiriZhao/CleanText-Studio) helps others discover the project.
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## For developers
+## Troubleshooting
 
-> Use the [v3.5.0 source](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0) for the commands below. This branch hosts downloads, guides and examples. New development takes place in a separate repository. Existing MIT rights remain unchanged. [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+If a table splits, check the preview for unpaired backticks or a missing column. Fix one row in a copy of the original and try the export again.
 
-The shipped desktop app is Tauri 2 (Rust) hosting the React/TypeScript workspace with a Python 3.12 sidecar over JSON Lines. Node.js 24.14.0 and Rust stable are pinned by CI.
-
-Web development, from `web/`:
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # Vite dev server, web mode
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright, Chromium/Firefox/WebKit
-```
-
-Desktop development, from the repository root first, then `web/`:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # native build for your OS
-npm run tauri:dev                    # run the desktop app
-npm run tauri:build                  # package installers
-```
-
-Windows desktop builds use WebView2 and MSVC; the installer needs Inno Setup. Core checks are `ruff check .`, `mypy src`, and `python -m pytest`; CI adds localization, frozen-cleanup, conversion-regression, dependency-security, and platform packaging gates. The legacy PySide6 app (`python -m cleantext_studio.main`) remains available for core regression work, not as the v3.5.0 product entry.
+If the download does not open, check the platform and compare its SHA-256 with the [release checksums](docs/RELEASE.md). Keep the original document until you have reopened the exported file.
 
 <!-- topic:limitations -->
 

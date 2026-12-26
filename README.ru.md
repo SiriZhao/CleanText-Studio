@@ -26,7 +26,7 @@
 
 ## На этой странице
 
-[Что нового](#что-нового-в-v350) · [Попробуйте преобразовать таблицу без строки-разделителя](#попробуйте-преобразовать-таблицу-без-строки-разделителя) · [Рабочие области](#рабочие-области) · [Обзор интерфейса](#обзор-интерфейса) · [Десктоп и веб](#десктоп-и-веб) · [Загрузка и установка](#загрузка-и-установка) · [Быстрый старт](#быстрый-старт) · [CLI & MCP](#cli--mcp) · [Приватность](#приватность-и-локальный-режим) · [Архитектура](#архитектура) · [Качество](#качество-и-инженерия) · [Вопросы](#частые-вопросы) · [Участие](#участие-в-проекте) · [Разработчикам](#разработчикам)
+[Что нового](#что-нового-в-v350) · [Попробуйте преобразовать таблицу без строки-разделителя](#попробуйте-преобразовать-таблицу-без-строки-разделителя) · [Рабочие области](#рабочие-области) · [Обзор интерфейса](#обзор-интерфейса) · [Десктоп и веб](#десктоп-и-веб) · [Загрузка и установка](#загрузка-и-установка) · [Быстрый старт](#быстрый-старт) · [CLI & MCP](#cli--mcp) · [Приватность](#приватность-и-локальный-режим) · [Где хранятся документы](#где-хранятся-документы) · [Проверка экспорта в Word](#проверка-экспорта-в-word) · [Вопросы](#частые-вопросы) · [Участие](#участие-в-проекте) · [Решение проблем](#решение-проблем)
 
 <!-- topic:whats-new -->
 
@@ -228,7 +228,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [Пошаговый пример](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -298,49 +298,21 @@ cts inspect notes.docx
 
 Дальше: [конфиденциальность](docs/PRIVACY.md), [обработка данных ИИ](docs/AI_PRIVACY.md), [настройка API](docs/API_CONFIGURATION.md).
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## Архитектура
+## Где хранятся документы
 
-Схема и результаты тестов относятся к [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0).
+Очистка и преобразование выполняются на вашем устройстве. Веб-версия сохраняет рабочее пространство в текущем профиле браузера, а настольное приложение хранит данные отдельно. Чтобы перейти из одной версии в другую, экспортируйте файл и откройте его копию.
 
-Обе версии используют интерфейс на React и TypeScript. Tauri 2 обменивается данными с движком Python через JSON Lines. В браузере обработчики Web Workers запускают анализатор таблиц на Rust в виде WebAssembly. CLI и сервер MCP используют нативную библиотеку. [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[Рабочий интерфейс React<br/>TypeScript + Vite] --> SHELL{Оболочка запуска}
-    SHELL -->|десктоп| TAURI[Хост Tauri 2 на Rust]
-    TAURI -->|JSON Lines| SIDECAR[Sidecar Python 3.12<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|веб| WORKERS[Веб-воркеры<br/>очистка и конвертация в браузере]
-    SIDECAR --> MODELS[Локальные модели через llama.cpp<br/>GGUF с зафиксированным SHA-256]
-    SIDECAR --> CLOUD[BYOK-провайдеры<br/>OpenAI · DeepSeek · Anthropic · Gemini · совместимые]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 интерфейс React, TypeScript-воркеры, локализация
-web/src-tauri/           десктопный хост Rust/Tauri 2
-web/src-tauri/python/    мост JSON Lines к sidecar Python
-src/cleantext_studio/    движок Python: cleaners, document, math, intelligence, llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              детерминированные тест-кейсы Prompt Studio
-```
-
-Классическое приложение на PySide6 (`python -m cleantext_studio.main`) — историческая версия v2.x, сохранённая для базовых регрессионных тестов. Это не точка входа десктопного v3.5.0.
+Перед отправкой запроса облачной модели проверьте текст и вложения. [Как ИИ обрабатывает данные](docs/AI_PRIVACY.md)
 
 <!-- topic:quality -->
 
-## Качество и инженерия
+## Проверка экспорта в Word
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+Откройте [пример заметки](evaluation/showcase/field-notes.md?plain=1), сохраните форматирование Markdown и экспортируйте документ в DOCX. Откройте его в Word и сравните с [образцом](reports/showcase/automation/direct.docx?raw=1).
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- Детерминированная оценка Prompt Studio: 152 из 152 кейсов (`evaluation/intelligence_cases.json`). Она измеряет поведение правил, а не качество ответов реальных моделей.
-- Двенадцать каталогов переводов, 929 ключей; согласованность языка интерфейса, аудиты видимых строк, замороженные проверки очистки и аудит безопасности зависимостей выполняются в CI.
-- В релиз входят отчёты об установке в Windows, macOS и Linux, манифесты сборок для каждой платформы, контрольные суммы SHA-256 и перечень компонентов веб-версии.
+В таблице должно быть три строки и три столбца. Текст `a|b` должен остаться в одной ячейке. Попробуйте изменить знаменатель дроби, не затрагивая соседний текст.
 
 <!-- topic:faq -->
 
@@ -383,40 +355,13 @@ Word допускает вёрстку и объекты, которые Markdow
 
 Не прикрепляйте к публичным issue личные документы, API-ключи, персональные данные и обезличенные логи. Об уязвимостях сообщайте приватно через [SECURITY.md](SECURITY.md). [Звезда на GitHub](https://github.com/SiriZhao/CleanText-Studio) помогает проекту находить пользователей.
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## Разработчикам
+## Решение проблем
 
-> Выполняйте команды ниже в каталоге с [исходным кодом v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0). Здесь собраны ссылки на загрузку, руководства и примеры. Разработка продолжается в отдельном репозитории. Права по лицензии MIT сохраняются. [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+Если в таблице появился лишний столбец, проверьте парность обратных кавычек и количество столбцов в каждой строке. Исправьте нужную строку в копии и повторите экспорт.
 
-Выпущенный десктоп — это Tauri 2 (Rust) с интерфейсом React/TypeScript и sidecar Python 3.12 поверх JSON Lines. CI фиксирует Node.js 24.14.0 и Rust stable.
-
-Веб-разработка, из каталога `web/`:
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # dev-сервер Vite, веб-режим
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright: Chromium, Firefox, WebKit
-```
-
-Десктоп-разработка: сначала корень репозитория, затем `web/`:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # нативная сборка sidecar для вашей ОС
-npm run tauri:dev                    # запуск десктопного приложения
-npm run tauri:build                  # сборка установщиков
-```
-
-Сборки десктопа под Windows требуют WebView2 и MSVC; для установщика нужен Inno Setup. Базовые проверки — `ruff check .`, `mypy src` и `python -m pytest`; CI дополнительно гоняет гейты локализации, замороженной очистки, регрессий конвертации, безопасности зависимостей и упаковки под платформы. Старое приложение на PySide6 (`python -m cleantext_studio.main`) осталось для базовых регрессий и не является точкой входа v3.5.0.
+Если скачанный файл не открывается, проверьте платформу и сравните [контрольную сумму SHA-256](docs/RELEASE.md). Сохраните оригинал, пока не откроете и не проверите результат экспорта.
 
 <!-- topic:limitations -->
 
