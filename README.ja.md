@@ -26,7 +26,7 @@
 
 ## このページの構成
 
-[新機能](#v350-の新機能) · [区切り行が抜けた表で試す](#区切り行が抜けた表で試す) · [ワークスペース](#ワークスペース) · [製品ツアー](#製品ツアー) · [デスクトップと Web](#デスクトップと-web) · [ダウンロードとインストール](#ダウンロードとインストール) · [クイックスタート](#クイックスタート) · [CLI & MCP](#cli--mcp) · [プライバシー](#プライバシーとローカルファースト) · [アーキテクチャ](#アーキテクチャ) · [品質](#品質とエンジニアリング) · [FAQ](#よくある質問) · [コントリビュート](#コントリビュート) · [開発者向け](#開発者向け)
+[新機能](#v350-の新機能) · [区切り行が抜けた表で試す](#区切り行が抜けた表で試す) · [ワークスペース](#ワークスペース) · [製品ツアー](#製品ツアー) · [デスクトップと Web](#デスクトップと-web) · [ダウンロードとインストール](#ダウンロードとインストール) · [クイックスタート](#クイックスタート) · [CLI & MCP](#cli--mcp) · [プライバシー](#プライバシーとローカルファースト) · [ファイルの保存場所](#ファイルの保存場所) · [Word 出力の確認](#word-出力の確認) · [FAQ](#よくある質問) · [コントリビュート](#コントリビュート) · [トラブルシューティング](#トラブルシューティング)
 
 <!-- topic:whats-new -->
 
@@ -228,7 +228,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [操作例](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -298,49 +298,21 @@ Prompt Studio では、*バグを修正*テンプレートが目的・手順・�
 
 関連ドキュメント：[プライバシー](docs/PRIVACY.md)、[AI のデータ処理](docs/AI_PRIVACY.md)、[API 設定](docs/API_CONFIGURATION.md)。
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## アーキテクチャ
+## ファイルの保存場所
 
-以下の構成図とテスト結果は [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0) のものです。
+テキストの整形と変換は端末上で行います。Web 版の作業内容は現在のブラウザーのプロファイルに保存され、デスクトップ版とは共有されません。切り替えるときはファイルを書き出し、もう一方でコピーを開いてください。
 
-両方の版で React と TypeScript の画面を共有しています。Tauri 2 は JSON Lines で Python エンジンと通信します。ブラウザーの Worker は Rust 製の表パーサーを WebAssembly で実行し、CLI と MCP サーバーは同じコードのネイティブライブラリを使います。 [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[React ワークスペース UI<br/>TypeScript + Vite] --> SHELL{実行シェル}
-    SHELL -->|デスクトップ| TAURI[Tauri 2 Rust ホスト]
-    TAURI -->|JSON Lines| SIDECAR[Python 3.12 サイドカー<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|Web| WORKERS[Web ワーカー<br/>ブラウザ内の整形と変換]
-    SIDECAR --> MODELS[llama.cpp によるローカル推論<br/>GGUF + SHA-256 固定]
-    SIDECAR --> CLOUD[BYOK プロバイダー<br/>OpenAI · DeepSeek · Anthropic · Gemini · 互換]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 React UI、TypeScript ワーカー、ローカライズ
-web/src-tauri/           Rust/Tauri 2 デスクトップホスト
-web/src-tauri/python/    Python サイドカーとの JSON Lines ブリッジ
-src/cleantext_studio/    Python エンジン：cleaners、document、math、intelligence、llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              Prompt Studio の決定論的評価ケース
-```
-
-旧来の PySide6 デスクトップ（`python -m cleantext_studio.main`）は歴史的な v2.x アプリケーションで、コアの回帰テスト用に維持されています。v3.5.0 のデスクトップ製品のエントリーポイントではありません。
+クラウドモデルを使うときは、送信するテキストと添付ファイルを確認してください。[AI によるデータの取り扱い](docs/AI_PRIVACY.md)
 
 <!-- topic:quality -->
 
-## 品質とエンジニアリング
+## Word 出力の確認
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+[サンプルノート](evaluation/showcase/field-notes.md?plain=1)を開き、Markdown の書式を保ったまま DOCX に変換します。Word で開き、[出力例](reports/showcase/automation/direct.docx?raw=1)と並べてみてください。
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- Prompt Studio の決定論的評価：152/152 件（`evaluation/intelligence_cases.json`）。これはルール動作の測定であり、実モデルの出力品質の評価ではありません。
-- 12 の翻訳カタログ 929 キー。UI 言語の一貫性、可視文字列監査、フリーズ整形動作の回帰、依存関係のセキュリティレビューは CI で実行。
-- リリースには Windows、macOS、Linux のインストール検証記録、各環境のビルド情報、SHA-256 チェックサム、Web 版のソフトウェア部品表が含まれます。
+表は 3 行 3 列で、`a|b` は 1 つのセルに収まります。分数の分母を編集しても、前後の本文は変わりません。
 
 <!-- topic:faq -->
 
@@ -383,40 +355,13 @@ Windows パッケージは未署名で、macOS パッケージは ad-hoc 署名�
 
 公開 issue に機密文書、API キー、個人情報、未加工のログを添付しないでください。セキュリティ脆弱性は [SECURITY.md](SECURITY.md) の手順で非公開に報告してください。[GitHub のスター](https://github.com/SiriZhao/CleanText-Studio)はプロジェクト発見の一助になります。
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## 開発者向け
+## トラブルシューティング
 
-> 以下のビルド手順には [v3.5.0 のソースコード](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0)を使用してください。このブランチでは配布資料、ガイド、サンプルを公開しています。開発は別のリポジトリで行います。既存の MIT ライセンスは引き続き有効です。 [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+表に余分な列ができた場合は、該当する行でバッククォートが対になっているか、各行の列数が揃っているかを確認します。原稿のコピーでその行だけを修正し、もう一度出力します。
 
-出荷済みデスクトップアプリは、React/TypeScript のワークスペース UI をホストする Tauri 2（Rust）と、JSON Lines で接続する Python 3.12 サイドカーで構成されます。CI では Node.js 24.14.0 と Rust stable が固定されています。
-
-Web 開発（`web/` ディレクトリ）：
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # Vite 開発サーバー（Web モード）
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright、Chromium/Firefox/WebKit
-```
-
-デスクトップ開発（まずリポジトリルート、次に `web/`）：
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # お使いの OS 向けネイティブビルド
-npm run tauri:dev                    # デスクトップアプリを実行
-npm run tauri:build                  # インストーラーをパッケージ
-```
-
-Windows のデスクトップビルドは WebView2 と MSVC を使い、インストーラーには Inno Setup が必要です。コアの確認は `ruff check .`、`mypy src`、`python -m pytest`。CI ではさらにローカライズ、フリーズ整形、変換回帰、依存セキュリティ、プラットフォーム別パッケージングのゲートを実行します。旧来の PySide6 アプリ（`python -m cleantext_studio.main`）はコア回帰用に残っており、v3.5.0 の製品エントリーではありません。
+ダウンロードしたファイルを開けないときは、対象の OS と CPU を確認し、[公開された SHA-256](docs/RELEASE.md) と照合します。出力を開いて確認するまでは原稿を残してください。
 
 <!-- topic:limitations -->
 

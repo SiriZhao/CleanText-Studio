@@ -26,7 +26,7 @@ Füge eine Chatantwort ein oder öffne eine Markdown-, TXT- oder DOCX-Datei. Ver
 
 ## Auf dieser Seite
 
-[Neu in v3.5.0](#neu-in-v350) · [Eine Tabelle ohne Trennzeile ausprobieren](#eine-tabelle-ohne-trennzeile-ausprobieren) · [Arbeitsbereiche](#arbeitsbereiche) · [Produkt-Rundgang](#produkt-rundgang) · [Desktop vs. Web](#desktop-vs-web) · [Download & Installation](#download--installation) · [Schnellstart](#schnellstart) · [CLI & MCP](#cli--mcp) · [Privatsphäre](#privatsphäre-und-lokaler-betrieb) · [Architektur](#architektur) · [Qualität](#qualität--engineering) · [FAQ](#häufige-fragen) · [Mitwirken](#mitwirken) · [Entwicklung](#für-entwickler)
+[Neu in v3.5.0](#neu-in-v350) · [Eine Tabelle ohne Trennzeile ausprobieren](#eine-tabelle-ohne-trennzeile-ausprobieren) · [Arbeitsbereiche](#arbeitsbereiche) · [Produkt-Rundgang](#produkt-rundgang) · [Desktop vs. Web](#desktop-vs-web) · [Download & Installation](#download--installation) · [Schnellstart](#schnellstart) · [CLI & MCP](#cli--mcp) · [Privatsphäre](#privatsphäre-und-lokaler-betrieb) · [Speicherorte](#speicherorte) · [Word-Export prüfen](#word-export-prüfen) · [FAQ](#häufige-fragen) · [Mitwirken](#mitwirken) · [Fehler beheben](#fehler-beheben)
 
 <!-- topic:whats-new -->
 
@@ -228,7 +228,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [Beispiel Schritt für Schritt](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -298,49 +298,21 @@ Im Prompt Studio erstellt die Vorlage *Fehler beheben* aus deinen Angaben einen 
 
 Weiterlesen: [Datenschutz](docs/PRIVACY.md), [KI-Datenverarbeitung](docs/AI_PRIVACY.md), [API-Konfiguration](docs/API_CONFIGURATION.md).
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## Architektur
+## Speicherorte
 
-Das Diagramm und die Testergebnisse beziehen sich auf [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0).
+Bereinigung und Konvertierung laufen auf deinem Gerät. Die Webversion speichert den Arbeitsbereich im aktuellen Browserprofil. Die Desktop-App hat einen eigenen Speicher. Exportiere beim Wechsel die Datei und öffne die Kopie in der anderen Anwendung.
 
-Beide Versionen nutzen React und TypeScript. Tauri 2 kommuniziert über JSON Lines mit der Python-Engine. Im Browser führen Worker den Rust-Tabellenparser als WebAssembly aus. CLI und MCP-Server verwenden die native Bibliothek. [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[React-Arbeitsplatzoberfläche<br/>TypeScript + Vite] --> SHELL{Laufzeit-Hülle}
-    SHELL -->|Desktop| TAURI[Tauri-2-Rust-Host]
-    TAURI -->|JSON Lines| SIDECAR[Python-3.12-Sidecar<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|Web| WORKERS[Web Worker<br/>Bereinigung und Konvertierung im Browser]
-    SIDECAR --> MODELS[Lokale Modelle via llama.cpp<br/>GGUF mit festem SHA-256]
-    SIDECAR --> CLOUD[BYOK-Anbieter<br/>OpenAI · DeepSeek · Anthropic · Gemini · kompatibel]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 React-Oberfläche, TypeScript-Worker, Lokalisierung
-web/src-tauri/           Rust/Tauri-2-Desktop-Host
-web/src-tauri/python/    JSON-Lines-Brücke zum Python-Sidecar
-src/cleantext_studio/    Python-Engine: cleaners, document, math, intelligence, llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              Deterministische Prompt-Studio-Fälle
-```
-
-Das klassische PySide6-Desktop-Programm (`python -m cleantext_studio.main`) ist die v2.x-Anwendung aus Projekthistorie, erhalten für Kern-Regressionstests. Es ist nicht der ausgelieferte v3.5.0-Desktop-Einstieg.
+Prüfe bei einem Cloud-Modell vor dem Senden den Text und die Anhänge. [Datenverarbeitung bei KI-Funktionen](docs/AI_PRIVACY.md)
 
 <!-- topic:quality -->
 
-## Qualität & Engineering
+## Word-Export prüfen
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+Öffne die [Beispielnotiz](evaluation/showcase/field-notes.md?plain=1), behalte die Markdown-Formatierung bei und exportiere sie als DOCX. Vergleiche die Datei in Word mit dem [Beispieldokument](reports/showcase/automation/direct.docx?raw=1).
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- Deterministische Prompt-Studio-Auswertung: 152 von 152 Fällen (`evaluation/intelligence_cases.json`). Sie misst regelhaftes Verhalten, nicht die Ausgabequalität realer Modelle.
-- Zwölf Übersetzungskataloge mit 929 Schlüsseln; Konsistenz der Oberflächensprache, Audits sichtbarer Texte, eingefrorene Bereinigungs-Regressionen und Abhängigkeits-Sicherheitsprüfung laufen in der CI.
-- Zum Release gehören Installationsberichte für Windows, macOS und Linux, ein Build-Manifest je Plattform, SHA-256-Prüfsummen und eine Softwarestückliste für die Webversion.
+Die Tabelle hat drei Zeilen und drei Spalten. `a|b` steht in einer einzigen Zelle. Du kannst den Nenner des Bruchs ändern, ohne den umgebenden Text zu verändern.
 
 <!-- topic:faq -->
 
@@ -383,40 +355,13 @@ Dafür musst du keinen Code schreiben. Probiere einen Ablauf, teile einen echten
 
 Hänge keine privaten Dokumente, API-Schlüssel, persönlichen Daten oder ungeschwärzte Protokolle an öffentliche Issues. Melde Sicherheitslücken privat über [SECURITY.md](SECURITY.md). Ein [GitHub-Stern](https://github.com/SiriZhao/CleanText-Studio) hilft anderen, das Projekt zu finden.
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## Für Entwickler
+## Fehler beheben
 
-> Führe die folgenden Befehle im [Quellcode von v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0) aus. Dieser Branch enthält Downloads, Anleitungen und Beispiele. Die Entwicklung läuft in einem separaten Repository weiter. Die Rechte aus der MIT-Lizenz bleiben bestehen. [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+Hat die Tabelle eine Spalte zu viel, prüfe in der Vorschau, ob die Backticks paarweise vorkommen und alle Zeilen gleich viele Spalten haben. Korrigiere die betroffene Zeile in einer Kopie und exportiere erneut.
 
-Die ausgelieferte Desktop-App ist Tauri 2 (Rust) mit der React/TypeScript-Oberfläche und einem Python-3.12-Sidecar über JSON Lines. Node.js 24.14.0 und Rust stable sind in der CI festgelegt.
-
-Web-Entwicklung, aus `web/`:
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # Vite-Dev-Server, Web-Modus
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright, Chromium/Firefox/WebKit
-```
-
-Desktop-Entwicklung, zuerst im Repository-Stamm, dann in `web/`:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # nativer Build für dein Betriebssystem
-npm run tauri:dev                    # Desktop-App starten
-npm run tauri:build                  # Installer verpacken
-```
-
-Windows-Desktop-Builds brauchen WebView2 und MSVC; für den Installer ist Inno Setup nötig. Kernprüfungen sind `ruff check .`, `mypy src` und `python -m pytest`; die CI ergänzt Lokalisierungs-, Frozen-Cleanup-, Konvertierungsregressions-, Abhängigkeits-Sicherheits- und Plattform-Packaging-Gates. Die klassische PySide6-App (`python -m cleantext_studio.main`) bleibt für Kern-Regressionen verfügbar, nicht als v3.5.0-Produkteinstieg.
+Lässt sich die heruntergeladene Datei nicht öffnen, prüfe die Plattform und vergleiche die [SHA-256-Prüfsumme](docs/RELEASE.md). Behalte das Original, bis du den Export geöffnet und geprüft hast.
 
 <!-- topic:limitations -->
 

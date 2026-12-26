@@ -26,7 +26,7 @@ Pegue una respuesta de un chat o abra un archivo Markdown, TXT o DOCX. Compare e
 
 ## En esta página
 
-[Novedades](#novedades-de-v350) · [Pruebe una tabla sin fila separadora](#pruebe-una-tabla-sin-fila-separadora) · [Espacios de trabajo](#espacios-de-trabajo-principales) · [Recorrido](#recorrido-por-el-producto) · [Escritorio y Web](#escritorio-frente-a-web) · [Descarga e instalación](#descarga-e-instalación) · [Inicio rápido](#inicio-rápido) · [CLI & MCP](#cli--mcp) · [Privacidad](#privacidad-y-enfoque-local) · [Arquitectura](#arquitectura) · [Calidad](#calidad-e-ingeniería) · [Preguntas frecuentes](#preguntas-frecuentes) · [Contribuir](#contribuir) · [Desarrolladores](#para-desarrolladores)
+[Novedades](#novedades-de-v350) · [Pruebe una tabla sin fila separadora](#pruebe-una-tabla-sin-fila-separadora) · [Espacios de trabajo](#espacios-de-trabajo-principales) · [Recorrido](#recorrido-por-el-producto) · [Escritorio y Web](#escritorio-frente-a-web) · [Descarga e instalación](#descarga-e-instalación) · [Inicio rápido](#inicio-rápido) · [CLI & MCP](#cli--mcp) · [Privacidad](#privacidad-y-enfoque-local) · [Dónde se guardan los documentos](#dónde-se-guardan-los-documentos) · [Comprobar la exportación a Word](#comprobar-la-exportación-a-word) · [Preguntas frecuentes](#preguntas-frecuentes) · [Contribuir](#contribuir) · [Solución de problemas](#solución-de-problemas)
 
 <!-- topic:whats-new -->
 
@@ -228,7 +228,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [Ejemplo paso a paso](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -298,49 +298,21 @@ En el Estudio de instrucciones (Prompt Studio), una plantilla *Corregir un error
 
 Lea la documentación de [privacidad](docs/PRIVACY.md), [uso de datos con IA](docs/AI_PRIVACY.md) y [configuración de API](docs/API_CONFIGURATION.md).
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## Arquitectura
+## Dónde se guardan los documentos
 
-El diagrama y los resultados de las pruebas corresponden a [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0).
+La limpieza y la conversión se hacen en tu dispositivo. La versión web guarda el espacio de trabajo en el perfil actual del navegador. La aplicación de escritorio utiliza otro almacenamiento. Para cambiar de entorno, exporta el archivo y abre la copia en el otro.
 
-Ambas versiones comparten la interfaz de React y TypeScript. Tauri 2 se comunica con el motor Python mediante JSON Lines. Los workers del navegador ejecutan el analizador de tablas de Rust en WebAssembly. La CLI y el servidor MCP usan la biblioteca nativa. [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[Interfaz del espacio de trabajo React<br/>TypeScript + Vite] --> SHELL{Entorno de ejecución}
-    SHELL -->|escritorio| TAURI[Host Rust de Tauri 2]
-    TAURI -->|JSON Lines| SIDECAR[Sidecar Python 3.12<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|web| WORKERS[Workers Web<br/>limpieza y conversión en el navegador]
-    SIDECAR --> MODELS[Modelos locales mediante llama.cpp<br/>GGUF con SHA-256 fijada]
-    SIDECAR --> CLOUD[Proveedores BYOK<br/>OpenAI · DeepSeek · Anthropic · Gemini · compatibles]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 Interfaz React, workers TypeScript, localización
-web/src-tauri/           Host Rust/Tauri 2 de escritorio
-web/src-tauri/python/    Puente JSON Lines al sidecar de Python
-src/cleantext_studio/    Motor Python: cleaners, document, math, intelligence, llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              Casos deterministas del Estudio de instrucciones
-```
-
-El escritorio heredado PySide6 (`python -m cleantext_studio.main`) es la aplicación histórica de la serie 2.x, conservada para la cobertura de regresión del núcleo. No es el punto de entrada de escritorio de v3.5.0.
+Si eliges un modelo en la nube, revisa el texto y los adjuntos antes de enviarlos. [Uso de datos por la IA](docs/AI_PRIVACY.md)
 
 <!-- topic:quality -->
 
-## Calidad e ingeniería
+## Comprobar la exportación a Word
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+Abre la [nota de ejemplo](evaluation/showcase/field-notes.md?plain=1), conserva el formato Markdown y expórtala a DOCX. Ábrela en Word y compárala con el [documento de referencia](reports/showcase/automation/direct.docx?raw=1).
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- Evaluación determinista del Estudio de instrucciones (Prompt Studio): 152 de 152 casos (`evaluation/intelligence_cases.json`). Mide el comportamiento basado en reglas, no la calidad de salida de un modelo real.
-- Doce catálogos de traducción con 929 claves, coherencia del idioma de la interfaz, auditorías de cadenas visibles al usuario, comprobaciones de comportamiento de limpieza congelado y revisión de seguridad de dependencias se ejecutan en CI.
-- La publicación incluye informes de instalación de Windows, macOS y Linux, un manifiesto de compilación por plataforma, sumas SHA-256 y un inventario de componentes de la versión web.
+La tabla debe tener tres filas y tres columnas. El texto `a|b` debe ocupar una sola celda. Prueba a cambiar el denominador de la fracción sin modificar el texto que la rodea.
 
 <!-- topic:faq -->
 
@@ -399,40 +371,13 @@ No hace falta escribir código para ayudar. Pruebe un flujo de trabajo, comparta
 
 No adjunte documentos privados, claves API, información personal ni registros sin desclasificar a los issues públicos. Informe de vulnerabilidades de seguridad de forma privada siguiendo [SECURITY.md](SECURITY.md). Una [estrella en GitHub](https://github.com/SiriZhao/CleanText-Studio) ayuda a que otras personas descubran el proyecto.
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## Para desarrolladores
+## Solución de problemas
 
-> Ejecuta estos comandos en el [código fuente de v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0). Esta rama reúne las descargas, las guías y los ejemplos. El desarrollo continúa en otro repositorio. Los derechos de la licencia MIT se mantienen. [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+Si aparece una columna de más, comprueba en la vista previa que las comillas invertidas estén emparejadas y que todas las filas tengan el mismo número de columnas. Corrige la fila en una copia y repite la exportación.
 
-La aplicación de escritorio publicada es Tauri 2 (Rust) que aloja el espacio de trabajo React/TypeScript con un sidecar de Python 3.12 sobre JSON Lines. La CI fija Node.js 24.14.0 y Rust stable.
-
-Desarrollo Web, desde `web/`:
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # servidor de desarrollo Vite, modo web
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright, Chromium/Firefox/WebKit
-```
-
-Desarrollo de escritorio, primero desde la raíz del repositorio y luego desde `web/`:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # compilación nativa para su sistema operativo
-npm run tauri:dev                    # ejecutar la aplicación de escritorio
-npm run tauri:build                  # empaquetar los instaladores
-```
-
-Las compilaciones de escritorio en Windows usan WebView2 y MSVC, y el instalador necesita Inno Setup. Las comprobaciones básicas son `ruff check .`, `mypy src` y `python -m pytest`; la CI añade puertas de localización, limpieza congelada, regresión de conversión, seguridad de dependencias y empaquetado por plataforma. La aplicación heredada PySide6 (`python -m cleantext_studio.main`) sigue disponible para la regresión del núcleo, no como entrada del producto v3.5.0.
+Si el archivo descargado no se abre, confirma la plataforma y compara el [valor SHA-256](docs/RELEASE.md). Conserva el original hasta haber abierto y revisado el archivo exportado.
 
 <!-- topic:limitations -->
 

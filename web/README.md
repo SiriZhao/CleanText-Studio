@@ -43,35 +43,19 @@ manifest after load and periodically while visible. A newer deployed build is
 offered as a manual refresh. When the editor contains text, the notice asks the
 user to export or copy it and withholds the immediate refresh action.
 
-The Language and Theme settings follow the system by default and remember
-explicit selections. Web and desktop share 12 interface languages from
-`src/cleantext_studio/i18n/translations/`. The React catalog loads the selected
-locale on demand through `web/src/i18n-catalog.ts`.
+Language and Theme follow the system by default. Choose a language or theme
+to keep that preference in this browser. Web and desktop support twelve
+interface languages. Export documents before clearing site data.
 
-## Build from source
+## If the offline workspace fails to open
 
-These steps apply to the [v3.5.0 source archive](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0). Start in its `web/` directory. The default branch contains the user guide and release links.
+- **Directory listing or missing files.** Check the extracted folder name and
+  open the address above with its trailing slash. Keep the local server running.
+- **Only one file fails.** Try the [sample note](../evaluation/showcase/field-notes.md?plain=1),
+  then check the format and size of your own file.
+- **An export looks different.** Compare the [sample Word file](../reports/showcase/web-field-notes.docx?raw=1)
+  with the [table and equation checks](../docs/examples/tables.md). Export a copy
+  of the original before changing any settings.
 
-Install Node.js 24 and stable Rust. From `web/`, add the WebAssembly target,
-install the locked dependencies and start Vite.
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev
-```
-
-After stopping the development server, run the tests and build the site.
-
-```sh
-npm test
-npm run build
-npx playwright install chromium firefox webkit
-npm run e2e
-```
-
-The build writes the app, license and dependency notices to `dist/`.
-The end-to-end tests rebuild the site and serve it through Vite Preview.
-See the [development guide](../docs/DEVELOPMENT.md) for the Tauri desktop
-build and the [release notes](../docs/release/v3.5.0.en.md) for platforms
-and installation details.
+See [where documents are saved](../docs/DATA_FLOW.md) and
+[troubleshooting](../docs/TROUBLESHOOTING.md) for additional steps.

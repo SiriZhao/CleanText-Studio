@@ -26,7 +26,7 @@
 
 ## 本页目录
 
-[新功能](#v350-的新功能) · [试着转换一张缺少分隔行的表格](#试着转换一张缺少分隔行的表格) · [核心工作区](#核心工作区) · [产品一览](#产品一览) · [桌面版与网页版](#桌面版与网页版) · [下载与安装](#下载与安装) · [快速上手](#快速上手) · [CLI & MCP](#cli--mcp) · [隐私](#隐私与本地优先) · [架构](#架构) · [质量](#质量与工程) · [常见问题](#常见问题) · [参与贡献](#参与贡献) · [开发者](#开发者)
+[新功能](#v350-的新功能) · [试着转换一张缺少分隔行的表格](#试着转换一张缺少分隔行的表格) · [核心工作区](#核心工作区) · [产品一览](#产品一览) · [桌面版与网页版](#桌面版与网页版) · [下载与安装](#下载与安装) · [快速上手](#快速上手) · [CLI & MCP](#cli--mcp) · [隐私](#隐私与本地优先) · [文档在哪里处理](#文档在哪里处理) · [核对 Word 导出结果](#核对-word-导出结果) · [常见问题](#常见问题) · [参与贡献](#参与贡献) · [常见问题排查](#常见问题排查)
 
 <!-- topic:whats-new -->
 
@@ -228,7 +228,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [完整操作示例](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -298,49 +298,21 @@ cts inspect notes.docx
 
 延伸阅读：[隐私说明](docs/PRIVACY.md)、[AI 数据处理](docs/AI_PRIVACY.md)、[API 配置](docs/API_CONFIGURATION.md)。
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## 架构
+## 文档在哪里处理
 
-以下架构与测试记录对应 [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0)。
+清理和转换在设备上完成。网页版的工作区保存在当前浏览器配置中，桌面版单独保存。换用另一端时，先导出文件，再打开副本。
 
-桌面与网页共用 React 和 TypeScript 界面。Tauri 2 桌面端通过 JSON Lines 调用 Python 引擎。浏览器在 Worker 中运行编译为 WebAssembly 的 Rust 表格解析器，CLI 和 MCP 服务调用同一内核的本机库。 [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[React 工作台界面<br/>TypeScript + Vite] --> SHELL{运行外壳}
-    SHELL -->|桌面版| TAURI[Tauri 2 Rust 宿主]
-    TAURI -->|JSON Lines| SIDECAR[Python 3.12 sidecar<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|网页版| WORKERS[Web Worker<br/>浏览器内清理与转换]
-    SIDECAR --> MODELS[本地模型 llama.cpp<br/>GGUF + 固定 SHA-256]
-    SIDECAR --> CLOUD[BYOK 服务商<br/>OpenAI · DeepSeek · Anthropic · Gemini · 兼容端点]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 React 界面、TypeScript Worker、本地化
-web/src-tauri/           Rust/Tauri 2 桌面宿主
-web/src-tauri/python/    与 Python sidecar 的 JSON Lines 桥接
-src/cleantext_studio/    Python 引擎：cleaners、document、math、intelligence、llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              指令工坊确定性评测用例
-```
-
-旧的 PySide6 桌面应用（`python -m cleantext_studio.main`）是 v2.x 的历史实现，仅保留用于核心回归覆盖，不是 v3.5.0 桌面产品的入口。
+选用云端模型时，请先核对即将发送的内容和附件。详见 [AI 数据处理](docs/AI_PRIVACY.md)。
 
 <!-- topic:quality -->
 
-## 质量与工程
+## 核对 Word 导出结果
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+打开[示例笔记](evaluation/showcase/field-notes.md?plain=1)，保留 Markdown 格式，导出 DOCX。在 Word 中打开文件，与[参考文档](reports/showcase/automation/direct.docx?raw=1)并排对照。
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- 指令工坊确定性评测：152/152 通过（`evaluation/intelligence_cases.json`）。它度量的是规则行为，不是真实模型的输出质量。
-- 十二份翻译目录共 929 个键；界面语言一致性、用户可见字符串审计、冻结清洗行为与依赖安全审查全部在 CI 中执行。
-- 发行页提供 Windows、macOS、Linux 安装验收记录、各平台构建清单、SHA-256 校验值和 Web 软件物料清单。
+表格应有三行三列，`a|b` 应保留在同一个单元格内。选中分式的分母试着修改，周围的正文应保持不变。
 
 <!-- topic:faq -->
 
@@ -383,40 +355,13 @@ Windows 包未签名，macOS 包为 ad-hoc 签名且未公证。请从官方发�
 
 请不要在公开 issue 中附带私密文档、API Key、个人信息或未脱敏日志。安全漏洞请通过 [SECURITY.md](SECURITY.md) 私下报告。一颗 [GitHub star](https://github.com/SiriZhao/CleanText-Studio) 能帮更多人找到这个项目。
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## 开发者
+## 常见问题排查
 
-> 请在 [v3.5.0 历史源码](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0)中执行下列构建命令。当前分支提供发行资料、指南和示例，后续开发在独立仓库进行。已有 MIT 权利保持不变。 [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+若表格意外多出一列，先检查预览中对应行的反引号是否成对，再核对每行列数。复制原文，单独修正这一行后再导出。
 
-正式发行的桌面应用是 Tauri 2（Rust）承载 React/TypeScript 工作台，并以 JSON Lines 挂接 Python 3.12 sidecar。CI 固定 Node.js 24.14.0 与 Rust stable。
-
-Web 开发，位于 `web/`：
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # Vite 开发服务器（web 模式）
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright，Chromium/Firefox/WebKit
-```
-
-桌面开发，先在仓库根目录，再进入 `web/`：
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # 构建当前平台的原生 sidecar
-npm run tauri:dev                    # 运行桌面应用
-npm run tauri:build                  # 打包安装器
-```
-
-Windows 桌面构建依赖 WebView2 与 MSVC，安装器需要 Inno Setup。核心检查是 `ruff check .`、`mypy src` 与 `python -m pytest`；CI 另有人工智能本地化、冻结清洗、转换回归、依赖安全与各平台打包门禁。历史 PySide6 应用（`python -m cleantext_studio.main`）仅用于核心回归，不是 v3.5.0 产品入口。
+如果下载的文件无法打开，请核对系统、架构和[发行页的 SHA-256](docs/RELEASE.md)。重新打开导出文件并确认内容前，请保留原文。
 
 <!-- topic:limitations -->
 

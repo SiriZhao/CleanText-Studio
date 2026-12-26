@@ -26,7 +26,7 @@
 
 ## 이 페이지의 구성
 
-[신규 기능](#v350의-새로운-기능) · [구분선이 빠진 표로 실습하기](#구분선이-빠진-표로-실습하기) · [작업 공간](#주요-작업-공간) · [제품 둘러보기](#제품-둘러보기) · [데스크톱과 웹](#데스크톱과-웹) · [다운로드와 설치](#다운로드와-설치) · [빠른 시작](#빠른-시작) · [CLI & MCP](#cli--mcp) · [개인정보](#개인정보와-로컬-우선) · [아키텍처](#아키텍처) · [품질](#품질과-엔지니어링) · [FAQ](#자주-묻는-질문) · [기여](#기여하기) · [개발자](#개발자를-위한-안내)
+[신규 기능](#v350의-새로운-기능) · [구분선이 빠진 표로 실습하기](#구분선이-빠진-표로-실습하기) · [작업 공간](#주요-작업-공간) · [제품 둘러보기](#제품-둘러보기) · [데스크톱과 웹](#데스크톱과-웹) · [다운로드와 설치](#다운로드와-설치) · [빠른 시작](#빠른-시작) · [CLI & MCP](#cli--mcp) · [개인정보](#개인정보와-로컬-우선) · [문서 처리와 저장 위치](#문서-처리와-저장-위치) · [Word 내보내기 확인](#word-내보내기-확인) · [FAQ](#자주-묻는-질문) · [기여](#기여하기) · [문제 해결](#문제-해결)
 
 <!-- topic:whats-new -->
 
@@ -228,7 +228,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [단계별 예제](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -298,49 +298,21 @@ Prompt Studio에서는 *버그 수정* 템플릿이 목표·진행 순서·요�
 
 관련 문서: [개인정보 보호](docs/PRIVACY.md), [AI 데이터 처리](docs/AI_PRIVACY.md), [API 설정](docs/API_CONFIGURATION.md).
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## 아키텍처
+## 문서 처리와 저장 위치
 
-아래 구성도와 테스트 결과는 [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0) 기준입니다.
+텍스트 정리와 변환은 기기에서 실행됩니다. 웹 작업 공간은 현재 브라우저 프로필에 저장되며 데스크톱 앱은 별도로 저장합니다. 다른 환경으로 옮기려면 파일을 내보낸 뒤 그곳에서 사본을 여세요.
 
-React와 TypeScript로 만든 화면을 두 버전이 공유합니다. Tauri 2는 JSON Lines로 Python 엔진과 통신합니다. 브라우저 Worker는 Rust 표 파서를 WebAssembly로 실행하고 CLI와 MCP 서버는 같은 코드로 빌드한 네이티브 라이브러리를 씁니다. [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[React 작업 공간 UI<br/>TypeScript + Vite] --> SHELL{실행 셸}
-    SHELL -->|데스크톱| TAURI[Tauri 2 Rust 호스트]
-    TAURI -->|JSON Lines| SIDECAR[Python 3.12 사이드카<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|웹| WORKERS[Web Worker<br/>브라우저 내 정리와 변환]
-    SIDECAR --> MODELS[llama.cpp 로컬 추론<br/>GGUF + SHA-256 고정]
-    SIDECAR --> CLOUD[BYOK 제공자<br/>OpenAI · DeepSeek · Anthropic · Gemini · 호환]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 React UI, TypeScript 워커, 로컬라이제이션
-web/src-tauri/           Rust/Tauri 2 데스크톱 호스트
-web/src-tauri/python/    Python 사이드카와의 JSON Lines 브리지
-src/cleantext_studio/    Python 엔진: cleaners, document, math, intelligence, llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              Prompt Studio 결정적 평가 케이스
-```
-
-레거시 PySide6 데스크톱(`python -m cleantext_studio.main`)은 v2.x 역사용 앱으로, 핵심 회귀 보장을 위해 남아 있습니다. 출시된 v3.5.0 데스크톱의 진입점이 아닙니다.
+클라우드 모델을 쓸 때는 전송할 텍스트와 첨부 파일을 먼저 확인하세요. [AI 데이터 처리 안내](docs/AI_PRIVACY.md)
 
 <!-- topic:quality -->
 
-## 품질과 엔지니어링
+## Word 내보내기 확인
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+[예제 노트](evaluation/showcase/field-notes.md?plain=1)를 열고 Markdown 서식을 유지한 채 DOCX로 내보내세요. Word에서 열어 [예제 문서](reports/showcase/automation/direct.docx?raw=1)와 나란히 비교하세요.
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- Prompt Studio 결정적 평가: 152/152 통과(`evaluation/intelligence_cases.json`). 규칙 동작 측정이며 실제 모델 출력 품질 평가가 아닙니다.
-- 12개 번역 카탈로그 929개 키. UI 언어 일관성, 사용자 노출 문자열 감사, 동결 정리 동작 회귀, 의존성 보안 검토를 CI에서 실행.
-- 릴리스에 Windows, macOS, Linux 설치 검증 기록, 플랫폼별 빌드 정보, SHA-256 체크섬과 웹용 소프트웨어 구성 명세서가 포함됩니다.
+표는 3행 3열이어야 하며 `a|b`는 한 셀에 있어야 합니다. 분수의 분모를 수정해도 주변 본문은 그대로 유지되어야 합니다.
 
 <!-- topic:faq -->
 
@@ -383,40 +355,13 @@ Windows 패키지는 서명되지 않았고, macOS 패키지는 ad-hoc 서명이
 
 공개 이슈에 개인 문서, API 키, 개인정보, 마스킹되지 않은 로그를 첨부하지 마세요. 보안 취약점은 [SECURITY.md](SECURITY.md)의 절차에 따라 비공개로 신고해 주세요. [GitHub 스타](https://github.com/SiriZhao/CleanText-Studio)는 더 많은 사람이 프로젝트를 찾는 데 도움이 됩니다.
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## 개발자를 위한 안내
+## 문제 해결
 
-> 아래 빌드 명령은 [v3.5.0 소스 코드](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0)에서 실행하세요. 이 브랜치에는 배포 자료, 안내서, 예제가 있습니다. 개발은 별도 저장소에서 진행하며 기존 MIT 라이선스는 그대로 유효합니다. [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+표에 열이 더 생기면 미리 보기에서 해당 행의 백틱이 쌍을 이루는지, 행마다 열 수가 맞는지 확인하세요. 원본의 사본에서 한 행만 고치고 다시 내보내세요.
 
-출시된 데스크톱 앱은 React/TypeScript 작업 공간 UI를 호스트하는 Tauri 2(Rust)와 JSON Lines로 연결된 Python 3.12 사이드카로 구성됩니다. CI는 Node.js 24.14.0과 Rust stable을 고정합니다.
-
-웹 개발(`web/` 디렉터리):
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # Vite 개발 서버, 웹 모드
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright, Chromium/Firefox/WebKit
-```
-
-데스크톱 개발(저장소 루트에서 시작해 `web/`로 이동):
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # 사용 중인 OS용 네이티브 빌드
-npm run tauri:dev                    # 데스크톱 앱 실행
-npm run tauri:build                  # 설치 프로그램 패키징
-```
-
-Windows 데스크톱 빌드는 WebView2와 MSVC를 요구하고, 설치 프로그램에는 Inno Setup이 필요합니다. 핵심 점검은 `ruff check .`, `mypy src`, `python -m pytest`입니다. CI에서는 로컬라이제이션, 동결 정리, 변환 회귀, 의존성 보안, 플랫폼 패키징 게이트가 추가됩니다. 레거시 PySide6 앱(`python -m cleantext_studio.main`)은 핵심 회귀용으로 남아 있으며 v3.5.0 제품의 진입점이 아닙니다.
+다운로드한 파일이 열리지 않으면 운영 체제와 아키텍처를 확인하고 [릴리스의 SHA-256](docs/RELEASE.md)과 대조하세요. 내보낸 파일을 다시 열어 확인할 때까지 원본을 보관하세요.
 
 <!-- topic:limitations -->
 

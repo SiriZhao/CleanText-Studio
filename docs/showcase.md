@@ -8,23 +8,21 @@
 
 ![Chromium 中的实际清洗与公式预览](../reports/showcase/web-field-notes.png)
 
-浏览器实际下载的 [DOCX](../reports/showcase/web-field-notes.docx?raw=1) 与 [Markdown](../reports/showcase/web-field-notes.md) 可供复核。浏览器导出测试见 [Playwright](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/web/e2e/document-pipeline.spec.ts)。截图展示预览，原生对象由解包和 XML 断言验证。
+[浏览器导出的 DOCX](../reports/showcase/web-field-notes.docx?raw=1) · [Markdown](../reports/showcase/web-field-notes.md?plain=1) · [桌面预览](../reports/showcase/desktop-field-notes.png)
 
-![独立升级安装后的 Windows 工作台](../reports/showcase/desktop-field-notes.png)
+## 从命令行比较两种导出
 
-桌面截图来自 Windows WebView2。打开示例时会启用保留 Markdown 的规则，再将左侧替换为同一份笔记。检查右侧两项列表的编号，确认字号、数学布局和表格分列。[安装记录](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/reports/engine/diagnostic-upgrade-result.json)可与[工作台运行记录](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/reports/engine/native-non-ai-acceptance.json)中的程序哈希交叉核对。
-
-## 在终端复现
-
-安装[对应系统的 wheel](AUTOMATION.md)后，在包含 `evaluation/showcase/field-notes.md` 的目录运行前两条命令，先创建空的 `build` 文件夹。第三条命令和后文的复核脚本仅适用于 [v3.5.0 历史源码](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0)。
+按[自动化指南](AUTOMATION.md)安装命令行工具。把示例笔记另存为 `field-notes.md`，在空的工作目录里执行以下命令。
 
 ```sh
-cts inspect evaluation/showcase/field-notes.md
-cts convert evaluation/showcase/field-notes.md -o build/notes.docx
-python scripts/showcase_automation.py --output build/demo
+cts convert field-notes.md -o direct.docx
+cts inspect direct.docx
+cts clean field-notes.md -o notes.txt
+cts convert notes.txt -o cleaned.docx
+cts inspect cleaned.docx
 ```
 
-[演示脚本](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py) 用同一输入依次跑 CLI、stdio MCP 工具发现和实际文件转换，拒绝越界路径，回读 DOCX，再独立检查 ZIP 和 XML。输出目录应为空。检查 `evidence.json` 和三份 Word 输出中的 `w:tbl`、9 个 `w:tc`、3 个 `m:oMath`。定位第一条数据的第二列，可见 `m:f/m:den/m:rad`。表格中 `a|b` 属于一个单元格，代码字符串里的 `$not_math$` 不能变成第 4 个公式。见[客户端配置](AUTOMATION.md)。
+并排打开两份结果。对照原稿检查分式、上下标和单元格中的竖线。需要保留文档结构时，先直接转换。若只需摘录文字，再使用纯文本副本。
 
 ## 对比实际输出
 
@@ -35,8 +33,8 @@ python scripts/showcase_automation.py --output build/demo
 | MCP | [agent.docx](../reports/showcase/automation/agent.docx?raw=1) | 与直接转换的表格、公式及链接语义一致。 |
 | 桌面 sidecar | [desktop.docx](../reports/showcase/desktop/desktop.docx?raw=1) | 直接调用打包引擎的导出操作，跳过系统文件对话框。 |
 
-[客户端结果](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/reports/showcase/automation/evidence.json)与[打包引擎结果](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/reports/showcase/desktop/desktop.json)记录了同一输入的哈希。Microsoft Word 16.0 已只读打开以上四份文件和浏览器下载的 DOCX。[Word 记录](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/reports/engine/word.json)逐份列出表格尺寸、公式总数、所在单元格和打开前后哈希。
+## 在 Word 中复查
 
-在仓库根目录执行 `python scripts/check_engine_evidence.py` 可离线复核归档文件与结果之间的对应关系。Windows 装有 Word 和 Office 互操作程序集时，关闭 Word 后执行 `powershell.exe -NoProfile -NonInteractive -STA -File scripts/verify_showcase_word.ps1` 可重做实机回读。它会刷新 Word 记录。字体、分页和实际编辑另存仍需人工检查。
+打开副本，检查表内分式能否编辑、求和式是否独立成行。修改一个数值，另存为新文件，再次打开核对。字体和分页可能因设备而异。对照[表格与公式示例](examples/tables.md)和[格式支持范围](DOCUMENT_CONVERSION.md)可以区分输入歧义与导出限制。
 
-[工程案例与基准](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/docs/ENGINEERING_CASE.md) · [中英文现场讲解](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/docs/PROJECT_STORIES.md) · [候选版验收](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/reports/engine/DELIVERY.md)
+遇到差异时，参考[排查步骤](TROUBLESHOOTING.md)并保留一份只含虚构数据的样本。

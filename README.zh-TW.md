@@ -26,7 +26,7 @@
 
 ## 本頁導覽
 
-[v3.5.0 的新功能](#v350-的新功能) · [試試少了分隔列的表格](#試試少了分隔列的表格) · [核心工作區](#核心工作區) · [產品導覽](#產品導覽) · [桌面版與網頁版](#桌面版與網頁版) · [下載與安裝](#下載與安裝) · [快速上手](#快速上手) · [CLI & MCP](#cli--mcp) · [隱私](#隱私與本機優先) · [架構](#架構) · [品質](#品質與工程) · [常見問題](#常見問題) · [貢獻](#貢獻) · [開發者](#給開發者)
+[v3.5.0 的新功能](#v350-的新功能) · [試試少了分隔列的表格](#試試少了分隔列的表格) · [核心工作區](#核心工作區) · [產品導覽](#產品導覽) · [桌面版與網頁版](#桌面版與網頁版) · [下載與安裝](#下載與安裝) · [快速上手](#快速上手) · [CLI & MCP](#cli--mcp) · [隱私](#隱私與本機優先) · [文件在哪裡處理](#文件在哪裡處理) · [檢查 Word 匯出結果](#檢查-word-匯出結果) · [常見問題](#常見問題) · [貢獻](#貢獻) · [疑難排解](#疑難排解)
 
 <!-- topic:whats-new -->
 
@@ -228,7 +228,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [完整操作範例](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -298,49 +298,21 @@ cts inspect notes.docx
 
 請閱讀[隱私](docs/PRIVACY.md)、[AI 資料處理](docs/AI_PRIVACY.md),以及 [API 設定](docs/API_CONFIGURATION.md)。
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## 架構
+## 文件在哪裡處理
 
-以下架構與測試紀錄適用於 [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0)。
+清理與轉換都在裝置上完成。網頁版會將工作區保存在目前的瀏覽器設定檔中，桌面版則另外儲存。要切換使用環境，請先匯出檔案，再到另一端開啟副本。
 
-桌面與網頁共用 React 和 TypeScript 介面。Tauri 2 桌面版透過 JSON Lines 呼叫 Python 引擎。瀏覽器的 Worker 執行編譯為 WebAssembly 的 Rust 表格剖析器，CLI 和 MCP 伺服器則使用同一核心的原生程式庫。 [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[React 工作區 UI<br/>TypeScript + Vite] --> SHELL{執行階段外殼}
-    SHELL -->|桌面版| TAURI[Tauri 2 Rust 宿主]
-    TAURI -->|JSON Lines| SIDECAR[Python 3.12 sidecar<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|網頁版| WORKERS[Web Workers<br/>瀏覽器端清理與轉換]
-    SIDECAR --> MODELS[透過 llama.cpp 的本機模型<br/>附固定 SHA-256 驗證的 GGUF]
-    SIDECAR --> CLOUD[BYOK 服務供應商<br/>OpenAI · DeepSeek · Anthropic · Gemini · 相容端點]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 React UI, TypeScript workers, localization
-web/src-tauri/           Rust/Tauri 2 desktop host
-web/src-tauri/python/    JSON Lines bridge to the Python sidecar
-src/cleantext_studio/    Python engine: cleaners, document, math, intelligence, llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              deterministic Prompt Studio cases
-```
-
-舊版 PySide6 桌面應用程式(`python -m cleantext_studio.main`)是歷史上的 v2.x 應用程式，僅為核心回歸測試保留，並非 v3.5.0 出貨的桌面進入點。
+選用雲端模型時，請先核對即將傳送的文字與附件。詳見 [AI 資料處理](docs/AI_PRIVACY.md)。
 
 <!-- topic:quality -->
 
-## 品質與工程
+## 檢查 Word 匯出結果
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+開啟[範例筆記](evaluation/showcase/field-notes.md?plain=1)，保留 Markdown 格式並匯出 DOCX。在 Word 中開啟檔案，與[範例文件](reports/showcase/automation/direct.docx?raw=1)並排比較。
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- 指令工坊(Prompt Studio)的確定性評估:152 個案例全數通過(`evaluation/intelligence_cases.json`)。這衡量的是規則化的行為，而不是真實模型的輸出品質。
-- 十二份翻譯目錄、共 929 個鍵，並在 CI 中執行介面語言一致性、使用者可見字串稽核、凍結清理行為檢查，以及相依套件安全審查。
-- 發行頁提供 Windows、macOS、Linux 安裝驗證記錄、各平台的建置資訊、SHA-256 校驗碼及網頁版軟體物料清單。
+表格應為三列三欄，`a|b` 應放在同一個儲存格。試著修改分式的分母，周圍的內文應保持不變。
 
 <!-- topic:faq -->
 
@@ -399,40 +371,13 @@ Windows 套件未簽章，macOS 套件為 ad-hoc 簽章且未經公證。請從�
 
 不要把私密文件、API 金鑰、個人資訊或未經遮罩的記錄貼到公開的 issues。安全性漏洞請透過 [SECURITY.md](SECURITY.md) 私下回報。給專案一顆 [GitHub 星](https://github.com/SiriZhao/CleanText-Studio)，能幫助其他人發現這個專案。
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## 給開發者
+## 疑難排解
 
-> 請在 [v3.5.0 歷史原始碼](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0)中執行下方的建置指令。目前分支提供發行資訊、指南與範例，後續開發在另一個儲存庫進行。既有的 MIT 授權仍然有效。 [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+如果表格多出一欄，請檢查預覽中對應的反引號是否成對，再核對每列欄數。使用原文副本，單獨修正這一列後重新匯出。
 
-出貨的桌面應用程式，是由 Tauri 2(Rust)託管 React/TypeScript 的工作區，並透過 JSON Lines 連線到一個 Python 3.12 的 sidecar。Node.js 24.14.0 與 Rust stable 都由 CI 釘選。
-
-網頁開發，從 `web/` 目錄開始:
-
-```bash
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # Vite 開發伺服器，web 模式
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright,Chromium/Firefox/WebKit
-```
-
-桌面開發，先從 repository 根目錄開始，再到 `web/`:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # 依你的作業系統進行原生建置
-npm run tauri:dev                    # 執行桌面應用程式
-npm run tauri:build                  # 打包安裝程式
-```
-
-Windows 桌面建置使用 WebView2 與 MSVC;安裝程式需要 Inno Setup。核心檢查為 `ruff check .`、`mypy src`、`python -m pytest`;CI 另加了在地化、凍結清理、轉換迴歸、相依安全與平台打包等閘門。舊版 PySide6 應用程式(`python -m cleantext_studio.main`)仍可作為 v2.x 的核心迴歸測試用途，並非 v3.5.0 的產品進入點。
+若下載的檔案無法開啟，請確認系統與架構，並核對[發行頁的 SHA-256](docs/RELEASE.md)。重新開啟匯出檔案並確認內容之前，請保留原稿。
 
 <!-- topic:limitations -->
 

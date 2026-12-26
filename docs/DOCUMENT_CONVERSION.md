@@ -1,6 +1,6 @@
 # Document conversion
 
-This matrix describes the 3.5.0 source build. See the [worked example](showcase.md) and [processing contract](architecture/structure-core.md).
+Use this table to choose a conversion format. See the [worked example](showcase.md) and [table and equation checks](examples/tables.md).
 
 ## Text Cleaning
 

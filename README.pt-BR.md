@@ -26,7 +26,7 @@ Cole uma resposta de chat ou abra um arquivo Markdown, TXT ou DOCX. Compare a pr
 
 ## Nesta página
 
-[Novidades](#novidades-da-v350) · [Teste uma tabela sem a linha separadora](#teste-uma-tabela-sem-a-linha-separadora) · [Espaços de trabalho](#espaços-de-trabalho) · [Tour pelo produto](#tour-pelo-produto) · [Desktop e web](#desktop-e-web) · [Download e instalação](#download-e-instalação) · [Primeiros passos](#primeiros-passos) · [CLI & MCP](#cli--mcp) · [Privacidade](#privacidade-e-prioridade-local) · [Arquitetura](#arquitetura) · [Qualidade](#qualidade-e-engenharia) · [FAQ](#perguntas-frequentes) · [Contribuir](#contribuir) · [Desenvolvedores](#para-desenvolvedores)
+[Novidades](#novidades-da-v350) · [Teste uma tabela sem a linha separadora](#teste-uma-tabela-sem-a-linha-separadora) · [Espaços de trabalho](#espaços-de-trabalho) · [Tour pelo produto](#tour-pelo-produto) · [Desktop e web](#desktop-e-web) · [Download e instalação](#download-e-instalação) · [Primeiros passos](#primeiros-passos) · [CLI & MCP](#cli--mcp) · [Privacidade](#privacidade-e-prioridade-local) · [Onde os documentos ficam salvos](#onde-os-documentos-ficam-salvos) · [Conferir a exportação para o Word](#conferir-a-exportação-para-o-word) · [FAQ](#perguntas-frequentes) · [Contribuir](#contribuir) · [Solução de problemas](#solução-de-problemas)
 
 <!-- topic:whats-new -->
 
@@ -228,7 +228,7 @@ cts convert evaluation/showcase/field-notes.md -o notes.docx
 cts inspect notes.docx
 ```
 
-[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [`showcase_automation.py`](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/scripts/showcase_automation.py)
+[`cts` · `cts-mcp`](docs/AUTOMATION.md) · [`field-notes.md`](evaluation/showcase/field-notes.md) · [Exemplo passo a passo](docs/showcase.md)
 
 <!-- topic:scenarios -->
 
@@ -298,49 +298,21 @@ No Estúdio de prompts, o modelo *Corrigir um bug* monta Objetivo, Fluxo, Requis
 
 Leia também [privacidade](docs/PRIVACY.md), [tratamento de dados pela IA](docs/AI_PRIVACY.md) e [configuração de API](docs/API_CONFIGURATION.md).
 
-<!-- topic:architecture -->
+<!-- topic:files -->
 
-## Arquitetura
+## Onde os documentos ficam salvos
 
-O diagrama e os resultados dos testes se referem à [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0).
+A limpeza e a conversão são feitas no seu dispositivo. A versão web salva a área de trabalho no perfil atual do navegador. O aplicativo para computador usa outro espaço de armazenamento. Para alternar entre eles, exporte o arquivo e abra a cópia no outro ambiente.
 
-As duas versões compartilham a interface React e TypeScript. O Tauri 2 se comunica com o mecanismo Python por JSON Lines. No navegador, os workers executam o analisador de tabelas em Rust via WebAssembly. A CLI e o servidor MCP usam a biblioteca nativa. [Rust · WASM](docs/architecture/structure-core.md)
-
-```mermaid
-flowchart LR
-    UI[Interface React do espaço de trabalho<br/>TypeScript + Vite] --> SHELL{Invólucro de execução}
-    SHELL -->|desktop| TAURI[Host Rust do Tauri 2]
-    TAURI -->|JSON Lines| SIDECAR[Sidecar Python 3.12<br/>cleaners · document · math · intelligence · llm]
-    SHELL -->|web| WORKERS[Web Workers<br/>limpeza e conversão no navegador]
-    SIDECAR --> MODELS[Modelos locais via llama.cpp<br/>GGUF com SHA-256 fixo]
-    SIDECAR --> CLOUD[Provedores BYOK<br/>OpenAI · DeepSeek · Anthropic · Gemini · compatíveis]
-    CLI["cts / cts-mcp"] --> PY["Python"]
-    PY --> NATIVE["cts-structure · Rust"]
-    SIDECAR --> NATIVE
-    WORKERS --> WASM["cts-structure · WebAssembly"]
-```
-
-```text
-web/src/                 interface React, workers TypeScript, localização
-web/src-tauri/           host desktop Rust/Tauri 2
-web/src-tauri/python/    ponte JSON Lines para o sidecar Python
-src/cleantext_studio/    motor Python: cleaners, document, math, intelligence, llm
-engine/                  Rust · cts-structure · WASM
-evaluation/              casos determinísticos do Prompt Studio
-```
-
-O aplicativo desktop legado em PySide6 (`python -m cleantext_studio.main`) é a versão histórica 2.x, mantida para cobertura de regressão do núcleo. Ele não é o ponto de entrada do desktop v3.5.0.
+Se usar um modelo na nuvem, confira o texto e os anexos antes do envio. [Como a IA trata os dados](docs/AI_PRIVACY.md)
 
 <!-- topic:quality -->
 
-## Qualidade e engenharia
+## Conferir a exportação para o Word
 
-[v3.5.0 · CI](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50100053589) · [Web](https://github.com/SiriZhao/CleanText-Studio/actions/runs/50103973285) · [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
+Abra a [nota de exemplo](evaluation/showcase/field-notes.md?plain=1), mantenha a formatação Markdown e exporte para DOCX. No Word, compare o resultado com o [documento de referência](reports/showcase/automation/direct.docx?raw=1).
 
-- Python 3.12 · pytest · Vitest (77) · Playwright (Chromium, Firefox, WebKit, Mobile WebKit)
-- Avaliação determinística do Prompt Studio: 152 de 152 casos (`evaluation/intelligence_cases.json`). Ela mede o comportamento das regras, não a qualidade de saída de modelos reais.
-- Doze catálogos de tradução com 929 chaves; consistência do idioma da interface, auditoria de strings visíveis ao usuário, limpeza de comportamento congelado e segurança de dependências rodam na CI.
-- A página da versão inclui relatórios de instalação para Windows, macOS e Linux, um manifesto de compilação por plataforma, somas SHA-256 e um inventário dos componentes da versão web.
+A tabela deve ter três linhas e três colunas. O texto `a|b` deve ocupar uma única célula. Tente editar o denominador da fração sem alterar o texto ao redor.
 
 <!-- topic:faq -->
 
@@ -383,40 +355,13 @@ Você não precisa escrever código para ajudar. Experimente um fluxo, conte um 
 
 Não anexe documentos privados, chaves de API, informações pessoais ou logs sem redação a issues públicas. Reporte vulnerabilidades de segurança em particular por [SECURITY.md](SECURITY.md). Uma [estrela no GitHub](https://github.com/SiriZhao/CleanText-Studio) ajuda outras pessoas a descobrirem o projeto.
 
-<!-- topic:developer -->
+<!-- topic:troubleshooting -->
 
-## Para desenvolvedores
+## Solução de problemas
 
-> Execute os comandos abaixo no [código-fonte da v3.5.0](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0). Esta branch reúne downloads, guias e exemplos. O desenvolvimento continua em outro repositório. Os direitos concedidos pela licença MIT permanecem em vigor. [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+Se aparecer uma coluna a mais, veja na prévia se as crases estão em pares e se todas as linhas têm o mesmo número de colunas. Corrija a linha em uma cópia e exporte de novo.
 
-O aplicativo desktop lançado é Tauri 2 (Rust) hospedando o espaço de trabalho React/TypeScript com um sidecar Python 3.12 em JSON Lines. A CI fixa Node.js 24.14.0 e Rust stable.
-
-Desenvolvimento web, a partir de `web/`:
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm ci
-npm run dev        # servidor de desenvolvimento Vite, modo web
-npm run typecheck && npm test && npm run build
-npx playwright install chromium firefox webkit
-npm run e2e        # Playwright, Chromium/Firefox/WebKit
-```
-
-Desenvolvimento desktop, primeiro na raiz do repositório e depois em `web/`:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev,mcp]" -c requirements.lock -c requirements-mcp.lock
-cd web
-rustup target add wasm32-unknown-unknown
-npm ci
-python src-tauri/build_sidecar.py   # compilação nativa para o seu SO
-npm run tauri:dev                    # executa o aplicativo desktop
-npm run tauri:build                  # empacota os instaladores
-```
-
-As compilações desktop para Windows usam WebView2 e MSVC; o instalador exige Inno Setup. As verificações centrais são `ruff check .`, `mypy src` e `python -m pytest`; a CI soma os portões de localização, limpeza congelada, regressão de conversão, segurança de dependências e empacotamento por plataforma. O aplicativo legado em PySide6 (`python -m cleantext_studio.main`) continua disponível para regressão do núcleo, não como entrada do produto v3.5.0.
+Se o arquivo baixado não abrir, confira a plataforma e compare o [valor SHA-256](docs/RELEASE.md). Guarde o original até abrir e conferir o arquivo exportado.
 
 <!-- topic:limitations -->
 

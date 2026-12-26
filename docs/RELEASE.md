@@ -45,6 +45,6 @@ A checksum verifies file integrity. The Windows installer is unsigned. The macOS
 
 - [Windows](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-windows-installer-acceptance.json) · [macOS](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-macos-dmg-acceptance.json) · [Linux](https://github.com/SiriZhao/CleanText-Studio/releases/download/v3.5.0/current-linux-deb-acceptance.json)
 - [中文说明](../release-notes.md) · [English notes](release/v3.5.0.en.md) · [许可与第三方通知](../THIRD_PARTY_LICENSES.md)
-- [v3.5.0 历史源码 / Historical source](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0) · [构建说明 / Build guide](DEVELOPMENT.md)
+- [Windows 安装与升级 / Windows setup](WINDOWS.md) · [故障排查 / Troubleshooting](TROUBLESHOOTING.md)
 
-GitHub 自动生成的源码归档对应各标签下的仓库内容。请从发行页的附件中选用安装包、Web ZIP 或 wheel。GitHub’s automatic source archives reflect the files at each tag. Use the named release assets above to install or run CleanText Studio.
+按上表选择适合你的安装包、Web ZIP 或 wheel。校验值不一致时请停止安装并重新下载。Choose the named installer, Web ZIP or wheel for your platform. If the checksum differs, stop and download the file again.

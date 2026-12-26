@@ -10,6 +10,6 @@ Each language has its own full README. To suggest an improvement, [open an issue
 
 修改前请注明语言、文件和小节，给出原句、建议译文和使用场景。请保留产品名称、格式、命令、链接及占位符，核对小标题锚点、截屏说明和各语言之间的跳转。欢迎母语读者直接反馈。
 
-## UI translations in v3.5.0
+## Report a translation issue
 
-For interface wording, include the platform, screen and locale. Share a cropped example with invented content. The [historical catalog](https://github.com/SiriZhao/CleanText-Studio/tree/v3.5.0/src/cleantext_studio/i18n/translations) and [browser labels](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/web/src/web-locales.json) document the shipped v3.5.0 wording. See [translation status](TRANSLATION_STATUS.md) for coverage.
+For interface wording, include the platform, screen name and selected language. Quote the label, suggest a replacement and explain where it appears. Crop screenshots and use invented content. Check [translation status](TRANSLATION_STATUS.md) for coverage and [the glossary](TRANSLATION_GLOSSARY.md) for common terms.
